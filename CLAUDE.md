@@ -40,6 +40,8 @@ python make_video.py check <name>                    finds staging problems: fix
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
 python new_character.py ...                          make a character (see CHARACTERS.md)
+python make_video.py gpu keygen|connect|setup|check|status   GPU server over SSH (remote_gpu/README.md)
+python make_video.py final <name> --gpu              draw the frames on the GPU server
 ```
 
 ## Rules for every video (the house style)
@@ -68,3 +70,4 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
 | `assets/` | characters, set models, sounds, textures, fonts |
+| `remote_gpu/` | drawing frames on a rented GPU server (RunPod) over SSH: client, server setup, GPU check |

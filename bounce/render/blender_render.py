@@ -2,6 +2,7 @@
 
     blender -b --python bounce/render/blender_render.py -- <bake.json> <outdir> [--res 540x960] [--samples 16]
             [--frames a-b] [--step N] [--blur 0.5] [--dof 0] [--quality auto|preview|final] [--look day|night|interior]
+            [--engine eevee|cycles]
 
 Uses the project's R6 avatars (assets/avatars/<name>, real Roblox meshes) through blender/rbx_import.py.
 EEVEE, Standard view transform, Roblox "Future"-like look (render/sets.py LOOKS): sun with a 2 deg penumbra,
@@ -81,6 +82,48 @@ try:
     ee.ray_tracing_options.resolution_scale = "2"
 except Exception:
     pass
+
+
+def _cycles_gpu():
+    """Switch Cycles to the best GPU backend it can see (OPTIX > CUDA > HIP > ONEAPI > METAL). None = CPU only."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+    except Exception:
+        return None
+    for kind in ("OPTIX", "CUDA", "HIP", "ONEAPI", "METAL"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+        except Exception:
+            continue
+        if any(d.type == kind for d in prefs.devices):
+            for d in prefs.devices:
+                d.use = d.type == kind
+            return kind
+    return None
+
+
+# --engine eevee (default: the look everything is tuned for) | cycles (path tracing, the GPU fallback for servers
+# whose EEVEE cannot reach the graphics card; same sets, lights and compositor bloom, slightly softer shadows)
+ENGINE = opt("--engine", "eevee")
+if ENGINE == "cycles":
+    scene.render.engine = "CYCLES"
+    _dev = _cycles_gpu()
+    cy = scene.cycles
+    cy.device = "GPU" if _dev else "CPU"
+    cy.samples = 64 if final else 24
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.03
+    cy.use_denoising = True
+    try:
+        cy.denoiser = "OPTIX" if _dev == "OPTIX" else "OPENIMAGEDENOISE"
+        cy.denoising_use_gpu = bool(_dev)
+    except Exception:
+        pass
+    cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 6, 2, 2, 4
+    cy.caustics_reflective = cy.caustics_refractive = False
+    scene.render.use_persistent_data = True          # keep the scene on the card between frames
+    print("ENGINE cycles device", _dev or "CPU")
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
 scene.view_settings.exposure = 0.0

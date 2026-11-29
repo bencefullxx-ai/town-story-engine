@@ -80,18 +80,28 @@ def main():
     if os.path.isdir(fdir) and not args.frames:
         for f in glob.glob(os.path.join(fdir, "*.png")):
             os.remove(f)
-    cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
-           "--res", args.res, "--samples", str(args.samples), "--blur", str(args.blur), "--dof", str(args.dof)]
+    opts = ["--res", args.res, "--samples", str(args.samples), "--blur", str(args.blur), "--dof", str(args.dof)]
     if args.frames:
-        cmd += ["--frames", args.frames]
+        opts += ["--frames", args.frames]
     if args.quality:
-        cmd += ["--quality", args.quality]
+        opts += ["--quality", args.quality]
     if args.look:
-        cmd += ["--look", args.look]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if "RENDERED" not in r.stdout:
-        print(r.stdout[-4000:])
-        print(r.stderr[-4000:])
+        opts += ["--look", args.look]
+    sys.path.insert(0, ROOT)
+    from remote_gpu import client as rgpu
+    if rgpu.enabled():                     # draw on the GPU server (settings.json "remote_gpu"), frames come back
+        try:
+            out, err = rgpu.render_bake(bake, fdir, opts, label="segment " + os.environ.get("SEG", "")), ""
+        except rgpu.RemoteError as e:
+            out, err = "", "GPU server: %s" % e
+    else:
+        cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake,
+               fdir] + opts
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        out, err = r.stdout, r.stderr
+    if "RENDERED" not in out:
+        print(out[-4000:])
+        print(err[-4000:])
         sys.exit("render failed")
     import post
     post.captions(fdir, data)

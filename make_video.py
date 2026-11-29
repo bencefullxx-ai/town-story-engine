@@ -231,8 +231,13 @@ def cmd_cast():
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "gpu":       # python make_video.py gpu keygen|connect|setup|...
+        sys.path.insert(0, ROOT)
+        from remote_gpu import client
+        sys.exit(client.main(sys.argv[2:]))
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo"])
+    ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo",
+                                    "gpu"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")
@@ -240,7 +245,11 @@ def main():
     ap.add_argument("--jobs", default=None)
     ap.add_argument("--redo", action="store_true", help="voice: make a new voice even if one exists")
     ap.add_argument("--final", action="store_true", help="demo: full quality 1080x1920")
+    ap.add_argument("--gpu", action="store_true", help="draw the frames on the GPU server (python make_video.py gpu)")
+    ap.add_argument("--local", action="store_true", help="draw on this computer even if remote_gpu.use is on")
     a = ap.parse_args()
+    if a.gpu or a.local:
+        os.environ["TSE_RENDER"] = "remote" if a.gpu else "local"
     if a.cmd == "cast":
         return cmd_cast()
     if a.jobs is None:

@@ -36,7 +36,11 @@ ap.add_argument("--grade", default=None, help="colour grade preset from grade.py
                                            "\"grade\", else vivid)")
 ap.add_argument("--music-db", default=None, help="music bed level under the voice, dB (default: plan.json "
                                                 "\"music_db\", else 21)")
+ap.add_argument("--gpu", action="store_true", help="draw the frames on the GPU server (settings.json remote_gpu)")
+ap.add_argument("--local", action="store_true", help="draw the frames on this computer even if remote_gpu.use")
 args = ap.parse_args()
+if args.gpu or args.local:
+    os.environ["TSE_RENDER"] = "remote" if args.gpu else "local"
 clip = os.path.abspath(args.clip)
 
 spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story.py"))
@@ -52,6 +56,13 @@ segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in a
 # ------------------------------------------------------------------ 1. render segments
 if not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
+    sys.path.insert(0, ROOT)
+    from remote_gpu import client as rgpu
+    if rgpu.enabled():                 # sync the project and pick the engine once; the segments reuse both
+        try:
+            args.jobs = rgpu.prepare()
+        except rgpu.RemoteError as e:
+            sys.exit("GPU server: %s" % e)
 
     def render_seg(i):
         out = os.path.join(clip, "segs", str(i))
