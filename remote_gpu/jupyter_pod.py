@@ -82,8 +82,8 @@ def _mkdirs(c, remote_dir):
             _req(c, "PUT", _cpath(p), {"type": "directory"})
 
 
-def put_text(c, remote, text):
-    _req(c, "PUT", _cpath(remote), {"type": "file", "format": "text", "content": text})
+def put_text(c, remote, text, ok404=False):
+    _req(c, "PUT", _cpath(remote), {"type": "file", "format": "text", "content": text}, ok404=ok404)
 
 
 def get_text(c, remote):
@@ -102,7 +102,7 @@ def delete(c, remote):
 def _raw_exec(c, argv, timeout=20, env=None, cwd=None, wait_extra=30):
     rid = "%d-%s" % (time.time() * 1000, uuid.uuid4().hex[:8])
     put_text(c, "%s/in/%s.json" % (BASE, rid), json.dumps({"argv": argv, "env": env or {}, "cwd": cwd,
-                                                          "timeout": timeout}))
+                                                          "timeout": timeout}), ok404=True)   # 404 = already taken
     deadline = time.time() + timeout + wait_extra
     delay = 0.3
     while time.time() < deadline:
@@ -121,14 +121,23 @@ def ensure_agent(c):
         return
     _mkdirs(c, BASE + "/in")
     _mkdirs(c, BASE + "/out")
-    if get_text(c, BASE + "/alive") is not None:
+    here = os.path.dirname(os.path.abspath(__file__))
+    mine = open(os.path.join(here, "pod_agent.py"), encoding="utf8").read()
+    theirs = get_text(c, BASE + "/pod_agent.py")
+    if theirs == mine and get_text(c, BASE + "/alive") is not None:
         r = _raw_exec(c, ["true"], timeout=5, wait_extra=8)
         if r is not None:
             _state["ready"] = True
             return
+    if theirs is not None and theirs != mine:          # newer helper: ask the running one to stop first
+        put_text(c, BASE + "/stop", "1")
+        for _ in range(20):
+            if get_text(c, BASE + "/stop") is None:
+                break
+            time.sleep(0.5)
+        delete(c, BASE + "/stop")
     # (re)start: upload the agent and a launcher, add a temporary kernel definition, start it once
-    here = os.path.dirname(os.path.abspath(__file__))
-    put_text(c, BASE + "/pod_agent.py", open(os.path.join(here, "pod_agent.py"), encoding="utf8").read())
+    put_text(c, BASE + "/pod_agent.py", mine)
     put_text(c, BASE + "/launch.py", """# temporary kernel launcher written by town-story-engine (remote_gpu/jupyter_pod.py)
 import os, subprocess, sys
 b = %r

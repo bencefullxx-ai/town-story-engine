@@ -102,6 +102,11 @@ def main():
         for path in sorted(glob.glob(os.path.join(BASE, "in", "*.json"))):
             if path in busy:
                 continue
+            try:
+                if now - os.path.getmtime(path) < 0.5:   # let Jupyter finish its save (it reads the file back)
+                    continue
+            except OSError:
+                continue
             busy.add(path)
             threading.Thread(target=lambda p=path: (handle(p), busy.discard(p)), daemon=True).start()
         time.sleep(0.25)
