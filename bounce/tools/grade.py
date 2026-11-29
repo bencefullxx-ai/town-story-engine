@@ -72,7 +72,7 @@ def _one(job):
     src, dst, preset = job
     im = cv2.imread(src, cv2.IMREAD_COLOR)[..., ::-1].astype(np.float32) / 255
     out = grade(im, PRESETS[preset])
-    cv2.imwrite(dst, (out[..., ::-1] * 255 + 0.5).astype(np.uint8))
+    cv2.imwrite(dst, (out[..., ::-1] * 255 + 0.5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
 def grade_files(pairs, preset="vivid", jobs=None):

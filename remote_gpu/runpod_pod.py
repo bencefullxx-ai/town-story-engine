@@ -1,16 +1,23 @@
 """Make videos on a running Runpod Pod using only HTTPS: the Runpod REST API v2 "run a command in a pod" endpoint
 (POST https://api.runpod.io/v2/pods/{id}/exec). No SSH, no open ports, no personal computer needed.
 
-    python make_video.py pod status                    pod state, GPU, price per hour, rate-limit quota
-    python make_video.py pod gpu                       nvidia-smi inside the pod
-    python make_video.py pod setup                     project from GitHub + Blender + libraries on the pod
-    python make_video.py pod check                     Blender test frames on the GPU (EEVEE, else Cycles)
-    python make_video.py pod sync                      send local changes the GitHub copy does not have yet
-    python make_video.py pod test <name> [--seg N]     one segment at 1080x1920 on the GPU, nvidia-smi while it draws
-    python make_video.py pod render <name> [--preview] upload the clip, render the whole video, watch, download out.mp4
-    python make_video.py pod watch <name>              follow a render that is already running
-    python make_video.py pod fetch <name>              download out.mp4 + a contact sheet of a finished render
-    python make_video.py pod stop <name>               stop a render on the pod (the pod itself keeps running)
+    python make_video.py pod status                    pod state (running / stopped), GPU, price per hour
+    python make_video.py pod render <name> [--preview] start the pod if needed, upload, render on the GPU, download
+                                                       + verify out.mp4, back up the project files, STOP the pod
+    python make_video.py pod test <name> [--seg N]     one segment at 1080x1920 on the GPU + nvidia-smi (then stops)
+    python make_video.py pod setup | check | sync      prepare the pod / test the GPU / send changes (then stops)
+    python make_video.py pod watch <name>              follow a running render, then finish as above
+    python make_video.py pod finish <name>             a render already done: download, verify, back up, stop
+    python make_video.py pod backup <name>             back up a video's project files (backups/<name>, git push)
+    python make_video.py pod cancel <name>             cancel a render (and stop the pod)
+    python make_video.py pod start | stop | gpu        power by hand / nvidia-smi on a running pod
+    add --keep-running to leave the pod on afterwards (it still stops itself after "idle_minutes" with no work)
+
+The GPU only runs while there is work: every command that starts the pod stops it when it is done, also after
+an error. On the pod, remote_gpu/pod_agent.py is a second safety net: no render and no contact for "idle_minutes"
+(default 20) -> the pod stops itself with its own Runpod key, even if this computer is gone. Runpod clears the
+pod's disk on stop, so everything needed is downloaded first and set up again (about 2 minutes) on the next start.
+Nothing here ever creates, moves, resizes or deletes a pod.
 
 How it works: the pod downloads the project (code + assets) from GitHub at the commit you have pushed; `sync`
 sends only files that differ. Each video's own files (plan, story, timings, voice, music) are uploaded in
@@ -19,7 +26,8 @@ MP4 encode with the normal pipeline), so a dropped connection never stops them. 
 checked (sha256) chunks.
 
 settings.json:
-    "runpod": {"pod_id": "sm539bzevmxeak", "dir": "/workspace/town-story-engine", "jobs": 3, "engine": "auto"}
+    "runpod": {"pod_id": "sm539bzevmxeak", "dir": "/workspace/town-story-engine", "jobs": 3, "engine": "auto",
+               "idle_minutes": 20, "max_hours": 8, "backup_push": true, "backup_video": false}
 API key ("Pods: Read/Write"; running commands needs pods:write) is never stored in this folder's tracked files:
 in a Claude cloud session the network proxy adds it to every request to api.runpod.io; on your own computer put
 RUNPOD_API_KEY=... in keys.env (git-ignored) or the environment.
@@ -276,13 +284,24 @@ def job_state(c, name, tail=3000):
 
 
 def wait_job(c, name, every=20, progress=None, limit=6 * 3600):
-    t0 = time.time()
+    t0, fails = time.time(), 0
     while True:
-        code, log = job_state(c, name)
+        try:
+            code, log = job_state(c, name)
+            fails = 0
+        except PodError as e:                    # a short connection drop does not stop the job on the pod
+            fails += 1
+            if fails >= 30:
+                raise PodError("lost contact with the pod for about 10 minutes: %s" % e)
+            time.sleep(every)
+            continue
         if code is not None:
             return code, log
         if progress:
-            progress(time.time() - t0, log)
+            try:
+                progress(time.time() - t0, log)
+            except PodError:
+                pass
         if time.time() - t0 > limit:
             raise PodError("job %s still running after %d s" % (name, limit))
         time.sleep(every)
@@ -570,60 +589,334 @@ python3 -c "import sys; n=int(sys.argv[1]); s=float(sys.argv[3])-float(sys.argv[
         print("one test frame saved to " + local)
 
 
-def cmd_render(c, argv):
-    if not argv:
-        raise PodError("which video?  pod render <name> [--preview]")
-    name = argv[0]
-    preview = "--preview" in argv
-    upload_clip(c, name)
-    sync(c, quiet=True)
-    eng = _engine(c)
-    jobs = int(c["jobs"])
-    script = (_render_script(c, name, "540x960", 8, "preview", jobs + 1, eng) if preview else
-              _render_script(c, name, "1080x1920", 24, "final", jobs, eng))
-    print("rendering %s on the pod with %s (%s)..." % (name, eng, "preview 540x960" if preview else
-                                                      "final 1080x1920"), flush=True)
-    start_job(c, "render_" + name, script)
-    cmd_watch(c, [name])
+# ------------------------------------------------------------------ pod power: on only while rendering
+def pod_info(c):
+    return api("GET", "/pods/%s" % c["pod_id"])
 
 
-def cmd_watch(c, argv):
-    name = argv[0]
-    total = _total_frames(name)
-    code, log = wait_job(c, "render_" + name, every=20, progress=_progress_fn(c, name, total))
-    tail = "\n".join(log.strip().splitlines()[-12:])
-    print(tail)
-    if code != 0 or "done ->" not in log:
-        raise PodError("render failed on the pod (exit %s); see the log above" % code)
-    cmd_fetch(c, [name])
+def _reset_connection():
+    _mode["t"] = None
+    try:
+        from remote_gpu import jupyter_pod
+        jupyter_pod._state["ready"] = False
+    except Exception:
+        pass
 
 
-def cmd_fetch(c, argv):
-    name = argv[0]
+def start_pod(c):
+    """Start the pod if it is stopped (never creates, moves or resizes anything). True = this call started it."""
+    p = pod_info(c)
+    if p.get("status") == "RUNNING":
+        return False
+    if "start" not in (p.get("actions") or []):
+        raise PodError("the pod is %s and cannot be started now (Runpod allows: %s)"
+                       % (p.get("status"), ", ".join(p.get("actions") or []) or "nothing"))
+    print("starting your Runpod pod (GPU billing runs from now until it is stopped)...", flush=True)
+    try:
+        api("POST", "/pods/%s/action" % c["pod_id"], {"action": "start"})
+    except PodError as e:
+        raise PodError("Runpod could not start the pod (%s). Usually the GPU on its machine is rented by someone "
+                       "else right now ('zero GPU'). Nothing was created, moved or charged. Try again later; moving "
+                       "to another machine or a new pod is your decision in the Runpod console." % e)
+    t0 = time.time()
+    while True:
+        time.sleep(10)
+        p = pod_info(c)
+        if p.get("status") == "RUNNING" and (p.get("runtime") or {}).get("uptime") is not None:
+            break
+        if time.time() - t0 > 900:
+            stop_pod(c, "it did not come up within 15 minutes")
+            raise PodError("the pod did not come up within 15 minutes, so it was stopped again")
+    if not (p.get("gpu") or {}).get("count"):
+        stop_pod(c, "it came up without a GPU")
+        raise PodError("the pod started without a GPU (its GPU is rented by someone else), so it was stopped again")
+    _reset_connection()
+    for _ in range(60):                           # the pod's JupyterLab / exec needs a moment after boot
+        try:
+            sh(c, "true", timeout=10)
+            break
+        except PodError:
+            time.sleep(5)
+    else:
+        stop_pod(c, "it could not be reached after starting")
+        raise PodError("the pod started but could not be reached, so it was stopped again")
+    print("pod is running (%s) after %.0f s" % ((p.get("gpu") or {}).get("id"), time.time() - t0), flush=True)
+    return True
+
+
+def stop_pod(c, why=""):
+    p = pod_info(c)
+    if p.get("status") != "RUNNING":
+        print("pod is already stopped (%s)" % p.get("status"))
+        return
+    api("POST", "/pods/%s/action" % c["pod_id"], {"action": "stop"}, retry_post=True)
+    for _ in range(36):
+        time.sleep(5)
+        if pod_info(c).get("status") != "RUNNING":
+            break
+    print("pod stopped%s: GPU billing has ended." % (" (" + why + ")" if why else ""), flush=True)
+
+
+def ensure_ready(c):
+    """After a start the pod's disk is empty (Runpod clears it on stop): set it up again when needed."""
+    ok = sh(c, "test -x %s && test -f %s/.git_sha && test -f %s/.gpu_engine && python3 -c 'import numpy, scipy, PIL, "
+               "cv2, soundfile' 2>/dev/null && echo READY || echo SETUP" % (q(c["blender"]), q(c["dir"]), q(c["dir"])),
+            timeout=25).strip()
+    if ok != "READY":
+        cmd_setup(c, [])
+    arm_autostop(c)
+
+
+def arm_autostop(c):
+    """Pod-side safety net (remote_gpu/pod_agent.py): stops the pod when idle, even if this computer is gone."""
+    conf = {"enabled": True, "idle_minutes": float(c.get("idle_minutes", 20)), "max_hours": float(c.get("max_hours", 8))}
+    put_bytes(c, json.dumps(conf).encode(), "/workspace/tse_agent/autostop.json")
+    if transport(c) == "api":                   # with the Runpod exec API no helper runs yet: start one for the guard
+        here = os.path.dirname(os.path.abspath(__file__))
+        put_bytes(c, open(os.path.join(here, "pod_agent.py"), "rb").read(), "/workspace/tse_agent/pod_agent.py")
+        sh(c, "pgrep -f pod_agent.py >/dev/null || (cd /workspace/tse_agent && setsid nohup python3 pod_agent.py "
+              "/workspace/tse_agent >> agent.log 2>&1 < /dev/null &)", retry=False)
+
+
+class power:
+    """with power(c, keep): start the pod if needed, always stop it afterwards (unless keep).
+    If the work fails in a way that may still need the pod (a finished video not yet downloaded), set
+    .hold = True: the pod is then left to its own idle safety net instead of being stopped."""
+
+    def __init__(self, c, keep=False):
+        self.c, self.keep, self.hold = c, keep, False
+
+    def __enter__(self):
+        self.started = start_pod(self.c)
+        return self
+
+    def __exit__(self, et, ev, tb):
+        if self.keep:
+            print("--keep-running: the pod stays on (it stops itself after %s idle minutes)"
+                  % self.c.get("idle_minutes", 20))
+        elif self.hold:
+            print("the pod stays on so the finished video is not lost; it stops itself after %s idle minutes. "
+                  "Run:  python make_video.py pod finish <name>" % self.c.get("idle_minutes", 20))
+        else:
+            try:
+                stop_pod(self.c, "work finished" if et is None else "stopping after an error")
+            except PodError as e:
+                print("WARNING: could not stop the pod (%s). Its safety net stops it after %s idle minutes; "
+                      "or stop it in the Runpod console." % (e, self.c.get("idle_minutes", 20)))
+        return False
+
+
+# ------------------------------------------------------------------ video check + backup
+def _expected_seconds(name):
     clip = os.path.join(ROOT, "bounce", "clips", name)
-    rclip = "%s/bounce/clips/%s" % (c["dir"], name)
-    sh(c, "cd %s && ffmpeg -v error -y -i out.mp4 -vf \"select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,1.45)',"
-          "scale=216:384,tile=7x4\" -frames:v 1 pod_sheet.jpg" % q(rclip), timeout=25, check=False)
+    frames = _total_frames(name)
+    if not frames:
+        return None
+    try:
+        card = (json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("end_card") or {}).get("dur", 0)
+    except (OSError, ValueError):
+        card = 0
+    return frames / 24.0 + float(card or 0)
+
+
+def verify_video(path, expect=None, res="1080x1920"):
+    """ffprobe + a full decode: h264 video of the right size, an audio track, the expected length, no errors."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height:"
+                        "format=duration", "-of", "json", path], capture_output=True, text=True)
+    if r.returncode != 0:
+        return False, "ffprobe failed: " + r.stderr[-300:]
+    info = json.loads(r.stdout)
+    v = [x for x in info.get("streams", []) if x.get("codec_type") == "video"]
+    a = [x for x in info.get("streams", []) if x.get("codec_type") == "audio"]
+    dur = float(info.get("format", {}).get("duration", 0))
+    w, h = (int(x) for x in res.split("x"))
+    if not v or (v[0].get("width"), v[0].get("height")) != (w, h):
+        return False, "video stream missing or not %s" % res
+    if not a:
+        return False, "no audio track"
+    if expect and abs(dur - expect) > 1.5:
+        return False, "length %.1f s, expected about %.1f s" % (dur, expect)
+    d = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "null", "-"], capture_output=True, text=True)
+    if d.returncode != 0 or d.stderr.strip():
+        return False, "decode errors: " + d.stderr.strip()[-300:]
+    return True, "%s %dx%d + %s audio, %.1f s, decodes cleanly" % (v[0].get("codec_name"), w, h,
+                                                                   a[0].get("codec_name"), dur)
+
+
+def _sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def backup(c, name, video_note=""):
+    """Copy what is needed to make the video again (script, plan, story, timings, voice, music, contact sheet)
+    to backups/<name>/ with a MANIFEST (sha256 of every file, incl. the finished video), commit and push it.
+    The MP4 itself is added only with "backup_video": true (the repository may be public)."""
+    import shutil
+    clip = os.path.join(ROOT, "bounce", "clips", name)
+    dest = os.path.join(ROOT, "backups", name)
+    items = _clip_files(clip)
+    for extra in ("pod_sheet.jpg",):
+        if os.path.exists(os.path.join(clip, extra)):
+            items.append((os.path.join(clip, extra), extra))
+    if c.get("backup_video") and os.path.exists(os.path.join(clip, "out.mp4")):
+        items.append((os.path.join(clip, "out.mp4"), "out.mp4"))
+    man = {"video": name, "made": time.strftime("%Y-%m-%d %H:%M:%S"), "pod": c["pod_id"], "files": {}}
+    for src, arc in items:
+        dst = os.path.join(dest, arc)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+        man["files"][arc] = {"bytes": os.path.getsize(src), "sha256": _sha(src)}
     out = os.path.join(clip, "out.mp4")
     if os.path.exists(out):
-        os.replace(out, os.path.join(clip, "out_previous.mp4"))
-    open(out, "wb").write(get_bytes(c, rclip + "/out.mp4", label="out.mp4"))
+        man["finished_video"] = {"file": "bounce/clips/%s/out.mp4" % name, "bytes": os.path.getsize(out),
+                                 "sha256": _sha(out), "check": video_note}
+    with open(os.path.join(dest, "MANIFEST.json"), "w", encoding="utf8") as f:
+        json.dump(man, f, indent=2)
+    with open(os.path.join(dest, "RESTORE.md"), "w", encoding="utf8") as f:
+        f.write("# Restore %s\n\nCopy this folder's files back into `bounce/clips/%s/` (the `audio/` folder too), "
+                "then:\n\n    python make_video.py pod render %s\n\nMANIFEST.json lists every file with its sha256, "
+                "and the sha256 of the finished video.\n" % (name, name, name))
+    print("backed up %d files to backups/%s" % (len(items), name), flush=True)
+    if c.get("backup_push", True) and os.path.isdir(os.path.join(ROOT, ".git")):
+        env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+        run = lambda *a: subprocess.run(["git"] + list(a), cwd=ROOT, capture_output=True, text=True, env=env)
+        run("add", "backups/" + name)
+        if run("diff", "--cached", "--quiet").returncode != 0:
+            msg = "Backup %s: source files + manifest after GPU render" % name
+            if run("commit", "-m", msg).returncode == 0:
+                pr = run("push")
+                print("backup committed and %s" % ("pushed to GitHub" if pr.returncode == 0 else
+                                                   "NOT pushed (%s)" % pr.stderr.strip()[-200:]), flush=True)
+        else:
+            print("backup unchanged since the last commit", flush=True)
+
+
+# ------------------------------------------------------------------ render, download, verify, stop
+def _download(c, name, attempts=3):
+    """Download out.mp4 (skipped when the local copy already matches) + a contact sheet, then verify."""
+    clip = os.path.join(ROOT, "bounce", "clips", name)
+    rclip = "%s/bounce/clips/%s" % (c["dir"], name)
+    out = os.path.join(clip, "out.mp4")
+    remote_sha = sh(c, "sha256sum %s/out.mp4 | cut -c1-64" % q(rclip)).strip()
+    expect = _expected_seconds(name)
+    for k in range(attempts):
+        if not (os.path.exists(out) and _sha(out) == remote_sha):
+            data = get_bytes(c, rclip + "/out.mp4", label="out.mp4")
+            if os.path.exists(out):
+                os.replace(out, os.path.join(clip, "out_previous.mp4"))
+            with open(out, "wb") as f:
+                f.write(data)
+        ok, note = verify_video(out, expect)
+        if ok and _sha(out) == remote_sha:
+            break
+        print("check failed (%s), downloading again..." % note, flush=True)
+        os.remove(out)
+    else:
+        raise PodError("the downloaded video failed its checks %d times" % attempts)
     try:
+        sh(c, "cd %s && ffmpeg -v error -y -i out.mp4 -vf \"select='isnan(prev_selected_t)+gte(t-prev_selected_t\\,"
+              "1.45)',scale=216:384,tile=7x4\" -frames:v 1 pod_sheet.jpg" % q(rclip), timeout=25, check=False)
         open(os.path.join(clip, "pod_sheet.jpg"), "wb").write(get_bytes(c, rclip + "/pod_sheet.jpg"))
     except PodError:
         pass
-    print("done -> " + out)
+    print("video downloaded and verified: %s\n  -> %s" % (note, out), flush=True)
+    return note
 
 
-def cmd_stop(c, argv):
+def _finish(c, name, pw):
+    """Download + verify + back up. If the download keeps failing, hold the pod (its safety net stops it later)."""
+    try:
+        note = _download(c, name)
+    except PodError:
+        pw.hold = True
+        raise
+    backup(c, name, note)
+
+
+def cmd_render(c, argv):
+    if not argv:
+        raise PodError("which video?  pod render <name> [--preview] [--keep-running]")
+    name = argv[0]
+    preview = "--preview" in argv
+    with power(c, keep="--keep-running" in argv) as pw:
+        ensure_ready(c)
+        upload_clip(c, name)
+        sync(c, quiet=True)
+        eng = _engine(c)
+        jobs = int(c["jobs"])
+        script = (_render_script(c, name, "540x960", 8, "preview", jobs + 1, eng) if preview else
+                  _render_script(c, name, "1080x1920", 24, "final", jobs, eng))
+        print("rendering %s on the pod with %s (%s)..." % (name, eng, "preview 540x960" if preview else
+                                                          "final 1080x1920"), flush=True)
+        start_job(c, "render_" + name, script)
+        _watch(c, name)
+        _finish(c, name, pw)
+
+
+def _watch(c, name):
+    total = _total_frames(name)
+    code, log = wait_job(c, "render_" + name, every=20, progress=_progress_fn(c, name, total))
+    print("\n".join(log.strip().splitlines()[-12:]))
+    if code != 0 or "done ->" not in log:
+        raise PodError("render failed on the pod (exit %s); see the log above" % code)
+
+
+def cmd_watch(c, argv):
+    """Follow a render that is already running, then download, verify, back up and stop."""
+    name = argv[0]
+    with power(c, keep="--keep-running" in argv) as pw:
+        _watch(c, name)
+        _finish(c, name, pw)
+
+
+def cmd_finish(c, argv):
+    """For a render that already finished: download (if needed), verify, back up, stop the pod."""
+    name = argv[0]
+    if pod_info(c).get("status") != "RUNNING":
+        raise PodError("the pod is stopped, and Runpod cleared its disk when it stopped: render again with "
+                       " pod render %s" % name)
+    with power(c, keep="--keep-running" in argv) as pw:
+        code, log = job_state(c, "render_" + name)
+        if code is None:
+            raise PodError("the render of %s is still running: use  pod watch %s" % (name, name))
+        if code != 0 or "done ->" not in log:
+            raise PodError("the render of %s failed on the pod (exit %s)" % (name, code))
+        _finish(c, name, pw)
+
+
+def cmd_backup(c, argv):
+    backup(c, argv[0])
+
+
+def cmd_cancel(c, argv):
     name = argv[0]
     sh(c, "pkill -f 'story_render.py bounce/clips/%s' ; pkill -f blender_render.py ; echo 130 > %s/exit; true"
        % (name, q(job_dir(c, "render_" + name))), check=False)
-    print("stopped the render of %s (the pod keeps running and costs money until you stop it in Runpod)" % name)
+    print("cancelled the render of %s" % name)
+    if "--keep-running" not in argv:
+        stop_pod(c, "render cancelled")
+
+
+def cmd_start(c, argv):
+    if start_pod(c):
+        ensure_ready(c)
+        print("the pod stops itself after %s idle minutes; or run:  python make_video.py pod stop"
+              % c.get("idle_minutes", 20))
+
+
+def cmd_stop(c, argv):
+    stop_pod(c, "asked")
 
 
 COMMANDS = {"status": cmd_status, "gpu": cmd_gpu, "setup": cmd_setup, "sync": cmd_sync, "check": cmd_check,
-            "test": cmd_test, "render": cmd_render, "watch": cmd_watch, "fetch": cmd_fetch, "stop": cmd_stop}
+            "test": cmd_test, "render": cmd_render, "watch": cmd_watch, "finish": cmd_finish, "backup": cmd_backup,
+            "cancel": cmd_cancel, "start": cmd_start, "stop": cmd_stop}
+POWERED = {"setup", "check", "test", "sync"}     # these start the pod when needed and stop it afterwards
+NEEDS_RUNNING = {"gpu"}                          # these never start it
 
 
 def main(argv):
@@ -631,7 +924,17 @@ def main(argv):
         print(__doc__.split("How it works")[0].strip())
         return 2
     try:
-        COMMANDS[argv[0]](cfg(), argv[1:])
+        c = cfg()
+        cmd, rest = argv[0], argv[1:]
+        if cmd in NEEDS_RUNNING and pod_info(c).get("status") != "RUNNING":
+            raise PodError("the pod is stopped (it only runs while rendering). Start it with:  pod start")
+        if cmd in POWERED:
+            with power(c, keep="--keep-running" in rest):
+                if cmd != "setup":
+                    ensure_ready(c)
+                COMMANDS[cmd](c, [a for a in rest if a != "--keep-running"])
+        else:
+            COMMANDS[cmd](c, rest)
     except PodError as e:
         print("Runpod: " + str(e))
         return 1

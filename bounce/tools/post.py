@@ -44,7 +44,8 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf"), (700, 100))] + TITLE_FONTS
 STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 960, stroke=5.0 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
-_font_cache = {}
+import threading  # noqa: E402
+_fonts_local = threading.local()          # one font cache per thread: FreeType faces are not thread-safe
 
 
 # key words: same pop-in word style, in caption yellow (plan "highlight")
@@ -61,6 +62,7 @@ def _setvar(f, var):
 def _font(style, cap_px):
     """Font whose capital H is cap_px tall."""
     key = (style, cap_px)
+    _font_cache = _fonts_local.__dict__.setdefault("cache", {})
     if key in _font_cache:
         return _font_cache[key]
     for path, var in STYLES[style]["fonts"]:
@@ -190,18 +192,23 @@ def captions(fdir, data):
     if not caps and not flashes:
         return
     fps = data["fps"]
-    for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
+
+    def one(f):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
         if not live and fa <= 0:
-            continue
+            return
         img = Image.open(f).convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
         if live:
             _draw_caps(img, live, t, fps)
-        img.convert("RGB").save(f)
+        img.convert("RGB").save(f, compress_level=1)      # frames are temporary: fast PNG, same pixels
+
+    from concurrent.futures import ThreadPoolExecutor   # PNG decode/encode release the GIL: use every core
+    with ThreadPoolExecutor(max(1, min(12, (os.cpu_count() or 2)))) as ex:
+        list(ex.map(one, sorted(glob.glob(os.path.join(fdir, "*.png")))))
 
 
 def sheet(fdir, out, fps, per=None, cols=6, w=180):

@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.request
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "/workspace/tse_agent"
 CAP = 4 << 20                      # stdout / stderr kept per command
@@ -80,6 +81,66 @@ def handle(path):
     _write(os.path.join(BASE, "out", rid + ".json"), res)
 
 
+_activity = {"last": time.time(), "job_end": 0.0, "had_job": False}
+
+
+def _jobs_running():
+    for d in os.listdir("/proc"):
+        if not d.isdigit():
+            continue
+        try:
+            cmd = open("/proc/%s/cmdline" % d, "rb").read()
+        except OSError:
+            continue
+        if b"job.sh" in cmd or b"blender_render.py" in cmd:
+            return True
+    return False
+
+
+def _log(msg):
+    with open(os.path.join(BASE, "agent.log"), "a") as f:
+        f.write(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+
+
+def _self_stop(why):
+    pod, key = os.environ.get("RUNPOD_POD_ID"), os.environ.get("RUNPOD_API_KEY")
+    _log("auto-stop: " + why)
+    if not (pod and key):
+        _log("auto-stop impossible: RUNPOD_POD_ID / RUNPOD_API_KEY missing")
+        return
+    req = urllib.request.Request("https://api.runpod.io/v2/pods/%s/action" % pod, data=b'{"action": "stop"}',
+                                 method="POST", headers={"Authorization": "Bearer " + key,
+                                                         "Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=30).read()
+    except Exception as e:                        # noqa: BLE001 - log and try again next round
+        _log("auto-stop request failed: %s" % e)
+
+
+def _guard():
+    while True:
+        time.sleep(30)
+        try:
+            conf = json.load(open(os.path.join(BASE, "autostop.json")))
+        except (OSError, ValueError):
+            continue                               # not armed
+        if not conf.get("enabled", True):
+            continue
+        now = time.time()
+        running = _jobs_running()
+        if running:
+            _activity["had_job"] = True
+            if now - _activity["last"] > float(conf.get("max_hours", 8)) * 3600:
+                _self_stop("a job ran %.1f h with no contact" % ((now - _activity["last"]) / 3600))
+            continue
+        if _activity["had_job"]:
+            _activity["had_job"], _activity["job_end"] = False, now
+        idle_from = max(_activity["last"], _activity["job_end"])
+        if now - idle_from > float(conf.get("idle_minutes", 20)) * 60:
+            _self_stop("idle for %.0f min with no render running" % ((now - idle_from) / 60))
+            _activity["last"] = now                 # retry in idle_minutes if the stop did not happen
+
+
 def main():
     pidf = os.path.join(BASE, "agent.pid")
     try:
@@ -91,6 +152,7 @@ def main():
     except (OSError, ValueError):
         pass
     open(pidf, "w").write(str(os.getpid()))
+    threading.Thread(target=_guard, daemon=True).start()
     busy = set()
     last_beat = 0.0
     while not os.path.exists(os.path.join(BASE, "stop")):
@@ -108,6 +170,7 @@ def main():
             except OSError:
                 continue
             busy.add(path)
+            _activity["last"] = time.time()
             threading.Thread(target=lambda p=path: (handle(p), busy.discard(p)), daemon=True).start()
         time.sleep(0.25)
     try:
