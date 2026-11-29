@@ -125,6 +125,9 @@ for name, avatar in data["actors"].items():
         if ob.type == "MESH":
             ob.visible_shadow = True
 
+import timers as btimers  # noqa: E402  (floating death timers, plan "timers")
+btimers.build(data, cam)
+
 # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
 HELD = {}
 BELLY = {}
@@ -599,6 +602,7 @@ def _apply_frame(scn, *_):
             node, orig = face_nodes[name]
             node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
+    btimers.update(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 

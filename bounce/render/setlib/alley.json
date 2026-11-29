@@ -1,0 +1,10 @@
+{
+  "use": "a dark narrow brick alley off the street: pulled aside, secrets, whispering, hiding, a dumpster, a lamp (dim by default)",
+  "look": "alley",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-3.5, -8, 3.5, 8],
+  "regions": [],
+  "lanes": [],
+  "spots": []
+}

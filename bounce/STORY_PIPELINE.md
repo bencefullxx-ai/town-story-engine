@@ -367,6 +367,39 @@ walls with ivy, a real random grid maze, lanterns, moon fills, houses, the tiny 
 - **Cast**: `gary` (long grey beard) and `pizza_guy` (red cap, beard).
 - **Test**: `python bounce/run.py bounce/scenes/gktest.py ...` renders the Gatekeeper.
 
+### Death Clock kit: timers, alley, scene-locked voice, end card (2026-11-29)
+
+Built for "The Death Clock". Reusable for any countdown, score, HP-bar or "number over your head" premise.
+
+- **Floating timers** (`render/timers.py`): plan.json `"timers": {"people": {role: spec}, "extras": {...}}` puts a
+  glowing panel over every person (extras too): a small `58Y 211D` line over a big `04:17:39`, one fixed slot per
+  digit (no wobble), facing the camera, hiding with its owner. spec: `"keys": [[ref, seconds], ...]` (linear
+  between keys), `"rate0"`/`"rate"` (s per s before the first / after the last key: -1 counts down, +1 up),
+  `"colors": [[ref, "#hex"]]` (0.3 s blend), `"pulse": [[ref, amp]]` (heartbeat glow + size), `"glitch":
+  [[ref, ref]]` (random digits), `"z"` (default 6.45), `"scale"`. `ref` = `"bN:wM+x"` (beat N, word M),
+  `"bN:end"`, `"bN:2.5"`, or absolute seconds, so one timer runs continuously across cuts. Extras get a random
+  value from `"years": [a, b]`; a beat can override them with `"timer_extras": {"rate", "colors"}` and a role with
+  `"timers": {role: spec}`. `"drains": [{"from": [roles | "extras"], "to": role, "at", "until", "n"}]` streams
+  glowing particles from each source timer into the target's.
+- **Close-ups that show the timer**: plan shots now pass `top_y` / `face_y` / `side` / `el` / `fov` / `roll`
+  through. A timer shot: `"size": 0.8, "top_y": 0.5` (whole panel in frame); `xclose` crops it.
+- **Verb** `freeze`: stands dead still (no breathing drift) until `until`.
+- **Set** `alley`: a narrow brick alley (cutaway side walls, dumpster, crates, fire escape, fence, one warm lamp,
+  cold light from the street end). **Looks** `gloom` (overcast, cool, strong bloom so glowing things bleed) and
+  `alley`. **Grade** `moody` (cool, desaturated, vignette): plan `"grade": "moody"`.
+- **Scene-locked narration**: after `vo_prep`, `python bounce/tools/vo_place.py <clip>` moves phrases so listed
+  words start at set times (plan `"vo_place": {"at": [[word_index, seconds], ...], "total": s}`); nothing is
+  sped up. Do NOT run `make_video.py voice` afterwards (it re-times from scratch). Per-video voice:
+  `<clip>/voice.json` = `{"provider", "voice", "speed", "pitch": "-4Hz"}`.
+- **Captions**: plan `"highlight": [words]` shows those words in yellow.
+- **Sound**: plan `"sound": {"ticks": {"t0", "t1", "period", "gain": [[t, g], ...]}, "heartbeats": [[t, g]],
+  "extra": [[t, name, gain]]}`; `"music_db"` (music level under the voice, default 21). New samples from
+  `python audio_tools/suspense_audio.py sfx`: clock_tick, clock_tock, heartbeat, boom. A suspense score from plan
+  `"music": {"end", "total", "sections": [[t, open|walk|stare|alley|drain|home|held]]}` with
+  `python audio_tools/suspense_audio.py music <clip>` (stops dead at `end`).
+- **End card**: plan `"end_card": {"text": "TO BE CONTINUED…", "dur": 2.0, "delay": 0.35}`: hard cut to black
+  after the last picture frame, then the title fades in; the mix runs on through the card.
+
 ## 4. Render
 
 ```

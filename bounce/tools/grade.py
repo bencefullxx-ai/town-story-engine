@@ -23,6 +23,10 @@ PRESETS = {
                   sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
     "vivid_v1": dict(clarity=0.45, clarity_sigma=0.022, contrast=0.42, black=0.025, gamma=1.0, vibrance=0.75,
                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
+    # suspense / horror stories (The Death Clock): cool, a little desaturated, deep blacks, soft vignette;
+    # glowing things keep their colour because vibrance still lifts the strong hues a little
+    "moody": dict(clarity=0.3, clarity_sigma=0.022, contrast=0.34, black=0.03, gamma=1.0, vibrance=0.25,
+                  sat=0.9, warm=-0.03, shadow_cool=0.035, green_damp=0.35, green_warm=0.0, vignette=0.32),
 }
 
 
@@ -56,6 +60,11 @@ def grade(rgb, p):
     x[..., 2] = b * (1 - w)
     sh = p["shadow_cool"] * np.clip(1 - L[..., 0] * 3, 0, 1)
     x[..., 2] += sh
+    if p.get("vignette"):                                         # darker corners, centre untouched
+        h, w_ = x.shape[:2]
+        yy, xx = np.mgrid[0:h, 0:w_].astype(np.float32)
+        d = np.sqrt(((xx - w_ / 2) / (w_ / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2) / 1.4142
+        x *= (1 - p["vignette"] * np.clip((d - 0.35) / 0.65, 0, 1) ** 1.6)[..., None]
     return np.clip(x, 0, 1)
 
 

@@ -448,6 +448,99 @@ def _depth_at(a, t):
 
 # ------------------------------------------------------------------ build one beat
 
+# ------------------------------------------------------------------ death timers ("The Death Clock")
+#
+# plan.json "timers": {"people": {role: spec}, "extras": {"years": [6, 70], "colors": [[0, "#67e8f9"]]}}
+# spec: {"keys": [[ref, seconds], ...], "rate": -1 (after the last key), "rate0": -1 (before the first),
+#        "colors": [[ref, "#hex"], ...], "pulse": [[ref, amp], ...], "glitch": [[ref, ref], ...], "z": 6.25}
+# ref = "bN:wM+x" (beat N, word M), "bN:end", "bN:2.5" (seconds into beat N), or absolute seconds.
+# A beat may override with "timers": {role: spec} and "timer_extras": spec, where refs may also be "wN" (this
+# beat). "drains": [{"from": [roles | "extras"], "to": role, "at": ref, "until": ref, "n": 5, "color"}]
+# streams glowing particles from each source timer into the target's.
+YEAR_S = 365 * 86400
+
+
+def _ref(plan, b, T0, v, dur):
+    """timer ref -> segment-local seconds."""
+    if isinstance(v, (int, float)):
+        return float(v) - T0
+    v = str(v).strip()
+    m = re.match(r"b(\d+):(.*)$", v)
+    if m:
+        bb = plan.p["beats"][int(m.group(1))]
+        rest = m.group(2).strip()
+        if rest == "end":
+            return bb["_t1"] - T0
+        if rest.startswith("w"):
+            return _word_abs(bb, rest) - T0
+        return bb["_t0"] + float(rest) - T0
+    if v == "end":
+        return dur
+    return _at(b, v, T0)
+
+
+def _word_abs(bb, v):
+    m = re.match(r"w(\d+)\s*([+-]\s*[\d.]+)?$", v)
+    i = min(int(m.group(1)), len(bb["_wt"]) - 1)
+    off = float(m.group(2).replace(" ", "")) if m.group(2) else 0.0
+    return bb["_wt"][i] + off
+
+
+def _timer_spec(plan, b, T0, dur, spec):
+    R = lambda v: round(_ref(plan, b, T0, v, dur), 4)  # noqa: E731
+    out = {k: spec[k] for k in ("rate", "rate0", "z", "scale") if k in spec}
+    out["keys"] = sorted([[R(t), float(v)] for t, v in spec.get("keys", [])]) or [[0.0, float(spec.get("v", YEAR_S))]]
+    out["colors"] = sorted([[R(t), c] for t, c in spec.get("colors", [[-99999, "#67e8f9"]])], key=lambda e: e[0])
+    if spec.get("pulse"):
+        out["pulse"] = sorted([[R(t), a] for t, a in spec["pulse"]], key=lambda e: e[0])
+    if spec.get("glitch"):
+        out["glitch"] = [[R(a), R(z)] for a, z in spec["glitch"]]
+    return out
+
+
+def add_timers(S, plan, b, i, T0, actors):
+    cfg = plan.p.get("timers")
+    if not cfg:
+        return
+    import random as _r
+    dur = S.duration
+    people = dict(cfg.get("people", {}))
+    for role, sp in (b.get("timers") or {}).items():
+        people[role] = dict(people.get(role, {}), **sp)
+    ex = dict(cfg.get("extras", {}), **(b.get("timer_extras") or {}))
+    timers = {}
+    for a in S.actors:
+        if a.name.startswith("_"):
+            continue
+        if a.name in actors and a.name in people:
+            timers[a.name] = _timer_spec(plan, b, T0, dur, people[a.name])
+            continue
+        rng = _r.Random("%d:%s" % (i, a.name))
+        y0, y1 = ex.get("years", [6, 70])
+        v = rng.uniform(y0, y1) * YEAR_S + rng.uniform(0, 86400)
+        sp = dict(ex, keys=[[0.0, v]])
+        sp = _timer_spec(plan, b, T0, dur, sp)
+        sp["keys"] = [[0.0, v]]                     # extras start where the dice say, then follow rate
+        if "rate" in ex:
+            sp["rate"] = ex["rate"] * rng.uniform(0.7, 1.3) if abs(ex["rate"]) > 1.5 else ex["rate"]
+        timers[a.name] = sp
+    S.timers = timers
+    drains = []
+    for d in b.get("drains", []):
+        srcs = []
+        for f in (d["from"] if isinstance(d["from"], list) else [d["from"]]):
+            if f == "extras":
+                srcs += [a.name for a in S.actors if getattr(a, "extra", False)]
+            elif f in timers:
+                srcs.append(f)
+        t0, t1 = _ref(plan, b, T0, d.get("at", 0.0), dur), _ref(plan, b, T0, d.get("until", "end"), dur)
+        for k, f in enumerate(srcs):
+            if f in timers and d["to"] in timers:
+                drains.append({"from": f, "to": d["to"], "t0": round(t0 + 0.07 * k, 3), "t1": round(t1, 3),
+                               "n": d.get("n", 5), "speed": d.get("speed", 0.9), "color": d.get("color", "#fda4af")})
+    S.drains = drains
+
+
 def build_beat(plan, i):
     global BELLY
     BELLY = plan.p.get("belly", True)
@@ -553,6 +646,8 @@ def build_beat(plan, i):
             a.face(t, d["face"])
         elif verb == "turn":
             W.turn(a, t, d.get("yaw", 0.0), scene=S)
+        elif verb == "freeze":                       # stands dead still (no breathing drift) until "until"
+            SI.hold(a, t, at(d["until"]) if "until" in d else dur, kind="dead")
         elif verb == "alive":
             SI.hold(a, t, at(d["until"]) if "until" in d else dur, kind="alive")
         elif verb == "turkey":                       # the person poofs into turkey `id` (its show time = t)
@@ -845,6 +940,7 @@ def build_beat(plan, i):
             crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
+    add_timers(S, plan, b, i, T0, actors)
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
     # shots
@@ -881,7 +977,9 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
-                           world_az=sh.get("world_az", False))
+                           world_az=sh.get("world_az", False),
+                           top_y=sh.get("top_y"), face_y=sh.get("face_y"), side=sh.get("side", 0.0), el=sh.get("el"),
+                           fov=sh.get("fov"), roll=sh.get("roll", 0.0))
                 if not others or not _blocked(S, t, others):
                     break
                 S.cuts.pop()
@@ -889,7 +987,9 @@ def build_beat(plan, i):
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
+                           follow=sh.get("follow", False), world_az=sh.get("world_az", False),
+                           top_y=sh.get("top_y"), face_y=sh.get("face_y"), side=sh.get("side", 0.0), el=sh.get("el"),
+                           fov=sh.get("fov"), roll=sh.get("roll", 0.0))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:

@@ -89,6 +89,23 @@ LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long sha
     ambient=dict(color="#b48ad8", strength=0.55),
     sky=[(0.0, "#ffcf8a"), (0.05, "#ff9a62"), (0.2, "#e2607a"), (0.55, "#6a4aa8"), (1.0, "#2d2a6e")],
     clouds=[(0.5, "#d9879a"), (0.75, "#ffd2a8")])
+LOOKS["gloom"] = dict(         # overcast, cold and quiet (The Death Clock): low soft sun, grey-blue haze, strong
+    exposure=-0.1, sat=0.82, contrast=0.1, lift=(0.0, 0.006, 0.014),   # bloom so glowing things (timers) bleed
+    bloom=0.85, bloom_threshold=0.72, bloom_size=0.62,
+    haze=dict(color="#8d9aab", start=26.0, scale=70.0, max=0.82),
+    dof=((18.0, 0.5), (10.0, 4.0), (5.5, 7.5)),
+    sun=dict(energy=1.25, elev=30.0, az=-55.0, color="#d9e2ff", angle=9.0),
+    ambient=dict(color="#7f8db3", strength=0.72),
+    sky=[(0.0, "#c9d1dc"), (0.25, "#a3aebd"), (0.7, "#6f7b8f"), (1.0, "#4a5466")],
+    clouds=[(0.5, "#8d96a6"), (0.8, "#b9c0cc")])
+LOOKS["alley"] = dict(         # a narrow brick alley: almost no sky light, one warm lamp, cold fill from the street
+    exposure=0.0, sat=0.9, contrast=0.12, lift=(0.0, 0.004, 0.012),
+    bloom=0.9, bloom_threshold=0.7, bloom_size=0.65, haze=None,
+    dof=((16.0, 1.5), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=0.35, elev=62.0, az=20.0, color="#b8c6ff", angle=6.0),
+    ambient=dict(color="#4b5577", strength=0.42),
+    sky=[(0.0, "#aeb7c4"), (0.25, "#8f9aab"), (0.7, "#5e6a7e"), (1.0, "#434c5c")],
+    clouds=[(0.5, "#7d8696"), (0.8, "#a9b0bc")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

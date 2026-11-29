@@ -32,8 +32,10 @@ ap.add_argument("--segs", default=None)
 ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
-ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--grade", default=None, help="colour grade preset from grade.py, or none (default: plan.json "
+                                           "\"grade\", else vivid)")
+ap.add_argument("--music-db", default=None, help="music bed level under the voice, dB (default: plan.json "
+                                                "\"music_db\", else 21)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -41,6 +43,10 @@ spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story
 story = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(story)
 FPS = story.FPS
+_pp = os.path.join(clip, "plan.json")
+PLAN = json.load(open(_pp, encoding="utf8")) if os.path.exists(_pp) else {}
+args.grade = args.grade or PLAN.get("grade", "vivid")
+args.music_db = str(args.music_db or PLAN.get("music_db", 21))
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
 # ------------------------------------------------------------------ 1. render segments
@@ -97,6 +103,27 @@ if args.grade != "none":
 else:
     for s, d in pairs:
         shutil.copyfile(s, d)
+snd = PLAN.get("sound") or {}           # plan "sound": clock ticks, heartbeats, extra one-shots (absolute s)
+tk = snd.get("ticks")
+if tk:                                   # {"t0", "t1", "period", "gain": [[t, g], ...]}: tick-tock, gain ramps
+    def _g(t):
+        pts = tk.get("gain", [[0.0, 0.3]])
+        if t <= pts[0][0]:
+            return pts[0][1]
+        for (a0, g0), (a1, g1) in zip(pts, pts[1:]):
+            if t <= a1:
+                return g0 + (g1 - g0) * (t - a0) / max(1e-6, a1 - a0)
+        return pts[-1][1]
+    t, k = tk.get("t0", 0.0), 0
+    per = tk.get("period", 1.0)
+    while t < tk.get("t1", 1e9):
+        sfx.append([round(t, 3), "clock_tick" if k % 2 == 0 else "clock_tock", round(_g(t), 3), None])
+        t += per
+        k += 1
+for t, g in snd.get("heartbeats", []):
+    sfx.append([t, "heartbeat", g, None])
+for e in snd.get("extra", []):
+    sfx.append([e[0], e[1], e[2] if len(e) > 2 else 0.8, e[3] if len(e) > 3 else None])
 sfx.sort(key=lambda e: e[0])
 json.dump(sfx, open(os.path.join(clip, "sfx.json"), "w"))
 json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
@@ -112,14 +139,19 @@ caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    text = w.strip('".,!?;:¿¡').lower()
+    text = w.strip('".,!?;:¿¡\u201c\u201d').lower()
+    hl = {h.lower() for h in PLAN.get("highlight", [])}      # plan "highlight": key words in yellow
     if text:
-        caps.append([t0, t1, text, "word"])
+        caps.append([t0, t1, text, "word_hl" if text in hl or text.strip("'") in hl else "word"])
 data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode
-subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % tm["duration"]], cwd=clip,
+total = tm["duration"]
+card = PLAN.get("end_card")              # {"text": "TO BE CONTINUED...", "dur": 2.0}: hard cut to black + title
+if card:
+    total += post.end_card(fdir, FPS, int(round(tm["duration"] * FPS)), card)
+subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % total], cwd=clip,
                check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")

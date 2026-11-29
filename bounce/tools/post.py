@@ -47,6 +47,10 @@ STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.61, pitch=56 / 96
 _font_cache = {}
 
 
+# key words: same pop-in word style, in caption yellow (plan "highlight")
+STYLES["word_hl"] = dict(STYLES["word"], color=(255, 214, 10))
+
+
 def _setvar(f, var):
     if isinstance(var, (list, tuple)):
         f.set_variation_by_axes(list(var))
@@ -223,3 +227,50 @@ def sheet(fdir, out, fps, per=None, cols=6, w=180):
 def encode(fdir, mp4, fps):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-i", os.path.join(fdir, "%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium", mp4], check=True)
+
+
+def end_card(fdir, fps, n_picture, card):
+    """Cut to black after frame n_picture and hold a title card (plan "end_card"). Frames past the picture are
+    replaced. The text fades in after a beat of pure black, with a faint red glow. Returns the card length (s)."""
+    from PIL import ImageFilter
+    files = sorted(glob.glob(os.path.join(fdir, "*.png")))
+    W, H = Image.open(files[0]).size
+    for f in files[n_picture:]:
+        os.remove(f)
+    dur = float(card.get("dur", 2.0))
+    delay, fade = float(card.get("delay", 0.3)), float(card.get("fade", 0.35))
+    text = card.get("text", "TO BE CONTINUED...")
+    font = None
+    for p in (os.path.join(ROOT, "assets", "fonts", "Montserrat-900.ttf"),
+              os.path.join(ROOT, "assets", "fonts", "Fredoka-var.ttf")):
+        if os.path.exists(p):
+            font = ImageFont.truetype(p, int(W * card.get("size", 0.072)))
+            break
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    track = int(W * 0.006)
+    widths = [d.textlength(ch, font=font) + track for ch in text]
+    x = (W - sum(widths) + track) / 2
+    y = H * card.get("y", 0.5)
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    dg = ImageDraw.Draw(glow)
+    xx = x
+    for ch, w in zip(text, widths):
+        d.text((xx, y), ch, font=font, anchor="lm", fill=(255, 255, 255, 255))
+        dg.text((xx, y), ch, font=font, anchor="lm", fill=(220, 30, 40, 255))
+        xx += w
+    glow = glow.filter(ImageFilter.GaussianBlur(W * 0.018))
+    n = int(round(dur * fps))
+    for k in range(n):
+        t = k / fps
+        a = 0.0 if t < delay else min(1.0, (t - delay) / max(1e-6, fade))
+        img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+        if a > 0:
+            g = glow.copy()
+            g.putalpha(g.getchannel("A").point(lambda v: int(v * 0.85 * a)))
+            img.alpha_composite(g)
+            tl = layer.copy()
+            tl.putalpha(tl.getchannel("A").point(lambda v: int(v * a)))
+            img.alpha_composite(tl)
+        img.convert("RGB").save(os.path.join(fdir, "%04d.png" % (n_picture + k + 1)))
+    return n / fps

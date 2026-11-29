@@ -41,7 +41,7 @@ KOKORO_FILES = {
 }
 
 
-def edge(text, voice, speed, out_dir):
+def edge(text, voice, speed, out_dir, pitch=None):
     import edge_tts
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
@@ -52,7 +52,8 @@ def edge(text, voice, speed, out_dir):
         import ssl
         import edge_tts.communicate
         edge_tts.communicate.SSL_CTX = ssl.create_default_context(cafile=ca)
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate, proxy=proxy).save(path))
+    kw = {"pitch": pitch} if pitch else {}
+    asyncio.run(edge_tts.Communicate(text, voice, rate=rate, proxy=proxy, **kw).save(path))
     if os.path.getsize(path) < 2000:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path
@@ -107,7 +108,17 @@ PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
 
 
 def make(clip, provider=None, voice=None, speed=None):
-    cfg = settings.load()["voice"]
+    cfg = dict(settings.load()["voice"])
+    clip_cfg = os.path.join(clip, "voice.json")     # optional per-video voice: {"provider", "voice", "speed", "pitch"}
+    if os.path.exists(clip_cfg):
+        over = json.load(open(clip_cfg, encoding="utf8"))
+        p_ = over.get("provider", cfg.get("provider", "edge"))
+        cfg["provider"] = p_
+        if over.get("voice"):
+            cfg[p_ + "_voice"] = over["voice"]
+        for k in ("speed", "pitch"):
+            if k in over:
+                cfg[k] = over[k]
     provider = provider or cfg.get("provider", "edge")
     speed = float(speed or cfg.get("speed", 1.1))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
@@ -121,7 +132,8 @@ def make(clip, provider=None, voice=None, speed=None):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]
         try:
-            path = PROVIDERS[p](text, v, speed, out_dir)
+            kw = {"pitch": cfg["pitch"]} if (p == "edge" and cfg.get("pitch")) else {}
+            path = PROVIDERS[p](text, v, speed, out_dir, **kw)
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)

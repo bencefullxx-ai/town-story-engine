@@ -35,7 +35,7 @@ SETS = {
         look="day", surface="concrete", ambience=("amb_street", 30),
         regions=[((-200, 5.5, 200, 60), "grass")],
         stage=(-30, -4, 30, 4.5), lanes=[(-70, -2.5, 70, -2.5), (-70, 3.0, 70, 3.0)],
-        spots=[(-16, -1.5, 30), (-13.5, -2.5, -60), (18, 2.5, 200), (20, 1.0, 130)]),
+        spots=[(-16, -1.5, 30), (-11.0, -3.2, -60), (15.5, 3.4, 200), (20, 1.0, 130)]),
     "school_hall": dict(
         use="inside school: hallway, lockers, between classes, running in the hall, fire drill",
         look="hall", surface="tile", ambience=("amb_school_hall", 28),
