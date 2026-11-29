@@ -87,6 +87,8 @@ def main():
         opts += ["--quality", args.quality]
     if args.look:
         opts += ["--look", args.look]
+    if os.environ.get("TSE_ENGINE") in ("eevee", "cycles"):     # set by the GPU-server jobs (gpu check result)
+        opts += ["--engine", os.environ["TSE_ENGINE"]]
     sys.path.insert(0, ROOT)
     from remote_gpu import client as rgpu
     if rgpu.enabled():                     # draw on the GPU server (settings.json "remote_gpu"), frames come back

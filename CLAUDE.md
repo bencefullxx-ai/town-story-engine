@@ -42,6 +42,7 @@ python make_video.py final <name>                    full 1080x1920 -> bounce/cl
 python new_character.py ...                          make a character (see CHARACTERS.md)
 python make_video.py gpu keygen|connect|setup|check|status   GPU server over SSH (remote_gpu/README.md)
 python make_video.py final <name> --gpu              draw the frames on the GPU server
+python make_video.py pod status|gpu|setup|check|test|render|watch|fetch   Runpod pod over HTTPS only (API key: network secret / keys.env, never in files)
 ```
 
 ## Rules for every video (the house style)

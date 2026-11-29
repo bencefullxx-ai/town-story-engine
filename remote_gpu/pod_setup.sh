@@ -21,6 +21,7 @@ fi
 echo "== system libraries Blender needs"
 PKGS="libegl1 libegl-mesa0 libgl1 libglvnd0 libvulkan1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0
       libsm6 libice6 libx11-6 libxext6 xz-utils tar curl ca-certificates python3 procps"
+[ "${TSE_POST:-0}" = "1" ] && PKGS="$PKGS ffmpeg python3-pip"     # whole pipeline on the server (pod mode)
 need=""
 for p in $PKGS; do dpkg -s "$p" >/dev/null 2>&1 || need="$need $p"; done
 if [ -n "$need" ]; then

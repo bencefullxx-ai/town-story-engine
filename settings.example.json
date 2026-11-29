@@ -18,5 +18,11 @@
     "jobs": 3,
     "engine": "auto",
     "use": false
+  },
+  "runpod": {
+    "pod_id": "",
+    "dir": "/workspace/town-story-engine",
+    "jobs": 3,
+    "engine": "auto"
   }
 }

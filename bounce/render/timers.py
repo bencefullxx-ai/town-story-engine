@@ -13,6 +13,7 @@ The panel faces the camera (TRACK_TO), follows the actor's root and hides with t
 import math
 import os
 import random
+import zlib
 
 import bpy
 
@@ -192,7 +193,7 @@ def build(data, cam):
             if not st:
                 continue
             x, y, z = st["loc"]
-            bob = 0.05 * math.sin(2 * math.pi * (t * 0.7 + (hash(name) % 100) / 100.0))
+            bob = 0.05 * math.sin(2 * math.pi * (t * 0.7 + (zlib.crc32(name.encode()) % 100) / 100.0))
             T["root"].location = (x, y, z + T["spec"].get("z", 6.45) + bob)
             T["root"].keyframe_insert("location", frame=i + 1)
             spec = T["spec"]                         # colour, glow and pulse: keyed, never set on the material

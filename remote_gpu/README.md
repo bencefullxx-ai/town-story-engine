@@ -1,4 +1,46 @@
-# Render on a GPU server (RunPod)
+# Render on a GPU server (Runpod)
+
+There are two ways to reach the server:
+
+| | **A. Runpod API (HTTPS only)** | **B. SSH** |
+|---|---|---|
+| command | `python make_video.py pod ...` | `python make_video.py gpu ...` |
+| works from | anywhere with HTTPS, including Claude cloud sessions | any computer that can make SSH connections |
+| needs | a Runpod API key with Pods Read/Write | an SSH key and the pod's "SSH over exposed TCP" address |
+| what runs on the pod | the whole video (frames, captions, sound, MP4); you download the MP4 | only the frames; the rest runs on your computer |
+
+## A. Runpod API over HTTPS (no SSH, no open ports)
+
+This uses Runpod's "run a command in a pod" API (`POST https://api.runpod.io/v2/pods/{id}/exec`).
+
+1. **Create an API key:** console.runpod.io -> Credentials -> API Keys -> Create API Key -> Restricted ->
+   **Pods: Read/Write** (running commands needs `pods:write`). On a team account your role also needs
+   **Terminal**.
+2. **Store the key safely:**
+   - Claude cloud session: save it as the environment's network secret for `api.runpod.io`. The proxy adds it;
+     no file holds it.
+   - Your own computer: add `RUNPOD_API_KEY=...` to `keys.env` (git-ignored).
+   Never put it in `settings.json` or any tracked file.
+3. **Save the pod:** in `settings.json` add `"runpod": {"pod_id": "<pod id>"}`.
+4. **Set up and test:**
+   - `python make_video.py pod status` shows the pod, GPU and price.
+   - `python make_video.py pod gpu` runs nvidia-smi inside the pod.
+   - `python make_video.py pod setup` downloads the project from GitHub at your pushed commit, plus Blender
+     5.2.5, ffmpeg and the Python packages, then runs `pod check`.
+   - `python make_video.py pod test <video> --seg 0` draws one segment at 1080x1920 while sampling nvidia-smi.
+5. **Make the video:**
+   - `python make_video.py pod render <video>` uploads the video's files, renders on the GPU, prints progress
+     every minute and downloads `out.mp4`.
+   - `--preview` renders 540x960 instead.
+   - `pod watch <video>` re-attaches to a running render, `pod fetch <video>` downloads a finished one, and
+     `pod stop <video>` stops a render.
+
+Push your commits first: the pod downloads the project from GitHub. `pod sync` (run automatically) then sends only
+files whose content differs. Uploads and downloads travel in compressed chunks of under 1 MB, each checked with
+sha256. Renders run as background jobs on the pod, so a dropped connection never stops them. Nothing here creates
+or deletes pods.
+
+## B. SSH
 
 Drawing the frames is the slow part of making a video. On a normal computer a 40-second Short can take hours.
 On a rented GPU server it takes minutes. This folder sends the drawing to the server over SSH and brings the

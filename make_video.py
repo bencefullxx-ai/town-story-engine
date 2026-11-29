@@ -235,9 +235,13 @@ def main():
         sys.path.insert(0, ROOT)
         from remote_gpu import client
         sys.exit(client.main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "pod":       # Runpod pod over HTTPS only: status|setup|check|render ...
+        sys.path.insert(0, ROOT)
+        from remote_gpu import runpod_pod
+        sys.exit(runpod_pod.main(sys.argv[2:]))
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo",
-                                    "gpu"])
+                                    "gpu", "pod"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")
