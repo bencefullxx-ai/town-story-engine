@@ -45,7 +45,14 @@ def edge(text, voice, speed, out_dir):
     import edge_tts
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
+    # Behind a proxy (school/work networks, cloud machines) edge-tts needs the proxy and its certificate passed in.
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    if ca and os.path.isfile(ca):
+        import ssl
+        import edge_tts.communicate
+        edge_tts.communicate.SSL_CTX = ssl.create_default_context(cafile=ca)
+    asyncio.run(edge_tts.Communicate(text, voice, rate=rate, proxy=proxy).save(path))
     if os.path.getsize(path) < 2000:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path

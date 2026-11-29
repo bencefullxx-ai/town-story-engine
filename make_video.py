@@ -78,7 +78,8 @@ def cmd_voice(a):
     d = clip_dir(a.name)
     if not os.path.exists(os.path.join(d, "script.txt")):
         sys.exit("no script.txt in %s yet: run  python make_video.py new %s --script your_script.txt" % (d, a.name))
-    have = glob.glob(os.path.join(d, "audio", "vo_raw.*"))
+    # ignore empty/broken files left behind by a voice attempt that failed
+    have = [p for p in glob.glob(os.path.join(d, "audio", "vo_raw.*")) if os.path.getsize(p) >= 2000]
     if not have or a.redo:
         make_voice(d)
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
