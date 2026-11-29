@@ -1,0 +1,49 @@
+{
+  "video": "death_clock",
+  "made": "2026-11-29 23:32:53",
+  "pod": "sm539bzevmxeak",
+  "files": {
+    "plan.json": {
+      "bytes": 23148,
+      "sha256": "84b4121850b08b53642ebe9370e989a42ee09f6de9f03951e71e336fb7200893"
+    },
+    "script.txt": {
+      "bytes": 435,
+      "sha256": "fe4bd39c6deb0e331a6995a5c44e5f4fb9736a6cf7a6db7a6a23e07bebb5c3ee"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 2076,
+      "sha256": "4ee13d7d056e2563ad987579d8277b370f94a0dd35a757c0616fa5bb8ae4625a"
+    },
+    "timings_unplaced.json": {
+      "bytes": 2086,
+      "sha256": "17af09ad369417424aee868cd308de29a7ac69436b066a8399f80bd5f1a4d859"
+    },
+    "voice.json": {
+      "bytes": 96,
+      "sha256": "5fcd94922052219756f089d258cc71f3388275562c89d015f05e57b95e42cd9b"
+    },
+    "audio/music.wav": {
+      "bytes": 3907244,
+      "sha256": "444564c82283e90f345bc560df9579c57b444c01b4d518669e160a4c3b961532"
+    },
+    "audio/vo.wav": {
+      "bytes": 3715246,
+      "sha256": "ad22822a3dddb611c53fbdc7c9e865aaca21315a290493e19de22b8f847f3905"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 167495,
+      "sha256": "46c3bf78aaa005d92908b068d64ff481ccbfbaf030394688625a6672dc06baed"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/death_clock/out.mp4",
+    "bytes": 33805469,
+    "sha256": "54fd99f4fd212ac4a196c708105687ac89f299891b91474b17a4bb368cc94499",
+    "check": "h264 1080x1920 + aac audio, 40.7 s, decodes cleanly"
+  }
+}
