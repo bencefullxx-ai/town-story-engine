@@ -48,7 +48,7 @@ if ROOT not in sys.path:
 import settings  # noqa: E402
 
 API = "https://api.runpod.io/v2"
-DEFAULTS = {"pod_id": "", "dir": "/workspace/town-story-engine", "jobs": 3, "engine": "auto",
+DEFAULTS = {"pod_id": "", "dir": "/workspace/town-story-engine", "jobs": 3, "engine": "auto", "transport": "auto",
             "blender": "/workspace/blender/current/blender"}
 ENV_CHARS = 16000          # per environment variable (API limit 16384)
 ENV_VARS = 40              # per call: 640 kB of base64, well under the 1 MiB request limit
@@ -126,7 +126,41 @@ def api(method, path, body=None, timeout=60, retry_post=False):
     raise PodError("Runpod API kept failing: " + last)
 
 
+_mode = {"t": None}
+
+
+def transport(c):
+    """api = Runpod's exec endpoint; jupyter = the pod's JupyterLab HTTPS API (used when the API key may not run
+    commands). settings "runpod": {"transport": "auto" | "api" | "jupyter"}."""
+    if _mode["t"]:
+        return _mode["t"]
+    want = c.get("transport", "auto")
+    if want in ("api", "jupyter"):
+        _mode["t"] = want
+        return want
+    try:
+        _api_exec(c, ["true"], timeout=5)
+        _mode["t"] = "api"
+    except PodError as e:
+        if "cannot run commands" not in str(e):
+            raise
+        print("(the Runpod API may not run commands with this key: using the pod's JupyterLab instead)",
+              flush=True)
+        _mode["t"] = "jupyter"
+    return _mode["t"]
+
+
 def exec_(c, argv, timeout=20, env=None, cwd=None, retry=True):
+    if transport(c) == "jupyter":
+        from remote_gpu import jupyter_pod
+        try:
+            return jupyter_pod.exec_(c, argv, timeout=timeout, env=env, cwd=cwd)
+        except jupyter_pod.JupyterError as e:
+            raise PodError(str(e))
+    return _api_exec(c, argv, timeout=timeout, env=env, cwd=cwd, retry=retry)
+
+
+def _api_exec(c, argv, timeout=20, env=None, cwd=None, retry=True):
     body = {"command": argv, "timeoutSeconds": max(1, min(25, int(timeout)))}
     if env:
         body["env"] = env
@@ -150,6 +184,12 @@ def sh(c, script, timeout=20, env=None, check=True, retry=True):
 def put_bytes(c, raw, remote):
     """Upload bytes to a pod path: gzip, base64, sent in environment-variable chunks, checked with sha256.
     Every chunk goes to its own numbered file, so a retried call can never duplicate data."""
+    if transport(c) == "jupyter":
+        from remote_gpu import jupyter_pod
+        try:
+            return jupyter_pod.put_bytes(c, raw, remote)
+        except jupyter_pod.JupyterError as e:
+            raise PodError(str(e))
     b64 = base64.b64encode(gzip.compress(raw, 6)).decode()
     sha = hashlib.sha256(raw).hexdigest()
     tmp = remote + ".upload"
@@ -177,6 +217,12 @@ def put_bytes(c, raw, remote):
 
 def get_bytes(c, remote, label=None):
     """Download a pod file in base64 chunks and check its sha256."""
+    if transport(c) == "jupyter":
+        from remote_gpu import jupyter_pod
+        try:
+            return jupyter_pod.get_bytes(c, remote, label=label)
+        except jupyter_pod.JupyterError as e:
+            raise PodError(str(e))
     info = sh(c, "stat -c %%s %s && sha256sum %s | cut -c1-64" % (q(remote), q(remote))).split()
     size, sha = int(info[0]), info[1]
     code = ("import sys,base64\nf=open(sys.argv[1],'rb');f.seek(int(sys.argv[2]))\n"
