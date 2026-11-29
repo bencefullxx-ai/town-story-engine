@@ -1,7 +1,7 @@
 """Blender side of the bounce engine: renders a baked scene (JSON from core/anim.py Scene.bake) to PNG frames.
 
     blender -b --python bounce/render/blender_render.py -- <bake.json> <outdir> [--res 540x960] [--samples 16]
-            [--frames a-b] [--blur 0.5] [--dof 0] [--quality auto|preview|final] [--look day|night|interior]
+            [--frames a-b] [--step N] [--blur 0.5] [--dof 0] [--quality auto|preview|final] [--look day|night|interior]
 
 Uses the project's R6 avatars (assets/avatars/<name>, real Roblox meshes) through blender/rbx_import.py.
 EEVEE, Standard view transform, Roblox "Future"-like look (render/sets.py LOOKS): sun with a 2 deg penumbra,
@@ -65,6 +65,7 @@ scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
+scene.frame_step = max(1, int(opt("--step", 1)))     # --step N: every Nth frame (quick staging reviews)
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"

@@ -33,10 +33,36 @@ def _font():
         return None
 
 
-def _emit_material(name, color, strength):
-    m = bsets.emit_mat(name, color, strength)
-    em = next(n for n in m.node_tree.nodes if n.type == "EMISSION")
-    return m, em
+_SHARED = {}
+
+
+def _attr_emit(name, base):
+    """Shared emission material whose colour / strength come from the rendered object's custom properties
+    "tcol" (RGBA) and "tstr" (x base). Keyframing those per object animates every timer without touching the
+    material, so EEVEE never has to rebuild a shader mid-render (slow on CPU-only machines)."""
+    if name in _SHARED:
+        return _SHARED[name]
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    ac = nt.nodes.new("ShaderNodeAttribute")
+    ac.attribute_type = "OBJECT"
+    ac.attribute_name = "tcol"
+    st = nt.nodes.new("ShaderNodeAttribute")
+    st.attribute_type = "OBJECT"
+    st.attribute_name = "tstr"
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = base
+    nt.links.new(ac.outputs["Color"], em.inputs["Color"])
+    nt.links.new(st.outputs["Fac"], mul.inputs[0])
+    nt.links.new(mul.outputs[0], em.inputs["Strength"])
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    _SHARED[name] = m
+    return m
 
 
 def _text(body, size, mat, font, parent, loc):
@@ -127,11 +153,10 @@ def build(data, cam):
         c.track_axis = "TRACK_Z"
         c.up_axis = "UP_Y"
         root.scale = (sc, sc, sc)
-        col0 = spec.get("colors", [[0, "#67e8f9"]])[0][1]
-        tmat, tem = _emit_material("timer_txt_" + name, col0, 3.2)
-        smat, sem = _emit_material("timer_small_" + name, col0, 2.2)
-        rmat, rem = _emit_material("timer_rim_" + name, col0, 1.4)
-        pmat = bsets.emit_mat("timer_panel_" + name, "#070b14", 1.0)
+        tmat, smat, rmat = _attr_emit("timer_txt", 3.2), _attr_emit("timer_small", 2.2), _attr_emit("timer_rim", 1.4)
+        if "timer_panel" not in _SHARED:
+            _SHARED["timer_panel"] = bsets.emit_mat("timer_panel", "#070b14", 1.0)
+        pmat = _SHARED["timer_panel"]
         S2, S1 = 0.74, 0.36
         dw, cw = 0.47 * S2, 0.25 * S2                 # digit / colon slot widths
         widths = [dw, dw, cw, dw, dw, cw, dw, dw]
@@ -146,11 +171,11 @@ def build(data, cam):
         panel = _slab("timer_panel", W, 1.32, 0.08, pmat, root, -0.06)
         rim = _slab("timer_rim", W + 0.14, 1.46, 0.05, rmat, root, -0.1)
         TIMERS[name] = dict(root=root, panel=panel, rim=rim, line1=line1, slots=slots, spec=spec, sc=sc,
-                            mats=(tem, sem, rem), W=W, rnd=random.Random(sum(map(ord, name))))
+                            W=W, rnd=random.Random(sum(map(ord, name))))
     for d in data.get("drains") or []:
         if d["from"] not in TIMERS or d["to"] not in TIMERS:
             continue
-        m, em = _emit_material("drain", d.get("color", "#fca5a5"), 6.0)
+        m = bsets.emit_mat("drain_" + d.get("color", "#fca5a5"), d.get("color", "#fca5a5"), 6.0)
         parts = []
         for k in range(d.get("n", 6)):
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=d.get("r", 0.12))
@@ -170,6 +195,23 @@ def build(data, cam):
             bob = 0.05 * math.sin(2 * math.pi * (t * 0.7 + (hash(name) % 100) / 100.0))
             T["root"].location = (x, y, z + T["spec"].get("z", 6.45) + bob)
             T["root"].keyframe_insert("location", frame=i + 1)
+            spec = T["spec"]                         # colour, glow and pulse: keyed, never set on the material
+            c = color(spec, t)
+            p = pulse(spec, t)
+            if any(a <= t <= b for a, b in spec.get("glitch") or []):
+                c = _lerp_col(c, (1, 1, 1, 1), random.Random(i * 7919 + len(name)).random() * 0.7)
+            sc = T["sc"] * (1 + 0.1 * p)
+            T["root"].scale = (sc, sc, sc)
+            T["root"].keyframe_insert("scale", frame=i + 1)
+            for ob in [T["line1"]] + T["slots"]:
+                ob["tcol"] = list(c)
+                ob["tstr"] = 1 + 1.6 * p
+                ob.keyframe_insert('["tcol"]', frame=i + 1)
+                ob.keyframe_insert('["tstr"]', frame=i + 1)
+            T["rim"]["tcol"] = list(c)
+            T["rim"]["tstr"] = 1 + 2.5 * p
+            T["rim"].keyframe_insert('["tcol"]', frame=i + 1)
+            T["rim"].keyframe_insert('["tstr"]', frame=i + 1)
 
 
 def _pos(name, fr):
@@ -201,26 +243,14 @@ def update(frame, data, fr):
         for ob, ch in zip(T["slots"], big):
             if ob.data.body != ch:
                 ob.data.body = ch
-        T["line1"].data.body = l1
+        if T["line1"].data.body != l1 and l1:
+            T["line1"].data.body = l1
         T["line1"].hide_render = not l1
         tall = bool(l1)
         T["panel"].scale = (1.0, 1.0 if tall else 0.66, 1.0)
         T["rim"].scale = (1.0, 1.0 if tall else 0.69, 1.0)
         for o, dy in [(T["panel"], 0.0), (T["rim"], 0.0)]:
             o.location.y = 0.0 if tall else -0.17
-        c = color(spec, t)
-        p = pulse(spec, t)
-        if glitch:
-            c = _lerp_col(c, (1, 1, 1, 1), T["rnd"].random() * 0.7)
-        tem, sem, rem = T["mats"]
-        tem.inputs["Color"].default_value = c
-        sem.inputs["Color"].default_value = c
-        rem.inputs["Color"].default_value = c
-        tem.inputs["Strength"].default_value = 3.2 * (1 + 1.6 * p)
-        sem.inputs["Strength"].default_value = 2.2 * (1 + 1.2 * p)
-        rem.inputs["Strength"].default_value = 1.4 * (1 + 2.5 * p)
-        s = T["sc"] * (1 + 0.1 * p)
-        T["root"].scale = (s, s, s)
     for d, parts in DRAINS:
         a, b = fr["actors"].get(d["from"]), fr["actors"].get(d["to"])
         on = d["t0"] <= t <= d["t1"] and a and b and a.get("vis", True) and b.get("vis", True)

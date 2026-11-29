@@ -537,7 +537,8 @@ def add_timers(S, plan, b, i, T0, actors):
         for k, f in enumerate(srcs):
             if f in timers and d["to"] in timers:
                 drains.append({"from": f, "to": d["to"], "t0": round(t0 + 0.07 * k, 3), "t1": round(t1, 3),
-                               "n": d.get("n", 5), "speed": d.get("speed", 0.9), "color": d.get("color", "#fda4af")})
+                               "n": d.get("n", 5), "speed": d.get("speed", 0.9), "color": d.get("color", "#fda4af"),
+                               "r": d.get("r", 0.12)})
     S.drains = drains
 
 
