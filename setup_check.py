@@ -133,8 +133,9 @@ def check_blender(fix):
     except Exception as e:  # noqa: BLE001
         return bad("Blender is installed but would not start (%s)" % e, "Reinstall Blender from blender.org.")
     major = int(ver.split(".")[0]) if ver[:1].isdigit() else 0
-    if major and major < 4:
-        return bad("Blender %s is too old (need 4.2 or newer)" % ver, "Install the newest Blender from blender.org.")
+    # the renderer uses the Blender 5 compositor (node groups); Blender 4.x fails at render time
+    if major and major < 5:
+        return bad("Blender %s is too old (need 5.0 or newer)" % ver, "Install the newest Blender from blender.org.")
     ok("Blender %s" % ver)
 
 
