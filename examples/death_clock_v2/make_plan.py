@@ -323,6 +323,7 @@ for bi, b in zip(range(len(beats)), beats):
 plan = {
     "title": "The Death Clock",
     "grade": "cinematic",
+    "soundtrack": "generated",      # made before the signature soundtrack: keeps its own music
     "music_db": 17,
     "ambience": True,
     "tail": 1.8,

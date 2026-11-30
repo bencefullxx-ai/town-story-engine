@@ -138,12 +138,15 @@ for b in beats:
 json.dump(plan, open(os.path.join(dst, "plan.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 shutil.copy(os.path.join(src, "story.py"), os.path.join(dst, "story.py"))
 music = os.path.join(src, "audio", "music.wav")
-mlen = wave.open(music).getnframes() / wave.open(music).getframerate()
-if mlen >= dur + 1.0:
-    shutil.copy(music, os.path.join(A, "music.wav"))
-else:                                       # same track, just looped longer (never regenerated)
-    mraw = (glob.glob(os.path.join(src, "audio", "music_raw.*")) or [music])[0]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", mraw, "-t", "%.2f" % (dur + 2),
-                    "-ar", "48000", "-ac", "2", os.path.join(A, "music.wav")], check=True)
-print("music reused from", cfg["source"], "(%.0fs track, voice %.1fs)" % (mlen, dur))
+if plan.get("soundtrack") != "generated" or not os.path.exists(music):
+    print("music: the signature soundtrack (looped to the dub's length when the sound is mixed)")
+else:
+    mlen = wave.open(music).getnframes() / wave.open(music).getframerate()
+    if mlen >= dur + 1.0:
+        shutil.copy(music, os.path.join(A, "music.wav"))
+    else:                                   # same track, just looped longer (never regenerated)
+        mraw = (glob.glob(os.path.join(src, "audio", "music_raw.*")) or [music])[0]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", mraw, "-t", "%.2f" % (dur + 2),
+                        "-ar", "48000", "-ac", "2", os.path.join(A, "music.wav")], check=True)
+    print("music reused from", cfg["source"], "(%.0fs track, voice %.1fs)" % (mlen, dur))
 print("ready:", dst)

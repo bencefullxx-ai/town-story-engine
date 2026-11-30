@@ -1,0 +1,41 @@
+{
+ "version": 2,
+ "file": "assets/music/DanBloxStory_background.wav",
+ "size": 2474062,
+ "duration": 14.0249,
+ "body_end": 10.02,
+ "body_level_db": -23.6,
+ "pulse": 0.32025,
+ "first_pulse": 0.289,
+ "pulses": 30,
+ "latest_jump_pulse": 29,
+ "bar_pulses": 8,
+ "bar_scores": {
+  "6": 0.65,
+  "8": 0.702,
+  "12": 0.553,
+  "16": 0.603
+ },
+ "xfade": 0.12,
+ "jumps": [
+  {
+   "src": 17,
+   "dst": 9,
+   "join": 0.964,
+   "context": 0.773
+  },
+  {
+   "src": 25,
+   "dst": 17,
+   "join": 0.98,
+   "context": 0.708
+  },
+  {
+   "src": 26,
+   "dst": 18,
+   "join": 0.966,
+   "context": 0.766
+  }
+ ],
+ "stereo_correlation": 0.858
+}

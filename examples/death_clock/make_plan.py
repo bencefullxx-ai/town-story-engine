@@ -276,6 +276,7 @@ plan = json.load(open(CLIP + "/plan.json"))
 plan.update({
     "title": "The Death Clock - Part 1",
     "grade": "moody",
+    "soundtrack": "generated",      # made before the signature soundtrack: keeps its own music
     "music_db": 13,
     "cast": {"jax": "jax", "mom": "mom", "oldman": "teacher", "nora": "nora", "dad": "dad", "zoe": "zoe",
              "kai": "kai", "lily": "lily", "grandma": "grandma"},

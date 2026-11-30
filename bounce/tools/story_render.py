@@ -53,6 +53,7 @@ _pp = os.path.join(clip, "plan.json")
 PLAN = json.load(open(_pp, encoding="utf8")) if os.path.exists(_pp) else {}
 args.grade = args.grade or PLAN.get("grade", "vivid")
 args.ambience = args.ambience or bool(PLAN.get("ambience"))      # plan "ambience": true = quiet place sounds
+music_db_cli = args.music_db
 args.music_db = str(args.music_db or PLAN.get("music_db", 21))
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
@@ -176,8 +177,17 @@ if card and args.audio_only:              # same length, but never touch the fra
     total += float(card.get("dur", 2.0))
 elif card:
     total += post.end_card(fdir, FPS, int(round(tm["duration"] * FPS)), card)
+sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+import signature_music  # noqa: E402
+menv = signature_music.mix_env(clip, total, PLAN, music_db_cli)    # the signature soundtrack (unless the plan says
+rep = menv.pop("_report", None)                                      # "soundtrack": "generated")
+if rep:
+    print("signature soundtrack: %d seamless jumps, fades out at %.2f s%s" % (rep["jumps"], total,
+                                                                         "  (CLICK CHECK FAILED)" if rep["clicks"] else ""))
+mixenv = dict(os.environ, MUSIC_DB=args.music_db)
+mixenv.update(menv)                                                   # the signature bed's own level wins
 subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % total], cwd=clip,
-               check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
+               check=True, env=mixenv)
 if args.audio_only:
     print("audio done ->", os.path.join(clip, "audio", "final_audio.wav"))
     sys.exit(0)

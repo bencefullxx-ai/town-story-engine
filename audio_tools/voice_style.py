@@ -224,8 +224,11 @@ def restyle_episode(name, style=None):
     print("1/5 voice: %.2fx speed, %+g semitones (formants kept), clarity, loudness" % (speed, semis), flush=True)
     vr = _styled(os.path.join(clip, "audio", "vo.wav"), os.path.join(work, "audio", "vo.wav"), speed, semis, work)
     print("2/5 music stretched, effects and ambience moved to the new timeline", flush=True)
-    mfile = next(iter(sorted(glob.glob(os.path.join(clip, "audio", "music.*")))), None)
-    mr = None
+    import signature_music
+    senv = signature_music.mix_env(work, total + 2.0 / SR, plan)     # the signature soundtrack: a new bed for the
+    srep = senv.pop("_report", None)                                 # new length (never stretched)
+    mfile = None if senv else next(iter(sorted(glob.glob(os.path.join(clip, "audio", "music.*")))), None)
+    mr = dict(signature_soundtrack=True, jumps=srep["jumps"], clicks=srep["clicks"]) if srep else None
     if mfile:
         af = "rubberband=tempo=%.4f:pitchq=quality" % speed
 
@@ -246,10 +249,10 @@ def restyle_episode(name, style=None):
     json.dump([[round(t0 * k, 4), round(t1 * k, 4), nm, d] for t0, t1, nm, d in amb],
               open(os.path.join(work, "amb.json"), "w"))
     print("3/5 mixing: dialogue on top, music ducked under it, same master", flush=True)
+    menv = dict(os.environ, MUSIC_DB=str(plan.get("music_db", 21)), STEMS_DIR=os.path.join(work, "stems"))
+    menv.update(senv)
     r = subprocess.run([sys.executable, os.path.join(HERE, "mix.py"), "%.6f" % (total + 2.0 / SR)], cwd=work,
-                       capture_output=True,
-                       text=True, env=dict(os.environ, MUSIC_DB=str(plan.get("music_db", 21)),
-                                           STEMS_DIR=os.path.join(work, "stems")))
+                       capture_output=True, text=True, env=menv)
     if r.returncode != 0:
         raise SystemExit("the mix failed: " + r.stderr[-800:])
     mixinfo = json.loads(r.stdout.strip().splitlines()[-1])

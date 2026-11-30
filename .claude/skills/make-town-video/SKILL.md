@@ -138,10 +138,10 @@ Run it in the background if you can. If the computer struggles, set `"render_job
   folder for them if you can. Give the real duration (QC), the GPU time and cost (production.json), and confirm
   the backup and that the pod is stopped.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
-- **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
-  instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.
-  Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
-  few seconds; it only redoes the sound and captions).
+- **Music:** every video automatically has the user's signature soundtrack
+  (`assets/music/DanBloxStory_background.wav`), looped seamlessly to the last frame, quieter than the voice, dipped
+  under dialogue, fading out at the end. Never ask about music and never generate other music, unless they ask for a
+  different track for one video (then plan.json `"soundtrack": "assets/music/<their file>"`).
 - Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then `final` again.
 - **Their own voice changer (only if they want it):** `produce` already made `bounce/clips/<name>/voice_export/voices_only.wav`
   (all the voices, nothing else, same length and pauses as the video). Send them that ONE file. When they send the

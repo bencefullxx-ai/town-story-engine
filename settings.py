@@ -21,6 +21,11 @@ DEFAULTS = {
     # the house voice style (chosen 2026-11-30, preview B): every voice 1.15x faster and 2 semitones higher, formants
     # kept (no chipmunk), clarity EQ + loudness. Applied right after the voices are made (audio_tools/voice_style.py).
     "voice_style": {"enabled": True, "speed": 1.15, "semitones": 2.0},
+    # the signature background soundtrack (the user's, 2026-11-30) under EVERY video: looped seamlessly on the beat,
+    # db_under_voice below the voice, dipped duck_db more whenever someone speaks, natural fade at the end
+    # (audio_tools/signature_music.py). A plan.json "soundtrack": "generated" keeps an older episode's own music.
+    "signature_music": {"enabled": True, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18,
+                        "duck_db": 8, "fade_out": 3.0},
 }
 
 

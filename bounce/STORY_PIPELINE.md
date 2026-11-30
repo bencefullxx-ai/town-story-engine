@@ -21,7 +21,7 @@ plan.json); `python make_video.py demo` renders it. The steps are:
 | fullness | Backgrounds are never empty. Extras walk the lanes and stand in groups (moves/crowd.py), set dressing fills every angle. Skip extras only where it makes no sense (alone in a bedroom, at night). |
 | captions | ONE word at a time, lowercase. Fredoka Bold, white, thick black outline, soft shadow, pop-in. Cap height 34/540 of the width, baseline 61 % down. No speech bubbles. |
 | colour | Vivid but not crunchy: `tools/grade.py` preset `vivid` (v2: slightly brighter, less contrast/saturation than v1). Applied to every frame in post. |
-| music | Instrumental only: no sung words. Check a downloaded track with faster-whisper and cut around any vocals. Bed 21 dB under the voice, ducked under speech. |
+| music | **The signature soundtrack on every video** (`assets/music/DanBloxStory_background.wav`, `audio_tools/signature_music.py`): looped seamlessly on the beat to the last frame, 3 s fade at the end, 18 dB under the voice, dipped 8 dB more under speech. No other music unless the user asks (plan `"soundtrack"`). |
 | sound | Foley on everything visible: footsteps per surface, body falls, cloth, landings. Story accents (sparkle, ding, boing) on the beats. Quality samples only (assets/sfx). **No ambience beds** (street/hallway/park noise reads as hiss): `story_render.py` leaves them out unless `--ambience` is passed. |
 | voice | `python make_video.py voice <name>` makes it from script.txt with the voice in settings.json (free Microsoft voice by default; Kokoro offline; ElevenLabs with a key). A recording at `audio/vo_raw.mp3` always wins. |
 
@@ -442,6 +442,13 @@ The user's standing production rules, built into the engine (see also town-story
   `python make_video.py qc <name>` re-runs the QC alone. See `remote_gpu/README.md` for the GPU side (JupyterLab
   route, 20-minute self-stop safety net, duplicate-job guard, zero-GPU handling: never create or move pods).
 - **24 fps stays** (not 30): the walk/run cycles are built on the 24-fps grid (BOUNCE_ANIMATION_GUIDE 4.8).
+- **Signature soundtrack (every video; `audio_tools/signature_music.py`, settings `signature_music`):** the
+  track's music body (before its closing hit) is analysed once: beat grid (comb search on spectral flux), the bar
+  (jump distance that keeps 3 pulses of harmony + rhythm context best: 8 pulses), jump points (join similarity
+  >= 0.95 and context >= 0.70). `story_render.py` renders the bed to the exact length (intro, then varied
+  bar-aligned jumps with 120 ms crossfades into the track's continuation, click check, 3 s fade) and runs `mix.py`
+  with `MUSIC_FILE`, `MUSIC_DB` 18 and `DUCK_DB` 8 (sidechain dip: 80 ms look-ahead, 0.3 s hold, 60 ms down, 0.45 s
+  up). Plan `"soundtrack": "generated"` = an episode made before it (keeps `suspense_audio.py` music).
 - **Voice style (default, every episode; `audio_tools/voice_style.py`, settings `voice_style`):** 1.15x speed,
   +2 semitones, formants kept, clarity + loudness, applied by `make_video.py voice` before staging (timings scaled
   exactly: the chain's fixed delay is measured on beeps and removed). An episode rendered before it:

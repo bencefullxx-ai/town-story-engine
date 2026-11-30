@@ -1,4 +1,5 @@
 # python audio_tools/mix.py [total_seconds]   run inside the clip folder   (reads audio/vo.wav, sfx.json, optional audio/music.(wav|mp3)) -> audio/final_audio.wav
+# env: MUSIC_FILE (the signature soundtrack bed, signature_music.py), MUSIC_DB (music under the voice), DUCK_DB (dip under speech)
 # numpy only. Builds a quiet upbeat bed if no music file exists, places sound effects, ducks the bed under the voice,
 # then masters to the reference loudness (-14 LUFS, true peak -1 dB).
 import json, os, sys, wave, subprocess, glob
@@ -42,8 +43,11 @@ def bed(d):  # 112 bpm, C major I-V-vi-IV, marimba plucks + soft bass + shaker. 
         b += 1
     return out[:int(d * SR)]
 vo = load('audio/vo.wav'); n = int(float(sys.argv[1]) * SR) if len(sys.argv) > 1 else len(vo) + int(0.35 * SR); pad = lambda x: np.pad(x, (0, max(0, n - len(x))))[:n]; vo = pad(vo)
-mfile = next((f for f in sorted(glob.glob('audio/music.*'))), None)
-music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
+mfile = os.environ.get('MUSIC_FILE') or next((f for f in sorted(glob.glob('audio/music.*'))), None)
+if os.environ.get('MUSIC_FILE'):          # the signature soundtrack bed: already looped to the length, faded at the end
+    music = pad(load(mfile))
+else:
+    music = pad(np.tile(load(mfile), 1 + n // max(1, len(load(mfile))))) if mfile else bed(n / SR)
 # ---- sound effects: assets/sfx samples first (name_0..k.wav random variant, or name.wav), synth SFX as fallback
 LIB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "sfx")
 ALIAS = {"thud": "hit_soft", "pop": "ui_pop", "tick": "ui_toggle", "whoosh": "whoosh"}
@@ -90,8 +94,21 @@ for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json
     seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
     amb[i0:i1] += seg
 # duck the music under the voice; level relative to the voice (MUSIC_DB under, default 22)
-e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
-music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
+music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20)
+if os.environ.get('DUCK_DB'):             # sidechain dip: DUCK_DB down while anyone speaks, 80 ms early, held through
+    hop = int(0.01 * SR); nf_ = n // hop + 1  # the gaps between words (0.3 s), down in 60 ms, back up over 0.45 s
+    w30 = int(0.03 * SR); ve = np.sqrt(np.convolve(vo * vo, np.ones(w30) / w30, 'same')[::hop][:nf_])
+    sp = (ve > 10 ** ((vr - 24) / 20)).astype(float); look, hold = 8, 30
+    c = np.concatenate([[0], np.cumsum(sp)]); idx = np.arange(len(sp))
+    sp2 = (c[np.minimum(len(sp), idx + look + 1)] - c[np.maximum(0, idx - hold)]) > 0
+    tgt = np.where(sp2, -float(os.environ['DUCK_DB']), 0.0); g = np.zeros(len(tgt)); cur = 0.0
+    a_dn, a_up = 1 - np.exp(-1 / 6.0), 1 - np.exp(-1 / 45.0)
+    for i_, v_ in enumerate(tgt):
+        cur += (v_ - cur) * (a_dn if v_ < cur else a_up); g[i_] = cur
+    music *= 10 ** (np.interp(np.arange(n) / hop, np.arange(len(g)), g) / 20)
+else:
+    e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
+    music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
 MASTER_AF = 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5'   # voice_tools.py uses the same chain

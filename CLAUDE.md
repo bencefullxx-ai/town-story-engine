@@ -66,6 +66,8 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
+- **Signature soundtrack:** every video has the user's background track `assets/music/DanBloxStory_background.wav`
+  (see below). Automatic, never ask about music.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## Voice style (the default voice, every episode)
@@ -86,6 +88,25 @@ normalised. Saved in `settings.py` defaults and `settings.json` `"voice_style": 
   missing line, clipping, QC with `--timescale`) -> `bounce/clips/<name>/<name>_final.mp4`. No render, no Runpod.
 - To try another style: `python audio_tools/voice_style.py preview <name> A=1.10,1 B=1.15,2 C=1.20,3` (short
   excerpts to compare); change `voice_style` only when the user approves one.
+
+## Signature soundtrack (every video, automatic: a permanent requirement)
+
+The user's signature background track **`assets/music/DanBloxStory_background.wav`** (2026-11-30) is the music of
+EVERY video. Do not ask about music, do not generate mood music for new episodes, do not swap it for another track
+unless the user asks. Code: `audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` /
+`settings.json` (`db_under_voice` 18, `duck_db` 8, `fade_out` 3.0).
+
+- **How it plays:** the track is 10 s of music, then a closing hit and silence. Only the music part is used: from
+  its start, then looped seamlessly by jumping back by whole bars at beat-aligned points where the music matches
+  (found once, cached in `assets/music/DanBloxStory_background.loop.json`), each jump crossfaded with the track's own
+  continuation, from the first frame to the final frame, ending in a natural 3 s fade on the last frame.
+- **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** 18 dB under the
+  voice, dipped 8 dB more whenever anyone speaks (starts just before the words, holds through the gaps between
+  words, comes back up gently), dialogue, narration, sound effects and ambience untouched, same master
+  (-14 LUFS, true peak under -1 dB).
+- **Older episodes** (`death_clock`, `death_clock_v2`) were made before it: their plans say
+  `"soundtrack": "generated"` and keep their own music. Only if the user asks for different music on one video:
+  plan `"soundtrack": "assets/music/<file>"` (looped the same way).
 
 ## Voice replacement (only when the user wants their own voice changer)
 
@@ -122,5 +143,6 @@ The user changes voices with their own voice changer. They get ONE file and send
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |
 | `bounce/render/`, `bounce/render/setlib/` | sets (built-in and saved) |
 | `examples/demo/` | the smallest complete example (script.txt + plan.json) |
-| `assets/` | characters, set models, sounds, textures, fonts |
+| `assets/` | characters, set models, sounds, textures, fonts, `music/` (the signature soundtrack) |
+| `audio_tools/signature_music.py` | the signature soundtrack: seamless beat-aligned loop to the video's length, fade out |
 | `remote_gpu/` | drawing frames on a rented GPU server (RunPod) over SSH: client, server setup, GPU check |

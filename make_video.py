@@ -287,9 +287,16 @@ def cmd_produce(a):
     if "\n0 problem(s)" not in out:
         print(out)
         sys.exit("fix every staging problem above, then run produce again")
-    if plan.get("music"):
-        print("4/6 music")
-        subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "suspense_audio.py"), "music", d], check=True)
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import signature_music
+    if plan.get("soundtrack") == "generated" or not signature_music.config().get("enabled", True):
+        if plan.get("music"):
+            print("4/6 music (this episode's own generated music)")
+            subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "suspense_audio.py"), "music", d],
+                           check=True)
+    else:
+        print("4/6 music: the signature soundtrack (%s), looped to the length when the sound is mixed"
+              % os.path.basename(signature_music.config()["file"]))
     sys.path.insert(0, ROOT)
     import settings
     if (settings.load().get("runpod") or {}).get("pod_id") and not a.local:
