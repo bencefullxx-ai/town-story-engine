@@ -72,7 +72,7 @@ P = dict(
     stop_dip=0.04,              # weight dip on the plant (soles clip the floor by this much for 2 fr)
     plant_fade=2.0 * F,         # release(): planted-feet compensation fades over this
     # ---------------------------------------------------------------- gaits
-    # step: s per step (must be k / 24 s); amp: leg swing at contact (deg); lean: torso pitch (deg);
+    # step: s per step (snapped to whole frames at grid_fps: 24 -> walk 4 fr, run 3, scurry 2; 30 -> 5, 4, 3); amp: leg swing at contact (deg); lean: torso pitch (deg);
     # bob: body float at passing (stud); pitch_bob: extra lean at contact; arm: sprung arm swing per step (deg)
     # around arm_fwd; roll: toward the stance leg (negative); head_bob: trailing head nod (deg, +1.25 fr)
     gaits=dict(
@@ -390,7 +390,10 @@ def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
     d0 = 2 * LEG * math.sin(math.radians(G["amp"]))
     n = max(1, int(round(D / d0)))
     d = D / n
-    v = d / G["step"]
+    step = G["step"]
+    if P["grid_fps"]:                            # every step a whole number of frames at the render fps (no hitch)
+        step = max(1, math.floor(step * P["grid_fps"] + 0.5)) / float(P["grid_fps"])
+    v = d / step
     T, s_of, v_of, vc = _profile(D, v, G["accel"], G["decel"])
     # contact k happens at s = (k - 0.5) d; snap contact 2 (or 1) onto the render grid
     contacts = [_t_at(s_of, (k - 0.5) * d, T) for k in range(1, n + 1)]

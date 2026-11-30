@@ -214,7 +214,7 @@ def cmd_check(a):
             if c1 - c0 > 3.05:
                 msgs.append("shot %.1f-%.1fs is %.1fs long (max 3 s)" % (c0, c1, c1 - c0))
         if i == 0:
-            ok, what = _hook_action(S)
+            ok, what = _hook_action(S, fps=st.FPS)
             if not ok:
                 msgs.append("HOOK: nothing big happens in the first second (%s): stage this premise's own action "
                             "at w0 (a fall, crowd surge, crash, prop flying in, growing...)" % what)

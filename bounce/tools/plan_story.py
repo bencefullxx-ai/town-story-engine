@@ -60,7 +60,7 @@ import propinfo  # noqa: E402
 import use as U  # noqa: E402
 
 F = anim.F30
-FPS = 24
+FPS = 24      # the default; a plan's "fps" (30 for DanBloxStory episodes) replaces it in load()
 AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10), ("medium", "high", 55),
         ("medium", "ground", -50), ("wide", "high", 120), ("close", "chest", -25)]
 
@@ -1294,7 +1294,10 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
 # ------------------------------------------------------------------ module interface for story_render / run.py
 
 def load(clip):
+    global FPS
     plan = Plan(clip)
+    FPS = int(plan.p.get("fps", 24))          # plan "fps": 30 for new episodes (older ones stay at 24)
+    W.P["grid_fps"] = FPS                     # walk / run contacts and step lengths on this frame grid
     segs = plan.segments()
 
     def build(index=None):

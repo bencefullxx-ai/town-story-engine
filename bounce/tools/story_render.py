@@ -165,7 +165,8 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡\u201c\u201d').lower()
     hl = {h.lower() for h in PLAN.get("highlight", [])}      # plan "highlight": key words in yellow
     if text:
-        caps.append([t0, t1, text, "word_hl" if text in hl or text.strip("'") in hl else "word"])
+        st = "ref_word" if PLAN.get("captions") == "reference" else "word"      # DanBloxStory: reference captions
+        caps.append([t0, t1, text, st + "_hl" if text in hl or text.strip("'") in hl else st])
 data = dict(fps=FPS, captions=caps, effects=[])
 if not args.audio_only:
     post.captions(fdir, data)

@@ -50,6 +50,13 @@ _fonts_local = threading.local()          # one font cache per thread: FreeType 
 
 # key words: same pop-in word style, in caption yellow (plan "highlight")
 STYLES["word_hl"] = dict(STYLES["word"], color=(255, 214, 10))
+# "ref_word": the DanBloxStory reference captions (bounce/REFERENCE_BENCHMARK.md, plan "captions": "reference"):
+# one lowercase word, Montserrat Black, electric yellow #E2FD07, thick black outline + soft shadow, baseline at
+# 78.5 % of the height (the word sits around 75 %), pops in; key words (plan "highlight") a third bigger.
+REF_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Montserrat-900.ttf"), None)] + WORD_FONTS
+STYLES["ref_word"] = dict(fonts=REF_FONTS, cap=36.0 / 540, base=0.785, pitch=60 / 960, stroke=6.0 / 540, track=0.0,
+                          wrap=0.9, color=(226, 253, 7), pop=True)
+STYLES["ref_word_hl"] = dict(STYLES["ref_word"], cap=48.0 / 540)
 
 
 def _setvar(f, var):

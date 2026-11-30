@@ -57,12 +57,7 @@ def run_qc(clip, video=None, out_dir=None, timescale=1.0):
 
     plan = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
     tm = json.load(open(os.path.join(clip, "timings.json")))
-    fps = 24
-    try:
-        spec_fps = re.search(r"FPS\s*=\s*(\d+)", open(os.path.join(ROOT, "bounce", "tools", "plan_story.py")).read())
-        fps = int(spec_fps.group(1)) if spec_fps else 24
-    except OSError:
-        pass
+    fps = int(plan.get("fps", 24))              # the episode's frame rate (30 for DanBloxStory episodes)
     expect = tm["duration"] + float(plan.get("tail", 0.0)) + float((plan.get("end_card") or {}).get("dur", 0.0))
     if timescale != 1.0:
         fps = fps * timescale
