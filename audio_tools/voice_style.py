@@ -5,7 +5,7 @@ Settings: settings.json "voice_style" (defaults in settings.py): {"speed": 1.15,
 
     python make_video.py voice <name>              new episodes: the style is applied right after the voices are
                                                    made (style_clip), so staging and animation use the styled timing
-    python make_video.py restyle <name>            an episode that is already rendered: styled voice + the whole
+    python make_video.py restyle <name> [--signature]   an episode already rendered: styled voice + the whole
                                                    video retimed by the same factor (every frame kept, no render),
                                                    effects / ambience moved, music stretched, remixed, checked
     python audio_tools/voice_style.py preview <name> [A=1.10,1 B=1.15,2 C=1.20,3]   short voice previews to compare
@@ -194,7 +194,7 @@ def preview(name, variants):
                 roles=sorted(seen), previews=res)
 
 
-def restyle_episode(name, style=None):
+def restyle_episode(name, style=None, soundtrack=None):
     """An episode that is ALREADY rendered: the styled voice on a timeline that is 1/speed long, and the existing
     video retimed by the same factor (container timestamps only: every frame kept, the picture is not re-encoded),
     so mouths, captions and cuts stay on the words. Effects and ambience move to t / speed (each sound at its natural
@@ -214,7 +214,8 @@ def restyle_episode(name, style=None):
     total = nfr / fps2
     if total < 61.0:
         raise SystemExit("at %.2fx the video would be %.1f s: below the 61 s minimum" % (speed, total))
-    work = os.path.join(clip, "styled")
+    suffix = "_signature" if soundtrack == "signature" else ""       # --signature: the same, with the signature
+    work = os.path.join(clip, "styled" + suffix)                     # soundtrack instead of the episode's music
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(os.path.join(work, "audio"))
     plan = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
@@ -223,12 +224,14 @@ def restyle_episode(name, style=None):
         raise SystemExit("this episode's voice is already styled (%s)" % tm["voice_style"])
     print("1/5 voice: %.2fx speed, %+g semitones (formants kept), clarity, loudness" % (speed, semis), flush=True)
     vr = _styled(os.path.join(clip, "audio", "vo.wav"), os.path.join(work, "audio", "vo.wav"), speed, semis, work)
-    print("2/5 music stretched, effects and ambience moved to the new timeline", flush=True)
+
     import signature_music
-    senv = signature_music.mix_env(work, total + 2.0 / SR, plan)     # the signature soundtrack: a new bed for the
+    senv = signature_music.mix_env(work, total + 2.0 / SR, dict(plan, soundtrack=soundtrack) if soundtrack else plan)     # the signature soundtrack: a new bed for the
     srep = senv.pop("_report", None)                                 # new length (never stretched)
     mfile = None if senv else next(iter(sorted(glob.glob(os.path.join(clip, "audio", "music.*")))), None)
     mr = dict(signature_soundtrack=True, jumps=srep["jumps"], clicks=srep["clicks"]) if srep else None
+    print("2/5 %s, effects and ambience moved to the new timeline" % (
+        "signature soundtrack looped to the new length" if srep else "music stretched"), flush=True)
     if mfile:
         af = "rubberband=tempo=%.4f:pitchq=quality" % speed
 
@@ -271,7 +274,7 @@ def restyle_episode(name, style=None):
                     "setts=pts=PTS*%d:dts=DTS*%d:duration=DURATION*%d:time_base=1/%d,h264_metadata=tick_rate=%d/%d"
                     % (D, D, D, N, tick.numerator, tick.denominator), "-video_track_timescale", str(N), fast],
                    check=True)
-    final = os.path.join(clip, "%s_final.mp4" % name)
+    final = os.path.join(clip, "%s_final%s.mp4" % (name, suffix))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", fast, "-i", os.path.join(work, "audio", "final_audio.wav"),
                     "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-video_track_timescale", str(N), "-movflags", "+faststart", final], check=True)
@@ -374,7 +377,7 @@ def main(argv):
         print(json.dumps(preview(argv[1], vs), indent=1))
         return 0
     if len(argv) >= 2 and argv[0] == "restyle":
-        rep, final = restyle_episode(argv[1])
+        rep, final = restyle_episode(argv[1], soundtrack="signature" if "--signature" in argv else None)
         print(json.dumps({k: v for k, v in rep.items() if k != "voice_sync"}, indent=1))
         vs = rep["voice_sync"]
         print(json.dumps({k: v for k, v in vs.items() if k != "per_line"}, indent=1))

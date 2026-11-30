@@ -41,7 +41,8 @@ python make_video.py preview <name>                  quick low-res render + cont
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
 python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off,
                                                      voice export
-python make_video.py restyle <name>                  house voice style on an episode rendered before it: video retimed, no render
+python make_video.py restyle <name> [--signature]    house voice style on an episode rendered before it: video retimed, no render
+                                                     (--signature: with the signature soundtrack -> <name>_final_signature.mp4)
 python make_video.py voices <name> export            voice_export/voices_only.wav (ALL voices, nothing else) + timing data
 python make_video.py voices <name> replace <folder>  the user's changed voices_only back in -> out_new_voices.mp4 (no render)
 python make_video.py voices <name> selftest          proves the replacement on fake changed voices (exact timing)

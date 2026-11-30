@@ -344,7 +344,7 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == "restyle":   # restyle <name>: house voice style on a rendered episode
         sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
         import voice_style
-        sys.exit(voice_style.main(["restyle"] + sys.argv[2:3]))
+        sys.exit(voice_style.main(["restyle"] + sys.argv[2:]))     # restyle <name> [--signature]
     if len(sys.argv) > 1 and sys.argv[1] == "voices":    # voices <name> export | replace <folder> | selftest
         sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
         import voice_tools
