@@ -197,6 +197,7 @@ def room(street_build, rng, lk, house=(0, 0.0), storey=1, deco=None, street_kw=N
             Dk.box((lx, ly, 0.8), (0.2, 0.2, 1.6), mat("br_metal", "#9aa1aa", 0.35, spec=0.7))
     Dk.box((6.0, D0 + 1.3, 3.25), (1.6, 1.1, 0.45), mat("br_book", "#c0392b", 0.8))     # books + a pencil cup
     Dk.box((9.4, D0 + 1.0, 3.45), (0.5, 0.5, 0.9), mat("br_cup", "#f2c230", 0.6))
+    Dk.box((9.4, D0 + 1.2, 4.3), (0.9, 0.9, 0.5), emit_mat("br_desklamp", "#ffd79a", 1.4 * k if night else 0.3))
     if deco.get("corkboard"):
         Dk.box((7.6, D0 + 0.08, 6.3), (4.6, 0.15, 3.0), mat("br_cork_frame", "#5b3a22", 0.6))
         Dk.box((7.6, D0 + 0.16, 6.3), (4.2, 0.08, 2.6), mat("br_cork", "#c49a63", 0.95))
@@ -240,6 +241,7 @@ def room(street_build, rng, lk, house=(0, 0.0), storey=1, deco=None, street_kw=N
         _light("br_bedlamp", "POINT", (-4.2, D0 + 1.2, 3.9), 240.0 * k, (1.0, 0.72, 0.42), size=0.6)
         _light("br_fill", "POINT", (2.0, 8.0, H - 1.0), 160.0 * k, (0.75, 0.8, 1.0), size=3.0)   # soft night fill
         _light("br_underbed", "POINT", (bxc + 1.6, byc - 1.2, 0.9), 22.0, (0.6, 0.7, 1.0), size=0.8)  # under the bed
+        _light("br_desklamp", "POINT", (9.4, D0 + 1.2, 4.6), 160.0 * k, (1.0, 0.78, 0.5), size=0.5)      # desk lamp
     else:
         _light("br_ceiling_l", "POINT", (0.0, 2.0, H - 0.8), 900.0, (1.0, 0.96, 0.9), size=1.5)
     return dict(bed=(bxc, byc), pillow=(bxc, by0 + 1.45, 3.8), window=(0.0, D0 + 1.6), desk=(7.6, D0 + 3.0),

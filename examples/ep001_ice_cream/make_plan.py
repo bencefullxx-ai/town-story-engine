@@ -163,7 +163,7 @@ beat(LINES[8], set="maple_street", look="day", life=[0, 0], **FB,
      do=[{"who": "o_mom", "do": "face", "face": "shock", "at": "w2"},
          {"who": "o_mom", "do": "pose", "pose": "hands_on_face", "face": "shock", "at": "w7"},
          {"who": "o_dad", "do": "face", "face": "worried", "at": "w3"}],
-     shots=[cam(0.0, [-27.0, -33.0, 4.4], [-32.0, -25.8, 4.0], fov=44),
+     shots=[cam(0.0, [-26.0, -31.0, 4.6], [-32.0, -25.8, 4.0], fov=44),
             cam("w4", [-28.4, -28.2, 1.5], [-31.0, -29.5, 0.5], fov=36, move="push", amount=0.2),
             cam("w8", [-39.0, -20.5, 3.0], [-36.0, -36.0, 14.0], fov=44)],
      not_shown={"bedroom": "outside his bedroom window: the window is in the last shot, seen from the garden"},
@@ -180,18 +180,18 @@ beat(LINES[9], set="maple_street", look="day", life=[0, 0], **FB,
             cam("w6", [-18.0, -4.2, 4.3], [-18.0, -10.3, 4.2], fov=34, move="push", amount=0.15)],
      sfx=[["radio", 0.2, 0.4], ["siren_far", 0.0, 0.3, 2.7]])
 
-POSTERS = [{"prop": "poster", "name": "poster oliver", "pos": [38.0, -14.75, 0.6], "opts": {"image": "missing_oliver"}},
-           {"prop": "poster", "name": "poster mia", "pos": [40.4, -14.75, 0.6], "opts": {"image": "missing_mia"}},
-           {"prop": "poster", "name": "poster lucas", "pos": [42.8, -14.75, 0.6], "opts": {"image": "missing_lucas"}}]
+POSTERS = [{"prop": "poster", "name": "poster oliver", "pos": [18.3, -35.8, 3.5], "opts": {"image": "missing_oliver"}},
+           {"prop": "poster", "name": "poster mia", "pos": [20.3, -35.8, 3.5], "opts": {"image": "missing_mia"}},
+           {"prop": "poster", "name": "poster lucas", "pos": [19.3, -35.8, 0.8], "opts": {"image": "missing_lucas"}}]
 beat(LINES[10], set="maple_street", look="day", life=[0, 0], **FB,
      props=[POSTERS[0], dict(POSTERS[1], show="w4")],
      flashes=[["w0", 0.5, "#ffffff"], ["w1", 0.5, "#0b1030"], ["w2", 0.5, "#ffffff"]],
-     shots=[cam(0.0, [40.4, -8.5, 2.4], [40.4, -14.75, 1.9], fov=40, move="push", amount=0.12)],
+     shots=[cam(0.0, [19.3, -27.0, 3.6], [19.3, -35.8, 3.4], fov=50, move="push", amount=0.12)],
      sfx=[["clock_tick", 0.0, 0.4], ["clock_tick", "w1", 0.4], ["clock_tick", "w2", 0.4], ["staple", "w4", 0.8]])
 
 beat(LINES[11], set="maple_street", look="day", life=[0, 0], **FB,
      props=[POSTERS[0], POSTERS[1], dict(POSTERS[2], show="w1")],
-     shots=[cam(0.0, [41.6, -9.0, 2.2], [41.6, -14.75, 1.9], fov=44, move="hold", punch="w1")],
+     shots=[cam(0.0, [19.3, -27.6, 3.4], [19.3, -35.8, 3.2], fov=50, move="hold", punch="w1")],
      sfx=[["staple", "w1", 0.9], ["hit_soft", "w1", 0.6]])
 
 beat(LINES[12], set="police_station", look="room_night", **FB,
@@ -250,7 +250,7 @@ beat(LINES[17], set="maple_street", look="street_night", **FB,
          {"who": "officer", "do": "face", "face": "shock", "at": "w4"},
          {"who": "cop2", "do": "backwards", "dist": 2.0, "dur": 0.6, "at": "w4"}],
      shots=[on(0.0, "prop:truck", "medium", "chest", -60),
-            cam("w3", [-24.0, 3.0, 4.6], [-15.4, -2.0, 4.4], fov=42, move="push", amount=0.2)],
+            cam("w3", [-21.5, -7.6, 4.6], [-15.4, -2.0, 4.4], fov=42, move="push", amount=0.2)],
      sfx=[["freezer_rattle", "w3", 0.7], ["heartbeat", "w4", 0.5], ["frost_crackle", "w3", 0.35]])
 
 beat(LINES[18], set="maple_street", look="street_night", **FB,
@@ -262,7 +262,7 @@ beat(LINES[18], set="maple_street", look="street_night", **FB,
          {"who": "officer", "do": "face", "face": "worried", "at": "w2"},
          {"who": "officer", "do": "backwards", "dist": 1.6, "dur": 0.5, "at": "w5"},
          {"who": "officer", "do": "face", "face": "shock", "at": "w5"}],
-     shots=[cam(0.0, [-15.0, 5.6, 4.8], [-17.6, 1.0, 4.4], fov=40, move="push", amount=0.15)],
+     shots=[cam(0.0, [-15.0, 3.0, 4.9], [-17.6, 1.0, 4.4], fov=38, move="push", amount=0.15)],
      sfx=[["cry_muffled", "w1", 0.5], ["heartbeat", "w3", 0.5]])
 
 beat(LINES[19], set="maple_street", look="street_night", **FB,
@@ -396,9 +396,9 @@ beat(LINES[32], set="jake_bedroom", look="street_night",
      props=[{"prop": "bedside_clock", "name": "clock", "pos": [-4.2, -6.9, 2.5], "anim": {"flip": ["w2"]}}],
      do=[{"who": "jake", "do": "lie", "x": -7.9, "y": -3.2, "z": 3.25, "yaw": 0, "at": 0.0},
          {"who": "jake", "do": "face", "face": "worried", "at": "w3"}],
-     shots=[cam(0.0, [-5.4, -4.2, 7.8], [-7.9, -5.7, 3.8], fov=40, move="push", amount=0.15),
+     shots=[cam(0.0, [-7.9, -4.6, 8.6], [-7.9, -5.9, 3.6], fov=40, move="push", amount=0.15),
             cam("w2", [-4.2, -4.4, 3.2], [-4.2, -6.9, 2.8], fov=30),
-            cam("w5", [-4.8, -3.6, 7.2], [-7.9, -5.7, 3.8], fov=36)],
+            cam("w5", [-7.6, -4.2, 8.0], [-7.9, -5.9, 3.6], fov=34)],
      sfx=[["clock_flip", "w2", 0.6], ["melody_far", "w4", 0.35, 9.0]])
 
 beat(LINES[33], set="jake_bedroom", look="street_night",
@@ -430,7 +430,7 @@ beat(LINES[35], set="maple_street", look="street_night",
      props=[truck(lit=True, menu=FLAVOURS),
             {"prop": "paper", "name": "newspaper", "pos": [30.0, 7.0, 0.0], "opts": {"image": "newspaper_old"}}],
      do=[{"who": "jake", "do": "hold", "item": "money", "at": 0.0}],
-     shots=[cam(0.0, [9.0, -12.6, 2.4], [11.5, -4.4, 7.2], fov=44),
+     shots=[cam(0.0, [4.0, -9.2, 4.8], [11.0, -6.4, 5.8], fov=46),
             cam("w6", [30.0, 8.4, 4.2], [30.0, 6.3, 0.1], fov=36, move="push", amount=0.25),
             cam("w9+0.2", [11.5, -9.0, 7.2], [11.5, -4.4, 7.4], fov=38)],
      sfx=[["melody_truck", 0.0, 0.3, 7.6], ["paper_rustle", "w6", 0.5], ["stinger", "w9", 0.35]])
@@ -447,7 +447,7 @@ beat(LINES[37], set="maple_street", look="street_night",
      do=[{"who": "jake", "do": "hold", "item": "money", "at": 0.0},
          {"who": "jake", "do": "pose", "pose": "hold_forward", "at": "w2"},
          {"who": "driver", "do": "face", "face": "creepy_smile1", "at": "w7"}],
-     shots=[cam(0.0, [9.2, -12.8, 2.6], [11.5, -4.4, 7.2], fov=42),
+     shots=[cam(0.0, [4.2, -9.4, 4.8], [11.0, -6.4, 5.8], fov=46),
             cam("w6", [11.5, -9.4, 6.8], [11.5, -4.4, 7.4], fov=34, move="push", amount=0.15)],
      sfx=[["heartbeat", "w7", 0.3]])
 
@@ -460,25 +460,26 @@ beat(LINES[38], set="maple_street", look="street_night",
      sfx=[["heartbeat", 0.0, 0.35], ["heartbeat", "w4", 0.38]])
 
 beat(LINES[39], set="maple_street", look="street_night",
-     place={"jake": JAKE_AT_WIN, "driver": DRIVER_IN}, raised={"driver": 2.6},
+     place={"jake": [11.5, -8.4, -40], "driver": DRIVER_IN}, raised={"driver": 2.6},
      props=[truck(lit=True, menu=FLAVOURS)],
      do=[{"who": "jake", "do": "face", "face": "shock", "at": 0.0}, {"who": "jake", "do": "freeze", "at": "w1"}],
-     shots=[cam(0.0, [11.5, -5.9, 7.2], [11.5, -8.4, 4.6], fov=32, punch="w1")],
+     shots=[cam(0.0, [17.4, -7.4, 4.8], [11.5, -8.4, 4.7], fov=24, punch="w1")],
      sfx=[["heartbeat", 0.0, 0.45], ["stinger", "w1", 0.25]])
 
 beat(LINES[40], set="maple_street", look="street_night",
-     place={"jake": JAKE_AT_WIN, "driver": DRIVER_IN}, raised={"driver": 2.6},
+     place={"jake": [11.5, -8.4, -40], "driver": DRIVER_IN}, raised={"driver": 2.6},
      props=[truck(lit=True, menu=FLAVOURS)],
      do=[{"who": "jake", "do": "face", "face": "worried", "at": 0.0}],
-     shots=[cam(0.0, [11.0, -5.9, 7.2], [11.5, -8.4, 4.6], fov=34, move="push", amount=0.12)],
+     shots=[cam(0.0, [17.6, -7.4, 4.7], [11.5, -8.4, 4.7], fov=28, move="push", amount=0.12)],
      sfx=[["breathing", 0.0, 0.35, 1.8]])
 
 beat(LINES[41], set="maple_street", look="street_night",
-     place={"jake": JAKE_AT_WIN, "driver": DRIVER_IN}, raised={"driver": 2.6},
+     place={"jake": [11.5, -8.4, 0], "driver": DRIVER_IN}, raised={"driver": 2.6},
      props=[truck(lit=True)],
      do=[{"who": "jake", "do": "face", "face": "worried", "at": 0.0},
-         {"who": "jake", "do": "look", "turn": 40, "nod": -10, "at": "w2"}],
-     shots=[cam(0.0, [12.0, -5.9, 7.2], [11.5, -8.4, 4.6], fov=36)],
+         {"who": "jake", "do": "turn", "yaw": 40, "at": "w2"},
+         {"who": "jake", "do": "look", "nod": -10, "at": "w2"}],
+     shots=[cam(0.0, [5.6, -7.4, 4.7], [11.5, -8.4, 4.7], fov=28)],
      sfx=[["breathing", 0.0, 0.3, 1.5]])
 
 beat(LINES[42], set="maple_street", look="street_night",
@@ -538,7 +539,7 @@ beat(LINES[49], set="maple_street", look="street_night",
      do=[{"who": "driver", "do": "face", "face": "creepy_smile3", "at": 0.0},
          {"who": "driver", "do": "pose", "pose": "hold_forward", "keep": True, "at": 0.0},
          {"who": "driver", "do": "morph", "arms": 1.9, "dur": 0.9, "at": "w1"}],
-     shots=[cam(0.0, [16.5, -13.0, 2.2], [11.5, -6.5, 5.6], fov=48)],
+     shots=[cam(0.0, [18.5, -9.0, 5.0], [11.5, -7.5, 6.2], fov=44)],
      sfx=[["bone_crack", "w1", 0.6], ["growl", "w2", 0.4]])
 
 beat(LINES[50], set="maple_street", look="street_night",
@@ -553,7 +554,7 @@ beat(LINES[50], set="maple_street", look="street_night",
      sfx=[["buzz", "w2", 0.45], ["growl", "w2", 0.4]])
 
 beat(LINES[51], set="maple_street", look="street_night",
-     place={"jake": JAKE_AT_WIN, "driver": DRIVER_IN, "monster": [7.0, -7.9, -90]},
+     place={"jake": [13.2, -8.6, 90], "driver": DRIVER_IN, "monster": [8.2, -8.0, 180]},
      raised={"driver": 2.6},
      props=[truck(lit=True, jake=True)],
      lights=[["w2", "off", 0.03, "all"], ["w3+0.2", "on", 0.03, "all"]],
@@ -566,25 +567,24 @@ beat(LINES[51], set="maple_street", look="street_night",
          {"who": "monster", "do": "face", "face": "white_eyes", "at": 0.0},
          {"who": "monster", "do": "morph", "glow": 1.0, "dur": 0.01, "at": 0.0},
          {"who": "monster", "do": "pose", "pose": "hold_forward", "keep": True, "at": "w5"},
-         {"who": "jake", "do": "turn", "yaw": 90, "at": "w3+0.2"},
          {"who": "jake", "do": "face", "face": "terror", "at": "w4"}],
-     shots=[cam(0.0, [16.8, -12.6, 1.2], [10.0, -6.5, 6.8], fov=52),
-            cam("w4", [17.5, -16.0, 1.4], [7.5, -7.6, 7.2], fov=54)],
+     shots=[cam(0.0, [10.5, -15.0, 2.0], [11.0, -6.8, 6.4], fov=52),
+            cam("w4", [8.2, -14.8, 1.1], [8.2, -8.0, 7.4], fov=54)],
      sfx=[["transform", "w1", 0.7], ["roar", "w5", 0.7]])
 
 # ============================================================ H. Escape
 beat(LINES[52], set="maple_street", look="street_night",
-     place={"jake": [11.5, -8.4, 90], "monster": [7.0, -7.9, -90]},
+     place={"jake": [13.2, -8.6, 90], "monster": [8.2, -8.0, 180]},
      props=[truck(lit=True, jake=True),
-            {"prop": "money", "name": "money", "pos": [11.2, -8.9, 3.2], "path": [[0.0, 11.2, -8.9, 0, 3.2, 0],
-                                                                              ["w3", 11.6, -8.6, 70, 0.12, 0]]}],
+            {"prop": "money", "name": "money", "pos": [12.8, -9.0, 3.2], "path": [[0.0, 12.8, -9.0, 0, 3.2, 0],
+                                                                              ["w3", 13.2, -8.7, 70, 0.12, 0]]}],
      do=[{"who": "jake", "do": "face", "face": "terror", "at": 0.0},
          {"who": "monster", "do": "face", "face": "white_eyes", "at": 0.0},
          {"who": "monster", "do": "morph", "glow": 1.0, "dur": 0.01, "at": 0.0},
          {"who": "monster", "do": "pose", "pose": "hold_forward", "keep": True, "at": 0.0},
          {"who": "jake", "do": "run", "to": [1.0, -28.5], "at": "w4"}],
-     shots=[cam(0.0, [15.6, -8.3, 1.3], [11.4, -8.7, 0.4], fov=40),
-            cam("w4", [1.0, -24.0, 4.0], [8.0, -12.0, 3.6], fov=52)],
+     shots=[cam(0.0, [16.4, -9.0, 3.0], [13.0, -8.8, 1.5], fov=44),
+            cam("w4", [-2.0, -22.0, 4.2], [8.0, -12.0, 3.6], fov=52)],
      not_shown={"home": "he runs to his own house (it fills the background of the run)"},
      sfx=[["money_flutter", "w1", 0.5], ["breathing", "w4", 0.4, 2.0], ["growl", "w4", 0.3]])
 
@@ -600,10 +600,11 @@ beat(LINES[53], set="jake_bedroom", look="street_night",
      sfx=[["door_close", 0.0, 0.7], ["lock_click", "w1", 0.7], ["lock_click", "w2+0.2", 0.6],
           ["window_shut", "w5", 0.7], ["bodyfall", "w9", 0.4], ["breathing", "w9", 0.4, 2.5]])
 
-UNDER = cam(0.0, [-7.6, -7.3, 1.35], [-7.9, -4.4, 0.6], fov=62)
+UNDER = cam(0.0, [-3.2, -4.8, 0.9], [-7.6, -5.0, 0.6], fov=50)
 beat(LINES[54], set="jake_bedroom", look="street_night",
      place={"jake": [-7.9, -3.0, 0]},
      do=[{"who": "jake", "do": "lie", "x": -7.9, "y": -3.0, "z": 0.0, "yaw": 0, "at": 0.0},
+         {"who": "jake", "do": "look", "turn": -80, "at": 0.5},
          {"who": "jake", "do": "face", "face": "terror", "at": 0.0}],
      shots=[dict(UNDER, move="push", amount=0.15)],
      sfx=[["melody_far", 0.0, 0.3, 0.9], ["breathing", 0.0, 0.35, 1.9]])
@@ -611,6 +612,7 @@ beat(LINES[54], set="jake_bedroom", look="street_night",
 beat(LINES[55], set="jake_bedroom", look="street_night",
      place={"jake": [-7.9, -3.0, 0]},
      do=[{"who": "jake", "do": "lie", "x": -7.9, "y": -3.0, "z": 0.0, "yaw": 0, "at": 0.0},
+         {"who": "jake", "do": "look", "turn": -80, "at": 0.5},
          {"who": "jake", "do": "face", "face": "neutral", "at": "w1"}],
      shots=[UNDER],
      sfx=[["breath_out", 0.0, 0.5]])
@@ -618,6 +620,7 @@ beat(LINES[55], set="jake_bedroom", look="street_night",
 beat(LINES[56], set="jake_bedroom", look="street_night",
      place={"jake": [-7.9, -3.0, 0]},
      do=[{"who": "jake", "do": "lie", "x": -7.9, "y": -3.0, "z": 0.0, "yaw": 0, "at": 0.0},
+         {"who": "jake", "do": "look", "turn": -80, "at": 0.5},
          {"who": "jake", "do": "face", "face": "worried", "at": "w3"}],
      shots=[UNDER, cam("w5", [-5.0, -2.0, 4.6], [-7.9, -6.35, 3.6], fov=40, move="push", amount=0.3)],
      sfx=[["melody_muffled", "w4", 0.55, 5.0]])
@@ -625,7 +628,7 @@ beat(LINES[56], set="jake_bedroom", look="street_night",
 beat(LINES[57], set="jake_bedroom", look="street_night",
      props=[{"prop": "music_note", "name": "note", "pos": [-6.6, -6.2, 3.5], "opts": {"kid": "jake", "glow": 2.0}, "scale": 0.5,
              "path": [[0.0, -6.6, -6.2, 0, 3.5], ["w4+0.4", -6.4, -6.0, 0, 4.2]]}],
-     shots=[cam(0.0, [-5.4, -3.9, 5.6], [-7.6, -6.3, 3.9], fov=32, move="push", amount=0.3)])
+     shots=[cam(0.0, [-5.0, -3.6, 5.2], [-6.6, -6.2, 3.7], fov=30, move="push", amount=0.3)])
 
 # ============================================================ I. Morning
 beat(LINES[58], set="jake_bedroom", look="day",
@@ -651,7 +654,7 @@ beat(LINES[60], set="maple_street", look="street_night",
      sfx=[["engine_drive", 0.0, 0.45, 1.6], ["melody_jake", 0.2, 0.45, 11.5]])
 
 beat(LINES[61], set="maple_street", look="street_night",
-     place={"n1": [-26.0, -18.0, 0], "n2": [12.0, -19.0, 0], "n3": [-40.0, 18.0, 180]},
+     place={"n1": [-26.0, -18.0, 0], "n2": [6.0, -19.0, 0], "n3": [-40.0, 18.0, 180]},
      props=[truck([-10.0, -2.0, 0.0], lit=True, jake=True, path=[[0.0, -10.0, -2.0, -90], ["w8", 20.0, -2.0, -90]])],
      do=[{"who": "n1", "do": "face", "face": "worried", "at": "w2"}, {"who": "n2", "do": "shock", "at": "w7"},
          {"who": "n3", "do": "face", "face": "shock", "at": "w5"}],
@@ -663,21 +666,21 @@ beat(LINES[62], set="jake_bedroom", look="street_night",
      shots=[cam(0.0, [0.0, -17.0, 4.8], [0.0, -6.0, 4.4], fov=36, move="push", amount=0.15)])
 
 beat(LINES[63], set="maple_street", look="street_night", life=[0, 0],
-     place={"officer_old": [14.5, -16.5, -29], "r1": [6.0, -7.0, 180], "r2": [10.0, 6.0, 150], "r3": [2.0, 4.0, 200]},
-     props=[{"prop": "poster", "name": "poster jake", "pos": [18.0, -10.3, 3.0], "opts": {"image": "missing_jake"}},
-            {"prop": "poster", "name": "poster old", "pos": [18.0, -10.3, 5.7], "opts": {"image": "missing_oliver_old"}}],
+     place={"officer_old": [-15.6, -7.6, 20], "r1": [-8.0, -6.0, 200], "r2": [-4.0, 5.0, 160], "r3": [-12.0, 4.0, 190]},
+     props=[{"prop": "poster", "name": "poster jake", "pos": [-18.0, -10.3, 3.0], "opts": {"image": "missing_jake"}},
+            {"prop": "poster", "name": "poster old", "pos": [-18.0, -10.3, 5.7], "opts": {"image": "missing_oliver_old"}}],
      do=[{"who": "r1", "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": "r2", "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": "officer_old", "do": "face", "face": "sad", "at": "w3"}],
-     shots=[cam(0.0, [2.0, 8.0, 5.5], [12.0, -10.0, 4.0], fov=50),
-            cam("w3", [11.5, -8.6, 5.0], [16.6, -13.0, 4.8], fov=42, move="push", amount=0.15)],
+     shots=[cam(0.0, [-2.0, 9.0, 5.5], [-12.0, -9.0, 4.0], fov=50),
+            cam("w3", [-14.0, 2.0, 5.0], [-16.6, -9.5, 4.6], fov=40, move="push", amount=0.15)],
      sfx=[["crowd_murmur", 0.0, 0.25, 2.0]])
 
 beat(LINES[64], set="maple_street", look="street_night",
-     props=[truck(lit=True, jake=True, anim={"sign_off": ["w3"]})],
-     shots=[on(0.0, "prop:truck", "wide", "chest", 160),
-            cam("w2", [11.5, -14.5, 4.6], [11.5, -6.9, 4.3], fov=40, move="push", amount=0.2)],
-     sfx=[["sign_off", "w3", 0.6]])
+     props=[truck(lit=True, jake=True, anim={"sign_off": ["w4"]})],
+     shots=[cam(0.0, [2.0, -24.0, 6.5], [14.0, -2.0, 6.0], fov=46),
+            cam("w3", [11.5, -14.5, 4.6], [11.5, -6.9, 4.3], fov=40, move="push", amount=0.2)],
+     sfx=[["sign_off", "w4", 0.6]])
 
 beat(LINES[65], set="maple_street", look="street_night",
      props=[truck(lit=True, jake=True)],

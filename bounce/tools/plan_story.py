@@ -1027,7 +1027,10 @@ def build_beat(plan, i):
                         pn = n[5:].lower()
                         for pr in S.props:
                             if pn in ((pr.get("name") or "").lower(), (pr.get("prop") or "").lower()):
-                                return dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
+                                sz = tuple(pr["size"])                   # a prop turned sideways: its box too
+                                if abs(math.sin(math.radians(pr.get("yaw", 0)))) > 0.7:
+                                    sz = (sz[1], sz[0]) + sz[2:]
+                                return dict(pos=pr["pos"], size=sz, yaw=pr.get("yaw", 0))
                         raise ValueError("beat %d: shot on unknown prop %r" % (i, n))
                     return actors[n]
                 subj = [_res(n) for n in on] if isinstance(on, list) else (_res(on) if on else group)
