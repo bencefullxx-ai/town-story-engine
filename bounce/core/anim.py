@@ -617,6 +617,21 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
 
 # ------------------------------------------------------------------ scene + bake
 
+def _ramp(keys, t):
+    """keys [(t0, value, dur)]: hold, then ramp linearly to each new value over its dur (eased)."""
+    g = 0.0
+    for (t0, val, dur) in sorted(keys):
+        if t >= t0 + dur:
+            g = val
+        elif t > t0:
+            u = (t - t0) / dur
+            g = g + (val - g) * (u * u * (3 - 2 * u))
+            break
+        else:
+            break
+    return g
+
+
 class Scene:
     def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
         self.name = name
@@ -697,6 +712,8 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "morph_keys", None):                    # plan_story morph: arms length, eye glow
+                    fr["actors"][a.name]["morph"] = {ch: round(_ramp(k, t), 4) for ch, k in a.morph_keys.items()}
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}

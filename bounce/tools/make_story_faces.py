@@ -5,7 +5,7 @@
 creepy_smile1  friendly-creepy: half-lidded eyes, a wide toothy grin            (Episode 001: the driver smiles)
 creepy_smile2  the grin stretches past the cheeks, corners curling up           ("his smile stretched ...")
 creepy_smile3  ear to ear, sharp teeth, tiny pupils                             ("... across his entire face")
-white_eyes     the ear-to-ear grin and blank white eyes (they glow: face name in GLOW_FACES)
+white_eyes     the ear-to-ear grin and blank white eyes; white_eyes.glow.png makes them glow in the render
 """
 import math
 import os
@@ -74,6 +74,13 @@ def face(name, eyes, mouth):
     im = im.resize((1024, 1024), Image.LANCZOS)
     os.makedirs(OUT, exist_ok=True)
     im.save(os.path.join(OUT, name + ".png"))
+    if eyes.get("blank"):                                # glow mask: the eye whites only (the renderer lights them)
+        g = Image.new("RGB", (S, S), (0, 0, 0))
+        gd = ImageDraw.Draw(g)
+        for cx in (341, 683):
+            r = eyes["r"] * SS
+            gd.ellipse([cx * SS - r, 470 * SS - r * 0.86, cx * SS + r, 470 * SS + r * 0.86], fill=(255, 255, 255))
+        g.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, name + ".glow.png"))
     return os.path.join(OUT, name + ".png")
 
 

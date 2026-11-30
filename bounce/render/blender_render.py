@@ -167,6 +167,9 @@ for name, avatar in data["actors"].items():
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
+    sc = float(rig["data"].get("scale", 1.0))          # avatar.json "scale": a giant (the monster); feet stay put
+    if sc != 1.0:
+        rig["root"].scale = (sc, sc, sc)
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
@@ -456,6 +459,57 @@ for name, rig in rigs.items():
                 face_nodes[name] = (n, n.image)
 face_imgs = {}
 
+# morph (plan verb "morph"): arms that grow from the shoulder down, eyes that glow (a face's "<face>.glow.png" mask,
+# or the avatar's own "face.glow.png", lights up through the head's emission; "glow" 0..1 scales it)
+GLOW_K = 9.0
+ARMS = {}
+GLOW = {}
+
+
+def glow_path(name, fname):
+    base = (fname or "").split("~")[0]
+    if "~blink" in (fname or ""):
+        return None
+    if base:
+        p = os.path.join(FACES, base + ".glow.png")
+    else:
+        p = os.path.join(ROOT, "assets", "avatars_classic", str(AVATAR_OF.get(name, "")), "face.glow.png")
+    return p if os.path.exists(p) else None
+
+
+for name, rig in rigs.items():
+    sts = [fr["actors"].get(name) for fr in frames]
+    sts = [st for st in sts if st]
+    if any("arms" in st.get("morph", {}) for st in sts):
+        for side in ("Left Arm", "Right Arm"):
+            ob = rig["parts"][side]
+            top = max(v.co.z for v in ob.data.vertices)
+            ARMS.setdefault(name, []).append((ob, ob.location.z, top))
+    if any(glow_path(name, st.get("face")) for st in sts):
+        mat = rig["parts"]["Head"].material_slots[0].material
+        nt = mat.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.extension = "CLIP"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = 0.0
+        GLOW[name] = (tex, bsdf)
+
+
+def _morph(name, st, fn):
+    m = st.get("morph", {})
+    for ob, z0, top in ARMS.get(name, []):
+        k = m.get("arms", 1.0)
+        ob.scale.z = k
+        ob.location.z = z0 + top * (1.0 - k)              # the shoulder end stays put, the hand goes down
+    if name in GLOW:
+        tex, bsdf = GLOW[name]
+        gp = glow_path(name, fn)
+        g = m.get("glow", 1.0) if gp else 0.0
+        if gp:
+            tex.image = bpy.data.images.load(gp, check_existing=True)
+        bsdf.inputs["Emission Strength"].default_value = GLOW_K * g
+
 
 def face_image_for(actor, fname):
     """'<face>~talk' / '~blink' -> the variant made from that face (tools/face_variants.py); '' base = the actor's
@@ -663,6 +717,8 @@ def _apply_frame(scn, *_):
         if name in face_nodes:
             node, orig = face_nodes[name]
             node.image = face_image_for(name, fn) or orig   # None = the avatar's own face
+        if name in ARMS or name in GLOW:
+            _morph(name, st, fn)
     bsets.update_effects(scn.frame_current, data, fr)
     btimers.update(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))

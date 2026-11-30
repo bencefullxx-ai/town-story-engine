@@ -30,7 +30,9 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item), morph ("arms": 1.8 = arms grow that many
+times longer from the shoulder, "glow": 0..1 = eyes light up when the face has a .glow.png mask; over "dur").
+See STORY_PIPELINE "Using the set".
 Beat extras: "seated": {role: "floor" | "chair2"} (already sitting at the start), "flashes": [[ref, peak, color]].
 Dialogue (timings.json "lines" from audio_tools/dialogue_voice.py): speakers' mouths move on their words,
 listeners look at the speaker, speakers get one fitting gesture or nod and an emotion face; beats without
@@ -668,6 +670,11 @@ def build_beat(plan, i):
             A.point(a, t, at_xy=tuple(d.get("xy", (0.0, 8.0))), face=d.get("face"))
         elif verb == "face":
             a.face(t, d["face"])
+        elif verb == "morph":                        # body change over "dur": {"arms": 1.8 (arm length x), "glow": 1}
+            keys = a.__dict__.setdefault("morph_keys", {})
+            for ch, rest in (("arms", 1.0), ("glow", 0.0)):
+                if ch in d:
+                    keys.setdefault(ch, [(0.0, rest, 0.0)]).append((t, float(d[ch]), float(d.get("dur", 0.8))))
         elif verb == "turn":
             W.turn(a, t, d.get("yaw", 0.0), scene=S)
         elif verb == "freeze":                       # stands dead still (no breathing drift) until "until"
