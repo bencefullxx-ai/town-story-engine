@@ -19,7 +19,8 @@ If `settings.json` is missing or a command says something isn't installed, use t
 - **They gave an idea:** write the script with the `town-story-scripts` skill. Show them the script (just the text,
   plus the title) and ask "Want me to make this, or change anything?" Wait for a yes.
 - **They have nothing:** use `town-story-scripts` to pitch 3 ideas and let them pick.
-- **Length:** for a first video suggest 45-60 seconds (renders faster). Default otherwise ~90 s.
+- **Length: at least 61 s, aim for 65-90 s, always a complete standalone story** (town-story-scripts rule 0).
+  Dialogue scripts (`NAME [emotion]: line`, one character per voice) are the default format.
 - Pick a short folder name: lowercase, underscores (`nose_grows`).
 
 ## 2. Start it
@@ -51,6 +52,17 @@ Then fill in every beat:
 - Busy places get extras automatically; `"life": [walkers, groups]` changes it (`[0, 0]` = nobody).
 - If no set fits a place in the script, you can build one (STORY_PIPELINE "Making and keeping new sets"), or pick
   the closest set. Tell the user which.
+- **Dialogue scenes** (STORY_PIPELINE "Production v4"): group the lines of one scene into one beat. Stage people
+  side by side, *cheated* to the camera (turned ~45 % toward their partner, never fully face to face: a Roblox
+  profile reads as the back of a head). Leave `"shots"` out and the conversation coverage (over-the-shoulder,
+  singles, reactions) and the acting (mouths, blinks, listeners looking at the speaker, gestures) are automatic.
+  `"seated": {"mom": "chair2"}` keeps someone sitting across cuts. Give the lighting a story: `look` gloom /
+  alley / room_night for tense or sad scenes, room_warm / day for warm endings; plan `"grade": "cinematic"`.
+- Plan-level: `"tail": 1.8` (closing image after the last line), `"ambience": true`, `"structure"` (beat indices of
+  hook / conflict / revelation / twist / resolution / ending), `"music"` sections with moods (tension, warm, sad,
+  reveal, resolve, alley, home...) and `"ending": "fade"`. **Never an `end_card` with "to be continued".**
+- A generator script like `examples/death_clock_v2/make_plan.py` (times from timings.json) is the easiest way
+  to stage a long dialogue story.
 
 ## 4. Voice
 
@@ -58,7 +70,11 @@ Then fill in every beat:
 python make_video.py voice <name> --target <seconds>
 ```
 
-Uses the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
+**Dialogue scripts** get one voice per character from the clip's `voice.json` (see town-story-scripts rule 0):
+word timings come straight from the voices, so captions and mouths are exact. The video's length is the real
+audio length (+ the plan's tail): it must be at least 61 s.
+
+Narration scripts use the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
 `--target` is the length they wanted. If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 
@@ -86,7 +102,23 @@ the hook moves. Fix what's wrong in plan.json, then check + preview again. One o
 
 You can offer the preview to the user too: `bounce/clips/<name>/out.mp4` (small, quick quality).
 
-## 7. Final
+## 7. Final on the GPU (preferred): one command
+
+If settings.json has `"runpod": {"pod_id": ...}` (the user's Runpod GPU, see remote_gpu/README.md):
+
+```
+python make_video.py produce <name>
+```
+
+It runs: story check -> voices (if the script changed) -> real-length check (>= 61 s) -> staging check (0
+problems) -> music -> starts the pod (only now) -> uploads, renders on the GPU (EEVEE, Cycles fallback) ->
+downloads and verifies the MP4 -> **QC** (`bounce/tools/qc.py`: >= 61 s, 1080x1920, H.264/AAC, every frame, no
+black frames, loudness, captions, story rules, contact sheets) -> backs up the project files (git push) ->
+**stops the pod** and logs GPU time and cost in `production.json`. Look at `qc_sheet_*.jpg` yourself before
+delivering. If QC fails, fix the plan and run `produce` again: unchanged scenes are reused while the pod is on.
+Never create, move or terminate pods without the user's permission (a busy GPU: wait and retry).
+
+## 7b. Final on this computer
 
 Tell the user: "Now drawing the full-quality video. This is the slow part: roughly 5-30 minutes depending on the
 length and your computer. I'll tell you when it's done."
@@ -100,7 +132,8 @@ Run it in the background if you can. If the computer struggles, set `"render_job
 ## 8. Done!
 
 - Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
-  folder for them if you can.
+  folder for them if you can. Give the real duration (QC), the GPU time and cost (production.json), and confirm
+  the backup and that the pod is stopped.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
 - **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
   instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.

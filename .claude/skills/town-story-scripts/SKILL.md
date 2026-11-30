@@ -8,11 +8,54 @@ description: Write scripts and pitch ideas for vertical "In this town..." / "In 
 You write the script. The `make-town-video` skill turns it into a video. Explain things simply: many users are
 beginners. Show them the script as plain text and ask before building.
 
+## 0. Production rules (user, 2026-11-30): these win over anything below
+
+- **Length: every finished video is at least 61 s; aim for 65-90 s.** The real length comes from the voice audio
+  and is checked again on the exported MP4. Reach it with story (a scene, a reaction, a complication, a twist),
+  never with filler, silence, repeated lines or a black screen. Dialogue runs about 2.7 words per second including
+  breaths: 61 s needs at least ~165 spoken words, 75 s ~200, 90 s ~240.
+- **Every video is a complete, standalone short film.** Never "to be continued", "part 2", "follow for more", a
+  cliffhanger or an ending that stops right after a reveal. The ending resolves the main conflict, explains every
+  mystery the story raised, shows the consequences of the characters' choices, gives them time to react, and ends
+  on a memorable final image or line. Happy, sad, shocking or bittersweet are all fine; unfinished is not.
+  `bounce/tools/story_check.py` and `bounce/tools/qc.py` enforce this.
+- **Structure (flexible, adapt per story):** 0-3 s powerful hook (the rule happening, big motion); 3-15 s meet the
+  characters and the situation; 15-40 s the conflict grows, curiosity builds; 40-55 s escalation or the big
+  revelation; 55-75+ s resolution and a memorable ending. Every scene must change something: the viewer always
+  has a reason to keep watching.
+- **Dialogue, not narration.** Write scenes as characters talking to each other. Use narration ("NAME
+  (voiceover):") only where it truly helps (usually the hook line and the closing line). Show events instead of
+  describing them. People talk like people: contractions, short lines (3-14 words), interruptions, questions,
+  half-sentences under stress; nobody explains the plot to someone who already knows it.
+- **Characters with motives.** Before writing, give each main character (max 5 speaking) one line each: what they
+  want, what they fear, one secret or flaw, how they talk. Their choices drive the plot; emotions change scene to
+  scene (fear -> anger -> relief).
+- **Twists are unexpected but fair:** plant 2-3 clues early that make sense in hindsight (The Death Clock:
+  mom's falling clock at breakfast, Nora's lost day after a hug, "someone who loves you").
+- **Variety:** every story gets its own premise AND its own shape. Rotate themes (supernatural ability, school
+  drama, family secret, betrayal, friendship, mystery, revenge, emotional, discovery, hard choice) and read
+  `examples/*/script.txt` + `my-notes/what-works.md` so you never reuse a storyline with new names.
+- **No generic AI writing:** no "little did I know", no morals or lessons spelled out, no "and that's when
+  everything changed"; specific details, exact numbers, concrete objects.
+
+**Dialogue script format** (`script.txt`, made into voices by `audio_tools/dialogue_voice.py`):
+
+```
+JAX (voiceover) [serious]: Everyone in my town can see exactly how long they have left to live.
+MOM [warm]: Eat something, Jax. You're late again.
+OLD MAN [whisper]: Clocks don't run backwards, boy.
+(pause 2.4)          <- a silent moment the picture carries (a look, an effect, a hug)
+---                  <- a scene change
+```
+
+Emotions: warm, happy, excited, sad, weak, scared, worried, whisper, angry, shout, serious, cold, crying, relieved.
+Pick each character's voice in `voice.json` (`python -m edge_tts --list-voices`; examples in
+`examples/death_clock_v2/voice.json`).
+
 ## 1. Before writing
 
 1. If there's no premise, pitch ideas (section 6) and let the user pick. Ask at most one question.
-2. Length: ask, or suggest **45-60 s for a first video** (faster to render). Longer stories (90-140 s) are where this
-   format usually does best once they're comfortable.
+2. Length: **at least 61 s, aim for 65-90 s** (rule 0). On the GPU pod a 90 s video renders in minutes.
 3. Cast: use the bundled characters (`python make_video.py cast`, picture `assets/cast_lineup.jpg`). Use short,
    original names (Leo, Mia, Jax...).
 4. If `my-notes/what-works.md` exists, read it first: the user's own results beat anything in this file.
@@ -25,7 +68,8 @@ beginners. Show them the script as plain text and ask before building.
 | first sentence | 12 words or fewer, contains the rule AND its consequence |
 | shots | a new picture about every second |
 | narrator | first person ("I") works best; third person is fine too |
-| ending | stop on the last word |
+| ending | a complete ending + a closing image (plan "tail" 1.5-2 s) - never a cliffhanger |
+| dialogue | ~2.7 words/s incl. breaths (rule 0); the table below is for narration-only videos |
 
 | video | words | shots |
 |---|---|---|
@@ -100,7 +144,7 @@ For 30-60 s: one world example, no helper montage, reveal optional. Keep the hoo
 - Sentences of 4-12 words. Exact numbers ("212 crushes", "one bite").
 - Never more than two "list" sentences in a row before something happens.
 - Four named characters at most.
-- End on the last word. No moral, no "follow for more".
+- End with the story resolved and a final image or line. No moral, no "follow for more", no cliffhanger.
 - Original characters and stories only. Never copy another creator's script, names or channel.
 
 ## 5. Why it works
@@ -158,8 +202,11 @@ loophole: <second rule> -> <how it wins>
 cast: I (<name> = <character>), <friend>, <loved one>, <villain>
 score: <n>/22
 
+## Characters
+| name | wants | fears | secret / flaw | how they talk | voice |
+
 ## Script
-<the full narration, one paragraph>
+<the dialogue script in the format of rule 0 (or the narration, one paragraph)>
 
 ## Pictures
 | sentence | objects | places | actions | engine has it? |
@@ -176,3 +223,7 @@ Then give the user just the title and the script text, and ask if they want it m
 - [ ] Word count within 5% of the budget.
 - [ ] Loophole planted and paid off. Last line is a callback, not a moral.
 - [ ] Kid-safe, original names, no real brands or creator names.
+- [ ] At least 61 s worth of story (count spoken words: >= 165 for dialogue), no filler.
+- [ ] A complete ending: conflict resolved, mysteries explained, consequences shown, a moment to react, a final
+      image/line. `python bounce/tools/story_check.py bounce/clips/<name>` passes.
+- [ ] Characters talk to each other; narration only where it helps; each speaker has a voice in voice.json.

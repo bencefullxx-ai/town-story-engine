@@ -1036,6 +1036,19 @@ EMO_FACE = {"sad": "sad", "crying": "teary", "weak": "sad", "scared": "worried",
 REACT_FACE = {"shout": "shock", "angry": "shock", "crying": "sad", "weak": "worried", "scared": "worried"}
 
 
+FACE_LIMIT = 45.0           # a head never turns further than this from the front of the room (yaw 0 = the lens side)
+
+
+def _look_turn(a, t, xy):
+    """Head turn toward world point xy, limited so the face stays toward the front of the scene (a Roblox face is a
+    decal: a head turned away from the lens shows the back of the head)."""
+    ang = A._local_angle(a, t, xy)
+    want = -ang                                            # head.turn + = to the actor's left (= yaw +)
+    yaw = a.value("root.yaw", t)
+    head = max(-FACE_LIMIT, min(FACE_LIMIT, yaw + want))   # world head yaw, kept facing the front
+    return max(-75.0, min(75.0, head - yaw))
+
+
 def _gesture_for(ln, last):
     txt, emo = ln["text"], ln.get("emotion", "")
     if emo in ("shout", "angry"):
@@ -1091,9 +1104,9 @@ def _auto_acting(S, b, T0, actors, busy, i):
             tl = max(0.0, lt0 + 0.08 + 0.06 * j)
             if a.name in busy or not free(a.name, tl, 0.8):
                 continue
-            ang = A._local_angle(a, tl, spx)
-            if abs(ang) > 8:
-                A.look(a, tl, turn=max(-75.0, min(75.0, -ang)), nod=-3.0)
+            turn = _look_turn(a, tl, spx)
+            if abs(turn) > 6:
+                A.look(a, tl, turn=turn, nod=-3.0)
             rf = REACT_FACE.get(ln.get("emotion", ""))
             if rf:
                 a.face(tl + 0.12, rf)
@@ -1104,9 +1117,9 @@ def _auto_acting(S, b, T0, actors, busy, i):
         near = min(others, key=lambda a: math.hypot(a.value("root.x", max(0.0, lt0)) - spx[0],
                                                      a.value("root.y", max(0.0, lt0)) - spx[1]))
         nx = (near.value("root.x", max(0.0, lt0)), near.value("root.y", max(0.0, lt0)))
-        ang = A._local_angle(sp, max(0.0, lt0), nx)
-        if abs(ang) > 8:
-            A.look(sp, max(0.0, lt0 - 0.05), turn=max(-75.0, min(75.0, -ang)))
+        turn = _look_turn(sp, max(0.0, lt0), nx)
+        if abs(turn) > 6:
+            A.look(sp, max(0.0, lt0 - 0.05), turn=turn)
         fc = EMO_FACE.get(ln.get("emotion", ""), None)
         sp.face(max(0.0, lt0 - F), fc)
         if lt1 - lt0 < 1.3 or not free(sp.name, lt0 + 0.25) or not free(sp.name, lt1):

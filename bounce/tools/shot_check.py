@@ -153,6 +153,10 @@ def _shot_problems(S, t, cam, subj, others):
         out.append("TINY: %s fills %d%% of the frame height" % (subj.name, round(frac * 100)))
     if not lying:
         yaw = subj.world(t)["yaw"]
+        try:                                     # the FACE direction: body yaw + head turn (a turned head can show
+            yaw += math.radians(subj.value("head.turn", t) + 0.6 * subj.value("torso.twist", t))   # its back)
+        except Exception:
+            pass
         f = [-math.sin(yaw), math.cos(yaw)]
         v = _norm([p[0] - head[0], p[1] - head[1], 0.0])
         ang = math.degrees(math.acos(max(-1, min(1, f[0] * v[0] + f[1] * v[1]))))

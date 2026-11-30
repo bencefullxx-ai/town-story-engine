@@ -1,0 +1,10 @@
+{
+  "use": "home: living room, lounge, family room, sofa, TV, evening at home, parents talking, a family secret, comfort",
+  "look": "room",
+  "surface": "wood",
+  "ambience": ["amb_house", 34],
+  "stage": [-12, -7, 12, 6],
+  "regions": [],
+  "lanes": [],
+  "spots": [[-12.5, 2.0, 120], [12.5, -2.0, 240]]
+}

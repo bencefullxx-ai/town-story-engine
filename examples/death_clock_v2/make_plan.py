@@ -138,7 +138,7 @@ beats.append({
     "set": "school_hall", "life": [3, 1],
     "place": {"jax": [JH3[0], JH3[1], cheat(JH3, NO3)], "nora": [-11.0, 0.0, -90],
               "zoe": [8.0, 1.4, cheat([8.0, 1.4], JH3)], "lily": [11.0, -1.2, cheat([11.0, -1.2], JH3)]},
-    "contacts": [["nora", "jax", 1.2, rel(3, t_hug1) + 0.5]],
+    "contacts": [["nora", "jax", 0.4, rel(3, t_hug1) + 0.5]],
     "do": [{"who": "nora", "do": "run", "to": NO3, "at": 0},
            {"who": "nora", "do": "turn", "yaw": cheat(NO3, JH3), "at": 1.4},
            {"who": "nora", "do": "turn", "yaw": face_to(NO3, JH3), "at": rel(3, t_hug0) - 0.25},
@@ -176,7 +176,7 @@ beats.append({
            {"who": "nora", "do": "turn", "yaw": 95, "at": bw(4, 10, 3, 0.35)},
            {"who": "nora", "do": "walk", "to": [-12.0, 1.4], "at": bw(4, 10, 3, 0.55)}],
     "sfx": [["boom", "w1", 0.3]],
-    "shots": [{"at": 0, "on": "kai", "size": "medium", "height": "chest", "az": -10, "punch": "w1"},
+    "shots": [{"at": 0, "on": "kai", "size": "medium", "height": "chest", "az": -35, "punch": "w1"},
               {"at": bw(4, 8, 3), "on": ["jax", "nora", "kai"], "size": "wide", "height": "chest",
                "az": 0, "world_az": True},
               {"at": bw(4, 9, 0), "on": "jax", "size": "close", "height": "chest", "az": 12, "top_y": 0.5},
@@ -208,21 +208,20 @@ beats.append({
            {"who": "jax", "do": "run", "to": [1.6, 7.6], "at": bw(6, 15, 3, 0.15)}],
 })
 
-# B7  home, night: "Mom!" She sinks to the floor; her clock: nine seconds. The secret.
-MO7, JX7 = [-1.15, -0.9], [1.15, -0.75]
+# B7  home, night (living room): "Mom!" She sinks onto the sofa; her clock: nine seconds. The secret.
+SO1, SO2 = [-1.6, -9.2], [1.6, -9.2]
 beats.append({
-    "set": "dining_room", "look": "room_night", "life": [0, 0],
+    "set": "living_room", "look": "room_night", "life": [0, 0],
     "not_shown": {"gave": "she gave him her TIME: shown by the clocks, not an object"},
-    "place": {"mom": [MO7[0], MO7[1], -22], "jax": [12.5, 2.8, face_to([12.5, 2.8], JX7)]},
+    "place": {"mom": [SO1[0], SO1[1] + 2.2, 0], "jax": [13.5, 1.5, face_to([13.5, 1.5], [SO2[0], -6.6])]},
     "contacts": [["mom", "jax", 0.5, "end"]],
-    "do": [{"who": "mom", "do": "sit", "on": "floor", "at": 0.15, "face": "sad"},
-           {"who": "jax", "do": "run", "to": JX7, "at": 0},
+    "do": [{"who": "mom", "do": "sit", "on": "sofa1", "at": 0.15, "face": "sad"},
+           {"who": "jax", "do": "run", "to": [0.3, -6.6], "at": 0},
            {"who": "jax", "do": "face", "face": "shock", "at": 0},
-           {"who": "jax", "do": "turn", "yaw": 22, "at": bw(7, 17, 2)},
-           {"who": "jax", "do": "sit", "on": "floor", "at": bw(7, 17, 4), "face": "teary"}],
+           {"who": "jax", "do": "sit", "on": "sofa2", "at": bw(7, 17, 4), "face": "teary"}],
     "sfx": [["door_open", 0.0, 0.7]],
     "shots": [{"at": 0, "on": "jax", "size": 0.45, "height": "chest", "az": 15, "follow": True},
-              {"at": 0.9, "on": "mom", "size": "medium", "height": "chest", "az": -25, "top_y": 0.52, "amount": 0.25},
+              {"at": 0.9, "on": "mom", "size": "medium", "height": "chest", "az": 0, "top_y": 0.52, "amount": 0.25},
               {"at": 2.6, "on": ["mom", "jax"], "size": "medium", "height": "chest", "az": 0, "world_az": True,
                "top_y": 0.55},
               {"at": bw(7, 17, 3), "on": "mom", "size": "close", "height": "chest", "az": 5, "top_y": 0.5},
@@ -236,9 +235,9 @@ beats.append({
 
 # B8  "Then we split it. Half each." The light flows back: both clocks settle on the same number.
 beats.append({
-    "set": "dining_room", "look": "room_night", "life": [0, 0],
-    "place": {"mom": [MO7[0], MO7[1], -22], "jax": [JX7[0], JX7[1], 22]},
-    "seated": {"mom": "floor", "jax": "floor"},
+    "set": "living_room", "look": "room_night", "life": [0, 0],
+    "place": {"mom": [-3.0, -9.0, 0], "jax": [0.0, -9.0, 0]},
+    "seated": {"mom": "sofa1", "jax": "sofa2"},
     "contacts": [["mom", "jax", -1, "end"]],
     "do": [{"who": "jax", "do": "face", "face": "teary", "at": 0},
            {"who": "mom", "do": "face", "face": "teary", "at": rel(8, t_tr1) - 0.4},

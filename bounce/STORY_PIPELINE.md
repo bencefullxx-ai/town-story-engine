@@ -400,6 +400,49 @@ Built for "The Death Clock". Reusable for any countdown, score, HP-bar or "numbe
 - **End card**: plan `"end_card": {"text": "TO BE CONTINUED…", "dur": 2.0, "delay": 0.35}`: hard cut to black
   after the last picture frame, then the title fades in; the mix runs on through the card.
 
+### Production v4 (2026-11-30): complete stories, dialogue, acting, QC, GPU
+
+The user's standing production rules, built into the engine (see also town-story-scripts rule 0):
+
+- **Every video >= 61 s (aim 65-90 s), a complete standalone story.** No "to be continued" / part 2 / cliffhanger
+  card; the ending resolves the conflict, explains the mysteries, shows consequences and gives the characters time
+  to react (plan `"tail": 1.5-2` = a closing image after the last line). `bounce/tools/story_check.py` (before
+  the voice) and `bounce/tools/qc.py` (on the exported MP4) fail anything else.
+- **Dialogue voices.** `script.txt` as `NAME [emotion]: line` (+ `(pause s)`, `---`) -> `audio_tools/dialogue_voice.py`
+  (via `make_video.py voice`): one Microsoft voice per role from the clip's `voice.json`, emotion prosody (rate /
+  pitch / volume), word timings straight from the TTS (exact captions and mouths), natural gaps, cached per line.
+  `timings.json` gains `"lines"` (speaker, emotion, word range).
+- **Acting (automatic, plan_story `_auto_acting`).** For each spoken line: the speaker's mouth flaps on every word
+  (face `"<face>~talk"`), listeners turn their heads to the speaker, the speaker gets ONE fitting gesture or nod
+  (question -> shrug, shout -> point, sad -> rest/nod, serious -> think/arms crossed...; never twice in a row) and
+  an emotion face (sad, teary, worried, angry, neutral, sus...); listeners react to shouts and crying. Everybody
+  blinks (2 frames every 2.2-4.8 s). Hand-staged `do` actions win within 1.2 s of them; seated actors only nod and
+  look. Talk / blink faces are made from each character's own face (`tools/face_variants.py`,
+  `assets/generated/faces_auto/`), so designs never change. `(voiceover)` lines move no mouth.
+- **Conversation camera (plan_story `_dialogue_shots`).** Beats with on-screen speakers and no `"shots"` get
+  coverage: an establishing two-shot if the first line starts late, over-the-shoulder onto the speaker (only when
+  the pair is <= 6 studs apart; size from the distance), front singles (close on emotional lines) that rotate until
+  nobody blocks the lens, listener reaction shots on long lines, a cut at least every 2.2 s. Explicit shots may use
+  `{"kind": "ots", "on": "nora", "over": "jax", "side": "left"}`. shot_check ignores the OTS foreground shoulder.
+- **Stage conversations cheated to the lens:** partners side by side, each turned ~45 % toward the other (yaw =
+  0.45 x face_to). Fully face-to-face pairs are profiles from the front = "BACK" problems.
+- **Beat extras:** `"seated": {"mom": "floor" | "chair2"}` (already sitting when the beat starts: continuity),
+  `"flashes": [["w5", 0.5, "#fff7d6"]]` (soft screen flash), `"not_shown": {"run": "figurative ..."}` (printed waiver).
+- **Lighting and grade for a story arc:** looks `room_night` (dim lamps, cold window light) and `room_warm` (golden
+  morning) join gloom / alley / day / room / hall; grade `"cinematic"` (gentle, soft vignette) suits stories whose
+  mood changes.
+- **Music arc:** `audio_tools/suspense_audio.py music` sections now include `tension`, `warm`, `sad`, `reveal`,
+  `resolve` (plus open / walk / stare / alley / drain / home / held); `"ending": "fade"` breathes out instead of
+  cutting dead. `"ambience": true` in the plan adds the quiet place sounds; `"music_db"` sets the bed level.
+- **Render cache:** `run.py` skips Blender for a segment whose bake + options are unchanged (`render.key`), so
+  after a fix only the changed scenes re-render (on the pod while it stays on, or locally).
+- **One command:** `python make_video.py produce <name>` = story check -> voices -> length >= 61 s -> staging check
+  -> music -> Runpod GPU render (pod started only now) -> download + sha256 + ffprobe + full decode -> QC -> backup
+  (`backups/<name>/`, git push) -> pod stopped (verified) -> `production.json` (GPU time, cost, render times, QC).
+  `python make_video.py qc <name>` re-runs the QC alone. See `remote_gpu/README.md` for the GPU side (JupyterLab
+  route, 20-minute self-stop safety net, duplicate-job guard, zero-GPU handling: never create or move pods).
+- **24 fps stays** (not 30): the walk/run cycles are built on the 24-fps grid (BOUNCE_ANIMATION_GUIDE 4.8).
+
 ## 4. Render
 
 ```

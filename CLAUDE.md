@@ -39,6 +39,8 @@ python make_video.py voice <name> --target <sec>     narration (free voice by de
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
+python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off
+python make_video.py qc <name>                       quality control of the finished MP4 (>= 61 s, format, frames, audio, story)
 python new_character.py ...                          make a character (see CHARACTERS.md)
 python make_video.py gpu keygen|connect|setup|check|status   GPU server over SSH (remote_gpu/README.md)
 python make_video.py final <name> --gpu              draw the frames on the GPU server
@@ -49,6 +51,10 @@ python make_video.py pod status|gpu|setup|check|test|render|watch|fetch   Runpod
 
 Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The main ones:
 
+- **Length and ending:** at least 61 s (65-90 s target) of real story, and always a complete standalone ending:
+  never "to be continued". `story_check.py` / `qc.py` enforce it.
+- **Dialogue:** characters talk to each other in their own voices (`NAME [emotion]: line` scripts); narration only
+  where it helps.
 - **Hook:** the rule is visible and something big moves in the first second.
 - **Places:** every line plays in the place it names; backgrounds have extras (`life`); no shot over 3 s.
 - **The picture shows what the line says:** every object, place and action a line names is on screen. `check`
