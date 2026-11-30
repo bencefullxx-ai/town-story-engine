@@ -48,6 +48,8 @@ QUALITY = opt("--quality", "auto")
 if QUALITY == "auto":
     QUALITY = "final" if (RES[0] >= 1080 or SAMPLES >= 32) else "preview"
 FACES = os.path.join(ROOT, "assets", "generated", "faces")
+FACES_AUTO = os.path.join(ROOT, "assets", "generated", "faces_auto")   # ~blink / ~talk variants
+AVATAR_OF = {}                      # actor -> avatar name (filled after the bake is read)
 
 data = json.load(open(bake_path))
 frames = data["frames"]
@@ -159,6 +161,7 @@ bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
 rigs = {}
+AVATAR_OF.update(data["actors"])
 for name, avatar in data["actors"].items():
     cdir = os.path.join(ROOT, "assets", "avatars_classic", avatar)      # real catalogue shirts/pants
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
@@ -454,6 +457,21 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
+def face_image_for(actor, fname):
+    """'<face>~talk' / '~blink' -> the variant made from that face (tools/face_variants.py); '' base = the actor's
+    own avatar face. Missing variant -> the plain face (None = keep the avatar's own image)."""
+    if not fname:
+        return None
+    if "~" not in fname:
+        return face_image(fname)
+    base, var = fname.split("~", 1)
+    key = base or "avatar_" + str(AVATAR_OF.get(actor, ""))
+    p = os.path.join(FACES_AUTO, "%s~%s.png" % (key, var))
+    if p not in face_imgs:
+        face_imgs[p] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
+    return face_imgs[p] or (face_image(base) if base else None)
+
+
 def face_image(fname):
     if fname not in face_imgs:
         p = os.path.join(FACES, fname + ".png")
@@ -644,7 +662,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = face_image_for(name, fn) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     btimers.update(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))

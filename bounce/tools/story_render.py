@@ -50,6 +50,7 @@ FPS = story.FPS
 _pp = os.path.join(clip, "plan.json")
 PLAN = json.load(open(_pp, encoding="utf8")) if os.path.exists(_pp) else {}
 args.grade = args.grade or PLAN.get("grade", "vivid")
+args.ambience = args.ambience or bool(PLAN.get("ambience"))      # plan "ambience": true = quiet place sounds
 args.music_db = str(args.music_db or PLAN.get("music_db", 21))
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 

@@ -268,9 +268,13 @@ def job_dir(c, name):
 def start_job(c, name, script):
     """Run a bash script in the pod as a detached background job: <dir>/.jobs/<name>/{job.sh,log.txt,exit}."""
     J = job_dir(c, name)
-    launcher = ("mkdir -p %(J)s && rm -f %(J)s/exit && printf '%%s\\n' \"$JOB\" > %(J)s/job.sh && "
-                "cd %(J)s && setsid nohup bash -c 'bash job.sh; echo $? > exit' > log.txt 2>&1 < /dev/null & "
-                "echo started" % {"J": q(J)})
+    running = sh(c, "[ -f %(J)s/pid ] && [ ! -f %(J)s/exit ] && kill -0 $(cat %(J)s/pid) 2>/dev/null && echo RUNNING "
+                    "|| true" % {"J": q(J)}).strip()
+    if running == "RUNNING":                     # never two copies of the same job (duplicate renders cost money)
+        raise PodError("the job %r is already running on the pod: follow it with  pod watch" % name)
+    launcher = ("mkdir -p %(J)s && rm -f %(J)s/exit %(J)s/pid && printf '%%s\\n' \"$JOB\" > %(J)s/job.sh && "
+                "cd %(J)s && setsid nohup bash -c 'echo $$ > pid; bash job.sh; echo $? > exit' > log.txt 2>&1 "
+                "< /dev/null & echo started" % {"J": q(J)})
     sh(c, launcher, env={"JOB": script}, timeout=15, retry=False)     # never risk starting a job twice
 
 
@@ -535,6 +539,8 @@ def _progress_fn(c, name, total):
                  % (q(c["dir"]), q(name), _GPU_Q), timeout=20, check=False).split("\n")
         n = int(out[0] or 0) if out and out[0].strip().isdigit() else 0
         gpu = out[1].strip() if len(out) > 1 else "?"
+        if total and n >= total and "frames_done" not in _TIMES and "t0" in _TIMES:
+            _TIMES["frames_done"] = round(time.time() - _TIMES["t0"])     # all frames drawn on the GPU
         eta = ""
         if n and total and n < total:
             eta = ", about %d min left" % max(1, (t / n) * (total - n) / 60)
@@ -671,6 +677,15 @@ def arm_autostop(c):
     """Pod-side safety net (remote_gpu/pod_agent.py): stops the pod when idle, even if this computer is gone."""
     conf = {"enabled": True, "idle_minutes": float(c.get("idle_minutes", 20)), "max_hours": float(c.get("max_hours", 8))}
     put_bytes(c, json.dumps(conf).encode(), "/workspace/tse_agent/autostop.json")
+    code = sh(c, 'curl -s -o /dev/null -w "%{http_code}" -X POST "https://api.runpod.io/v2/pods/$RUNPOD_POD_ID/action" '
+                 '-H "Authorization: Bearer $RUNPOD_API_KEY" -H "Content-Type: application/json" '
+                 '-d \'{"action": "probe_invalid_action"}\' || echo 000', timeout=25, check=False).strip()
+    if code != "422":                            # 422 = the key may stop the pod (the probe itself changes nothing)
+        print("!" * 70 + "\nWARNING: the pod CANNOT stop itself (Runpod answered %s to its own key). If this computer "
+              "disconnects, stop the pod by hand in the Runpod console.\n" % code + "!" * 70, flush=True)
+    else:
+        print("pod safety net armed: it stops itself after %d idle minutes (never during a render)"
+              % conf["idle_minutes"], flush=True)
     if transport(c) == "api":                   # with the Runpod exec API no helper runs yet: start one for the guard
         here = os.path.dirname(os.path.abspath(__file__))
         put_bytes(c, open(os.path.join(here, "pod_agent.py"), "rb").read(), "/workspace/tse_agent/pod_agent.py")
@@ -683,14 +698,21 @@ class power:
     If the work fails in a way that may still need the pod (a finished video not yet downloaded), set
     .hold = True: the pod is then left to its own idle safety net instead of being stopped."""
 
-    def __init__(self, c, keep=False):
-        self.c, self.keep, self.hold = c, keep, False
+    def __init__(self, c, keep=False, clip=None):
+        self.c, self.keep, self.hold, self.clip = c, keep, False, clip
 
     def __enter__(self):
+        self.t_enter = time.time()
         self.started = start_pod(self.c)
         return self
 
     def __exit__(self, et, ev, tb):
+        try:
+            p = pod_info(self.c)
+            self.hourly = float(p.get("cost") or 0.0)
+            self.uptime = float((p.get("runtime") or {}).get("uptime") or 0.0)
+        except PodError:
+            self.hourly, self.uptime = 0.0, 0.0
         if self.keep:
             print("--keep-running: the pod stays on (it stops itself after %s idle minutes)"
                   % self.c.get("idle_minutes", 20))
@@ -703,7 +725,47 @@ class power:
             except PodError as e:
                 print("WARNING: could not stop the pod (%s). Its safety net stops it after %s idle minutes; "
                       "or stop it in the Runpod console." % (e, self.c.get("idle_minutes", 20)))
+        secs = self.uptime if self.started else (time.time() - self.t_enter)
+        cost = secs / 3600.0 * self.hourly
+        print("GPU time this session: %.1f min, about $%.2f (at $%.2f/h)" % (secs / 60, cost, self.hourly))
+        if self.clip:
+            log_production(self.c, self.clip, gpu_session=dict(
+                start=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self.t_enter)),
+                stop=time.strftime("%Y-%m-%d %H:%M:%S"), seconds=round(secs), usd=round(cost, 3),
+                hourly=self.hourly, started_by_us=bool(self.started), stopped=not (self.keep or self.hold),
+                pod_status_after=_status_or(self.c)))
         return False
+
+
+def _status_or(c):
+    try:
+        return pod_info(c).get("status")
+    except PodError:
+        return "unknown"
+
+
+def log_production(c, name, **entry):
+    """Append to bounce/clips/<name>/production.json (and its backup copy, committed + pushed): GPU sessions with
+    time and cost, render times, QC results. Kept outside the pod, so nothing is lost when the pod stops."""
+    clip = os.path.join(ROOT, "bounce", "clips", name)
+    path = os.path.join(clip, "production.json")
+    log = json.load(open(path)) if os.path.exists(path) else {"video": name, "events": []}
+    for k, v in entry.items():
+        log["events"].append(dict(kind=k, at=time.strftime("%Y-%m-%d %H:%M:%S"), **(v if isinstance(v, dict) else
+                                                                                       {"value": v})))
+    gs = [e for e in log["events"] if e["kind"] == "gpu_session"]
+    log["gpu_total"] = dict(seconds=sum(e["seconds"] for e in gs), usd=round(sum(e["usd"] for e in gs), 3))
+    json.dump(log, open(path, "w"), indent=1)
+    bdir = os.path.join(ROOT, "backups", name)
+    if os.path.isdir(bdir):
+        json.dump(log, open(os.path.join(bdir, "production.json"), "w"), indent=1)
+        if c.get("backup_push", True) and os.path.isdir(os.path.join(ROOT, ".git")):
+            env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+            run = lambda *a: subprocess.run(["git"] + list(a), cwd=ROOT, capture_output=True, text=True, env=env)
+            run("add", "backups/%s/production.json" % name)
+            if run("diff", "--cached", "--quiet").returncode != 0:
+                run("commit", "-m", "Production log %s: GPU time and cost" % name)
+                run("push")
 
 
 # ------------------------------------------------------------------ video check + backup
@@ -828,13 +890,25 @@ def _download(c, name, attempts=3):
 
 
 def _finish(c, name, pw):
-    """Download + verify + back up. If the download keeps failing, hold the pod (its safety net stops it later)."""
+    """Download + verify + QC + back up. If the download keeps failing, hold the pod (its safety net stops it
+    later). A QC failure is reported (and logged) - the video is NOT called finished."""
     try:
         note = _download(c, name)
     except PodError:
         pw.hold = True
         raise
+    clip = os.path.join(ROOT, "bounce", "clips", name)
+    qc_ok = None
+    if os.path.exists(os.path.join(clip, "timings.json")):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "bounce", "tools", "qc.py"), clip],
+                           capture_output=True, text=True)
+        print(r.stdout.rstrip())
+        qc_ok = r.returncode == 0
+        log_production(c, name, qc=dict(passed=qc_ok))
     backup(c, name, note)
+    if qc_ok is False:
+        raise PodError("the video downloaded fine but FAILED quality control (see above): fix the plan and render "
+                       "again (unchanged scenes are reused on the pod while it is on)")
 
 
 def cmd_render(c, argv):
@@ -842,7 +916,7 @@ def cmd_render(c, argv):
         raise PodError("which video?  pod render <name> [--preview] [--keep-running]")
     name = argv[0]
     preview = "--preview" in argv
-    with power(c, keep="--keep-running" in argv) as pw:
+    with power(c, keep="--keep-running" in argv, clip=name) as pw:
         ensure_ready(c)
         upload_clip(c, name)
         sync(c, quiet=True)
@@ -853,12 +927,21 @@ def cmd_render(c, argv):
         print("rendering %s on the pod with %s (%s)..." % (name, eng, "preview 540x960" if preview else
                                                           "final 1080x1920"), flush=True)
         start_job(c, "render_" + name, script)
+        t_job = time.time()
         _watch(c, name)
+        log_production(c, name, render=dict(job_seconds=round(time.time() - t_job), engine=eng,
+                                            quality="preview" if preview else "final",
+                                            frames_seconds=_TIMES.get("frames_done")))
         _finish(c, name, pw)
+
+
+_TIMES = {}
 
 
 def _watch(c, name):
     total = _total_frames(name)
+    _TIMES.clear()
+    _TIMES["t0"] = time.time()
     code, log = wait_job(c, "render_" + name, every=20, progress=_progress_fn(c, name, total))
     print("\n".join(log.strip().splitlines()[-12:]))
     if code != 0 or "done ->" not in log:

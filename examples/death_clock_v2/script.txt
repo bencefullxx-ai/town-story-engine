@@ -1,0 +1,33 @@
+# The Death Clock - a complete story (dialogue script: NAME [emotion]: words)
+JAX (voiceover) [serious]: Everyone in my town can see exactly how long they have left to live.
+JAX (voiceover) [scared]: This morning, mine started counting up.
+---
+MOM [warm]: Eat something, Jax. You're late again.
+JAX [worried]: Mom, yesterday your clock said eleven years. Now it says two.
+MOM [warm]: Clocks glitch, sweetheart. Go.
+---
+NORA [excited]: Jax! Why is your clock going the wrong way?
+JAX [worried]: I don't know. It just started.
+NORA [scared]: Wait. My clock just lost a whole day.
+KAI [shout]: He's stealing time! Get away from him!
+JAX [sad]: Nora, please. I would never hurt you.
+NORA [sad]: I'm sorry. I can't.
+---
+OLD MAN [whisper]: Clocks don't run backwards, boy.
+JAX [scared]: Then what's happening to me?
+OLD MAN [serious]: Someone is feeding yours. Someone who loves you. Every second you gain, they lose.
+OLD MAN [sad]: Mine counted up for sixty years. I found out why the day her clock hit zero.
+OLD MAN [serious]: Go home, son. Now.
+---
+JAX [shout]: Mom!
+MOM [weak]: You were born with ten minutes on your clock. Nobody could save you.
+MOM [crying]: So I gave you mine. A little every day.
+JAX [crying]: Then I'm giving it back.
+MOM [weak]: Jax, no. It's your life.
+JAX [serious]: Then we split it. Half each. Like always.
+(pause 2.4)
+---
+NORA [relieved]: My missing day came back last night.
+JAX [warm]: Because I'm not taking anyone's time anymore.
+JAX (voiceover) [warm]: Now my clock counts down, just like everyone else's.
+JAX (voiceover) [happy]: And for the first time, I know exactly what to do with mine.

@@ -80,6 +80,18 @@ LOOKS["room"] = dict(          # bedroom: warm lamp + window daylight
     dof=((16.0, 0.0), (10.0, 3.0), (5.5, 5.5)),
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#fff1dc", angle=4.0, shadow=False),
     ambient=dict(color="#f6ecf0", strength=0.6), lights=1.0)
+LOOKS["room_night"] = dict(    # home at night for sad / tense scenes: dim warm lamps, cold blue window light
+    exposure=-0.15, sat=0.9, contrast=0.12, lift=(0.0, 0.004, 0.016),
+    bloom=0.8, bloom_threshold=0.72, bloom_size=0.62, haze=None,
+    dof=((16.0, 1.0), (10.0, 4.5), (5.5, 7.5)),
+    sun=dict(energy=0.0, elev=35.0, az=40.0, color="#9fb4ff", angle=4.0, shadow=False),
+    ambient=dict(color="#5b68a8", strength=0.55), lights=0.75, night=True)
+LOOKS["room_warm"] = dict(     # a golden, happy morning at home (endings): brighter, warmer, soft
+    exposure=0.45, sat=1.1, contrast=0.02, lift=(0.02, 0.008, 0.0),
+    bloom=0.45, bloom_threshold=0.85, bloom_size=0.55, haze=None,
+    dof=((16.0, 0.0), (10.0, 2.5), (5.5, 5.0)),
+    sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#ffe2b8", angle=4.0, shadow=False),
+    ambient=dict(color="#ffe9d6", strength=0.72), lights=1.1)
 LOOKS["dusk"] = dict(          # sunset: orange-pink sky, low warm sun, long shadows (the maze gates closing)
     exposure=0.05, sat=1.15, contrast=0.06, lift=(0.01, 0.0, 0.0),
     bloom=0.45, bloom_threshold=0.85, bloom_size=0.6,

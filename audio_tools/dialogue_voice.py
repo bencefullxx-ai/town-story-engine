@@ -1,0 +1,219 @@
+"""Voices for a DIALOGUE script: every character speaks with their own voice, word timings straight from the TTS.
+
+    python audio_tools/dialogue_voice.py <clip_dir>        (make_video.py voice calls this for dialogue scripts)
+
+script.txt, one line per spoken line:
+    JAX (voiceover): Everyone in my town can see exactly how long they have left.
+    MOM [warm]: Eat something, Jax. You're late again.
+    OLD MAN [whisper]: Clocks don't run backwards, boy.
+    (pause 1.5)                      a silence that the picture fills (a reaction, a look, an effect)
+    ---                              a scene change: a slightly longer breath
+Speaker names become roles in lower case ("OLD MAN" -> "old_man"); "(voiceover)" just marks narration by that
+character. The [emotion] changes the delivery: warm, happy, excited, sad, weak, scared, whisper, angry, shout,
+serious, cold.
+
+voice.json (in the clip folder):
+    {"voices": {"jax": {"voice": "en-US-BrianNeural", "pitch": "+12Hz", "rate": "+4%"}, "mom": {...}},
+     "rate": "+0%", "gap": 0.30, "gap_change": 0.42, "gap_scene": 0.75}
+Every role needs a voice; the narrator role defaults to en-US-AndrewNeural.
+
+Writes audio/vo.wav (48 kHz mono, peak-normalised), timings.json
+    {"words": [...], "times": [[t0, t1], ...], "duration": s,
+     "lines": [{"speaker", "emotion", "text", "t0", "t1", "w0", "w1"}]}   (w0..w1: word index range)
+and caches each line in audio/lines/ (so changing one line re-makes only that line).
+Duration comes from the real audio: nothing is stretched or padded.
+"""
+import asyncio
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import wave
+
+import numpy as np
+
+SR = 48000
+EMOTION = {   # rate %, pitch Hz, volume %
+    "warm": (-3, 0, 0), "happy": (4, 4, 0), "excited": (8, 6, 8), "sad": (-10, -6, -8), "weak": (-16, -5, -22),
+    "scared": (7, 6, 0), "whisper": (-8, -2, -30), "angry": (5, -2, 12), "shout": (6, 4, 18),
+    "serious": (-5, -3, 0), "cold": (-4, -6, -5), "crying": (-12, 4, -12), "relieved": (-6, 2, 0),
+}
+LINE_RE = re.compile(r"^\s*([A-Za-z][A-Za-z _'-]*?)\s*(?:\(([^)]*)\))?\s*(?:\[([^\]]*)\])?\s*:\s*(.+?)\s*$")
+
+
+def parse(text):
+    """script.txt -> [{"speaker", "note", "emotion", "text"} | {"pause": s} | {"scene": True}]"""
+    out = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("---"):
+            out.append({"scene": True})
+            continue
+        m = re.match(r"^\(pause\s+([\d.]+)\)$", line, re.I)
+        if m:
+            out.append({"pause": float(m.group(1))})
+            continue
+        m = LINE_RE.match(line)
+        if not m:
+            raise ValueError("not a dialogue line (want 'NAME: words'): %r" % raw)
+        out.append(dict(speaker=re.sub(r"\s+", "_", m.group(1).strip().lower()), note=(m.group(2) or "").strip(),
+                        emotion=(m.group(3) or "").strip().lower(), text=m.group(4).strip()))
+    return out
+
+
+def is_dialogue(text):
+    lines = [l for l in text.splitlines() if l.strip() and not l.strip().startswith("#")]
+    return bool(lines) and sum(1 for l in lines if LINE_RE.match(l) or l.strip().startswith(("---", "(pause"))) \
+        >= 0.8 * len(lines)
+
+
+def _num(v, unit):
+    m = re.match(r"^\s*([+-]?\d+(?:\.\d+)?)\s*" + unit + r"\s*$", str(v or "0" + unit))
+    return float(m.group(1)) if m else 0.0
+
+
+def _prosody(base, emotion, global_rate):
+    er, ep, ev = EMOTION.get(emotion, (0, 0, 0))
+    rate = _num(base.get("rate"), "%") + _num(global_rate, "%") + er
+    pitch = _num(base.get("pitch"), "Hz") + ep
+    vol = _num(base.get("volume"), "%") + ev
+    return "%+d%%" % round(rate), "%+dHz" % round(pitch), "%+d%%" % round(vol)
+
+
+def _edge_setup():
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    if ca and os.path.isfile(ca):
+        import ssl
+        import edge_tts.communicate
+        edge_tts.communicate.SSL_CTX = ssl.create_default_context(cafile=ca)
+    return proxy
+
+
+async def _tts(text, voice, rate, pitch, volume, mp3, proxy):
+    import edge_tts
+    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume, proxy=proxy,
+                               boundary="WordBoundary")
+    marks = []
+    with open(mp3, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                marks.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+    return marks
+
+
+def _decode(mp3):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", mp3, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def _norm(w):
+    return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
+def _align(words, marks, n_audio):
+    """Script words -> (t0, t1) from the TTS word marks (in order; tolerant of split/merged tokens)."""
+    times, j = [], 0
+    for w in words:
+        nw = _norm(w)
+        k = j
+        while k < len(marks) and _norm(marks[k][2]) != nw and k < j + 3:
+            k += 1
+        if k < len(marks) and _norm(marks[k][2]) == nw:
+            j = k
+        if j < len(marks):
+            times.append([marks[j][0], marks[j][1]])
+            j += 1
+        else:
+            last = times[-1][1] if times else 0.0
+            times.append([last, min(n_audio / SR, last + 0.25)])
+    for i in range(1, len(times)):                       # monotonic, no overlaps
+        times[i][0] = max(times[i][0], times[i - 1][0] + 0.01)
+        times[i][1] = max(times[i][1], times[i][0] + 0.05)
+    return times
+
+
+def make(clip):
+    cfg = json.load(open(os.path.join(clip, "voice.json"), encoding="utf8"))
+    items = parse(open(os.path.join(clip, "script.txt"), encoding="utf8").read())
+    voices = dict(cfg.get("voices") or {})
+    voices.setdefault("narrator", {"voice": "en-US-AndrewNeural"})
+    missing = sorted({it["speaker"] for it in items if "speaker" in it} - set(voices))
+    if missing:
+        raise SystemExit("voice.json has no voice for: %s" % ", ".join(missing))
+    adir = os.path.join(clip, "audio")
+    ldir = os.path.join(adir, "lines")
+    os.makedirs(ldir, exist_ok=True)
+    proxy = _edge_setup()
+    gap, gap_change, gap_scene = cfg.get("gap", 0.30), cfg.get("gap_change", 0.42), cfg.get("gap_scene", 0.75)
+    pieces, words, times, lines = [], [], [], []
+    t, prev, pend = 0.0, None, 0.0
+    for it in items:
+        if "pause" in it:
+            pend += it["pause"]
+            continue
+        if it.get("scene"):
+            pend += gap_scene - gap
+            continue
+        v = voices[it["speaker"]]
+        rate, pitch, vol = _prosody(v, it["emotion"], cfg.get("rate"))
+        key = hashlib.sha1(json.dumps([it["text"], v["voice"], rate, pitch, vol]).encode()).hexdigest()[:16]
+        mp3, mj = os.path.join(ldir, key + ".mp3"), os.path.join(ldir, key + ".json")
+        if not (os.path.exists(mp3) and os.path.getsize(mp3) > 1500 and os.path.exists(mj)):
+            for attempt in range(4):
+                try:
+                    marks = asyncio.run(_tts(it["text"], v["voice"], rate, pitch, vol, mp3, proxy))
+                    if os.path.getsize(mp3) > 1500:
+                        break
+                except Exception as e:                                # noqa: BLE001 - network hiccups
+                    if attempt == 3:
+                        raise SystemExit("voice failed for %r: %s" % (it["text"], e))
+            json.dump(marks, open(mj, "w"))
+        marks = json.load(open(mj))
+        audio = _decode(mp3)
+        nz = np.nonzero(np.abs(audio) > 0.01)[0]                     # trim the TTS's own lead/tail silence
+        a0 = max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0
+        a1 = min(len(audio), int(nz[-1]) + int(0.08 * SR)) if len(nz) else len(audio)
+        audio = audio[a0:a1]
+        off = a0 / SR
+        lw = it["text"].split()
+        lt = _align(lw, [(m0 - off, m1 - off, tx) for m0, m1, tx in marks], len(audio))
+        if pieces or pend:
+            g = (gap if prev == it["speaker"] else gap_change) + pend
+            pieces.append(np.zeros(int(round(g * SR)), np.float32))
+            t += len(pieces[-1]) / SR
+        pend = 0.0
+        w0 = len(words)
+        words += lw
+        times += [[round(t + max(0.0, a), 3), round(t + max(0.0, b), 3)] for a, b in lt]
+        lines.append(dict(speaker=it["speaker"], emotion=it["emotion"], note=it["note"], text=it["text"],
+                          t0=round(t, 3), t1=round(t + len(audio) / SR, 3), w0=w0, w1=len(words) - 1))
+        pieces.append(audio)
+        t += len(audio) / SR
+        prev = it["speaker"]
+    tail = np.zeros(int(0.35 * SR), np.float32)
+    vo = np.concatenate(pieces + [tail]) if pieces else tail
+    peak = float(np.abs(vo).max()) or 1.0
+    vo = vo / peak * 0.89
+    with wave.open(os.path.join(adir, "vo.wav"), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((vo * 32767).astype(np.int16).tobytes())
+    dur = round(len(vo) / SR, 3)
+    json.dump(dict(words=words, times=times, duration=dur, lines=lines),
+              open(os.path.join(clip, "timings.json"), "w"), indent=1)
+    print("dialogue voice: %d lines, %d words, %.1f s -> %s" % (len(lines), len(words), dur,
+                                                                os.path.join(adir, "vo.wav")))
+    return dur
+
+
+if __name__ == "__main__":
+    make(os.path.abspath(sys.argv[1]))

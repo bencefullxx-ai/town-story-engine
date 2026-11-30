@@ -50,18 +50,26 @@ def clip_dir(name):
 def cmd_new(a):
     d = clip_dir(a.name)
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
-    text = a.text or (open(a.script, encoding="utf8").read() if a.script else "")
-    text = re.sub(r"\s+", " ", text).strip()
-    if text:
+    raw = a.text or (open(a.script, encoding="utf8").read() if a.script else "")
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import dialogue_voice as DV
+    dialogue = DV.is_dialogue(raw)
+    text = raw.strip() + "\n" if dialogue else re.sub(r"\s+", " ", raw).strip()   # dialogue keeps its lines
+    if text.strip():
         open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(text)
     if not os.path.exists(os.path.join(d, "story.py")):
         open(os.path.join(d, "story.py"), "w").write(STUB)
     pp = os.path.join(d, "plan.json")
-    if text and not os.path.exists(pp):
-        # skeleton: one beat per sentence, to be staged (set, place, do) by the assistant
-        sents = re.findall(r"[^.!?]+[.!?\"]*", text)
-        beats = [dict(text=s.strip(), set="baseplate", place={}, do=[]) for s in sents if s.strip()]
-        json.dump(dict(cast={}, beats=beats), open(pp, "w", encoding="utf8"), indent=2)
+    if text.strip() and not os.path.exists(pp):
+        if dialogue:      # skeleton: one beat per spoken line (group lines of one scene into one beat when staging)
+            items = [it for it in DV.parse(text) if "speaker" in it]
+            beats = [dict(text=it["text"], set="baseplate", place={}, do=[]) for it in items]
+            cast = {sp: "" for sp in dict.fromkeys(it["speaker"] for it in items)}
+        else:             # skeleton: one beat per sentence, to be staged (set, place, do) by the assistant
+            sents = re.findall(r"[^.!?]+[.!?\"]*", text)
+            beats = [dict(text=s.strip(), set="baseplate", place={}, do=[]) for s in sents if s.strip()]
+            cast = {}
+        json.dump(dict(cast=cast, beats=beats), open(pp, "w", encoding="utf8"), indent=2)
     print("ready:", d)
     print("next: stage plan.json (sets, places, actions), then: python make_video.py voice", a.name,
           "   (or put your own recording at audio/vo_raw.mp3 first)")
@@ -78,6 +86,11 @@ def cmd_voice(a):
     d = clip_dir(a.name)
     if not os.path.exists(os.path.join(d, "script.txt")):
         sys.exit("no script.txt in %s yet: run  python make_video.py new %s --script your_script.txt" % (d, a.name))
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import dialogue_voice as DV
+    if DV.is_dialogue(open(os.path.join(d, "script.txt"), encoding="utf8").read()):
+        DV.make(d)                     # every character in their own voice; timings straight from the TTS
+        return
     # ignore empty/broken files left behind by a voice attempt that failed
     have = [p for p in glob.glob(os.path.join(d, "audio", "vo_raw.*")) if os.path.getsize(p) >= 2000]
     if not have or a.redo:
@@ -216,6 +229,60 @@ def cmd_demo(a):
     print("YOUR TEST VIDEO IS READY: " + os.path.join(d, "out.mp4"))
 
 
+def cmd_produce(a):
+    """The whole production after the story and plan are written: story check -> voices -> real-length check ->
+    staging check -> music -> GPU render on the pod (or this computer) -> download, verify, QC, backup -> pod off.
+    Every step that is already done and unchanged is skipped (resume after an interruption)."""
+    d = clip_dir(a.name)
+    tools = os.path.join(B, "tools")
+    print("1/6 story check")
+    if subprocess.run([sys.executable, os.path.join(tools, "story_check.py"), d]).returncode != 0:
+        sys.exit("fix the story first (see FAIL above)")
+    print("2/6 voices")
+    tj = os.path.join(d, "timings.json")
+    if a.redo or not os.path.exists(tj) or os.path.getmtime(tj) < os.path.getmtime(os.path.join(d, "script.txt")):
+        cmd_voice(a)
+    dur = json.load(open(tj))["duration"]
+    pj = os.path.join(d, "plan.json")
+    plan = json.load(open(pj, encoding="utf8")) if os.path.exists(pj) else {}
+    total = dur + float(plan.get("tail", 0.0))
+    print("   the story is %.1f s long (from the real audio)" % total)
+    if total < 61.0:
+        sys.exit("the video would be %.1f s: at least 61 s is required. Add story (a scene, a reaction, a twist), "
+                 "never filler or silence." % total)
+    if not plan:
+        sys.exit("write plan.json next (make-town-video skill), then run produce again")
+    print("3/6 staging check")
+    import io
+    import contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        cmd_check(a)
+    out = buf.getvalue()
+    print("\n".join(l for l in out.splitlines() if "problem" in l or "FAIL" in l or "waiver" in l))
+    if "\n0 problem(s)" not in out:
+        print(out)
+        sys.exit("fix every staging problem above, then run produce again")
+    if plan.get("music"):
+        print("4/6 music")
+        subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "suspense_audio.py"), "music", d], check=True)
+    sys.path.insert(0, ROOT)
+    import settings
+    if (settings.load().get("runpod") or {}).get("pod_id") and not a.local:
+        print("5/6 render on the Runpod GPU (starts the pod, stops it when done)")
+        from remote_gpu import runpod_pod
+        rc = runpod_pod.main(["render", a.name])
+        if rc:
+            sys.exit("the GPU render did not finish cleanly (see above)")
+    else:
+        print("5/6 render on this computer")
+        _render(a, ["--res", "1080x1920", "--samples", "24", "--quality", "final", "--jobs", a.jobs])
+        print("6/6 quality control")
+        if subprocess.run([sys.executable, os.path.join(tools, "qc.py"), d]).returncode != 0:
+            sys.exit("the video FAILED quality control (see above)")
+    print("\nDONE: %s" % os.path.join(d, "out.mp4"))
+
+
 def cmd_cast():
     """Every character you can put in a video (assets/avatars_classic/<name>)."""
     base = os.path.join(ROOT, "assets", "avatars_classic")
@@ -241,7 +308,7 @@ def main():
         sys.exit(runpod_pod.main(sys.argv[2:]))
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo",
-                                    "gpu", "pod"])
+                                    "gpu", "pod", "produce", "qc"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")
@@ -279,6 +346,10 @@ def main():
         cmd_dub(a)
     elif a.cmd == "post":
         _render(a, ["--only-post"])
+    elif a.cmd == "produce":
+        cmd_produce(a)
+    elif a.cmd == "qc":
+        sys.exit(subprocess.run([sys.executable, os.path.join(B, "tools", "qc.py"), clip_dir(a.name)]).returncode)
 
 
 if __name__ == "__main__":

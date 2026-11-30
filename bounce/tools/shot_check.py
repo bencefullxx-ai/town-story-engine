@@ -193,8 +193,9 @@ def check(S, fps=12):
         if not subs:
             continue
         seen = set()
+        fg = info.get("fg")                     # over-the-shoulder: the shoulder in front is the point, not a block
         for subj in subs:                       # every subject of a group shot must read (face, not blocked)
-            others = [a for a in cast if a is not subj]
+            others = [a for a in cast if a is not subj and a is not fg]
             for t in (min(t1 - 0.02, t0 + 0.15), (t0 + t1) / 2):
                 for m in _shot_problems(S, t, cam, subj, others):
                     if len(subs) > 1 and m.startswith(("TINY", "EDGE: %s's head is at" % subj.name)):

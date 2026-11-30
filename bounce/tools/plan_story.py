@@ -31,6 +31,10 @@ drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (ou
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+Beat extras: "seated": {role: "floor" | "chair2"} (already sitting at the start), "flashes": [[ref, peak, color]].
+Dialogue (timings.json "lines" from audio_tools/dialogue_voice.py): speakers' mouths move on their words,
+listeners look at the speaker, speakers get one fitting gesture or nod and an emotion face; beats without
+"shots" get conversation coverage (over-the-shoulder, singles, reactions). Plan "tail": seconds of closing image.
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -81,7 +85,7 @@ class Plan:
         beats = self.p["beats"]
         if self.tm:
             words, times = self.tm["words"], self.tm["times"]
-            dur = self.tm["duration"]
+            dur = self.tm["duration"] + float(self.p.get("tail", 0.0))   # closing image after the last line
         else:                                    # no voice yet: 2.6 words per second placeholder timing
             words = [w for b in beats for w in _words(b["text"])]
             times = [[i / 2.6, (i + 1) / 2.6] for i in range(len(words))]
@@ -103,6 +107,12 @@ class Plan:
             t0 = 0.0 if i == 0 else b["_wt"][0]
             t1 = beats[i + 1]["_wt"][0] if i + 1 < len(beats) else dur
             b["_t0"], b["_t1"] = t0, t1
+            b["_lines"] = []
+        for ln in (self.tm or {}).get("lines") or []:      # dialogue voice (audio_tools/dialogue_voice.py)
+            for b in beats:
+                if b["_t0"] - 1e-6 <= ln["t0"] < b["_t1"] - 1e-6:
+                    b["_lines"].append(dict(ln, words=[times[k] for k in range(ln["w0"], ln["w1"] + 1)]))
+                    break
         self.duration = dur
 
     def segments(self):
@@ -574,6 +584,13 @@ def build_beat(plan, i):
             fly_to(actors[name], 0.0, float(h), 0.0)
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
+    for name, on in (b.get("seated") or {}).items():     # "seated": {"mom": "floor" | "chair2"}: already sitting
+        if name in actors:                                # when the beat starts (continuity across cuts)
+            st_ = dict(h=0.0) if on == "floor" else propinfo.seat(b.get("set", "baseplate"), on, S.props)
+            st_["box"] = False
+            SI.sit(actors[name], -1.6, seat=st_, scene=S)
+    for fl in b.get("flashes", []):                      # "flashes": [["w5", 0.5, "#fff7d6"]]: soft screen flash
+        S.effect(at(fl[0]), "flash", color=fl[2] if len(fl) > 2 else "#ffffff", half=2.5, peak=fl[1], frames=12)
     busy, falls, walkers, reactions = set(), [], [], []
     for d in b.get("do", []):
         verb = d["do"]
@@ -927,6 +944,7 @@ def build_beat(plan, i):
         said = bool(nm) and any(re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
         S.props.append(dict(kind="box", pos=tuple(pr["pos"]), size=tuple(pr["size"]), color=pr.get("color", "#a3a2a5"),
                             yaw=pr.get("yaw", 0), name=nm, said=said))
+    _auto_acting(S, b, T0, actors, busy, i)
     # extras
     info = setinfo.get(S.set)
     life = b.get("life", [4, 2] if info.get("lanes") else [0, 0])
@@ -944,6 +962,7 @@ def build_beat(plan, i):
     add_timers(S, plan, b, i, T0, actors)
     for name, tt, g in b.get("sfx", []):
         S.effect(at(tt), "sfx", name=name, gain=g)
+    _add_blinks(S, i)
     # shots
     group = list(actors.values())
     if b.get("shots"):
@@ -974,6 +993,12 @@ def build_beat(plan, i):
             others = [x for x in actors.values() if x not in subj_list]
             c = None
             base_az = sh.get("az", 0)
+            if sh.get("kind") == "ots" and sh.get("over") in actors:     # over-the-shoulder onto "on"
+                sj = subj if not isinstance(subj, list) else subj[0]
+                C.ots(S, t, sj, over=actors[sh["over"]], side=sh.get("side", "right"),
+                      size=sh.get("ots_size") or _ots_size(sj, actors[sh["over"]], t, sh.get("fov") or 55.0),
+                      fov=sh.get("fov") or 55.0, move=sh.get("move", "push"), amount=sh.get("amount", 0.12))
+                continue
             for daz in (0, 45, -45, 90, -90, 135, -135):      # auto-rotate until no cast member blocks the lens
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
@@ -995,9 +1020,197 @@ def build_beat(plan, i):
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
-    else:
+    elif not _dialogue_shots(S, i, b, T0, actors, falls, walkers, dur):
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
     return S
+
+
+# ------------------------------------------------------------------ dialogue acting (automatic)
+# Every spoken line gives its speaker a moving mouth (face "~talk" on each word), the listeners turn their heads
+# to the speaker, and the speaker gets ONE fitting gesture or a nod (never the same twice in a row) plus an
+# expression face for the line's emotion. Characters with explicit "do" actions in the beat keep exactly those
+# (only the mouth is added), so hand-staged moments are never overridden. "(voiceover)" lines move no mouth.
+EMO_FACE = {"sad": "sad", "crying": "teary", "weak": "sad", "scared": "worried", "worried": "worried",
+            "shout": "angry", "angry": "angry", "serious": "neutral", "cold": "neutral", "whisper": "sus",
+            "relieved": "happy", "excited": None, "happy": None, "warm": None}
+REACT_FACE = {"shout": "shock", "angry": "shock", "crying": "sad", "weak": "worried", "scared": "worried"}
+
+
+def _gesture_for(ln, last):
+    txt, emo = ln["text"], ln.get("emotion", "")
+    if emo in ("shout", "angry"):
+        opts = ["point", "hips"]
+    elif "?" in txt:
+        opts = ["shrug", "hold_forward"]
+    elif emo in ("sad", "crying", "weak"):
+        opts = ["rest", "nod"]
+    elif emo in ("scared", "worried"):
+        opts = ["hold_forward", "rest"]
+    elif emo in ("whisper", "serious", "cold"):
+        opts = ["think", "nod", "arms_crossed"]
+    else:
+        opts = ["hold_forward", "nod", "hips"]
+    return next((o for o in opts if o != last), opts[0])
+
+
+def _auto_acting(S, b, T0, actors, busy, i):
+    lines = b.get("_lines") or []
+    dur = S.duration
+    last_g = {}
+    acts = {}                                              # explicit actions per actor: [(t, verb)]
+    for d in b.get("do", []):
+        if "who" in d and d.get("do") not in ("sfx", "face"):
+            acts.setdefault(d["who"], []).append((_at(b, d.get("at", 0.0), T0), d["do"]))
+
+    def free(name, t, win=1.2):                            # nothing hand-staged for this actor around t
+        return all(abs(t - ta) > win for ta, _v in acts.get(name, []))
+
+    def seated(name, t):                                   # sitting / lying: heads and nods only, no arm poses
+        st = None
+        for ta, v in sorted(acts.get(name, [])):
+            if ta <= t and v in ("sit", "lie", "sleep", "stand", "get_up", "freeze"):
+                st = v
+        return st in ("sit", "lie", "sleep", "freeze")
+    busy = {n for n in actors if any(v in ("freeze", "hide", "fall", "drop", "fall_back") for _t, v in acts.get(n, []))}
+    for k, ln in enumerate(lines):
+        sp = actors.get(ln["speaker"])
+        lt0, lt1 = ln["t0"] - T0, min(dur, ln["t1"] - T0)
+        if sp is None or lt0 >= dur - 0.05:
+            continue
+        vo = "voiceover" in (ln.get("note") or "")
+        if not vo:
+            for w0, w1 in ln["words"]:
+                s0, e0 = w0 - T0, w1 - T0
+                if e0 > 0 and s0 < dur:
+                    sp.mouth.append((max(0.0, s0), min(dur, e0)))
+        others = [a for a in actors.values() if a is not sp]
+        if vo or not others:
+            continue
+        spx = (sp.value("root.x", max(0.0, lt0)), sp.value("root.y", max(0.0, lt0)))
+        for j, a in enumerate(others):                         # listeners look at the speaker
+            tl = max(0.0, lt0 + 0.08 + 0.06 * j)
+            if a.name in busy or not free(a.name, tl, 0.8):
+                continue
+            ang = A._local_angle(a, tl, spx)
+            if abs(ang) > 8:
+                A.look(a, tl, turn=max(-75.0, min(75.0, -ang)), nod=-3.0)
+            rf = REACT_FACE.get(ln.get("emotion", ""))
+            if rf:
+                a.face(tl + 0.12, rf)
+                if lt1 + 0.05 < dur:
+                    a.face(lt1 + 0.05, None)
+        if sp.name in busy or not free(sp.name, max(0.0, lt0), 0.8):
+            continue
+        near = min(others, key=lambda a: math.hypot(a.value("root.x", max(0.0, lt0)) - spx[0],
+                                                     a.value("root.y", max(0.0, lt0)) - spx[1]))
+        nx = (near.value("root.x", max(0.0, lt0)), near.value("root.y", max(0.0, lt0)))
+        ang = A._local_angle(sp, max(0.0, lt0), nx)
+        if abs(ang) > 8:
+            A.look(sp, max(0.0, lt0 - 0.05), turn=max(-75.0, min(75.0, -ang)))
+        fc = EMO_FACE.get(ln.get("emotion", ""), None)
+        sp.face(max(0.0, lt0 - F), fc)
+        if lt1 - lt0 < 1.3 or not free(sp.name, lt0 + 0.25) or not free(sp.name, lt1):
+            continue
+        g = _gesture_for(ln, last_g.get(sp.name))
+        if seated(sp.name, lt0) and g != "nod":
+            g = "nod"
+        last_g[sp.name] = g
+        tg = max(0.0, lt0 + 0.25)
+        if g == "nod":
+            A.nod(sp, max(0.0, lt0 + 0.55 * (lt1 - lt0)))
+        elif g == "point":
+            A.point(sp, tg, at_xy=nx)
+            if lt1 < dur - 0.3:
+                A.pose(sp, lt1, "neutral")
+        else:
+            A.pose(sp, tg, g)
+            if lt1 < dur - 0.3:
+                A.pose(sp, max(tg + 0.7, lt1 - 0.05), "neutral")
+
+
+def _add_blinks(S, i):
+    """Everybody blinks (2 frames) every 2.2-4.8 s, at their own random times."""
+    import random
+    import zlib
+    for a in S.actors:
+        rnd = random.Random(zlib.crc32(a.name.encode()) * 31 + i)
+        t = rnd.uniform(0.3, 2.4)
+        while t < S.duration - 0.1:
+            a.blinks.append(t)
+            t += rnd.uniform(2.2, 4.8)
+
+
+def _ots_size(subj, over, t, fov=55.0):
+    """OTS framing size that puts the camera ~2 studs behind `over` (shots.ots: dist = 5.6 / (2 size tan(fov/2)))."""
+    so = math.hypot(subj.value("root.x", t) - over.value("root.x", t), subj.value("root.y", t) - over.value("root.y", t))
+    return max(0.22, min(1.4, 5.6 / (2 * math.tan(math.radians(fov) / 2) * (so + 2.0))))
+
+
+def _pair_dist(a, b, t):
+    return math.hypot(a.value("root.x", t) - b.value("root.x", t), a.value("root.y", t) - b.value("root.y", t))
+
+
+def _dialogue_shots(S, i, b, T0, actors, falls, walkers, dur):
+    """Conversation coverage for beats with on-screen speakers: over-the-shoulder onto the speaker, speaker
+    singles (close on emotional lines) and listener reaction shots on long lines, a cut at least every 2.2 s.
+    Returns False when the beat is not a conversation (then the normal automatic coverage runs)."""
+    lines = [ln for ln in (b.get("_lines") or []) if "voiceover" not in (ln.get("note") or "")
+             and ln["speaker"] in actors and ln["t0"] - T0 < dur - 0.3]
+    cast = list(actors.values())
+    if len(cast) < 2 or not lines or falls:
+        return False
+    plan = []
+    if lines[0]["t0"] - T0 > 0.7:                         # establish the place and who is there
+        plan.append((0.0, "two", None, None))
+    for k, ln in enumerate(lines):
+        sp = actors[ln["speaker"]]
+        lt0, lt1 = max(0.0, ln["t0"] - T0 - 0.1), min(dur, ln["t1"] - T0)
+        lis = min((a for a in cast if a is not sp),
+                  key=lambda a: math.hypot(a.value("root.x", lt0) - sp.value("root.x", lt0),
+                                           a.value("root.y", lt0) - sp.value("root.y", lt0)))
+        emo = ln.get("emotion", "") in ("sad", "crying", "weak", "scared", "whisper", "shout")
+        plan.append((lt0, "ots" if (k + i) % 2 == 0 else ("close" if emo else "single"), sp, lis))
+        if lt1 - lt0 > 2.6:
+            plan.append((lt0 + 0.6 * (lt1 - lt0), "react", lis, sp))
+    plan.sort(key=lambda p: p[0])
+    out = []
+    for p in plan:                                        # keep cuts at least 0.6 s apart
+        if out and p[0] - out[-1][0] < 0.6:
+            continue
+        out.append(p)
+    filled = []
+    for k, p in enumerate(out):                           # never hold one shot longer than 2.2 s
+        filled.append(p)
+        nxt = out[k + 1][0] if k + 1 < len(out) else dur
+        t = p[0]
+        while nxt - t > 2.2:
+            t += min(2.0, (nxt - t) / 2)
+            filled.append((t, "two" if p[1] != "two" else "single", p[2] or cast[0], p[3]))
+    walker = {a for _, a in walkers}
+    for k, (t, kind, subj, other) in enumerate(filled):
+        side = "right" if k % 2 == 0 else "left"
+        follow = subj in walker if subj is not None else False
+        if kind == "two":                                 # conversations are staged cheated to the lens: shoot front
+            C.shot(S, t, cast, size="medium", height="chest", az=-10 if k % 2 else 12, world_az=True, move="push",
+                   amount=0.15)
+        elif kind == "ots" and other is not None and _pair_dist(subj, other, t) <= 6.0:
+            C.ots(S, t, subj, over=other, side=side, size=_ots_size(subj, other, t), move="push", amount=0.1)
+        else:
+            size = {"close": "close", "react": "close", "single": "medium", "ots": "medium"}[kind]
+            # singles from the front of the room (conversations are cheated to the lens), on the side the subject
+            # turns toward; rotate until no one blocks the lens
+            sgn = 1.0 if (other is not None and other.value("root.x", t) > subj.value("root.x", t)) else -1.0
+            rest = [a for a in cast if a is not subj]
+            for waz in (12 * sgn, 26 * sgn, -8 * sgn, 40 * sgn, -24 * sgn):
+                C.shot(S, t, subj, size=size, height="chest", az=waz, world_az=True, move="push", amount=0.18,
+                       follow=follow)
+                if not _blocked(S, t, rest):
+                    break
+                S.cuts.pop()
+            else:
+                C.shot(S, t, subj, size=size, height="chest", az=12 * sgn, world_az=True, move="push", amount=0.18,
+                       follow=follow)
+    return True
 
 
 def _blocked(S, t, others, samples=(0.05, 0.5)):

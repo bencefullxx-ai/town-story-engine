@@ -77,9 +77,6 @@ def main():
         return
 
     fdir = os.path.join(out, "frames")
-    if os.path.isdir(fdir) and not args.frames:
-        for f in glob.glob(os.path.join(fdir, "*.png")):
-            os.remove(f)
     opts = ["--res", args.res, "--samples", str(args.samples), "--blur", str(args.blur), "--dof", str(args.dof)]
     if args.frames:
         opts += ["--frames", args.frames]
@@ -90,6 +87,21 @@ def main():
     if os.environ.get("TSE_ENGINE") in ("eevee", "cycles"):     # set by the GPU-server jobs (gpu check result)
         opts += ["--engine", os.environ["TSE_ENGINE"]]
     sys.path.insert(0, ROOT)
+    import hashlib
+    key = hashlib.sha256(open(bake, "rb").read() + json.dumps(opts).encode()).hexdigest()
+    kfile = os.path.join(out, "render.key")
+    have = len(glob.glob(os.path.join(fdir, "*.png")))
+    if not args.frames and os.path.exists(kfile) and open(kfile).read().strip() == key and have == len(data["frames"]):
+        print("cached: %d frames unchanged since the last render (same bake + options)" % have)
+        import post
+        post.sheet(fdir, out, data["fps"])
+        print("done ->", out)
+        return
+    if os.path.exists(kfile):
+        os.remove(kfile)
+    if os.path.isdir(fdir) and not args.frames:          # stale frames: start clean
+        for f in glob.glob(os.path.join(fdir, "*.png")):
+            os.remove(f)
     from remote_gpu import client as rgpu
     if rgpu.enabled():                     # draw on the GPU server (settings.json "remote_gpu"), frames come back
         try:
@@ -107,6 +119,8 @@ def main():
         sys.exit("render failed")
     import post
     post.captions(fdir, data)
+    if not args.frames:
+        open(kfile, "w").write(key)        # frames now match this bake + options (see "cached" above)
     post.sheet(fdir, out, data["fps"])
     if not args.sheet_only:
         post.encode(fdir, os.path.join(out, "out.mp4"), data["fps"])

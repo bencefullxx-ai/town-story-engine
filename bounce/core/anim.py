@@ -107,6 +107,11 @@ def _expand(pose):
     return out
 
 
+BLINK_DUR = 2.0 / 24          # a blink shows on 2 frames at 24 fps
+MOUTH_PERIOD, MOUTH_OPEN = 0.21, 0.125   # talking: open 3 frames, closed 2 (24 fps), restarting on every word
+NO_BLINK = {"sleep", "dizzy", "shock", "scream", "terror"}
+
+
 class Actor:
     def __init__(self, name, avatar=None, x=0.0, y=0.0, yaw=0.0, lag=None):
         self.name = name
@@ -131,6 +136,8 @@ class Actor:
         self._nospring = {}     # channel -> [(t0, t1)]: spring off (follows keys exactly) inside the window
         self.layers = []        # callables (actor, t) -> {channel: additive offset}
         self.face_keys = []     # (t, face name) for expression swaps
+        self.mouth = []         # (t0, t1) spoken-word spans: the mouth flaps (face "<face>~talk", see face_out)
+        self.blinks = []        # blink start times (face "<face>~blink" for BLINK_DUR)
         self.events = []        # recorded key moments (see event())
         self.visible = [(0.0, True)]
 
@@ -373,6 +380,20 @@ class Actor:
             if tt <= t:
                 cur = n
         return cur
+
+    def face_out(self, t):
+        """The face to draw: the expression (face_at), closed-eyes on a blink, open mouth while a word is spoken.
+        Variants are made from the face itself (tools/face_variants.py), so the character's design never changes;
+        "" + "~talk" means the avatar's own face."""
+        base = self.face_at(t)
+        if base not in NO_BLINK and any(b <= t < b + BLINK_DUR for b in self.blinks):
+            return (base or "") + "~blink"
+        for t0, t1 in self.mouth:
+            if t0 <= t < t1:
+                if (t - t0) % MOUTH_PERIOD < MOUTH_OPEN:
+                    return (base or "") + "~talk"
+                break
+        return base
 
     def visible_at(self, t):
         cur = True
@@ -653,7 +674,7 @@ class Scene:
                 fr["actors"][a.name] = dict(
                     loc=(x, y, z), yaw=w["yaw"],
                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
-                    face=a.face_at(t), vis=a.visible_at(t))
+                    face=a.face_out(t), vis=a.visible_at(t))
                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.girth_keys):

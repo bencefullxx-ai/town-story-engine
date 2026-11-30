@@ -27,6 +27,10 @@ PRESETS = {
     # glowing things keep their colour because vibrance still lifts the strong hues a little
     "moody": dict(clarity=0.3, clarity_sigma=0.022, contrast=0.34, black=0.03, gamma=1.0, vibrance=0.25,
                   sat=0.9, warm=-0.03, shadow_cool=0.035, green_damp=0.35, green_warm=0.0, vignette=0.32),
+    # whole stories whose mood changes (dark middle, warm ending): neutral, gentle contrast, soft vignette;
+    # the set lighting (looks: gloom / alley / room_night / room_warm / day) carries the mood of each scene
+    "cinematic": dict(clarity=0.32, clarity_sigma=0.022, contrast=0.31, black=0.018, gamma=0.96, vibrance=0.42,
+                      sat=1.0, warm=0.01, shadow_cool=0.018, green_damp=0.3, green_warm=0.05, vignette=0.2),
 }
 
 
