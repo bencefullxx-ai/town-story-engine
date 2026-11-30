@@ -64,6 +64,7 @@ def sample(name, t):
 vr = rms(vo[np.abs(vo) > 0.01])
 K = 10 ** ((vr + 5) / 20) / 0.9           # a gain-1.0 effect peaks ~5 dB over the voice RMS (v2: was +11, too loud)
 sfx = np.zeros(n)
+mel = np.zeros(n)                         # the story's own music (the ice cream melody ...): effects named melody_*
 for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
     t, name, gain = ev[:3]
     x = sample(name, t)
@@ -77,7 +78,7 @@ for ev in (json.load(open('sfx.json')) if os.path.exists('sfx.json') else []):
             x = x[:L].copy(); f = min(L // 2, int(0.25 * SR)); x[-f:] *= np.linspace(1, 0, f)
     i = int(max(0, t) * SR); m = min(len(x), n - i)
     if m > 0:
-        sfx[i:i + m] += x[:m] * gain * K
+        (mel if name.startswith('melody') else sfx)[i:i + m] += x[:m] * gain * K
 # ---- ambience beds: amb.json [[t0, t1, name, db_under_voice], ...], looped, 0.15 s fades at the cuts
 amb = np.zeros(n)
 for t0, t1, name, db in (json.load(open('amb.json')) if os.path.exists('amb.json') else []):
@@ -109,17 +110,18 @@ if os.environ.get('DUCK_DB'):             # sidechain dip: DUCK_DB down while an
 else:
     e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() * 0.25 + 1e-9), 0, 1)
     music *= duck
-mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
+mix = vo + music + sfx + amb + mel; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
 MASTER_AF = 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5'   # voice_tools.py uses the same chain
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', MASTER_AF, '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
-if os.environ.get('STEMS_DIR'):   # separate tracks at their level in the mix: voices + music + sfx + ambience = audio/mix.wav (24-bit PCM)
+if os.environ.get('STEMS_DIR'):   # separate tracks at their level in the mix: voices + music + sfx + ambience + story music = audio/mix.wav (24-bit PCM)
     sd = os.environ['STEMS_DIR']; os.makedirs(sd, exist_ok=True); fe = np.ones(n); fe[-fade:] = np.linspace(1, 0, fade)
     def save24(path, x):
         a = (np.clip(x, -1, 1 - 2 ** -23) * 8388608).astype(np.int32); b = np.zeros((len(a), 3), np.uint8)
         b[:, 0], b[:, 1], b[:, 2] = a & 255, (a >> 8) & 255, (a >> 16) & 255
         w = wave.open(path, 'w'); w.setnchannels(1); w.setsampwidth(3); w.setframerate(SR); w.writeframes(b.tobytes()); w.close()
-    for nm, x in (('voices_only', vo), ('music_only', music), ('sound_effects_only', sfx), ('ambience_only', amb)):
+    for nm, x in (('voices_only', vo), ('music_only', music), ('sound_effects_only', sfx), ('ambience_only', amb),
+                  ('story_music_only', mel)):
         save24(os.path.join(sd, nm + '.wav'), x * fe * 0.8)
-print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
+print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'story_music_rms_db': round(float(rms(mel[np.abs(mel) > 1e-4])) if np.abs(mel).max() > 0 else -99, 1), 'music': mfile or 'synth bed'}))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')

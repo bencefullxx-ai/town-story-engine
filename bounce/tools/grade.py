@@ -31,6 +31,11 @@ PRESETS = {
     # the set lighting (looks: gloom / alley / room_night / room_warm / day) carries the mood of each scene
     "cinematic": dict(clarity=0.32, clarity_sigma=0.022, contrast=0.31, black=0.018, gamma=0.96, vibrance=0.42,
                       sat=1.0, warm=0.01, shadow_cool=0.018, green_damp=0.3, green_warm=0.05, vignette=0.2),
+    # DanBloxStory flashbacks ("twenty years ago"): warm, faded, softer contrast, lifted blacks, a sepia wash,
+    # film grain and a heavier vignette; the story still reads (faces, signs) but it is clearly the past
+    "flashback": dict(clarity=0.22, clarity_sigma=0.022, contrast=0.18, black=0.0, gamma=1.0, vibrance=0.1,
+                      sat=0.62, warm=0.08, shadow_cool=0.0, green_damp=0.4, green_warm=0.1, vignette=0.42,
+                      fade=0.07, tint=(1.0, 0.86, 0.66), tint_mix=0.22, grain=0.035),
 }
 
 
@@ -64,6 +69,14 @@ def grade(rgb, p):
     x[..., 2] = b * (1 - w)
     sh = p["shadow_cool"] * np.clip(1 - L[..., 0] * 3, 0, 1)
     x[..., 2] += sh
+    if p.get("tint"):                                             # a colour wash (sepia for the past)
+        L1 = (x @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+        x = x * (1 - p["tint_mix"]) + L1 * np.array(p["tint"], np.float32) * p["tint_mix"]
+    if p.get("fade"):                                             # lifted, milky blacks
+        x = p["fade"] + x * (1 - p["fade"])
+    if p.get("grain"):                                            # film grain (fixed per frame size: steady)
+        rng = np.random.default_rng(int(x.shape[0] * 7 + x.shape[1] + int(x.sum()) % 997))
+        x = x + rng.normal(0, p["grain"], x.shape[:2]).astype(np.float32)[..., None]
     if p.get("vignette"):                                         # darker corners, centre untouched
         h, w_ = x.shape[:2]
         yy, xx = np.mgrid[0:h, 0:w_].astype(np.float32)
@@ -80,9 +93,10 @@ def _one(job):
 
 
 def grade_files(pairs, preset="vivid", jobs=None):
+    """pairs: (src, dst) or (src, dst, preset) (a beat with its own grade: plan beat "grade": "flashback")."""
     # threads, not processes: numpy/cv2 release the GIL, and this is safe to call from any script on Windows
     with ThreadPoolExecutor(jobs or max(1, (os.cpu_count() or 2) - 1)) as ex:
-        list(ex.map(_one, [(s, d, preset) for s, d in pairs]))
+        list(ex.map(_one, [(pr[0], pr[1], pr[2] if len(pr) > 2 and pr[2] else preset) for pr in pairs]))
 
 
 if __name__ == "__main__":

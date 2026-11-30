@@ -5,7 +5,7 @@
     python make_video.py voices <name> selftest               proves the replacement on fake changed voices
 
 EXPORT -> bounce/clips/<name>/voice_export/ (and voice_export_<name>.zip):
-    stems/voices_only.wav, music_only.wav, sound_effects_only.wav, ambience_only.wav
+    stems/voices_only.wav, music_only.wav, sound_effects_only.wav, ambience_only.wav (+ story_music_only.wav)
         full length, 48 kHz 24-bit PCM, the original timeline (every silent gap kept), each at its level in the mix:
         the four summed = the pre-master mix (the master then compresses and normalises loudness)
     voices/<role>.wav            full-length track per character (and <role>_voiceover.wav for narration lines)
@@ -149,7 +149,9 @@ def export(name, split=False):
     if r.returncode != 0:
         raise SystemExit("could not rebuild the audio: " + (r.stderr or r.stdout)[-800:])
     nv = int(round(vdur * SR))                          # every full-length track = exactly the video's length
-    for k in ("voices_only", "music_only", "sound_effects_only", "ambience_only"):
+    for k in ("voices_only", "music_only", "sound_effects_only", "ambience_only", "story_music_only"):
+        if not os.path.exists(os.path.join(stems, k + ".wav")):
+            continue
         x = read(os.path.join(stems, k + ".wav"))
         write24(os.path.join(stems, k + ".wav"), x[:nv] if len(x) >= nv else np.pad(x, (0, nv - len(x))))
     shutil.move(os.path.join(stems, "voices_only.wav"), os.path.join(out, "voices_only.wav"))
@@ -213,10 +215,13 @@ def export(name, split=False):
         duration=round(vdur, 6), sample_rate=SR, format="WAV, 48 kHz, 24-bit PCM, mono",
         send_to_voice_changer="voices_only.wav",
         frame_rule="frame k shows time k/fps .. (k+1)/fps (0-based); start_frame = int(t*fps)",
-        levels="voices_only + stems/music_only + stems/sound_effects_only + stems/ambience_only = the pre-master mix; "
+        levels="voices_only + stems/music_only + stems/sound_effects_only + stems/ambience_only (+ stems/"
+               "story_music_only) = the pre-master mix; "
                "the master then compresses 3:1 at -18 dB and normalises to -14 LUFS",
-        stems=dict(voices_only="voices_only.wav", music_only="stems/music_only.wav",
-                   sound_effects_only="stems/sound_effects_only.wav", ambience_only="stems/ambience_only.wav"),
+        stems=dict(dict(voices_only="voices_only.wav", music_only="stems/music_only.wav",
+                        sound_effects_only="stems/sound_effects_only.wav", ambience_only="stems/ambience_only.wav"),
+                   **({"story_music_only": "stems/story_music_only.wav"}
+                      if os.path.exists(os.path.join(stems, "story_music_only.wav")) else {})),
         rebuilt_vs_delivered=match, voice_outside_lines_db=round(covered, 1),
         lip_sync_rule="mouth open for %.3f s every %.3f s from each word's start, inside the word (voiceover: none); "
                       "captions: one word from its start until the next word starts" % (MOUTH_OPEN, MOUTH_PERIOD),
@@ -755,7 +760,7 @@ def replace(name, folder, tag="", qc=True):
         mask[int(round(r0 * SR)):int(round(r1 * SR))] = True
     outside = db(orig_vo[~mask]) - db(orig_vo) if np.any(~mask) else -120.0
     # remix with the ORIGINAL music, effects and ambience; same master as mix.py
-    mix = new_vo + stems["music_only"] + stems["sound_effects_only"] + stems["ambience_only"]
+    mix = new_vo + sum(v for k_, v in stems.items() if k_ != "voices_only")   # music, effects, ambience, story music
     peak_pre = float(np.abs(mix).max())
     write24(os.path.join(out_dir, "voices_only_new.wav"), new_vo)
     write24(os.path.join(out_dir, "mix_new.wav"), mix)

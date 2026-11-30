@@ -106,8 +106,11 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     src = [] if args.audio_only else sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
     if len(src) != f1 - f0 and not args.audio_only:
         print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
+    beat_grade = None                                  # plan beat "grade" (e.g. "flashback") overrides the plan's
+    if name.startswith("b") and name[1:].isdigit() and int(name[1:]) < len(PLAN.get("beats", [])):
+        beat_grade = PLAN["beats"][int(name[1:])].get("grade")
     for k, s in enumerate(src[: f1 - f0]):
-        pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
+        pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1)), beat_grade))
     bake = json.load(open(os.path.join(clip, "segs", str(i), "bake.json")))
     base = f0 / FPS
     fx, bed = foley.segment(bake, base, set_name, prev_set)
@@ -124,7 +127,7 @@ elif args.grade != "none":
     import grade
     grade.grade_files(pairs, args.grade)
 else:
-    for s, d in pairs:
+    for s, d, _g in pairs:
         shutil.copyfile(s, d)
 snd = PLAN.get("sound") or {}           # plan "sound": clock ticks, heartbeats, extra one-shots (absolute s)
 tk = snd.get("ticks")
