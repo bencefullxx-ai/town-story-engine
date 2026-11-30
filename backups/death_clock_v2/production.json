@@ -8,6 +8,11 @@
    "engine": "eevee",
    "quality": "final",
    "frames_seconds": 685
+  },
+  {
+   "kind": "post",
+   "at": "2026-11-30 01:10:36",
+   "job_seconds": 596
   }
  ],
  "gpu_total": {
