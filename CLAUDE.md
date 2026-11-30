@@ -72,6 +72,27 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   (see below). Automatic, never ask about music.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
+## DanBloxStory production standard (every episode, permanent; Episode 001 brief, 2026-11-30)
+
+- **Benchmark:** `bounce/REFERENCE_BENCHMARK.md` (measured from the user's reference video): a cut every ~1.8 s,
+  calm narration (~3 words/s), dense detailed town, story told through signs / screens / props, strong day / night
+  looks, the monster shown in pieces before the full reveal. Match it; never copy its story.
+- **Format:** 1080x1920, 9:16, **30 fps** (plan `"fps": 30`; older episodes stay at 24), H.264 + AAC, no
+  watermark, no intro / outro card. **At most 3:00** (YouTube Shorts and Instagram Reels limit) and more than
+  90 s; target 120-150 s. If an approved script runs longer at the approved voice pace, tell the user the exact
+  length and offer: keep it (TikTok only), a faster voice, or a few trims (Episode 001: 5 sentences cut, 2:58.5).
+- **Captions:** plan `"captions": "reference"`: one lowercase word, Montserrat Black, #E2FD07, thick black
+  outline + shadow, at ~75 % height, pop-in, key words (`"highlight"`) bigger. Word-exact from the narration.
+- **Order of work:** reference analysis -> Fish narration (one NARRATOR line per sentence, suspense pauses,
+  section breaks `---`) -> storyboard from the real timings (`examples/<episode>/storyboard.py` ->
+  `STORYBOARD.md`: every sentence = a visible action) -> sets / props / characters / sounds on the CPU -> GPU test
+  frames + low-res animated preview (**ask first**, give the cost estimate) -> final on the GPU (**ask first**),
+  frames kept as they finish, downloaded and checked, pod stopped.
+- **Sound layers kept separate:** narration, signature soundtrack, ambience, the story's own music (e.g. the ice
+  cream melody), sound effects; mixed with FFmpeg, nothing over the narrator.
+- Episode files: `examples/ep001_ice_cream/` (script, voice.json, storyboard.py, STORYBOARD.md,
+  PRODUCTION_PLAN.md); working folder `bounce/clips/ep001_ice_cream/`.
+
 ## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
 
 The user's narrator for every DanBloxStory video (2026-11-30): **Fish Audio voice "roblox rant"**,
