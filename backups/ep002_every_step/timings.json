@@ -1,0 +1,1667 @@
+{
+ "words": [
+  "In",
+  "this",
+  "town,",
+  "every",
+  "step",
+  "you",
+  "take",
+  "costs",
+  "one",
+  "dollar.",
+  "But",
+  "for",
+  "every",
+  "object",
+  "you",
+  "carry,",
+  "you",
+  "earn",
+  "one",
+  "dollar",
+  "per",
+  "step.",
+  "Our",
+  "mayor",
+  "hasn\u2019t",
+  "walked",
+  "in",
+  "fifteen",
+  "years.",
+  "He",
+  "has",
+  "four",
+  "bodyguards",
+  "carrying",
+  "him",
+  "everywhere.",
+  "The",
+  "richest",
+  "girl",
+  "in",
+  "school",
+  "carries",
+  "a",
+  "backpack",
+  "full",
+  "of",
+  "diamonds.",
+  "Even",
+  "babies",
+  "are",
+  "millionaires.",
+  "And",
+  "me?",
+  "My",
+  "parents",
+  "own",
+  "a",
+  "shoe",
+  "store.",
+  "Worst",
+  "business",
+  "in",
+  "town.",
+  "Every",
+  "morning,",
+  "walking",
+  "to",
+  "school",
+  "costs",
+  "me",
+  "thirty",
+  "dollars.",
+  "Walking",
+  "home",
+  "costs",
+  "another",
+  "thirty.",
+  "By",
+  "Friday,",
+  "I",
+  "had",
+  "exactly",
+  "two",
+  "dollars",
+  "left.",
+  "So",
+  "I",
+  "came",
+  "up",
+  "with",
+  "a",
+  "plan.",
+  "Plan",
+  "one:",
+  "jumping.",
+  "Apparently,",
+  "landing",
+  "counts",
+  "as",
+  "two",
+  "steps.",
+  "Great.",
+  "Plan",
+  "two:",
+  "riding",
+  "my",
+  "skateboard.",
+  "The",
+  "police",
+  "gave",
+  "me",
+  "a",
+  "fifty-dollar",
+  "fine.",
+  "Apparently,",
+  "pushing",
+  "counts",
+  "too.",
+  "Plan",
+  "three:",
+  "carrying",
+  "all",
+  "my",
+  "schoolbooks.",
+  "I",
+  "finally",
+  "started",
+  "making",
+  "money.",
+  "Then",
+  "my",
+  "backpack",
+  "broke.",
+  "I",
+  "was",
+  "officially",
+  "broke.",
+  "But",
+  "one",
+  "morning,",
+  "I",
+  "noticed",
+  "an",
+  "old",
+  "man",
+  "carrying",
+  "a",
+  "bag",
+  "full",
+  "of",
+  "tiny",
+  "marbles.",
+  "His",
+  "balance",
+  "was",
+  "going",
+  "up",
+  "like",
+  "crazy.",
+  "That\u2019s",
+  "when",
+  "I",
+  "realized",
+  "something.",
+  "The",
+  "rule",
+  "never",
+  "said",
+  "how",
+  "big",
+  "the",
+  "objects",
+  "had",
+  "to",
+  "be.",
+  "So",
+  "I",
+  "filled",
+  "my",
+  "backpack",
+  "with",
+  "a",
+  "thousand",
+  "tiny",
+  "toy",
+  "soldiers.",
+  "Every",
+  "step",
+  "earned",
+  "me",
+  "nine",
+  "hundred",
+  "and",
+  "ninety-nine",
+  "dollars.",
+  "I",
+  "started",
+  "running.",
+  "By",
+  "lunchtime,",
+  "I",
+  "was",
+  "a",
+  "millionaire.",
+  "By",
+  "dinner,",
+  "I",
+  "was",
+  "richer",
+  "than",
+  "the",
+  "mayor.",
+  "The",
+  "mayor",
+  "immediately",
+  "banned",
+  "carrying",
+  "toys.",
+  "But",
+  "he",
+  "was",
+  "already",
+  "too",
+  "late.",
+  "I",
+  "bought",
+  "the",
+  "entire",
+  "town.",
+  "And",
+  "introduced",
+  "a",
+  "new",
+  "rule.",
+  "Every",
+  "time",
+  "the",
+  "mayor",
+  "complains,",
+  "everyone",
+  "gets",
+  "a",
+  "hundred",
+  "dollars.",
+  "He",
+  "hasn\u2019t",
+  "spoken",
+  "since."
+ ],
+ "times": [
+  [
+   0.0,
+   0.143
+  ],
+  [
+   0.151,
+   0.294
+  ],
+  [
+   0.302,
+   0.69
+  ],
+  [
+   0.873,
+   1.095
+  ],
+  [
+   1.103,
+   1.333
+  ],
+  [
+   1.341,
+   1.444
+  ],
+  [
+   1.452,
+   1.722
+  ],
+  [
+   1.73,
+   2.071
+  ],
+  [
+   2.079,
+   2.399
+  ],
+  [
+   2.399,
+   2.763
+  ],
+  [
+   2.963,
+   3.106
+  ],
+  [
+   3.114,
+   3.265
+  ],
+  [
+   3.273,
+   3.582
+  ],
+  [
+   3.59,
+   3.955
+  ],
+  [
+   3.963,
+   4.082
+  ],
+  [
+   4.09,
+   4.725
+  ],
+  [
+   4.733,
+   4.947
+  ],
+  [
+   4.955,
+   5.241
+  ],
+  [
+   5.249,
+   5.479
+  ],
+  [
+   5.487,
+   5.844
+  ],
+  [
+   5.852,
+   6.163
+  ],
+  [
+   6.163,
+   6.498
+  ],
+  [
+   6.697,
+   6.83
+  ],
+  [
+   6.837,
+   7.11
+  ],
+  [
+   7.117,
+   7.324
+  ],
+  [
+   7.33,
+   7.51
+  ],
+  [
+   7.517,
+   7.617
+  ],
+  [
+   7.624,
+   7.97
+  ],
+  [
+   7.977,
+   8.39
+  ],
+  [
+   8.597,
+   8.732
+  ],
+  [
+   8.74,
+   8.914
+  ],
+  [
+   8.922,
+   9.16
+  ],
+  [
+   9.168,
+   9.756
+  ],
+  [
+   9.764,
+   10.232
+  ],
+  [
+   10.24,
+   10.295
+  ],
+  [
+   10.303,
+   10.922
+  ],
+  [
+   11.129,
+   11.24
+  ],
+  [
+   11.248,
+   11.613
+  ],
+  [
+   11.621,
+   11.859
+  ],
+  [
+   11.867,
+   11.97
+  ],
+  [
+   11.978,
+   12.383
+  ],
+  [
+   12.391,
+   12.67
+  ],
+  [
+   12.67,
+   12.796
+  ],
+  [
+   12.796,
+   13.304
+  ],
+  [
+   13.312,
+   13.51
+  ],
+  [
+   13.518,
+   13.581
+  ],
+  [
+   13.589,
+   14.256
+  ],
+  [
+   14.461,
+   14.794
+  ],
+  [
+   14.802,
+   15.199
+  ],
+  [
+   15.207,
+   15.271
+  ],
+  [
+   15.278,
+   15.985
+  ],
+  [
+   16.746,
+   16.987
+  ],
+  [
+   16.987,
+   17.211
+  ],
+  [
+   17.711,
+   17.878
+  ],
+  [
+   17.886,
+   18.243
+  ],
+  [
+   18.251,
+   18.358
+  ],
+  [
+   18.358,
+   18.449
+  ],
+  [
+   18.449,
+   18.679
+  ],
+  [
+   18.687,
+   19.084
+  ],
+  [
+   19.439,
+   19.712
+  ],
+  [
+   19.719,
+   20.039
+  ],
+  [
+   20.046,
+   20.132
+  ],
+  [
+   20.139,
+   20.532
+  ],
+  [
+   21.041,
+   21.303
+  ],
+  [
+   21.311,
+   21.731
+  ],
+  [
+   21.882,
+   22.216
+  ],
+  [
+   22.224,
+   22.287
+  ],
+  [
+   22.295,
+   22.636
+  ],
+  [
+   22.644,
+   22.922
+  ],
+  [
+   22.93,
+   23.041
+  ],
+  [
+   23.049,
+   23.343
+  ],
+  [
+   23.351,
+   23.866
+  ],
+  [
+   24.076,
+   24.449
+  ],
+  [
+   24.457,
+   24.687
+  ],
+  [
+   24.695,
+   24.997
+  ],
+  [
+   25.005,
+   25.282
+  ],
+  [
+   25.29,
+   25.782
+  ],
+  [
+   25.987,
+   26.147
+  ],
+  [
+   26.154,
+   26.694
+  ],
+  [
+   26.894,
+   27.0
+  ],
+  [
+   27.007,
+   27.154
+  ],
+  [
+   27.16,
+   27.6
+  ],
+  [
+   27.607,
+   27.794
+  ],
+  [
+   27.8,
+   28.14
+  ],
+  [
+   28.147,
+   28.58
+  ],
+  [
+   29.084,
+   29.227
+  ],
+  [
+   29.235,
+   29.322
+  ],
+  [
+   29.33,
+   29.552
+  ],
+  [
+   29.56,
+   29.671
+  ],
+  [
+   29.679,
+   29.763
+  ],
+  [
+   29.763,
+   29.83
+  ],
+  [
+   29.83,
+   30.37
+  ],
+  [
+   30.575,
+   30.805
+  ],
+  [
+   30.813,
+   31.107
+  ],
+  [
+   31.377,
+   31.853
+  ],
+  [
+   32.063,
+   32.634
+  ],
+  [
+   32.642,
+   32.976
+  ],
+  [
+   32.984,
+   33.198
+  ],
+  [
+   33.206,
+   33.325
+  ],
+  [
+   33.333,
+   33.468
+  ],
+  [
+   33.476,
+   33.92
+  ],
+  [
+   34.426,
+   34.646
+  ],
+  [
+   35.258,
+   35.528
+  ],
+  [
+   35.536,
+   35.877
+  ],
+  [
+   36.036,
+   36.29
+  ],
+  [
+   36.298,
+   36.425
+  ],
+  [
+   36.433,
+   37.028
+  ],
+  [
+   37.233,
+   37.326
+  ],
+  [
+   37.333,
+   37.726
+  ],
+  [
+   37.733,
+   37.986
+  ],
+  [
+   37.993,
+   38.107
+  ],
+  [
+   38.107,
+   38.213
+  ],
+  [
+   38.213,
+   38.82
+  ],
+  [
+   38.826,
+   39.353
+  ],
+  [
+   39.559,
+   40.059
+  ],
+  [
+   40.066,
+   40.459
+  ],
+  [
+   40.466,
+   40.752
+  ],
+  [
+   40.759,
+   41.139
+  ],
+  [
+   41.645,
+   41.915
+  ],
+  [
+   41.923,
+   42.343
+  ],
+  [
+   42.351,
+   42.677
+  ],
+  [
+   42.685,
+   42.772
+  ],
+  [
+   42.78,
+   42.907
+  ],
+  [
+   42.915,
+   43.51
+  ],
+  [
+   43.716,
+   43.859
+  ],
+  [
+   43.867,
+   44.311
+  ],
+  [
+   44.319,
+   44.645
+  ],
+  [
+   44.653,
+   45.017
+  ],
+  [
+   45.017,
+   45.368
+  ],
+  [
+   45.718,
+   45.885
+  ],
+  [
+   45.893,
+   46.012
+  ],
+  [
+   46.02,
+   46.51
+  ],
+  [
+   46.51,
+   46.796
+  ],
+  [
+   47.246,
+   47.436
+  ],
+  [
+   47.444,
+   47.587
+  ],
+  [
+   47.595,
+   48.032
+  ],
+  [
+   48.04,
+   48.452
+  ],
+  [
+   48.963,
+   49.13
+  ],
+  [
+   49.138,
+   49.336
+  ],
+  [
+   49.344,
+   49.765
+  ],
+  [
+   49.971,
+   50.058
+  ],
+  [
+   50.066,
+   50.407
+  ],
+  [
+   50.415,
+   50.526
+  ],
+  [
+   50.534,
+   50.717
+  ],
+  [
+   50.725,
+   51.042
+  ],
+  [
+   51.05,
+   51.371
+  ],
+  [
+   51.371,
+   51.511
+  ],
+  [
+   51.511,
+   51.812
+  ],
+  [
+   51.82,
+   51.987
+  ],
+  [
+   51.995,
+   52.09
+  ],
+  [
+   52.098,
+   52.384
+  ],
+  [
+   52.392,
+   52.987
+  ],
+  [
+   53.193,
+   53.352
+  ],
+  [
+   53.36,
+   53.725
+  ],
+  [
+   53.733,
+   53.868
+  ],
+  [
+   53.876,
+   54.145
+  ],
+  [
+   54.153,
+   54.28
+  ],
+  [
+   54.288,
+   54.431
+  ],
+  [
+   54.439,
+   54.939
+  ],
+  [
+   55.144,
+   55.411
+  ],
+  [
+   55.417,
+   55.551
+  ],
+  [
+   55.557,
+   55.684
+  ],
+  [
+   55.691,
+   56.177
+  ],
+  [
+   56.184,
+   56.704
+  ],
+  [
+   56.913,
+   57.04
+  ],
+  [
+   57.048,
+   57.326
+  ],
+  [
+   57.334,
+   57.572
+  ],
+  [
+   57.58,
+   57.794
+  ],
+  [
+   57.802,
+   57.937
+  ],
+  [
+   57.945,
+   58.183
+  ],
+  [
+   58.191,
+   58.326
+  ],
+  [
+   58.334,
+   58.675
+  ],
+  [
+   58.683,
+   59.278
+  ],
+  [
+   59.278,
+   59.282
+  ],
+  [
+   59.282,
+   59.287
+  ],
+  [
+   59.787,
+   59.938
+  ],
+  [
+   59.946,
+   60.057
+  ],
+  [
+   60.065,
+   60.311
+  ],
+  [
+   60.319,
+   60.462
+  ],
+  [
+   60.47,
+   60.954
+  ],
+  [
+   60.962,
+   61.112
+  ],
+  [
+   61.12,
+   61.176
+  ],
+  [
+   61.184,
+   61.739
+  ],
+  [
+   61.747,
+   62.081
+  ],
+  [
+   62.089,
+   62.311
+  ],
+  [
+   62.319,
+   62.914
+  ],
+  [
+   63.12,
+   63.467
+  ],
+  [
+   63.473,
+   63.913
+  ],
+  [
+   63.92,
+   64.133
+  ],
+  [
+   64.14,
+   64.313
+  ],
+  [
+   64.32,
+   64.667
+  ],
+  [
+   64.673,
+   65.007
+  ],
+  [
+   65.013,
+   65.12
+  ],
+  [
+   65.127,
+   65.68
+  ],
+  [
+   65.687,
+   66.253
+  ],
+  [
+   66.459,
+   66.642
+  ],
+  [
+   66.649,
+   67.087
+  ],
+  [
+   67.087,
+   67.525
+  ],
+  [
+   67.725,
+   67.892
+  ],
+  [
+   67.898,
+   68.425
+  ],
+  [
+   68.538,
+   68.625
+  ],
+  [
+   68.632,
+   68.718
+  ],
+  [
+   68.718,
+   68.792
+  ],
+  [
+   68.792,
+   69.372
+  ],
+  [
+   69.581,
+   69.761
+  ],
+  [
+   69.768,
+   70.141
+  ],
+  [
+   70.241,
+   70.381
+  ],
+  [
+   70.388,
+   70.554
+  ],
+  [
+   70.561,
+   70.814
+  ],
+  [
+   70.821,
+   70.954
+  ],
+  [
+   70.961,
+   71.198
+  ],
+  [
+   71.198,
+   71.469
+  ],
+  [
+   71.969,
+   72.082
+  ],
+  [
+   72.089,
+   72.469
+  ],
+  [
+   72.476,
+   73.062
+  ],
+  [
+   73.069,
+   73.382
+  ],
+  [
+   73.389,
+   73.809
+  ],
+  [
+   73.816,
+   74.349
+  ],
+  [
+   74.555,
+   74.728
+  ],
+  [
+   74.735,
+   74.822
+  ],
+  [
+   74.828,
+   74.988
+  ],
+  [
+   74.995,
+   75.382
+  ],
+  [
+   75.388,
+   75.588
+  ],
+  [
+   75.595,
+   76.008
+  ],
+  [
+   76.213,
+   76.36
+  ],
+  [
+   76.366,
+   76.56
+  ],
+  [
+   76.566,
+   76.646
+  ],
+  [
+   76.653,
+   76.966
+  ],
+  [
+   76.973,
+   77.353
+  ],
+  [
+   77.561,
+   77.714
+  ],
+  [
+   77.721,
+   78.174
+  ],
+  [
+   78.181,
+   78.228
+  ],
+  [
+   78.234,
+   78.521
+  ],
+  [
+   78.528,
+   79.028
+  ],
+  [
+   79.232,
+   79.51
+  ],
+  [
+   79.518,
+   79.764
+  ],
+  [
+   79.772,
+   79.851
+  ],
+  [
+   79.859,
+   80.097
+  ],
+  [
+   80.105,
+   80.748
+  ],
+  [
+   80.883,
+   81.248
+  ],
+  [
+   81.256,
+   81.384
+  ],
+  [
+   81.384,
+   81.486
+  ],
+  [
+   81.486,
+   81.934
+  ],
+  [
+   81.934,
+   82.382
+  ],
+  [
+   82.982,
+   83.062
+  ],
+  [
+   83.069,
+   83.269
+  ],
+  [
+   83.275,
+   83.529
+  ],
+  [
+   83.535,
+   83.962
+  ]
+ ],
+ "duration": 84.322,
+ "lines": [
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "In this town, every step you take costs one dollar.",
+   "t0": 0.0,
+   "t1": 2.763,
+   "w0": 0,
+   "w1": 9,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "But for every object you carry, you earn one dollar per step.",
+   "t0": 2.963,
+   "t1": 6.497,
+   "w0": 10,
+   "w1": 21,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Our mayor hasn\u2019t walked in fifteen years.",
+   "t0": 6.697,
+   "t1": 8.397,
+   "w0": 22,
+   "w1": 28,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "He has four bodyguards carrying him everywhere.",
+   "t0": 8.597,
+   "t1": 10.929,
+   "w0": 29,
+   "w1": 35,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "The richest girl in school carries a backpack full of diamonds.",
+   "t0": 11.129,
+   "t1": 14.261,
+   "w0": 36,
+   "w1": 46,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Even babies are millionaires.",
+   "t0": 14.461,
+   "t1": 15.996,
+   "w0": 47,
+   "w1": 50,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "And me?",
+   "t0": 16.746,
+   "t1": 17.211,
+   "w0": 51,
+   "w1": 52,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "My parents own a shoe store.",
+   "t0": 17.711,
+   "t1": 19.089,
+   "w0": 53,
+   "w1": 58,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Worst business in town.",
+   "t0": 19.439,
+   "t1": 20.541,
+   "w0": 59,
+   "w1": 62,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Every morning, walking to school costs me thirty dollars.",
+   "t0": 21.041,
+   "t1": 23.876,
+   "w0": 63,
+   "w1": 71,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Walking home costs another thirty.",
+   "t0": 24.076,
+   "t1": 25.787,
+   "w0": 72,
+   "w1": 76,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "By Friday, I had exactly two dollars left.",
+   "t0": 25.987,
+   "t1": 28.584,
+   "w0": 77,
+   "w1": 84,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "So I came up with a plan.",
+   "t0": 29.084,
+   "t1": 30.375,
+   "w0": 85,
+   "w1": 91,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Plan one: jumping.",
+   "t0": 30.575,
+   "t1": 31.863,
+   "w0": 92,
+   "w1": 94,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Apparently, landing counts as two steps.",
+   "t0": 32.063,
+   "t1": 33.926,
+   "w0": 95,
+   "w1": 100,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Great.",
+   "t0": 34.426,
+   "t1": 34.758,
+   "w0": 101,
+   "w1": 101,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Plan two: riding my skateboard.",
+   "t0": 35.258,
+   "t1": 37.033,
+   "w0": 102,
+   "w1": 106,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "The police gave me a fifty-dollar fine.",
+   "t0": 37.233,
+   "t1": 39.359,
+   "w0": 107,
+   "w1": 113,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Apparently, pushing counts too.",
+   "t0": 39.559,
+   "t1": 41.145,
+   "w0": 114,
+   "w1": 117,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Plan three: carrying all my schoolbooks.",
+   "t0": 41.645,
+   "t1": 43.516,
+   "w0": 118,
+   "w1": 123,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "I finally started making money.",
+   "t0": 43.716,
+   "t1": 45.368,
+   "w0": 124,
+   "w1": 128,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Then my backpack broke.",
+   "t0": 45.718,
+   "t1": 46.796,
+   "w0": 129,
+   "w1": 132,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "I was officially broke.",
+   "t0": 47.246,
+   "t1": 48.463,
+   "w0": 133,
+   "w1": 136,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "But one morning, I noticed an old man carrying a bag full of tiny marbles.",
+   "t0": 48.963,
+   "t1": 52.993,
+   "w0": 137,
+   "w1": 151,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "His balance was going up like crazy.",
+   "t0": 53.193,
+   "t1": 54.944,
+   "w0": 152,
+   "w1": 158,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "That\u2019s when I realized something.",
+   "t0": 55.144,
+   "t1": 56.713,
+   "w0": 159,
+   "w1": 163,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "The rule never said how big the objects had to be.",
+   "t0": 56.913,
+   "t1": 59.287,
+   "w0": 164,
+   "w1": 174,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "So I filled my backpack with a thousand tiny toy soldiers.",
+   "t0": 59.787,
+   "t1": 62.92,
+   "w0": 175,
+   "w1": 185,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Every step earned me nine hundred and ninety-nine dollars.",
+   "t0": 63.12,
+   "t1": 66.259,
+   "w0": 186,
+   "w1": 194,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "I started running.",
+   "t0": 66.459,
+   "t1": 67.525,
+   "w0": 195,
+   "w1": 197,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "By lunchtime, I was a millionaire.",
+   "t0": 67.725,
+   "t1": 69.381,
+   "w0": 198,
+   "w1": 203,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "By dinner, I was richer than the mayor.",
+   "t0": 69.581,
+   "t1": 71.469,
+   "w0": 204,
+   "w1": 211,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "The mayor immediately banned carrying toys.",
+   "t0": 71.969,
+   "t1": 74.355,
+   "w0": 212,
+   "w1": 217,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "But he was already too late.",
+   "t0": 74.555,
+   "t1": 76.013,
+   "w0": 218,
+   "w1": 223,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "I bought the entire town.",
+   "t0": 76.213,
+   "t1": 77.361,
+   "w0": 224,
+   "w1": 228,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "And introduced a new rule.",
+   "t0": 77.561,
+   "t1": 79.032,
+   "w0": 229,
+   "w1": 233,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "Every time the mayor complains, everyone gets a hundred dollars.",
+   "t0": 79.232,
+   "t1": 82.382,
+   "w0": 234,
+   "w1": 243,
+   "voice": "fish:roblox rant"
+  },
+  {
+   "speaker": "narrator",
+   "emotion": "",
+   "note": "",
+   "text": "He hasn\u2019t spoken since.",
+   "t0": 82.982,
+   "t1": 83.972,
+   "w0": 244,
+   "w1": 247,
+   "voice": "fish:roblox rant"
+  }
+ ]
+}

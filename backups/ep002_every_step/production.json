@@ -1,0 +1,44 @@
+{
+ "video": "ep002_every_step",
+ "events": [
+  {
+   "kind": "render",
+   "at": "2026-11-30 23:11:31",
+   "job_seconds": 369,
+   "engine": "eevee",
+   "quality": "preview",
+   "frames_seconds": 210
+  },
+  {
+   "kind": "gpu_session",
+   "at": "2026-11-30 23:12:11",
+   "start": "2026-11-30 23:01:46",
+   "stop": "2026-11-30 23:12:10",
+   "seconds": 598,
+   "usd": 0.095,
+   "hourly": 0.57,
+   "started_by_us": true,
+   "stopped": false,
+   "pod_uptime_seconds": 598,
+   "pod_uptime_usd": 0.095,
+   "pod_status_after": "RUNNING"
+  },
+  {
+   "kind": "render",
+   "at": "2026-11-30 23:38:46",
+   "job_seconds": 1280,
+   "engine": "eevee",
+   "quality": "final",
+   "frames_seconds": 686
+  },
+  {
+   "kind": "qc",
+   "at": "2026-11-30 23:40:37",
+   "passed": true
+  }
+ ],
+ "gpu_total": {
+  "seconds": 598,
+  "usd": 0.095
+ }
+}

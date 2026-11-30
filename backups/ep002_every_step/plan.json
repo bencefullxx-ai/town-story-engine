@@ -1,0 +1,4090 @@
+{
+ "fps": 30,
+ "captions": "reference2",
+ "grade": "vivid",
+ "ambience": true,
+ "tail": 1.7,
+ "highlight": [
+  "dollar",
+  "millionaires",
+  "broke",
+  "jumping",
+  "skateboard",
+  "schoolbooks",
+  "marbles",
+  "thousand",
+  "millionaire",
+  "mayor",
+  "town",
+  "hundred",
+  "since",
+  "great"
+ ],
+ "cast": {
+  "runner": "theo",
+  "walker": "nora",
+  "carrier": "pizza_guy",
+  "mayor": "mayor",
+  "girl": "rich_girl",
+  "jax": "jax",
+  "baby": "baby",
+  "me": "hero_pack",
+  "meb": "hero_books",
+  "met": "hero_torn",
+  "mes": "hero_soldiers",
+  "mom": "mom",
+  "dad": "dad",
+  "cop": "officer",
+  "oldman": "teacher",
+  "k1": "mia",
+  "k2": "dex",
+  "k3": "zoe",
+  "k4": "lily",
+  "c1": "nora",
+  "c2": "red",
+  "c3": "ivy",
+  "c4": "gary",
+  "c5": "fogg",
+  "c6": "grandma",
+  "g1": "bodyguard",
+  "g2": "bodyguard",
+  "g3": "bodyguard",
+  "g4": "bodyguard"
+ },
+ "beats": [
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "runner": [
+     -11.0,
+     3.0,
+     -90
+    ],
+    "walker": [
+     6.0,
+     -4.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "runner",
+     "do": "run",
+     "to": [
+      13.0,
+      3.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "runner",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "walker",
+     "do": "walk",
+     "to": [
+      -6.0,
+      -4.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "walker",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "runner": {
+     "per_step": -1,
+     "v": 100
+    },
+    "walker": {
+     "per_step": -1,
+     "v": 57
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "runner",
+     "size": "medium",
+     "height": "ground",
+     "az": 35,
+     "top_y": 0.36,
+     "follow": true,
+     "amount": 0.25
+    },
+    {
+     "at": "w4",
+     "on": "runner",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "top_y": 0.5,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "coin_down",
+     0.05,
+     0.3
+    ]
+   ],
+   "text": "In this town, every step you take costs one dollar."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "carrier": [
+     9.0,
+     1.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "carrier",
+     "do": "hold",
+     "item": "pizza_box",
+     "at": 0.0
+    },
+    {
+     "who": "carrier",
+     "do": "walk",
+     "to": [
+      -7.0,
+      1.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "carrier",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "money": {
+    "carrier": {
+     "per_step": 1,
+     "v": 240
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "carrier",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "top_y": 0.36,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": "carrier",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "top_y": 0.5,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "coin_up",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "But for every object you carry, you earn one dollar per step."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "mayor": [
+     0.0,
+     2.3,
+     0
+    ],
+    "g1": [
+     -3.2,
+     6.9,
+     0
+    ],
+    "g2": [
+     3.2,
+     6.9,
+     0
+    ],
+    "g3": [
+     -3.2,
+     -2.9000000000000004,
+     0
+    ],
+    "g4": [
+     3.2,
+     -2.9000000000000004,
+     0
+    ]
+   },
+   "seated": {
+    "mayor": "floor"
+   },
+   "raised": {
+    "mayor": 4.4
+   },
+   "props": [
+    {
+     "prop": "palanquin",
+     "name": "chair",
+     "pos": [
+      0.0,
+      2.0,
+      0.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "hold",
+     "item": "mug",
+     "at": "w1",
+     "arm": "down"
+    },
+    {
+     "who": "mayor",
+     "do": "look",
+     "turn": 15,
+     "nod": -8,
+     "at": "w3"
+    }
+   ],
+   "money": {
+    "mayor": {
+     "z": 6.9,
+     "v": 5000000
+    }
+   },
+   "not_shown": {
+    "walked": "he HASN'T walked: he sits on his chair, carried"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      15.5,
+      3.6
+     ],
+     "target": [
+      0.0,
+      2.3,
+      7.6
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     0.0,
+     0.35
+    ]
+   ],
+   "text": "Our mayor hasn\u2019t walked in fifteen years."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    0
+   ],
+   "place": {
+    "mayor": [
+     -12.0,
+     1.5,
+     -90
+    ],
+    "g1": [
+     -7.1,
+     4.7,
+     -90
+    ],
+    "g2": [
+     -7.1,
+     -1.7000000000000002,
+     -90
+    ],
+    "g3": [
+     -16.9,
+     4.7,
+     -90
+    ],
+    "g4": [
+     -16.9,
+     -1.7000000000000002,
+     -90
+    ]
+   },
+   "seated": {
+    "mayor": "floor"
+   },
+   "raised": {
+    "mayor": 4.4
+   },
+   "props": [
+    {
+     "prop": "palanquin",
+     "name": "chair",
+     "pos": [
+      -12.3,
+      1.5,
+      0.0
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0.0,
+       -12.3,
+       1.5,
+       -90
+      ],
+      [
+       2.53,
+       -1.3,
+       1.5,
+       -90
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "glide",
+     "to": [
+      -1.0,
+      1.5
+     ],
+     "dur": 2.53,
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": "w5"
+    },
+    {
+     "who": "g1",
+     "do": "glide",
+     "to": [
+      3.9000000000000004,
+      4.7
+     ],
+     "dur": 2.53,
+     "at": 0.0,
+     "legs": true,
+     "phase": 0.0
+    },
+    {
+     "who": "g2",
+     "do": "glide",
+     "to": [
+      3.9000000000000004,
+      -1.7000000000000002
+     ],
+     "dur": 2.53,
+     "at": 0.0,
+     "legs": true,
+     "phase": 0.5
+    },
+    {
+     "who": "g3",
+     "do": "glide",
+     "to": [
+      -5.9,
+      4.7
+     ],
+     "dur": 2.53,
+     "at": 0.0,
+     "legs": true,
+     "phase": 0.0
+    },
+    {
+     "who": "g4",
+     "do": "glide",
+     "to": [
+      -5.9,
+      -1.7000000000000002
+     ],
+     "dur": 2.53,
+     "at": 0.0,
+     "legs": true,
+     "phase": 0.5
+    }
+   ],
+   "money": {
+    "mayor": {
+     "z": 6.9,
+     "v": 5000000
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      19.0,
+      4.4
+     ],
+     "target": [
+      -6.0,
+      1.5,
+      5.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.2,
+     0.3
+    ],
+    [
+     "coin_up",
+     "w3",
+     0.2
+    ]
+   ],
+   "text": "He has four bodyguards carrying him everywhere."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "girl": [
+     -9.0,
+     1.0,
+     -90
+    ],
+    "jax": [
+     8.0,
+     2.8,
+     120
+    ]
+   },
+   "do": [
+    {
+     "who": "girl",
+     "do": "walk",
+     "to": [
+      4.0,
+      1.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "girl",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w9"
+    }
+   ],
+   "money": {
+    "girl": {
+     "per_step": 250,
+     "v": 2500000
+    },
+    "jax": {
+     "v": 14
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "girl",
+     "size": "medium",
+     "height": "chest",
+     "az": 55,
+     "top_y": 0.36,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "girl",
+     "size": "medium",
+     "height": "high",
+     "az": 62,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     "w8",
+     0.3
+    ]
+   ],
+   "text": "The richest girl in school carries a backpack full of diamonds."
+  },
+  {
+   "set": "driveway",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "baby": [
+     0.0,
+     4.0,
+     0
+    ]
+   },
+   "seated": {
+    "baby": "floor"
+   },
+   "raised": {
+    "baby": 1.05
+   },
+   "props": [
+    {
+     "prop": "coin_pile",
+     "name": "coins",
+     "pos": [
+      0.0,
+      3.8,
+      0.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "baby",
+     "do": "face",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "baby",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w3"
+    }
+   ],
+   "money": {
+    "baby": {
+     "z": 3.9,
+     "scale": 0.55,
+     "v": 1000000
+    }
+   },
+   "dollars": [
+    {
+     "who": "baby",
+     "at": 0.0,
+     "rate": 3
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w3",
+     "pos": [
+      0.0,
+      3.8,
+      1.2
+     ],
+     "n": 14,
+     "up": 9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      11.0,
+      2.9
+     ],
+     "target": [
+      0.0,
+      3.8,
+      3.7
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     "w3",
+     0.4
+    ],
+    [
+     "cheer",
+     "w3",
+     0.12,
+     1.2
+    ]
+   ],
+   "text": "Even babies are millionaires."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     0.0,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "neutral",
+     "at": "w1"
+    }
+   ],
+   "money": {
+    "me": {
+     "v": 302
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "top_y": 0.5,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w1",
+     0.3
+    ]
+   ],
+   "text": "And me?"
+  },
+  {
+   "set": "shoe_store",
+   "look": "room",
+   "place": {
+    "mom": [
+     -6.8,
+     -6.2,
+     0
+    ],
+    "dad": [
+     -1.8,
+     -6.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "point",
+     "at": "w4"
+    }
+   ],
+   "money": {
+    "mom": {
+     "v": 5
+    },
+    "dad": {
+     "v": 3
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.3,
+      9.5,
+      5.4
+     ],
+     "target": [
+      -4.3,
+      -6.2,
+      5.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.0,
+     0.25,
+     1.2
+    ]
+   ],
+   "text": "My parents own a shoe store.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "shoe_store",
+   "look": "room",
+   "place": {
+    "mom": [
+     -6.8,
+     -6.2,
+     10
+    ],
+    "dad": [
+     -1.8,
+     -6.2,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "nod": 18,
+     "at": "w0"
+    }
+   ],
+   "money": {
+    "mom": {
+     "v": 5
+    },
+    "dad": {
+     "v": 3
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.3,
+      3.2,
+      4.9
+     ],
+     "target": [
+      -4.3,
+      -6.2,
+      5.2
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.25,
+     1.4
+    ],
+    [
+     "sad",
+     "w1",
+     0.3
+    ]
+   ],
+   "text": "Worst business in town.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "bus": "w3",
+   "place": {
+    "me": [
+     -12.0,
+     1.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      6.0,
+      1.4
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "me": {
+     "per_step": -1,
+     "pop_only": true,
+     "keys": [
+      [
+       0.0,
+       302
+      ],
+      [
+       "end",
+       272
+      ]
+     ]
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "top_y": 0.36,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "top_y": 0.5,
+     "follow": true
+    }
+   ],
+   "text": "Every morning, walking to school costs me thirty dollars."
+  },
+  {
+   "set": "driveway",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "me": [
+     9.0,
+     10.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      -2.0,
+      10.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "me": {
+     "per_step": -1,
+     "pop_only": true,
+     "keys": [
+      [
+       0.0,
+       272
+      ],
+      [
+       "end",
+       242
+      ]
+     ]
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "text": "Walking home costs another thirty."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "me": [
+     -7.9,
+     -1.2,
+     0
+    ]
+   },
+   "seated": {
+    "me": "bed"
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "name": "calendar",
+     "pos": [
+      8.6,
+      -7.75,
+      4.6
+     ],
+     "opts": {
+      "image": "calendar_friday",
+      "w": 1.6,
+      "h": 1.92
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "nod": 16,
+     "at": "w4"
+    }
+   ],
+   "money": {
+    "me": {
+     "v": 2
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.8,
+      -3.4,
+      5.6
+     ],
+     "target": [
+      8.6,
+      -7.75,
+      5.5
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "top_y": 0.42
+    }
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     0.0,
+     0.3
+    ],
+    [
+     "coin_down",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "By Friday, I had exactly two dollars left.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "me": [
+     6.0,
+     -3.2,
+     -20
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "name": "plan",
+     "pos": [
+      8.4,
+      -7.75,
+      4.9
+     ],
+     "opts": {
+      "image": "plan_paper",
+      "w": 1.6,
+      "h": 2.08
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "think",
+     "face": "evil",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      8.4,
+      -7.6
+     ],
+     "face": "grin",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "me": {
+     "v": 2
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      4.0,
+      5.2
+     ],
+     "target": [
+      7.0,
+      -5.5,
+      4.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "idea",
+     "w5",
+     0.45
+    ]
+   ],
+   "text": "So I came up with a plan.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     0.0,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "jump",
+     "dy": 4.0,
+     "height": 3.2,
+     "at": "w2"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "me": {
+     "per_land": -2,
+     "v": 2
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 20,
+     "top_y": 0.42
+    }
+   ],
+   "sfx": [
+    [
+     "boing_big",
+     "w2",
+     0.45
+    ]
+   ],
+   "text": "Plan one: jumping."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     -2.0,
+     1.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "me": {
+     "per_land": -2,
+     "v": 0
+    }
+   },
+   "not_shown": {
+    "steps": "footsteps: each landing pops -$2"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "top_y": 0.42
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w1",
+     0.3
+    ],
+    [
+     "boing",
+     "w4",
+     0.3
+    ]
+   ],
+   "text": "Apparently, landing counts as two steps."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "place": {
+    "me": [
+     0.0,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "freeze",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "me": {
+     "v": -4
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "top_y": 0.5,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "sad",
+     0.05,
+     0.4
+    ]
+   ],
+   "text": "Great.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "me": [
+     -14.0,
+     3.0,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "skateboard",
+     "name": "skateboard",
+     "pos": [
+      -3.5,
+      3.0,
+      0.0
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0.0,
+       -14.0,
+       3.0,
+       -90
+      ],
+      [
+       1.97,
+       2.0,
+       3.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "skate",
+     "to": [
+      2.0,
+      3.0
+     ],
+     "dur": 1.97,
+     "at": 0.0,
+     "push": 0.65
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "me": {
+     "v": -4
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 50,
+     "top_y": 0.36,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -1.0,
+      15.5,
+      2.8
+     ],
+     "target": [
+      -3.5,
+      3.0,
+      2.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "text": "Plan two: riding my skateboard."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     -2.4,
+     2.8,
+     -40
+    ],
+    "cop": [
+     2.4,
+     2.6,
+     40
+    ]
+   },
+   "props": [
+    {
+     "prop": "skateboard",
+     "name": "skateboard",
+     "pos": [
+      -2.6,
+      4.6,
+      0.0
+     ],
+     "yaw": 20
+    },
+    {
+     "prop": "police_car",
+     "name": "police",
+     "pos": [
+      1.5,
+      -6.5,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "night": false
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "cop",
+     "do": "give",
+     "to": "me",
+     "item": "fine_ticket",
+     "at": "w2"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "me": {
+     "v": -4
+    }
+   },
+   "money_events": [
+    {
+     "at": "w5",
+     "who": "me",
+     "dv": -50,
+     "pop": "-$50",
+     "gain": 0.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      17.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      1.5,
+      4.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      3.0,
+      9.5,
+      5.2
+     ],
+     "target": [
+      -2.4,
+      2.8,
+      5.6
+     ],
+     "fov": 38,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "whistle",
+     0.0,
+     0.35
+    ],
+    [
+     "paper_rustle",
+     "w3",
+     0.4
+    ]
+   ],
+   "text": "The police gave me a fifty-dollar fine."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     -8.0,
+     3.0,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "skateboard",
+     "name": "skateboard",
+     "pos": [
+      -3.0,
+      3.0,
+      0.0
+     ],
+     "yaw": -90,
+     "path": [
+      [
+       0.0,
+       -8.0,
+       3.0,
+       -90
+      ],
+      [
+       2.09,
+       2.0,
+       3.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "skate",
+     "to": [
+      2.0,
+      3.0
+     ],
+     "dur": 2.09,
+     "at": 0.0,
+     "push": 0.5
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": "w1"
+    }
+   ],
+   "money": {
+    "me": {
+     "per_step": -1,
+     "v": -54
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "medium",
+     "height": "ground",
+     "az": 65,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "text": "Apparently, pushing counts too."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    1,
+    0
+   ],
+   "place": {
+    "meb": [
+     -10.0,
+     1.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "meb",
+     "do": "walk",
+     "to": [
+      5.0,
+      1.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "meb",
+     "do": "hold",
+     "item": "homework",
+     "at": 0.0
+    },
+    {
+     "who": "meb",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "meb": {
+     "per_step": 9,
+     "v": -57
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "meb",
+     "size": "medium",
+     "height": "chest",
+     "az": 55,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "coin_up",
+     "w2",
+     0.3
+    ]
+   ],
+   "text": "Plan three: carrying all my schoolbooks."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "meb": [
+     6.0,
+     1.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "meb",
+     "do": "walk",
+     "to": [
+      -8.0,
+      1.6
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "meb",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "meb": {
+     "per_step": 9,
+     "pop_only": true,
+     "coins": 2,
+     "keys": [
+      [
+       0.0,
+       -21
+      ],
+      [
+       "end",
+       45
+      ]
+     ]
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "meb",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "I finally started making money."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    0
+   ],
+   "place": {
+    "meb": [
+     0.0,
+     1.0,
+     25
+    ],
+    "met": [
+     0.0,
+     1.0,
+     25
+    ]
+   },
+   "props": [
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#ef4444"
+     },
+     "path": [
+      [
+       0.0,
+       -0.6,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       -0.6,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       -0.96,
+       0.52,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       -1.6,
+       -0.19999999999999996,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#22c55e"
+     },
+     "path": [
+      [
+       0.0,
+       -0.3,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       -0.3,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       1.08,
+       0.76,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       1.8,
+       0.4,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#facc15"
+     },
+     "path": [
+      [
+       0.0,
+       0.0,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       0.0,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       -0.36,
+       -0.040000000000000036,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       -0.6,
+       -1.6,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#a855f7"
+     },
+     "path": [
+      [
+       0.0,
+       0.29999999999999993,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       0.29999999999999993,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       1.44,
+       0.11999999999999988,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       2.4,
+       -1.2000000000000002,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#f97316"
+     },
+     "path": [
+      [
+       0.0,
+       0.6,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       0.6,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       -1.44,
+       1.1600000000000001,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       -2.4,
+       1.4,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      0.0,
+      0.0,
+      -5.0
+     ],
+     "opts": {
+      "color": "#06b6d4"
+     },
+     "path": [
+      [
+       0.0,
+       0.9,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3",
+       0.9,
+       0.2,
+       0,
+       4.0,
+       0
+      ],
+      [
+       "w3+0.25",
+       0.36,
+       -0.3600000000000001,
+       90,
+       6.2,
+       160
+      ],
+      [
+       "w3+0.6",
+       0.6,
+       -2.4,
+       200,
+       0.14,
+       360
+      ]
+     ],
+     "show": "w3"
+    }
+   ],
+   "do": [
+    {
+     "who": "meb",
+     "do": "walk",
+     "to": [
+      0.0,
+      1.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "meb",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "meb",
+     "do": "hide",
+     "at": "w3"
+    },
+    {
+     "who": "met",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "met",
+     "do": "show",
+     "at": "w3"
+    },
+    {
+     "who": "met",
+     "do": "shock",
+     "at": "w3+0.05"
+    }
+   ],
+   "money": {
+    "meb": {
+     "v": 45
+    },
+    "met": {
+     "v": 45
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "meb",
+     "size": "medium",
+     "height": "chest",
+     "az": 55,
+     "top_y": 0.42
+    }
+   ],
+   "sfx": [
+    [
+     "rip",
+     "w3",
+     0.7
+    ],
+    [
+     "book_thuds",
+     "w3+0.45",
+     0.6
+    ]
+   ],
+   "text": "Then my backpack broke."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "met": [
+     0.0,
+     9.6,
+     0
+    ]
+   },
+   "seated": {
+    "met": "floor"
+   },
+   "props": [
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      -2.2,
+      8.4,
+      0.0
+     ],
+     "yaw": 30,
+     "opts": {
+      "color": "#ef4444"
+     }
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      2.0,
+      9.0,
+      0.0
+     ],
+     "yaw": -50,
+     "opts": {
+      "color": "#22c55e"
+     }
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      -1.0,
+      11.6,
+      0.0
+     ],
+     "yaw": 80,
+     "opts": {
+      "color": "#facc15"
+     }
+    },
+    {
+     "prop": "book",
+     "name": "books",
+     "pos": [
+      2.6,
+      11.0,
+      0.0
+     ],
+     "yaw": 10,
+     "opts": {
+      "color": "#a855f7"
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "met",
+     "do": "face",
+     "face": "teary",
+     "at": 0.0
+    },
+    {
+     "who": "met",
+     "do": "look",
+     "nod": 14,
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "met": {
+     "keys": [
+      [
+       0.0,
+       45
+      ],
+      [
+       "w3",
+       0
+      ]
+     ]
+    }
+   },
+   "money_events": [
+    {
+     "at": "w3",
+     "who": "met",
+     "dv": 0,
+     "pop": "BROKE",
+     "gain": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "met",
+     "size": "close",
+     "height": "high",
+     "az": 10,
+     "top_y": 0.5,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "sad_trombone",
+     0.0,
+     0.45
+    ]
+   ],
+   "text": "I was officially broke."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "oldman": [
+     -15.0,
+     0.5,
+     -90
+    ],
+    "me": [
+     7.0,
+     6.0,
+     120
+    ]
+   },
+   "do": [
+    {
+     "who": "oldman",
+     "do": "hold",
+     "item": "marble_bag",
+     "at": 0.0
+    },
+    {
+     "who": "oldman",
+     "do": "walk",
+     "to": [
+      3.0,
+      0.8
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "oldman",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sus",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "turn",
+     "yaw": 150,
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "oldman": {
+     "per_step": 499,
+     "v": 84000
+    },
+    "me": {
+     "v": 0
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      14.0,
+      4.6
+     ],
+     "target": [
+      -4.0,
+      1.0,
+      4.2
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "on": "oldman",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     "w10",
+     0.25
+    ]
+   ],
+   "text": "But one morning, I noticed an old man carrying a bag full of tiny marbles."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "oldman": [
+     -4.0,
+     0.8,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "oldman",
+     "do": "hold",
+     "item": "marble_bag",
+     "at": 0.0
+    },
+    {
+     "who": "oldman",
+     "do": "walk",
+     "to": [
+      9.0,
+      1.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "oldman",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "money": {
+    "oldman": {
+     "per_step": 499,
+     "pop_only": true,
+     "coins": 3,
+     "keys": [
+      [
+       0.0,
+       86000
+      ],
+      [
+       "end",
+       312000
+      ]
+     ]
+    }
+   },
+   "dollars": [
+    {
+     "who": "oldman",
+     "at": 0.0,
+     "rate": 3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "oldman",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "top_y": 0.42,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "His balance was going up like crazy."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     7.0,
+     6.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "grin",
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "think",
+     "at": "w3"
+    }
+   ],
+   "flashes": [
+    [
+     "w3",
+     0.35,
+     "#fff7c2"
+    ]
+   ],
+   "money": {
+    "me": {
+     "v": 0
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "top_y": 0.5,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "sfx": [
+    [
+     "idea",
+     "w3",
+     0.5
+    ]
+   ],
+   "text": "That\u2019s when I realized something."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "me": [
+     -0.8,
+     -8.6,
+     -35
+    ]
+   },
+   "props": [
+    {
+     "prop": "sign_board",
+     "name": "rule",
+     "pos": [
+      -5.0,
+      -12.6,
+      0.0
+     ],
+     "opts": {
+      "image": "town_rule",
+      "w": 4.6,
+      "h": 3.3,
+      "top": 7.6
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -5.0,
+      -12.6
+     ],
+     "face": "sus",
+     "at": 0.0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "evil",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "me": {
+     "v": 0
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.6,
+      -1.0,
+      6.0
+     ],
+     "target": [
+      -5.0,
+      -12.6,
+      5.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "top_y": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w7",
+     0.35
+    ]
+   ],
+   "text": "The rule never said how big the objects had to be."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "mes": [
+     -2.0,
+     -5.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "soldier_bin",
+     "name": "soldiers",
+     "pos": [
+      -2.0,
+      -1.6,
+      0.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "grin",
+     "at": "w2"
+    },
+    {
+     "who": "mes",
+     "do": "face",
+     "face": "evil",
+     "at": "w7"
+    }
+   ],
+   "money": {
+    "mes": {
+     "v": 0
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      6.0,
+      8.0
+     ],
+     "target": [
+      -2.0,
+      -2.6,
+      2.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w7",
+     "cam": [
+      6.0,
+      -2.0,
+      5.4
+     ],
+     "target": [
+      -2.0,
+      -5.0,
+      4.6
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     "w2",
+     0.2
+    ],
+    [
+     "ui_pop",
+     "w7",
+     0.3
+    ]
+   ],
+   "text": "So I filled my backpack with a thousand tiny toy soldiers.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "mes": [
+     -12.0,
+     1.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mes",
+     "do": "walk",
+     "to": [
+      4.0,
+      1.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "mes",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "mes": {
+     "per_step": 999,
+     "coins": 4,
+     "v": 0
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "mes",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "top_y": 0.36,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "mes",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "top_y": 0.5,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     "w2",
+     0.3
+    ]
+   ],
+   "text": "Every step earned me nine hundred and ninety-nine dollars."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "mes": [
+     -14.0,
+     1.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mes",
+     "do": "run",
+     "to": [
+      12.0,
+      1.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "mes",
+     "do": "face",
+     "face": "joy",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "mes": {
+     "per_step": 999,
+     "v": 11988
+    }
+   },
+   "coins": [
+    {
+     "kind": "spray",
+     "who": "mes",
+     "at": 0.0,
+     "until": "end",
+     "n": 22
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "mes",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "top_y": 0.36,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "coin_jingle",
+     0.3,
+     0.3
+    ]
+   ],
+   "text": "I started running."
+  },
+  {
+   "set": "cafeteria",
+   "look": "hall",
+   "place": {
+    "mes": [
+     0.0,
+     -0.6,
+     0
+    ],
+    "k1": [
+     -4.0,
+     2.4,
+     30
+    ],
+    "k2": [
+     4.0,
+     2.6,
+     -35
+    ],
+    "k3": [
+     -5.6,
+     -3.4,
+     35
+    ],
+    "k4": [
+     5.6,
+     -3.2,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "k1",
+     "do": "shock",
+     "at": "w5+0.00"
+    },
+    {
+     "who": "k2",
+     "do": "shock",
+     "at": "w5+0.05"
+    },
+    {
+     "who": "k3",
+     "do": "shock",
+     "at": "w5+0.10"
+    },
+    {
+     "who": "k4",
+     "do": "shock",
+     "at": "w5+0.15"
+    },
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "mes": {
+     "z": 6.6,
+     "keys": [
+      [
+       0.0,
+       988000
+      ],
+      [
+       "w5",
+       1000998
+      ]
+     ]
+    }
+   },
+   "coins": [
+    {
+     "kind": "rain",
+     "area": [
+      -6,
+      -3,
+      6,
+      2
+     ],
+     "at": "w4",
+     "until": "end",
+     "n": 30,
+     "z": 14
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      16.5,
+      5.4
+     ],
+     "target": [
+      0.0,
+      0.4,
+      5.6
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w5",
+     0.45
+    ],
+    [
+     "gasp_crowd",
+     "w5",
+     0.35
+    ],
+    [
+     "coin_jingle",
+     "w5",
+     0.35
+    ]
+   ],
+   "text": "By lunchtime, I was a millionaire.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_hall",
+   "look": "dusk",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "mayor": [
+     2.4,
+     3.0,
+     -20
+    ],
+    "mes": [
+     -2.4,
+     3.4,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "at": "w2"
+    }
+   ],
+   "money": {
+    "mayor": {
+     "scale": 0.62,
+     "z": 7.4,
+     "v": 5000000
+    },
+    "mes": {
+     "scale": 0.62,
+     "keys": [
+      [
+       0.0,
+       4200000
+      ],
+      [
+       "w4",
+       9999999
+      ]
+     ]
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      22.0,
+      5.2
+     ],
+     "target": [
+      0.0,
+      3.2,
+      6.0
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w4",
+     0.35
+    ],
+    [
+     "gasp",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "By dinner, I was richer than the mayor."
+  },
+  {
+   "set": "town_hall",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mayor": [
+     0.0,
+     -7.4,
+     0
+    ],
+    "c1": [
+     -6.0,
+     4.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     5.0,
+     180
+    ],
+    "c3": [
+     3.0,
+     4.5,
+     180
+    ],
+    "c4": [
+     7.0,
+     5.0,
+     180
+    ],
+    "c5": [
+     -4.0,
+     8.0,
+     180
+    ],
+    "c6": [
+     1.0,
+     8.5,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "name": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ]
+    },
+    {
+     "prop": "banner2",
+     "name": "banner",
+     "pos": [
+      0.0,
+      -12.0,
+      2.4
+     ],
+     "opts": {
+      "image": "banner_no_toys"
+     },
+     "anim": {
+      "unroll": [
+       [
+        "w2",
+        "w4"
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "furious",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "at": "w3"
+    }
+   ],
+   "money": {
+    "mayor": {
+     "scale": 0.7,
+     "z": 7.6,
+     "v": 5000000
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.6,
+      2.4,
+      7.0
+     ],
+     "target": [
+      0.0,
+      -7.4,
+      6.2
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w3",
+     "cam": [
+      0.0,
+      12.0,
+      6.4
+     ],
+     "target": [
+      0.0,
+      -10.0,
+      8.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "carrying": "the banner says NO CARRYING TOYS"
+   },
+   "sfx": [
+    [
+     "mic_feedback",
+     0.0,
+     0.2
+    ],
+    [
+     "gasp_crowd",
+     "w4",
+     0.4
+    ]
+   ],
+   "text": "The mayor immediately banned carrying toys."
+  },
+  {
+   "set": "town_hall",
+   "look": "dusk",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "mes": [
+     0.0,
+     4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "mes",
+     "do": "look",
+     "turn": -10,
+     "nod": -10,
+     "at": "w3"
+    }
+   ],
+   "money": {
+    "mes": {
+     "v": 12000000
+    }
+   },
+   "dollars": [
+    {
+     "who": "mes",
+     "at": 0.0,
+     "rate": 4
+    }
+   ],
+   "coins": [
+    {
+     "kind": "rain",
+     "area": [
+      -5,
+      1,
+      5,
+      6
+     ],
+     "at": 0.0,
+     "until": "end",
+     "n": 18,
+     "z": 15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "mes",
+     "size": "medium",
+     "height": "ground",
+     "az": 15,
+     "top_y": 0.42,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     0.2,
+     0.3
+    ]
+   ],
+   "text": "But he was already too late."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "mes": [
+     0.0,
+     0.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      -36.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      -18.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      18.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      36.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      -27.0,
+      20.0,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      9.0,
+      20.0,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "sign_board",
+     "name": "sold",
+     "pos": [
+      27.0,
+      20.0,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "image": "sold_sign",
+      "w": 5.6,
+      "h": 3.0,
+      "top": 5.6
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    }
+   ],
+   "money": {
+    "mes": {
+     "v": 12000000
+    }
+   },
+   "money_events": [
+    {
+     "at": "w1",
+     "who": "mes",
+     "dv": -10000000,
+     "pop": "-$10,000,000",
+     "gain": 0.45
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      52.0,
+      40.0
+     ],
+     "target": [
+      0.0,
+      -16.0,
+      0.0
+     ],
+     "fov": 54,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "stamp",
+     "w1",
+     0.5
+    ],
+    [
+     "cash_register",
+     "w1+0.1",
+     0.4
+    ]
+   ],
+   "text": "I bought the entire town."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mes": [
+     0.0,
+     -7.4,
+     0
+    ],
+    "c1": [
+     -6.0,
+     4.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     5.0,
+     180
+    ],
+    "c3": [
+     3.0,
+     4.5,
+     180
+    ],
+    "c4": [
+     7.0,
+     5.0,
+     180
+    ],
+    "c5": [
+     -4.0,
+     8.0,
+     180
+    ],
+    "c6": [
+     1.0,
+     8.5,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "name": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ]
+    },
+    {
+     "prop": "banner2",
+     "name": "banner",
+     "pos": [
+      0.0,
+      -12.0,
+      2.4
+     ],
+     "opts": {
+      "image": "banner_new_rule"
+     },
+     "anim": {
+      "unroll": [
+       [
+        "w2",
+        "w4"
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "mes",
+     "do": "pose",
+     "pose": "point",
+     "face": "grin",
+     "at": "w1"
+    }
+   ],
+   "money": {
+    "mes": {
+     "v": 2000000
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      9.0,
+      6.2
+     ],
+     "target": [
+      0.0,
+      -10.0,
+      8.6
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     "w4",
+     0.25,
+     1.2
+    ]
+   ],
+   "text": "And introduced a new rule."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mayor": [
+     0.0,
+     0.0,
+     0
+    ],
+    "c1": [
+     -8.0,
+     6.0,
+     150
+    ],
+    "c2": [
+     -4.0,
+     8.0,
+     170
+    ],
+    "c3": [
+     4.0,
+     8.0,
+     190
+    ],
+    "c4": [
+     8.0,
+     6.0,
+     210
+    ],
+    "c5": [
+     -6.5,
+     10.5,
+     160
+    ],
+    "c6": [
+     6.5,
+     10.5,
+     200
+    ],
+    "mes": [
+     0.0,
+     9.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "face": "furious",
+     "at": "w3"
+    },
+    {
+     "who": "c1",
+     "do": "hop",
+     "at": "w6+0.00"
+    },
+    {
+     "who": "c2",
+     "do": "hop",
+     "at": "w6+0.07"
+    },
+    {
+     "who": "c3",
+     "do": "hop",
+     "at": "w6+0.14"
+    },
+    {
+     "who": "c4",
+     "do": "hop",
+     "at": "w6+0.21"
+    },
+    {
+     "who": "c5",
+     "do": "hop",
+     "at": "w6+0.28"
+    },
+    {
+     "who": "c6",
+     "do": "hop",
+     "at": "w6+0.35"
+    },
+    {
+     "who": "c1",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c2",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c3",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c4",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c5",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c6",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "mes",
+     "do": "face",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "money": {
+    "c1": {
+     "v": 300
+    },
+    "c2": {
+     "v": 397
+    },
+    "c3": {
+     "v": 494
+    },
+    "c4": {
+     "v": 591
+    },
+    "c5": {
+     "v": 688
+    },
+    "c6": {
+     "v": 785
+    },
+    "mes": {
+     "v": 882
+    },
+    "mayor": {
+     "hide": true,
+     "v": 2000000
+    }
+   },
+   "money_events": [
+    {
+     "at": "w5+0.00",
+     "who": "c1",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.06",
+     "who": "c2",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.12",
+     "who": "c3",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.18",
+     "who": "c4",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.24",
+     "who": "c5",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.30",
+     "who": "c6",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    },
+    {
+     "at": "w5+0.36",
+     "who": "mes",
+     "dv": 100,
+     "pop": "+$100",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "rain",
+     "area": [
+      -9,
+      3,
+      9,
+      12
+     ],
+     "at": "w5",
+     "until": "end",
+     "n": 30,
+     "z": 16
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.2,
+      8.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      5.6
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w5",
+     "cam": [
+      0.0,
+      -5.0,
+      10.0
+     ],
+     "target": [
+      0.0,
+      8.0,
+      3.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     "w6",
+     0.45
+    ],
+    [
+     "coin_jingle",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "Every time the mayor complains, everyone gets a hundred dollars."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mayor": [
+     0.0,
+     0.0,
+     0
+    ],
+    "c1": [
+     -8.0,
+     6.0,
+     150
+    ],
+    "c2": [
+     -4.0,
+     8.0,
+     170
+    ],
+    "c3": [
+     4.0,
+     8.0,
+     190
+    ],
+    "c4": [
+     8.0,
+     6.0,
+     210
+    ],
+    "c5": [
+     -6.5,
+     10.5,
+     160
+    ],
+    "c6": [
+     6.5,
+     10.5,
+     200
+    ],
+    "mes": [
+     0.0,
+     9.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "blank",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "freeze",
+     "at": "w2"
+    },
+    {
+     "who": "c1",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "c2",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "c3",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "c4",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "c5",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "c6",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "mes",
+     "do": "face",
+     "face": "grin",
+     "at": 0.0
+    }
+   ],
+   "money": {
+    "c1": {
+     "v": 500
+    },
+    "c2": {
+     "v": 597
+    },
+    "c3": {
+     "v": 694
+    },
+    "c4": {
+     "v": 791
+    },
+    "c5": {
+     "v": 888
+    },
+    "c6": {
+     "v": 985
+    },
+    "mes": {
+     "v": 1082
+    }
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -5.0,
+      10.0
+     ],
+     "target": [
+      0.0,
+      8.0,
+      3.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    },
+    {
+     "at": "w2",
+     "cam": [
+      1.6,
+      7.6,
+      5.2
+     ],
+     "target": [
+      0.0,
+      0.0,
+      5.8
+     ],
+     "fov": 38,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.15,
+     1.5
+    ],
+    [
+     "sad",
+     "w3+1.6",
+     0.25
+    ]
+   ],
+   "text": "He hasn\u2019t spoken since."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+  "video": "ep002_every_step",
+  "made": "2026-11-30 23:40:37",
+  "pod": "2p917p7x4z5bdk",
+  "files": {
+    "plan.json": {
+      "bytes": 52121,
+      "sha256": "ac37c0db07e71016ee255ee1775fb21fa6e2e1e778e54af17ab112dde97da867"
+    },
+    "production.json": {
+      "bytes": 819,
+      "sha256": "327e6d85afbf520f7e7bdb03aba0842e470503cb75514dc6eba25910d4138a72"
+    },
+    "qc.json": {
+      "bytes": 1735,
+      "sha256": "ad68e8501a09c65fe4e5410a3e95bbaf37e83b16129c3fcc828834c6bfb42be6"
+    },
+    "script.txt": {
+      "bytes": 2028,
+      "sha256": "c9c5cbbd36838602c6ebd2842b528bc5a58ad0bb60e900a4ffd6e1628b4e6d29"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 18129,
+      "sha256": "ad96a8167961270597afc4b21f260729c037a26c6f919c73d42fb3daaaea6f3d"
+    },
+    "voice.json": {
+      "bytes": 74,
+      "sha256": "0802241954972e2a0344f7437b04cb0fcafbee3b33934bf535c7755e0aa165ff"
+    },
+    "audio/vo.wav": {
+      "bytes": 8094938,
+      "sha256": "33ad5618be52911df225f9963ee0ec165860a1871d2bff31249e078610371126"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 228622,
+      "sha256": "67d88b3171f2c30589e7c49cb5782de9a9e15ac4e61e573c1cf9853709c20cc8"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep002_every_step/out.mp4",
+    "bytes": 86504037,
+    "sha256": "ff06d9f069ea44ad3709aab3a5aa53b8a6ad6e8a8ea9bd0e1aca08bdcbcae624",
+    "check": "h264 1080x1920 + aac audio, 86.0 s, decodes cleanly"
+  }
+}
