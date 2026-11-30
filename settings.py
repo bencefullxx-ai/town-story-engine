@@ -43,11 +43,14 @@ def load():
 
 
 def key(name):
-    """A key from the environment or from keys.env (lines like NAME=value). Never printed."""
+    """A key from the environment, keys.env or .env (lines like NAME=value; both files are git-ignored). Never
+    printed."""
     if os.environ.get(name):
         return os.environ[name].strip()
-    if os.path.exists(KEYS):
-        for line in open(KEYS, encoding="utf8"):
+    for f in (KEYS, os.path.join(ROOT, ".env")):
+        if not os.path.exists(f):
+            continue
+        for line in open(f, encoding="utf8"):
             line = line.strip()
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)

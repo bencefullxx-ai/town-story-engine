@@ -1,5 +1,6 @@
 # your private stuff
 keys.env
+.env
 settings.json
 # made while rendering
 __pycache__/
