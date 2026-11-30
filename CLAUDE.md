@@ -106,6 +106,29 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   `"raised"`, hand-placed shots `{"cam", "target"}`.
 - Episode files: `examples/ep001_ice_cream/` (script, voice.json, storyboard.py, STORYBOARD.md,
   PRODUCTION_PLAN.md); working folder `bounce/clips/ep001_ice_cream/`.
+- **Episode 002 toolkit (comedy, money premises; reusable):** money over heads (`render/money.py`): plan beat
+  `"money": {role: {"v" | "keys", "per_step", "per_land", "pop_only", "coins", "z", "scale", "hide"}}` = a "$1,234"
+  counter (caption yellow, thick black outline, a spinning gold "$" coin) that changes on every footstep with
+  "+$N" / "-$N" pop-ups and coin sounds; `"money_events"` (fines, payouts), `"coins"` (burst / spray / rain of gold
+  coins), `"dollars"` (green "$" signs floating up). Verbs `glide` (carried, `"legs": true` = marching carriers) and
+  `skate` (skateboard: every push is a step). Backpacks as avatar accessories (`outfit.py` `pack`: school, books,
+  torn, soldiers, diamonds); cast `hero_*` (kai), `rich_girl`, `baby` (half size), `bodyguard`. Set `shoe_store`;
+  props in `render/proplib_ep002.py` (palanquin, coin_pile, sign_board / banner2 with any picture, marble_bag,
+  money_bag, fine_ticket, soldier_bin, book, cash_register, shoe_shelf); pictures `bounce/tools/make_ep002_papers.py`;
+  sounds `audio_tools/ep002_sounds.py` (coin_up / coin_down, cash_register, skate_roll, rip, cheer, sad_trombone...).
+  Captions `"captions": "reference2"` = the Episode 002 reference style (one BIG word in its own case, Fredoka Bold,
+  #FFEC43, very thick outline, at ~61 % height, bouncy pop); measurements in `bounce/REFERENCE_EP002.md`.
+- **Episode length is the user's call per episode:** Episode 002's brief asked for 80-90 s (86 s), overriding the
+  120-150 s target above for that episode only.
+- **Delivery for the phone (lesson 2026-11-30):** the user could not save a 249 MB file in the app. Deliver the
+  final at about 8 Mbps (a 90 s video ~90 MB, a 3 min one ~180 MB: two-pass x264 `-b:v`, audio copied); keep the
+  big master next to it.
+- **New pods need the user:** a pod created from here gets its own `<id>-8888.proxy.runpod.net` host, which the
+  environment's network must allow (an approval only the user can give) and its own JupyterLab token (kept only in
+  the git-ignored keys.env, removed after the job). Overnight, use the three existing pods (`ukdjbax8mkfe71`,
+  `sm539bzevmxeak`, the temporary `2p917p7x4z5bdk`), trying each in turn when a GPU is taken.
+- Episode 002 files: `examples/ep002_every_step/` (script.txt, voice.json, make_plan.py); working folder
+  `bounce/clips/ep002_every_step/`; deliverables `Episode_002/`.
 
 ## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
 

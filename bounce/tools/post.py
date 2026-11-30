@@ -60,7 +60,7 @@ STYLES["ref_word_hl"] = dict(STYLES["ref_word"], cap=48.0 / 540)
 # "ref2_word": the Episode 002 reference (a comedy Roblox story Short, measured 2026-11-30): ONE big word in its
 # own case (not lowercase), rounded heavy (Fredoka Bold), golden yellow #FFEC43, very thick black outline + soft
 # shadow, centred at ~61 % of the height, a bouncy pop-in (0.85 -> 1.08 -> 1.0); long words shrink to fit.
-STYLES["ref2_word"] = dict(fonts=WORD_FONTS, cap=66.0 / 540, base=0.645, pitch=60 / 960, stroke=9.0 / 540,
+STYLES["ref2_word"] = dict(fonts=WORD_FONTS, cap=66.0 / 540, base=0.69, pitch=60 / 960, stroke=9.0 / 540,
                            track=0.0, wrap=0.9, color=(255, 236, 67), pop="bounce", fit=True)
 STYLES["ref2_word_hl"] = dict(STYLES["ref2_word"], cap=76.0 / 540)
 

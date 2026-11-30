@@ -784,7 +784,7 @@ def _expected_seconds(name):
     return frames / float(plan.get("fps", 24)) + float(card or 0)        # the plan's own frame rate (30 since Ep 001)
 
 
-def verify_video(path, expect=None, res="1080x1920"):
+def verify_video(path, expect=None, res=None):
     """ffprobe + a full decode: h264 video of the right size, an audio track, the expected length, no errors."""
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height:"
                         "format=duration", "-of", "json", path], capture_output=True, text=True)
@@ -794,9 +794,10 @@ def verify_video(path, expect=None, res="1080x1920"):
     v = [x for x in info.get("streams", []) if x.get("codec_type") == "video"]
     a = [x for x in info.get("streams", []) if x.get("codec_type") == "audio"]
     dur = float(info.get("format", {}).get("duration", 0))
-    w, h = (int(x) for x in res.split("x"))
-    if not v or (v[0].get("width"), v[0].get("height")) != (w, h):
-        return False, "video stream missing or not %s" % res
+    sizes = [tuple(int(x) for x in r_.split("x")) for r_ in (res or "1080x1920,540x960").split(",")]
+    w, h = (v[0].get("width"), v[0].get("height")) if v else (0, 0)
+    if not v or (w, h) not in sizes:                                      # final 1080x1920 or preview 540x960
+        return False, "video stream missing or not %s" % (res or "1080x1920 / 540x960")
     if not a:
         return False, "no audio track"
     if expect and abs(dur - expect) > 1.5:

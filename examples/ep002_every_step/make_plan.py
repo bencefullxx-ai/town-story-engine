@@ -31,7 +31,7 @@ def cam(at, pos, target, fov=45, move="hold", amount=None, punch=None):
     return s
 
 
-def on(at, who, size="medium", height="chest", az=0, top=0.42, **kw):
+def on(at, who, size="medium", height="chest", az=0, top=0.36, **kw):
     s = {"at": at, "on": who, "size": size, "height": height, "az": az}
     if top is not None and size in ("medium", "close", "xclose") or isinstance(size, float):
         s["top_y"] = top
@@ -58,7 +58,7 @@ def M(v=None, keys=None, **kw):
 
 
 SOLD = lambda x, y, yaw=0: {"prop": "sign_board", "name": "sold", "pos": [x, y, 0.0], "yaw": yaw,  # noqa: E731
-                            "opts": {"image": "sold_sign", "w": 3.4, "h": 1.8, "top": 3.8}}
+                            "opts": {"image": "sold_sign", "w": 5.6, "h": 3.0, "top": 5.6}}
 
 # ============================================================ A. The rule (0 - 16 s)
 beat(LINES[0], set="maple_street", look="day", life=[3, 1],
@@ -90,9 +90,9 @@ beat(LINES[2], set="town_hall", look="day", life=[0, 2],
      do=[{"who": "mayor", "do": "face", "face": "smug", "at": 0.0},
          {"who": "mayor", "do": "hold", "item": "mug", "at": "w1", "arm": "down"},
          {"who": "mayor", "do": "look", "turn": 15, "nod": -8, "at": "w3"}],
-     money={"mayor": M(5000000, z=5.6)},
+     money={"mayor": M(5000000, z=6.9)},
      not_shown={"walked": "he HASN'T walked: he sits on his chair, carried"},
-     shots=[cam(0.0, [5.5, 15.0, 3.2], [0.0, 2.3, 7.4], fov=40, move="push", amount=0.18)],
+     shots=[cam(0.0, [0.0, 15.5, 3.6], [0.0, 2.3, 7.6], fov=42, move="push", amount=0.18)],
      sfx=[["cash_register", 0.0, 0.35]])
 
 beat(LINES[3], set="maple_street", look="day", life=[2, 0],
@@ -105,8 +105,8 @@ beat(LINES[3], set="maple_street", look="day", life=[2, 0],
          {"who": "mayor", "do": "wave", "at": "w5"}]
         + [{"who": g, "do": "glide", "to": [-1.0 + y, 1.5 - x], "dur": round(NEXT[3], 2), "at": 0.0, "legs": True,
             "phase": 0.5 * (k % 2)} for k, (g, (x, y)) in enumerate(GUARDS.items())],
-     money={"mayor": M(5000000, z=5.6)},
-     shots=[cam(0.0, [6.0, 13.0, 2.6], [-6.0, 1.5, 4.6], fov=46, move="push", amount=0.12)],
+     money={"mayor": M(5000000, z=6.9)},
+     shots=[cam(0.0, [9.0, 19.0, 4.4], [-6.0, 1.5, 5.4], fov=50, move="push", amount=0.1)],
      sfx=[["step_concrete", 0.2, 0.3], ["coin_up", "w3", 0.2]])
 
 beat(LINES[4], set="school_front", look="day", life=[2, 1],
@@ -117,7 +117,7 @@ beat(LINES[4], set="school_front", look="day", life=[2, 1],
          {"who": "jax", "do": "pose", "pose": "hands_on_face", "at": "w9"}],
      money={"girl": M(2500000, per_step=250), "jax": M(14)},
      shots=[on(0.0, "girl", "medium", "chest", 55, follow=True),
-            on("w7", "girl", "close", "chest", -20, follow=True, top=0.5)],
+            on("w7", "girl", "medium", "high", 62, follow=True, top=0.36)],
      sfx=[["coin_jingle", "w8", 0.3]])
 
 beat(LINES[5], set="driveway", look="day", life=[0, 0],
@@ -126,10 +126,10 @@ beat(LINES[5], set="driveway", look="day", life=[0, 0],
      props=[{"prop": "coin_pile", "name": "coins", "pos": [0.0, 3.8, 0.0]}],
      do=[{"who": "baby", "do": "face", "face": "joy", "at": 0.0},
          {"who": "baby", "do": "pose", "pose": "both_arms_up", "at": "w3"}],
-     money={"baby": M(1000000, z=3.5, scale=0.85)},
+     money={"baby": M(1000000, z=3.9, scale=0.55)},
      dollars=[{"who": "baby", "at": 0.0, "rate": 3}],
      coins=[{"kind": "burst", "at": "w3", "pos": [0.0, 3.8, 1.2], "n": 14, "up": 9}],
-     shots=[cam(0.0, [0.0, 12.0, 2.2], [0.0, 3.8, 3.0], fov=34, move="push", amount=0.2)],
+     shots=[cam(0.0, [0.0, 11.0, 2.9], [0.0, 3.8, 3.7], fov=40, move="push", amount=0.2)],
      sfx=[["coin_jingle", "w3", 0.4], ["cheer", "w3", 0.12, 1.2]])
 
 # ============================================================ B. Me (16 - 28 s)
@@ -145,16 +145,16 @@ beat(LINES[7], set="shoe_store", look="room",
      do=[{"who": "mom", "do": "wave", "at": "w1"}, {"who": "dad", "do": "face", "face": "happy", "at": 0.0},
          {"who": "dad", "do": "pose", "pose": "point", "at": "w4"}],
      money={"mom": M(5), "dad": M(3)},
-     shots=[cam(0.0, [-1.0, 9.0, 5.6], [-3.0, -6.0, 5.0], fov=48, move="push", amount=0.15)],
+     shots=[cam(0.0, [-4.3, 9.5, 5.4], [-4.3, -6.2, 5.6], fov=46, move="push", amount=0.15)],
      sfx=[["bell", 0.0, 0.25, 1.2]])
 
 beat(LINES[8], set="shoe_store", look="room",
-     place={"mom": [-6.0, -6.2, 10], "dad": [-2.4, -6.2, -10]},
+     place={"mom": [-6.8, -6.2, 10], "dad": [-1.8, -6.2, -10]},
      do=[{"who": "mom", "do": "face", "face": "sad", "at": 0.0}, {"who": "dad", "do": "face", "face": "sad", "at": 0.0},
          {"who": "dad", "do": "pose", "pose": "facepalm", "at": "w1"},
          {"who": "mom", "do": "look", "nod": 18, "at": "w0"}],
      money={"mom": M(5), "dad": M(3)},
-     shots=[cam(0.0, [-2.2, 2.6, 5.0], [-4.2, -5.8, 4.4], fov=46, move="push", amount=0.12)],
+     shots=[cam(0.0, [-4.3, 3.2, 4.9], [-4.3, -6.2, 5.2], fov=50, move="push", amount=0.12)],
      sfx=[["wind", 0.0, 0.25, 1.4], ["sad", "w1", 0.3]])
 
 beat(LINES[9], set="school_front", look="day", life=[2, 2], bus="w3",
@@ -175,11 +175,11 @@ beat(LINES[10], set="driveway", look="dusk", life=[0, 0],
 beat(LINES[11], set="jake_bedroom", look="room_warm",
      place={"me": [-7.9, -1.2, 0]},
      seated={"me": "bed"},
-     props=[{"prop": "poster", "name": "calendar", "pos": [4.6, -7.75, 5.6], "opts": {"image": "calendar_friday", "w": 1.6, "h": 1.92}}],
+     props=[{"prop": "poster", "name": "calendar", "pos": [8.6, -7.75, 4.6], "opts": {"image": "calendar_friday", "w": 1.6, "h": 1.92}}],
      do=[{"who": "me", "do": "face", "face": "sad", "at": 0.0},
          {"who": "me", "do": "look", "nod": 16, "at": "w4"}],
      money={"me": M(2)},
-     shots=[cam(0.0, [4.6, -3.0, 5.6], [4.6, -7.75, 5.6], fov=34, move="push", amount=0.2),
+     shots=[cam(0.0, [7.8, -3.4, 5.6], [8.6, -7.75, 5.5], fov=36, move="push", amount=0.2),
             on("w2", "me", "medium", "chest", 15, top=0.42)],
      sfx=[["clock_tick", 0.0, 0.3], ["coin_down", "w5", 0.3]])
 
@@ -225,7 +225,7 @@ beat(LINES[16], set="maple_street", look="day", life=[2, 1],
          {"who": "me", "do": "face", "face": "joy", "at": 0.0}],
      money={"me": M(-4)},
      shots=[on(0.0, "me", "medium", "ground", 50, follow=True),
-            cam("w3", [-1.5, 11.0, 2.0], [-3.5, 3.0, 2.0], fov=50)])
+            cam("w3", [-1.0, 15.5, 2.8], [-3.5, 3.0, 2.0], fov=40)])
 
 beat(LINES[17], set="maple_street", look="day", life=[1, 1],
      place={"me": [-2.4, 2.8, -40], "cop": [2.4, 2.6, 40]},
@@ -236,8 +236,8 @@ beat(LINES[17], set="maple_street", look="day", life=[1, 1],
          {"who": "me", "do": "face", "face": "shock", "at": "w5"}],
      money={"me": M(-4)},
      money_events=[{"at": "w5", "who": "me", "dv": -50, "pop": "-$50", "gain": 0.5}],
-     shots=[cam(0.0, [0.0, 14.5, 4.6], [1.0, 1.0, 4.4], fov=46),
-            cam("w5", [-4.4, 9.2, 5.0], [-2.4, 2.8, 5.2], fov=36, move="push", amount=0.2)],
+     shots=[cam(0.0, [0.0, 17.0, 5.0], [0.0, 1.5, 4.6], fov=50),
+            cam("w5", [3.0, 9.5, 5.2], [-2.4, 2.8, 5.6], fov=38, move="push", amount=0.2)],
      sfx=[["whistle", 0.0, 0.35], ["paper_rustle", "w3", 0.4]])
 
 beat(LINES[18], set="maple_street", look="day", life=[1, 1],
@@ -306,7 +306,7 @@ beat(LINES[23], set="maple_street", look="day", life=[2, 1],
          {"who": "me", "do": "turn", "yaw": 150, "at": "w5"}],
      money={"oldman": M(84000, per_step=499), "me": M(0)},
      shots=[cam(0.0, [12.0, 14.0, 4.6], [-4.0, 1.0, 4.2], fov=46),
-            on("w9", "oldman", "close", "chest", 30, follow=True, top=0.5)],
+            on("w9", "oldman", "medium", "chest", 30, follow=True)],
      sfx=[["coin_jingle", "w10", 0.25]])
 
 beat(LINES[24], set="maple_street", look="day", life=[1, 1],
@@ -369,26 +369,23 @@ beat(LINES[29], set="school_front", look="day", life=[2, 1],
      shots=[on(0.0, "mes", "medium", "chest", 40, follow=True)],
      sfx=[["whoosh", 0.0, 0.4], ["coin_jingle", 0.3, 0.3]])
 
-CLASS = {"k1": [-5.4, 2.4, 30], "k2": [5.2, 2.6, -35], "k3": [-8.2, -1.8, 45], "k4": [8.2, -1.6, -50]}
+CLASS = {"k1": [-4.0, 2.4, 30], "k2": [4.0, 2.6, -35], "k3": [-5.6, -3.4, 35], "k4": [5.6, -3.2, -35]}
 beat(LINES[30], set="cafeteria", look="hall",
      place=dict({"mes": [0.0, -0.6, 0]}, **CLASS),
      do=[{"who": k, "do": "shock", "at": "w5+%.2f" % (0.05 * i)} for i, k in enumerate(CLASS)]
         + [{"who": "mes", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w5"}],
      money={"mes": M(keys=[[0.0, 988000], ["w5", 1000998]], z=6.6)},
      coins=[{"kind": "rain", "area": [-6, -3, 6, 2], "at": "w4", "until": "end", "n": 30, "z": 14}],
-     shots=[cam(0.0, [0.0, 12.5, 5.0], [0.0, -0.6, 5.4], fov=48, move="push", amount=0.15)],
+     shots=[cam(0.0, [0.0, 16.5, 5.4], [0.0, 0.4, 5.6], fov=52, move="push", amount=0.15)],
      sfx=[["cash_register", "w5", 0.45], ["gasp_crowd", "w5", 0.35], ["coin_jingle", "w5", 0.35]])
 
 beat(LINES[31], set="town_hall", look="dusk", life=[0, 1],
-     place=dict({"mayor": [3.2, 2.3, -15], "mes": [-4.2, 4.0, 25]},
-                **{g: [3.2 + x, 2.0 + y, -15] for g, (x, y) in GUARDS.items()}),
-     seated={"mayor": "floor"}, raised={"mayor": 4.4},
-     props=[{"prop": "palanquin", "name": "chair", "pos": [3.2, 2.0, 0.0], "yaw": -15}],
+     place={"mayor": [2.4, 3.0, -20], "mes": [-2.4, 3.4, 20]},
      do=[{"who": "mayor", "do": "face", "face": "smug", "at": 0.0},
          {"who": "mayor", "do": "face", "face": "shock", "at": "w4"},
          {"who": "mes", "do": "pose", "pose": "arms_crossed", "face": "smug", "at": "w2"}],
-     money={"mayor": M(5000000, z=5.6), "mes": M(keys=[[0.0, 4200000], ["w4", 9999999]])},
-     shots=[cam(0.0, [-1.0, 20.0, 6.4], [-0.4, 2.5, 6.6], fov=46, move="push", amount=0.12)],
+     money={"mayor": M(5000000, scale=0.62, z=7.4), "mes": M(keys=[[0.0, 4200000], ["w4", 9999999]], scale=0.62)},
+     shots=[cam(0.0, [0.0, 22.0, 5.2], [0.0, 3.2, 6.0], fov=46, move="push", amount=0.12)],
      sfx=[["cash_register", "w4", 0.35], ["gasp", "w5", 0.3]])
 
 # ============================================================ F. The ending (70 - 86 s)
@@ -401,8 +398,8 @@ beat(LINES[32], set="town_hall", look="dusk", life=[0, 0],
              "anim": {"unroll": [["w2", "w4"]]}}],
      do=[{"who": "mayor", "do": "face", "face": "furious", "at": 0.0},
          {"who": "mayor", "do": "pose", "pose": "point", "at": "w3"}],
-     money={"mayor": M(5000000)},
-     shots=[cam(0.0, [2.2, -1.0, 7.4], [0.0, -7.4, 5.6], fov=42, move="push", amount=0.15),
+     money={"mayor": M(5000000, scale=0.7, z=7.6)},
+     shots=[cam(0.0, [2.6, 2.4, 7.0], [0.0, -7.4, 6.2], fov=40, move="push", amount=0.15),
             cam("w3", [0.0, 12.0, 6.4], [0.0, -10.0, 8.0], fov=50)],
      not_shown={"carrying": "the banner says NO CARRYING TOYS"},
      sfx=[["mic_feedback", 0.0, 0.2], ["gasp_crowd", "w4", 0.4]])
@@ -423,7 +420,7 @@ beat(LINES[34], set="maple_street", look="day", life=[2, 1],
      do=[{"who": "mes", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w1"}],
      money={"mes": M(12000000)},
      money_events=[{"at": "w1", "who": "mes", "dv": -10000000, "pop": "-$10,000,000", "gain": 0.45}],
-     shots=[cam(0.0, [0.0, 30.0, 24.0], [0.0, -14.0, 1.5], fov=50, move="push", amount=0.1)],
+     shots=[cam(0.0, [0.0, 52.0, 40.0], [0.0, -16.0, 0.0], fov=54, move="push", amount=0.1)],
      sfx=[["stamp", "w1", 0.5], ["cash_register", "w1+0.1", 0.4]])
 
 beat(LINES[35], set="town_hall", look="day", life=[0, 0],
@@ -433,7 +430,7 @@ beat(LINES[35], set="town_hall", look="day", life=[0, 0],
              "anim": {"unroll": [["w2", "w4"]]}}],
      do=[{"who": "mes", "do": "pose", "pose": "point", "face": "grin", "at": "w1"}],
      money={"mes": M(2000000)},
-     shots=[cam(0.0, [0.0, 7.0, 5.4], [0.0, -10.0, 7.6], fov=52, move="push", amount=0.1)],
+     shots=[cam(0.0, [0.0, 9.0, 6.2], [0.0, -10.0, 8.6], fov=56, move="push", amount=0.1)],
      sfx=[["cheer", "w4", 0.25, 1.2]])
 
 SQUARE = {"c1": [-8.0, 6.0, 150], "c2": [-4.0, 8.0, 170], "c3": [4.0, 8.0, 190], "c4": [8.0, 6.0, 210],
@@ -448,8 +445,8 @@ beat(LINES[36], set="town_hall", look="day", life=[0, 0],
      money_events=[{"at": "w5+%.2f" % (0.06 * i), "who": c, "dv": 100, "pop": "+$100", "gain": 0.25}
                    for i, c in enumerate(SQUARE)],
      coins=[{"kind": "rain", "area": [-9, 3, 9, 12], "at": "w5", "until": "end", "n": 30, "z": 16}],
-     shots=[cam(0.0, [1.8, 4.6, 4.6], [0.0, 0.0, 5.2], fov=44, move="push", amount=0.15),
-            cam("w5", [0.0, -6.0, 6.5], [0.0, 8.0, 4.2], fov=56)],
+     shots=[cam(0.0, [2.2, 8.0, 5.0], [0.0, 0.0, 5.6], fov=42, move="push", amount=0.15),
+            cam("w5", [0.0, -5.0, 10.0], [0.0, 8.0, 3.6], fov=56)],
      sfx=[["cheer", "w6", 0.45], ["coin_jingle", "w5", 0.4]])
 
 beat(LINES[37], set="town_hall", look="day", life=[0, 0],
@@ -458,9 +455,8 @@ beat(LINES[37], set="town_hall", look="day", life=[0, 0],
          {"who": "mayor", "do": "freeze", "at": "w2"}]
         + [{"who": c, "do": "face", "face": "grin", "at": 0.0} for c in SQUARE],
      money=dict({c: M(400 + 97 * i + 100) for i, c in enumerate(SQUARE)}),
-     shots=[cam(0.0, [0.0, -6.0, 6.5], [0.0, 8.0, 4.2], fov=56),
-            on("w2", "mayor", "close", "chest", 0, top=0.45, move="push", amount=0.25),
-            cam("w3+1.4", [3.0, 15.0, 4.6], [0.0, 0.0, 4.4], fov=44, move="push", amount=0.08)],
+     shots=[cam(0.0, [0.0, -5.0, 10.0], [0.0, 8.0, 3.6], fov=56),
+            cam("w2", [1.6, 7.6, 5.2], [0.0, 0.0, 5.8], fov=38, move="push", amount=0.3)],
      sfx=[["crowd_murmur", 0.0, 0.15, 1.5], ["sad", "w3+1.6", 0.25]])
 
 CAST = {"runner": "theo", "walker": "nora", "carrier": "pizza_guy", "mayor": "mayor", "girl": "rich_girl",
