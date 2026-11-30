@@ -41,6 +41,7 @@ python make_video.py preview <name>                  quick low-res render + cont
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
 python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off,
                                                      voice export
+python make_video.py restyle <name>                  house voice style on an episode rendered before it: video retimed, no render
 python make_video.py voices <name> export            voice_export/voices_only.wav (ALL voices, nothing else) + timing data
 python make_video.py voices <name> replace <folder>  the user's changed voices_only back in -> out_new_voices.mp4 (no render)
 python make_video.py voices <name> selftest          proves the replacement on fake changed voices (exact timing)
@@ -67,15 +68,34 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - If the user gives their own script, use it word for word unless they ask for changes.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
-## Voice replacement (the default workflow, every episode)
+## Voice style (the default voice, every episode)
+
+The user chose (2026-11-30, from previews A/B/C) **preview B: every voice 1.15x faster and 2 semitones higher**,
+formants kept (higher but the same person, no chipmunk), clarity EQ, de-essing, light compression, loudness
+normalised. Saved in `settings.py` defaults and `settings.json` `"voice_style": {"enabled": true, "speed": 1.15,
+"semitones": 2.0}`; code in `audio_tools/voice_style.py` (FFmpeg rubberband, CPU only, never the GPU).
+
+- **New episodes:** nothing to do. `make_video.py voice` (and `produce`) applies the style right after the voices are
+  made, BEFORE staging: `audio/vo.wav` and `timings.json` are the styled ones (originals kept as
+  `audio/vo_unstyled.wav`, `timings_unstyled.json`), so the animation, mouths, captions and effects are built on
+  the faster voice at normal 24 fps. The length check (>= 61 s) uses the styled length: write enough story.
+- **An episode rendered before the style** (Death Clock v2): `python make_video.py restyle <name>`: styled voice,
+  the existing video retimed by the same factor (every frame kept, picture not re-encoded, so mouths, captions and
+  cuts stay on the words; 24 -> 27.6 fps), effects and ambience moved to t / 1.15, music stretched (pitch kept),
+  remixed with ducking under the dialogue, then checked (every frame identical, every line and word in sync, no
+  missing line, clipping, QC with `--timescale`) -> `bounce/clips/<name>/<name>_final.mp4`. No render, no Runpod.
+- To try another style: `python audio_tools/voice_style.py preview <name> A=1.10,1 B=1.15,2 C=1.20,3` (short
+  excerpts to compare); change `voice_style` only when the user approves one.
+
+## Voice replacement (only when the user wants their own voice changer)
 
 The user changes voices with their own voice changer. They get ONE file and send ONE file back.
 
-1. **Export** (automatic at the end of `produce`; else `python make_video.py voices <name> export`, ~15 s, no
-   render, no GPU): send the user `bounce/clips/<name>/voice_export/voices_only.wav`: every narration and dialogue
-   line, no music, no effects, no ambience, original timestamps, pauses and silences, exactly the video's length,
-   original speed (48 kHz 24-bit PCM). Do NOT send per-character or per-line files unless asked (`export --split`).
-   Music, effects, ambience (`voice_export/stems/`) and `voice_timing.json` stay here for step 3.
+1. **Export** (made automatically at the end of `produce`; else `python make_video.py voices <name> export`, ~15 s,
+   no render, no GPU). Send `bounce/clips/<name>/voice_export/voices_only.wav` only when the user asks for it: every
+   narration and dialogue line, no music, no effects, no ambience, original timestamps, pauses and silences, exactly
+   the video's length, original speed (48 kHz 24-bit PCM). Do NOT send per-character or per-line files unless asked
+   (`export --split`). Music, effects, ambience (`voice_export/stems/`) and `voice_timing.json` stay here.
 2. **Wait** for their changed file. Never start the Runpod pod for this: it is audio only.
 3. **Replace:** put the file(s) in a folder (e.g. `bounce/clips/<name>/voice_in/`), then
    `python make_video.py voices <name> replace bounce/clips/<name>/voice_in`. It finds every line and word in the new
@@ -95,6 +115,7 @@ The user changes voices with their own voice changer. They get ONE file and send
 | `setup_check.py` | checks and installs everything |
 | `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
 | `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
+| `audio_tools/voice_style.py` | the house voice style (1.15x, +2 semitones): new voices, previews, restyle of a rendered episode |
 | `audio_tools/voice_tools.py` | voice export (voices_only.wav + timing) and voice replacement (align, remix, swap audio) |
 | `new_character.py`, `CHARACTERS.md` | making characters |
 | `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |

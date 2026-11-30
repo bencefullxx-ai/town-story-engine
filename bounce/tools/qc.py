@@ -1,7 +1,8 @@
 """Quality control of a FINISHED video, before it is delivered. Every check reads the real exported MP4.
 
-    python bounce/tools/qc.py <clip_dir> [--video path/to.mp4] [--out dir]  -> qc.json, qc_sheet_NN.jpg in <clip> (or
-                                                                              dir); exit 1 = FAIL
+    python bounce/tools/qc.py <clip_dir> [--video path/to.mp4] [--out dir] [--timescale 1.15]
+        -> qc.json, qc_sheet_NN.jpg in <clip> (or dir); exit 1 = FAIL. --timescale: the video was sped up after
+        rendering by this factor (voice_style.py restyle)
 
 FAIL (must be fixed, then the affected scenes re-rendered):
   format        H.264 video 1080x1920 at the clip's fps, AAC audio, yuv420p (plays everywhere)
@@ -44,7 +45,9 @@ def probe(path):
     return json.loads(r.stdout) if r.returncode == 0 else None
 
 
-def run_qc(clip, video=None, out_dir=None):
+def run_qc(clip, video=None, out_dir=None, timescale=1.0):
+    """timescale: the video was retimed by this factor after rendering (voice_style.py restyle): fps x factor,
+    the timeline / factor."""
     video = video or os.path.join(clip, "out.mp4")
     out_dir = out_dir or clip
     res = []
@@ -61,6 +64,11 @@ def run_qc(clip, video=None, out_dir=None):
     except OSError:
         pass
     expect = tm["duration"] + float(plan.get("tail", 0.0)) + float((plan.get("end_card") or {}).get("dur", 0.0))
+    if timescale != 1.0:
+        fps = fps * timescale
+        expect = expect / timescale
+        tm = dict(tm, times=[[a / timescale, b / timescale] for a, b in tm["times"]],
+                  duration=tm["duration"] / timescale)
 
     if not os.path.exists(video):
         add("file", False, "no video at %s" % video)
@@ -85,7 +93,7 @@ def run_qc(clip, video=None, out_dir=None):
         "%.2f s (minimum %.0f s; the timeline says %.2f s)" % (dur, MIN_S, expect))
     nf = int(vf.get("nb_read_frames") or 0)
     adur = float(a[0].get("duration", 0) or 0) if a else 0.0
-    add("frames", abs(nf - round(expect * fps)) <= 1, "%d frames (%.2f s at %d fps); the timeline needs %d" %
+    add("frames", abs(nf - round(expect * fps)) <= 1, "%d frames (%.2f s at %.4g fps); the timeline needs %d" %
         (nf, nf / float(fps), fps, round(expect * fps)))
     d = _run(["ffmpeg", "-v", "error", "-i", video, "-f", "null", "-"])
     add("decode", d.returncode == 0 and not d.stderr.strip(), "clean" if not d.stderr.strip() else d.stderr[-300:])
@@ -171,7 +179,8 @@ def main(argv):
     clip = os.path.abspath(argv[0])
     video = argv[argv.index("--video") + 1] if "--video" in argv else None
     out_dir = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else clip
-    res = run_qc(clip, video, out_dir)
+    ts = float(argv[argv.index("--timescale") + 1]) if "--timescale" in argv else 1.0
+    res = run_qc(clip, video, out_dir, ts)
     failed = [r for r in res if not r["ok"] and r["level"] == "FAIL"]
     for r in res:
         tag = "ok  " if r["ok"] else ("FAIL" if r["level"] == "FAIL" else "warn")

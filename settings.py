@@ -18,6 +18,9 @@ DEFAULTS = {
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
+    # the house voice style (chosen 2026-11-30, preview B): every voice 1.15x faster and 2 semitones higher, formants
+    # kept (no chipmunk), clarity EQ + loudness. Applied right after the voices are made (audio_tools/voice_style.py).
+    "voice_style": {"enabled": True, "speed": 1.15, "semitones": 2.0},
 }
 
 

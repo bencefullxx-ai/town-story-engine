@@ -3,7 +3,8 @@
     python make_video.py new <name> --script my_script.txt      start a video from YOUR script (or --text "...")
     python make_video.py new <name>                             empty folder; write script.txt yourself / with the skill
     python make_video.py voice <name> [--target 89]             makes the narration from script.txt (free voice by
-                                                                default, see settings.json) -> vo.wav + word timings.
+                                                                default, see settings.json) -> vo.wav + word timings,
+                                                                then the house voice style (1.15x, +2 semitones).
                                                                 Your own recording at audio/vo_raw.mp3 always wins.
                                                                 --redo makes a new voice even if one exists.
     python make_video.py check <name>                           every beat: picture matches the line, collisions
@@ -14,6 +15,10 @@
     python make_video.py cast                                   list the characters you can use
     python make_video.py demo [--final]                         make the built-in test video (checks everything works)
     python make_video.py post <name>                            redo grade / captions / sound mix only
+    python make_video.py restyle <name>                         an episode rendered before the voice style: styled
+                                                                voice (settings.json "voice_style") + the video
+                                                                retimed to match (every frame kept, no render),
+                                                                effects moved, music stretched -> <name>_final.mp4
     python make_video.py voices <name> export                   voices / music / effects / ambience as separate
                                                                 WAVs, one track per character, every line alone,
                                                                 voice_timing.json (made automatically by produce)
@@ -96,6 +101,7 @@ def cmd_voice(a):
     import dialogue_voice as DV
     if DV.is_dialogue(open(os.path.join(d, "script.txt"), encoding="utf8").read()):
         DV.make(d)                     # every character in their own voice; timings straight from the TTS
+        _voice_style(d)
         return
     # ignore empty/broken files left behind by a voice attempt that failed
     have = [p for p in glob.glob(os.path.join(d, "audio", "vo_raw.*")) if os.path.getsize(p) >= 2000]
@@ -103,6 +109,18 @@ def cmd_voice(a):
         make_voice(d)
     subprocess.run([sys.executable, os.path.join(B, "tools", "vo_prep.py"), d, os.path.join(d, "script.txt"),
                     str(a.target)], check=True)
+    _voice_style(d)
+
+
+def _voice_style(d):
+    """the house voice style (settings.json "voice_style": 1.15x, +2 semitones) on the new voice + its word timings,
+    before anything is staged, so the animation is built on the styled voice."""
+    sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+    import voice_style
+    r = voice_style.style_clip(d)
+    if r and not r.get("already"):
+        print("voice style: %.2fx speed, %+g semitones (formants kept), %.1f LUFS -> %.1f s"
+              % (r["speed"], r["semitones"], r["lufs"], r["seconds"]))
 
 
 def cmd_dub(a):
@@ -316,6 +334,10 @@ def main():
         sys.path.insert(0, ROOT)
         from remote_gpu import client
         sys.exit(client.main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "restyle":   # restyle <name>: house voice style on a rendered episode
+        sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+        import voice_style
+        sys.exit(voice_style.main(["restyle"] + sys.argv[2:3]))
     if len(sys.argv) > 1 and sys.argv[1] == "voices":    # voices <name> export | replace <folder> | selftest
         sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
         import voice_tools

@@ -75,6 +75,9 @@ word timings come straight from the voices, so captions and mouths are exact. Th
 audio length (+ the plan's tail): it must be at least 61 s.
 
 Narration scripts use the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
+Every voice then gets the house voice style (settings.json "voice_style": 1.15x faster, 2 semitones higher, clearer)
+before staging, so the video is built on the styled voice. Plan enough story: the styled voice is shorter and the
+video must be >= 61 s.
 `--target` is the length they wanted. If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 
@@ -140,7 +143,7 @@ Run it in the background if you can. If the computer struggles, set `"render_job
   Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
   few seconds; it only redoes the sound and captions).
 - Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then `final` again.
-- **Their own voices (default way):** `produce` already made `bounce/clips/<name>/voice_export/voices_only.wav`
+- **Their own voice changer (only if they want it):** `produce` already made `bounce/clips/<name>/voice_export/voices_only.wav`
   (all the voices, nothing else, same length and pauses as the video). Send them that ONE file. When they send the
   changed file back, save it in `bounce/clips/<name>/voice_in/` and run
   `python make_video.py voices <name> replace bounce/clips/<name>/voice_in` (a minute, no render, no GPU). Give them

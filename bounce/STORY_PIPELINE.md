@@ -442,7 +442,12 @@ The user's standing production rules, built into the engine (see also town-story
   `python make_video.py qc <name>` re-runs the QC alone. See `remote_gpu/README.md` for the GPU side (JupyterLab
   route, 20-minute self-stop safety net, duplicate-job guard, zero-GPU handling: never create or move pods).
 - **24 fps stays** (not 30): the walk/run cycles are built on the 24-fps grid (BOUNCE_ANIMATION_GUIDE 4.8).
-- **Voice replacement (default, every episode; `audio_tools/voice_tools.py`):** `produce` ends with
+- **Voice style (default, every episode; `audio_tools/voice_style.py`, settings `voice_style`):** 1.15x speed,
+  +2 semitones, formants kept, clarity + loudness, applied by `make_video.py voice` before staging (timings scaled
+  exactly: the chain's fixed delay is measured on beeps and removed). An episode rendered before it:
+  `make_video.py restyle <name>` retimes the existing video (`-itsscale`, picture copied, 24 -> 27.6 fps), moves
+  effects / ambience, stretches the music and remixes: no render.
+- **Voice replacement (when the user brings a voice changer; `audio_tools/voice_tools.py`):** `produce` ends with
   `voices <name> export`: the soundtrack rebuilt from the scene data (no pictures, checked against the delivered MP4)
   as `voice_export/voices_only.wav` (every line, original timeline, nothing else: the one file the user runs through
   a voice changer) + `stems/` music, effects, ambience + `voice_timing.json` (lines, words, captions, mouth windows
