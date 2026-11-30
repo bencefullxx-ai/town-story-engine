@@ -50,7 +50,23 @@ PROPS = {
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
     # story props (render/proplib_story.py)
-    "icecream_truck": dict(size=(9.6, 27.6, 15.0)),          # front +y; serving window + menu on the right (+x)
+    "icecream_truck": dict(size=(9.6, 27.6, 15.0)),
+    # Episode 001 story props (render/proplib_ep001.py)
+    "poster": dict(size=(1.9, 0.1, 2.5)),
+    "paper": dict(size=(2.4, 3.2, 0.05)),
+    "rule_sign": dict(size=(4.2, 0.5, 8.4)),
+    "evidence_board": dict(size=(9.4, 0.3, 5.6)),
+    "banner": dict(size=(12.6, 0.4, 9.8)),
+    "podium": dict(size=(3.4, 2.4, 5.4)),
+    "cassette": dict(size=(1.6, 1.0, 0.6)),
+    "bedside_clock": dict(size=(1.3, 0.6, 0.7)),
+    "piggy_bank": dict(size=(1.3, 1.8, 1.4)),
+    "money": dict(size=(1.0, 0.45, 0.05), grip=(0.0, 0.0, -1.95), hold_rot=(-90.0, 0.0, 0.0)),
+    "cone": dict(size=(0.7, 0.7, 1.4), grip=(0.0, 0.2, -2.0), hold_rot=(-90.0, 0.0, 0.0)),
+    "flashlight": dict(size=(0.4, 1.0, 0.4), grip=(0.0, 0.0, -1.9), hold_rot=(0.0, 0.0, 0.0)),
+    "music_note": dict(size=(1.4, 0.5, 2.0)),
+    "police_car": dict(size=(15.0, 7.0, 6.2)),
+    "frost_marks": dict(size=(26.0, 8.0, 0.2)),          # front +y; serving window + menu on the right (+x)
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),

@@ -128,6 +128,13 @@ def icecream_truck(k, menu=None, lit=False, jake=False, sign=True):
                k.box((2.6, 0.4, 0.4), (0, -15.4, 5.7), "#9aa1aa", rough=0.3)):
         _reparent(ob, lid)
     _text(k, "FREEZER", (0, -15.28, 4.3), 0.6, "#5b86b8", face="-y", extrude=0.02)
+    hand = [k.box((0.5, 0.06, 0.55), (1.6, -15.3, 3.4), "#8fb6d4", rough=0.1, bevel=0.0)]   # a small handprint
+    for j in range(4):                                                 # in the frost (shown by anim "show")
+        hand.append(k.box((0.1, 0.06, 0.36), (1.42 + j * 0.12, -15.3, 3.85), "#8fb6d4", rough=0.1, bevel=0.0))
+    hand.append(k.box((0.1, 0.06, 0.3), (1.92, -15.3, 3.45), "#8fb6d4", rot=(0, 35, 0), rough=0.1, bevel=0.0))
+    for o in hand:
+        o["part"] = "handprint"
+        o.hide_render = True
     fr = _pivot(k, "freezer", (0, -13.6, 2.2))
     fr["part"] = "freezer"
     if lit:                                                            # eerie cold light inside the body
@@ -155,9 +162,17 @@ def _parts(root):
 
 def animate(root, anim, fps):
     """plan prop "anim" (times already in seconds): door [[t, deg]], freezer_shake [[t0, t1]], lid_jump [t],
-    jake [[t0, t1]] (letters appear one by one), sign_off [t] (the FREE ICE CREAM sign flickers out)."""
+    jake [[t0, t1]] (letters appear one by one), sign_off [t] (the FREE ICE CREAM sign flickers out),
+    show [[t, part, 1|0]] (a tagged part appears / disappears: "handprint" in the freezer frost), and the Episode 001
+    props' own (proplib_ep001.animate: unroll, spin, flip)."""
     P = _parts(root)
     f = lambda t: int(round(t * fps)) + 1                                # noqa: E731
+    import proplib_ep001
+    proplib_ep001.animate(root, anim, fps, P)
+    for t, part, on in anim.get("show", []):
+        for o in P.get(part, []):
+            o.hide_render = not bool(on)
+            o.keyframe_insert("hide_render", frame=f(t))
     for t, deg in anim.get("door", []):
         for o in P.get("door", []):
             o.rotation_euler = (0, 0, math.radians(-deg))
@@ -198,3 +213,5 @@ def animate(root, anim, fps):
 
 
 PL.BUILDERS.update(icecream_truck=icecream_truck)
+
+import proplib_ep001  # noqa: E402,F401  (Episode 001 props: posters, signs, the evidence board, ...)

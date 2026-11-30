@@ -1534,6 +1534,8 @@ def _switchables():
                 n = _emission_node(o)
                 if n is not None:
                     flashes.append((n, int(o["police_flash"]), o))
+            if "police_light" in o.keys() and o.type == "LIGHT":          # the red / blue light they throw
+                flashes.append((o.data, int(o["police_light"]), o))
         _SWITCH["lamps"], _SWITCH["flashes"] = lamps, flashes
     return _SWITCH
 
@@ -1586,4 +1588,7 @@ def update_effects(frame, data, fr):
                 target.inputs["Strength"].default_value = on * lvl
     for node, i, o in sw["flashes"]:                  # red / blue alternate ~3 times a second
         on = (int(t * 6.0) + i) % 2 == 0
-        node.inputs["Strength"].default_value = 9.0 if on else 0.4
+        if o.type == "LIGHT":
+            node.energy = float(o.get("police_on", 2500.0)) if on else 0.0
+        else:
+            node.inputs["Strength"].default_value = 9.0 if on else 0.4

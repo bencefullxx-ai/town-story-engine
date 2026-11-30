@@ -949,8 +949,10 @@ def build_beat(plan, i):
             if pr.get("opts"):                       # builder settings (story props: menu names, lit, ...)
                 lp["opts"] = dict(pr["opts"])
             if pr.get("anim"):                       # timed part animations; times may be "wN"
-                def _tv(v):
-                    return at(v) if isinstance(v, str) else (float(v) if isinstance(v, (int, float)) else v)
+                def _tv(v):                          # "w3" / "w3+0.2" -> seconds; other words (part names) stay
+                    if isinstance(v, str):
+                        return at(v) if re.match(r"^w\d", v) else v
+                    return float(v) if isinstance(v, (int, float)) else v
                 lp["anim"] = {}
                 for key_, vals in pr["anim"].items():
                     out_ = []
