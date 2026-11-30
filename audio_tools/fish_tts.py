@@ -128,7 +128,7 @@ def pace(a, toks):
     return N.syllables(toks) / span, T, n
 
 
-def say_paced(text, out):
+def say_paced(text, out, pace_cfg=None, tries=3):
     """say() at the narrator speed, then keep the pace even: Fish reads short lines faster than long ones, so a take
     faster than the narrator's max pace (settings "pace": syllables per second) is made again with Fish's own speed
     lowered toward the target pace (never stretched). Returns dict(speed, pace, tries, ...)."""
@@ -137,10 +137,11 @@ def say_paced(text, out):
     import voice_tools as V
     cfg = config()
     pc = dict(dict(target=5.1, max=5.5, min_speed=0.7), **(cfg.get("pace") or {}))
+    pc.update(pace_cfg or {})                                  # a re-take of one line can aim slower
     toks = text.split()
     speed = float(cfg.get("speed", 1.0))
     best = None
-    for k in range(3):
+    for k in range(tries):
         tmp = out + ".try%d.wav" % k
         say(text, tmp, speed=speed)
         a = V.read(tmp)
@@ -152,7 +153,7 @@ def say_paced(text, out):
         speed = max(pc["min_speed"], round(speed * max(0.8, pc["target"] / r), 3))
     tries = k + 1
     os.replace(best[0], out)
-    for j in range(3):
+    for j in range(tries):
         f = out + ".try%d.wav" % j
         if os.path.exists(f):
             os.remove(f)

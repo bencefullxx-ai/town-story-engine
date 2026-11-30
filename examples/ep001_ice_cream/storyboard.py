@@ -48,9 +48,6 @@ add("B. The truck", "street, night (past)", "the truck",
 add("B. The truck", "street, evening (past)", "kids queue, the driver's hands",
     "a hand-painted sign FREE ICE CREAM; kids line up; gloved hands pass cones out of the window",
     "insert sign, over-the-shoulder from the queue (the driver's face stays in shadow)", "kids laughing")
-add("B. The truck", "street, evening (past)", "parents",
-    "parents smile and wave thank you at the truck", "medium on the parents", "")
-# --- C. Oliver --------------------------------------------------------------------------------------------
 add("C. Oliver", "Oliver's room, night (past)", "Oliver",
     "Oliver at his window, lit by the truck's glow outside; cut: his bed is empty, the curtain blowing",
     "behind Oliver at the window, then the empty bed", "melody muffled, wind")
@@ -126,15 +123,10 @@ add("G. Jake", "Jake's bedroom, night (present)", "Jake",
 add("G. Jake", "Jake's bedroom, night", "Jake",
     "Jake at the window: the ice cream truck under a streetlight, waiting", "over Jake's shoulder through the window",
     "melody")
-add("G. Jake", "Jake's bedroom, night", "Jake",
-    "Jake looks at an old newspaper clipping pinned on his wall, then rolls his eyes", "insert clipping, Jake's face",
-    "newspaper rustle")
 add("G. Jake", "Jake's bedroom -> front door", "Jake",
-    "Jake grabs a five-dollar bill from his piggy bank and sneaks out the front door", "inserts: bill, door, sneaking feet",
-    "coin rattle, stairs creak, door")
-add("G. Jake", "street, night (present)", "Jake, the truck",
-    "Jake walks across the dark street toward the glowing truck; fog", "tracking behind Jake",
-    "footsteps, melody louder, engine idle")
+    "Jake grabs a five-dollar bill from his piggy bank (the old newspaper clipping about the truck pinned on the wall "
+    "behind him), sneaks out the front door and walks across the foggy street toward the glowing truck",
+    "inserts: bill + clipping, door, then tracking behind Jake", "coin rattle, stairs creak, door, footsteps, melody louder")
 add("G. Jake", "the truck, night", "the driver, Jake",
     "the driver in the window; flash insert of the old newspaper photo: the same face", "match cut driver <-> newspaper",
     "newspaper rustle, stinger")
@@ -209,11 +201,6 @@ add("J. Revelation", "the menu", "-", "the menu board, now with JAKE at the bott
 add("J. Revelation", "the truck's speaker", "-",
     "glowing music notes drift out of the speaker; each one holds a faint face of a missing child (no gore)",
     "slow push on the speaker", "melody with all the voices")
-add("J. Revelation", "edge of town, night", "police, the mayor (old)",
-    "police roadblocks with barriers and flashing lights at the town sign", "aerial", "sirens far, radio")
-add("J. Revelation", "edge of town, night", "-", "an empty road beyond the barriers; frost tyre tracks lead away",
-    "low wide", "wind")
-# --- K. ending ----------------------------------------------------------------------------------------------
 add("K. Ending", "a different neighborhood, night", "the truck",
     "aerial over a different neighborhood (other colours, other houses): the truck's lights crawl along a street",
     "aerial", "melody far away")

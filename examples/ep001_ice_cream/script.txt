@@ -1,34 +1,33 @@
 # DanBloxStory Episode 001: Never Buy Ice Cream After Sunset (the approved narration, word for word)
 NARRATOR: In this town, everyone follows one strange rule.
 NARRATOR: Never buy ice cream after sunset.
-(pause 0.6)
+(pause 0.31)
 NARRATOR: And what happened twenty years ago will explain why.
 ---
 NARRATOR: It all started when a mysterious ice cream truck appeared in the neighborhood.
 NARRATOR: Nobody knew who owned it or where it came from.
 NARRATOR: Every night, at exactly 11 PM, it drove through the streets, playing the same strange melody.
 NARRATOR: The ice cream was completely free.
-NARRATOR: At first, everyone thought the driver was just being generous.
 ---
 NARRATOR: Until a little boy named Oliver disappeared.
-(pause 0.5)
+(pause 0.26)
 NARRATOR: His parents found an unfinished ice cream cone outside his bedroom window.
 NARRATOR: The police searched the entire town, but they couldn’t find him.
 NARRATOR: Three days later, another child disappeared.
 NARRATOR: Then another.
-(pause 0.5)
+(pause 0.26)
 NARRATOR: But one police officer noticed something strange.
 NARRATOR: Every time a child disappeared, the truck’s melody changed.
-(pause 0.6)
+(pause 0.31)
 ---
 NARRATOR: One night, the police surrounded the truck.
 NARRATOR: When they opened the driver’s door, nobody was inside.
 NARRATOR: But the engine was still running.
-(pause 0.4)
+(pause 0.20)
 NARRATOR: Suddenly, the truck’s freezer started shaking.
 NARRATOR: The officers heard children crying from inside.
 NARRATOR: Before they could open it, every streetlight went out.
-(pause 0.7)
+(pause 0.36)
 NARRATOR: When the lights came back on, the truck was gone.
 ---
 NARRATOR: Only one child ever returned.
@@ -36,7 +35,7 @@ NARRATOR: A little girl named Emma.
 NARRATOR: She refused to speak for several days.
 NARRATOR: When she finally did, she told the police something terrifying.
 NARRATOR: “The driver isn’t human.”
-(pause 0.7)
+(pause 0.36)
 ---
 NARRATOR: The following morning, the mayor introduced a new rule.
 NARRATOR: Nobody was allowed to buy ice cream after sunset.
@@ -44,64 +43,60 @@ NARRATOR: Warning signs appeared across the town.
 NARRATOR: Parents locked their doors and windows every night.
 NARRATOR: For twenty years, nobody broke the rule.
 NARRATOR: Until a boy named Jake did.
-(pause 0.6)
+(pause 0.31)
 ---
 NARRATOR: One night, Jake heard a strange melody outside his bedroom.
 NARRATOR: He looked through his window and saw the ice cream truck.
-NARRATOR: He remembered the old stories, but he never believed them.
 NARRATOR: Jake grabbed five dollars and went outside.
-NARRATOR: As he approached the truck, he noticed something strange.
 NARRATOR: The driver looked exactly like the man in the twenty-year-old newspaper.
 NARRATOR: He hadn’t aged at all.
-(pause 0.5)
+(pause 0.26)
 NARRATOR: Before Jake could order anything, the driver smiled.
 NARRATOR: “Hello, Jake. We’ve been waiting for you.”
-(pause 0.5)
+(pause 0.26)
 NARRATOR: Jake froze.
-(pause 0.4)
+(pause 0.20)
 NARRATOR: He had never told the driver his name.
 NARRATOR: Then he looked at the menu.
 NARRATOR: But instead of ice cream flavors, it contained children’s names.
 NARRATOR: Oliver’s name was at the very top.
 NARRATOR: And Jake’s name was slowly appearing at the bottom.
-(pause 0.5)
+(pause 0.26)
 NARRATOR: Suddenly, something knocked from inside the freezer.
 NARRATOR: A child’s voice whispered,
 NARRATOR: “Please don’t let him take you too.”
-(pause 0.6)
+(pause 0.31)
 NARRATOR: The driver’s smile stretched across his entire face.
 NARRATOR: His arms grew longer.
 NARRATOR: His eyes turned white.
 NARRATOR: And his body transformed into a terrifying monster.
-(pause 0.5)
+(pause 0.26)
 ---
 NARRATOR: Jake dropped his money and ran home.
 NARRATOR: He locked every door, closed every window, and hid underneath his bed.
 NARRATOR: Eventually, the music stopped.
 NARRATOR: Jake thought he was safe.
-(pause 0.5)
+(pause 0.26)
 NARRATOR: But then he heard something coming from underneath his pillow.
 NARRATOR: The same ice cream melody.
-(pause 0.7)
+(pause 0.36)
 ---
 NARRATOR: The next morning, his mother found his bedroom completely empty.
 NARRATOR: The only thing left behind was an unfinished ice cream cone.
 NARRATOR: That night, the truck returned.
 NARRATOR: But this time, the melody contained a new voice.
 NARRATOR: Jake’s voice.
-(pause 0.7)
+(pause 0.36)
 ---
 NARRATOR: That’s when the townspeople finally understood.
 NARRATOR: The truck wasn’t selling ice cream.
 NARRATOR: It was collecting children.
-(pause 0.4)
+(pause 0.20)
 NARRATOR: And every missing child became another part of its melody.
-NARRATOR: The mayor ordered every road out of town to be closed.
-NARRATOR: But the truck had already disappeared.
 ---
 NARRATOR: Tonight, it has been spotted in a different neighborhood.
 NARRATOR: Maybe yours.
-(pause 0.6)
+(pause 0.31)
 NARRATOR: So if you hear an ice cream truck after sunset…
-(pause 0.5)
+(pause 0.26)
 NARRATOR: Don’t look outside.
