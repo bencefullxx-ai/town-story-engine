@@ -57,7 +57,7 @@ PROPS = {
     "rule_sign": dict(size=(4.2, 0.5, 8.4)),
     "evidence_board": dict(size=(9.4, 0.3, 5.6)),
     "banner": dict(size=(12.6, 0.4, 9.8)),
-    "podium": dict(size=(3.4, 2.4, 5.4)),
+    "podium": dict(size=(3.2, 2.2, 4.2)),
     "cassette": dict(size=(1.6, 1.0, 0.6)),
     "bedside_clock": dict(size=(1.3, 0.6, 0.7)),
     "piggy_bank": dict(size=(1.3, 1.8, 1.4)),
@@ -98,6 +98,9 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "police_station": {"desk": (-4.6, -7.4, 2.6, -4.6, 3.0), "interview_table": (6.8, 1.8, 11.2, 4.2, 2.78)},
+    "jake_bedroom": {"desk": (5.2, -7.8, 10.2, -5.4, 3.03), "bedside": (-5.0, -7.7, -3.4, -6.1, 2.5),
+                     "bed": (-10.4, -7.6, -5.4, 0.6, 3.1)},
 }
 
 
@@ -109,6 +112,9 @@ SEATS = {
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "living_room": {"sofa%d" % (i + 1): (x, -9.2, 0.0, 1.6) for i, x in enumerate((-3.0, 0.0, 3.0))},
+    "police_station": {"desk_chair": (-1.0, -8.6, 0.0, 1.75), "emma_chair": (9.0, 0.4, 0.0, 1.62)},
+    "jake_bedroom": {"bed": (-7.9, -2.0, -90.0, 3.1), "desk_chair": (7.6, -4.0, 180.0, 1.85)},
+    "oliver_bedroom": {"bed": (-7.9, -2.0, -90.0, 3.1)},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

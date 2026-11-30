@@ -164,13 +164,14 @@ def banner(k, w=12.0, h=2.6, top=9.0):
 
 
 def podium(k):
-    k.box((3.0, 2.0, 3.8), (0, 0, 1.9), "#6b4428", rough=0.55)
-    k.box((3.4, 2.4, 0.25), (0, -0.1, 3.9), "#7a5030", rough=0.5)
-    k.cyl(0.7, 0.08, (0, 1.02, 2.3), "#e2bc5c", rot=(90, 0, 0), rough=0.3)        # the town seal
-    k.cyl(0.5, 0.1, (0, 1.05, 2.3), "#2f5f9e", rot=(90, 0, 0), rough=0.4)
-    for x in (-0.45, 0.45):                                                       # two microphones
-        k.cyl(0.05, 1.3, (x, 0.5, 4.6), "#2a2d33", rot=(-25, 0, 0), rough=0.4)
-        k.sphere(0.18, (x, 0.78, 5.2), "#3a3f48", rough=0.5)
+    """chest-high for a Roblox adult (top at 3.0): the speaker's face stays clear; microphones at the sides."""
+    k.box((2.8, 1.8, 2.8), (0, 0, 1.4), "#6b4428", rough=0.55)
+    k.box((3.2, 2.2, 0.22), (0, -0.1, 2.9), "#7a5030", rough=0.5, rot=(-8, 0, 0))
+    k.cyl(0.62, 0.08, (0, 0.92, 1.6), "#e2bc5c", rot=(90, 0, 0), rough=0.3)        # the town seal
+    k.cyl(0.44, 0.1, (0, 0.95, 1.6), "#2f5f9e", rot=(90, 0, 0), rough=0.4)
+    for x in (-1.0, 1.0):                                                         # two microphones, aimed in
+        k.cyl(0.05, 1.1, (x, 0.2, 3.4), "#2a2d33", rot=(-30, x * 18, 0), rough=0.4)
+        k.sphere(0.16, (x * 0.82, -0.12, 3.95), "#3a3f48", rough=0.5)
 
 
 def cassette(k):

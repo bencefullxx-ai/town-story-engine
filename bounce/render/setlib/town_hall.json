@@ -1,0 +1,36 @@
+{
+ "use": "town hall, the mayor, town square, announcement, podium, a new rule, the crowd, banner, microphones",
+ "look": "day",
+ "surface": "concrete",
+ "ambience": [
+  "amb_suburb",
+  30
+ ],
+ "stage": [
+  -20,
+  -8,
+  20,
+  14
+ ],
+ "regions": [],
+ "lanes": [
+  [
+   -50,
+   30.0,
+   50,
+   30.0
+  ]
+ ],
+ "spots": [
+  [
+   -30,
+   12,
+   150
+  ],
+  [
+   30,
+   12,
+   210
+  ]
+ ]
+}

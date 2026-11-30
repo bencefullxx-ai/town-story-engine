@@ -1,0 +1,29 @@
+{
+ "use": "police station, police office, the officer's desk, evidence board, missing posters, cassette recorder, interview table, the police questioned her",
+ "look": "room",
+ "surface": "tile",
+ "ambience": [
+  "amb_house",
+  30
+ ],
+ "stage": [
+  -14,
+  -9,
+  14,
+  10
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": [
+  [
+   -13.0,
+   6.0,
+   120
+  ],
+  [
+   13.5,
+   8.0,
+   240
+  ]
+ ]
+}

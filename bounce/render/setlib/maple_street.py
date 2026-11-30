@@ -115,6 +115,8 @@ def build(rng, lk, palette=None, seed=11, skip=(), jake=(0, 0.0), oliver=(0, -36
                                    (-100.0, 6.2, "#2f8f5b"))):
         T.car(x, y, 0, c, name="parked_%d" % i, night=night)
 
+    _distant_blocks(R, night, pal)                                   # the rest of the town (aerial shots)
+
     if night:                                                        # a big moon low over the far roofs + stars
         moon = S.box("moon", (-160.0, -520.0, 190.0), (26.0, 1.0, 26.0), emit_mat("moon", "#eef2ff", 4.0), bevel=0)
         moon["no_haze"] = True
@@ -128,3 +130,37 @@ def build(rng, lk, palette=None, seed=11, skip=(), jake=(0, 0.0), oliver=(0, -36
                    (0.9, 0.9, 0.9), star)
         sb.build(shadows=False)
     return houses
+
+
+def _distant_blocks(R, night, pal):
+    """more streets of simple houses beyond the tree lines, so aerial shots see a whole town, not one street."""
+    G = Batch("st_far_roads")
+    asphalt = S.asphalt_mat("st_asphalt")
+    side = S.concrete_mat("st_sidewalk", "#d3cfd6")
+    for yy in (-175.0, 175.0):                                       # two more streets along x
+        G.box((0, yy, 0.03), (900, 16.0, 0.06), asphalt)
+        for sg in (-1, 1):
+            G.box((0, yy + sg * 10.5, 0.2), (900, 5.0, 0.4), side)
+    for xx in (-200.0, -100.0, 100.0, 200.0):                        # cross streets
+        G.box((xx, 0, 0.035), (14.0, 420.0, 0.07), asphalt)
+    G.build()
+    H = Batch("st_far_houses")
+    roofs = [T.m("far_roof", c, 0.85) for c in T.ROOFS]
+    walls = [T.m("far_wall", c, 0.8) for c in (pal or T.SIDING)]
+    win = T.em("far_win", "#ffcf7a", 2.6) if night else T.m("far_glass", "#7fb2d6", 0.1, spec=0.9)
+    dark = T.m("far_dark", "#1a2238", 0.2)
+    for yy, f in ((-140.0, 1), (-210.0, -1), (140.0, -1), (210.0, 1)):
+        for k in range(-9, 10):
+            x = k * 30.0 + R.uniform(-3, 3)
+            if any(abs(x - cx) < 14 for cx in (-200.0, -100.0, 100.0, 200.0)):
+                continue
+            w, d, h = R.uniform(16, 22), R.uniform(12, 16), R.choice((8.0, 11.0, 15.0))
+            H.box((x, yy - f * d / 2, h / 2), (w, d, h), walls[(k + int(yy)) % len(walls)])
+            H.cone((x, yy - f * d / 2, h), max(w, d) * 0.72, 0.0, R.uniform(4, 6), roofs[k % len(roofs)], sides=4,
+                   rot=math.pi / 4)
+            for wx in (-w / 4, w / 4):
+                H.box((x + wx, yy + f * 0.05, h * 0.6), (2.4, 0.2, 2.4), win if R.random() < 0.55 else dark)
+            if R.random() < 0.5:
+                S.lowpoly_pine(H, x + w / 2 + 4, yy - f * (d + 4), R.uniform(2.2, 3.2), T.m("leaf2", "#3f8f34", 0.8),
+                               T.m("trunk", "#6b4428", 0.85), rot=R.uniform(0, 1))
+    H.build()
