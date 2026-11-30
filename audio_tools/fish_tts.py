@@ -45,12 +45,12 @@ def _key():
                      "make_video.py):\n    FISH_AUDIO_API_KEY=your-key-here\n(get the key on fish.audio, API keys page)")
 
 
-def say(text, out, reference_id=None, model=None, retries=4):
+def say(text, out, reference_id=None, model=None, speed=None, retries=4):
     """text -> out (48 kHz mono 16-bit WAV) in the narrator voice. Returns dict(seconds, model)."""
     import requests
     cfg = config()
     body = {"text": text, "reference_id": reference_id or cfg["reference_id"], "format": "wav",
-            "normalize": True, "latency": "normal", "chunk_length": 200, "prosody": {"speed": 1.0, "volume": 0}}
+            "normalize": True, "latency": "normal", "chunk_length": 200, "prosody": {"speed": float(cfg.get("speed", 1.0) if speed is None else speed), "volume": 0}}
     headers = {"Authorization": "Bearer " + _key(), "Content-Type": "application/json"}
     model = model or cfg.get("model")
     if model:
