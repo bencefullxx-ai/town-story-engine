@@ -86,10 +86,19 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - **Order of work:** reference analysis -> Fish narration (one NARRATOR line per sentence, suspense pauses,
   section breaks `---`) -> storyboard from the real timings (`examples/<episode>/storyboard.py` ->
   `STORYBOARD.md`: every sentence = a visible action) -> sets / props / characters / sounds on the CPU -> GPU test
-  frames + low-res animated preview (**ask first**, give the cost estimate) -> final on the GPU (**ask first**),
-  frames kept as they finish, downloaded and checked, pod stopped.
-- **Sound layers kept separate:** narration, signature soundtrack, ambience, the story's own music (e.g. the ice
-  cream melody), sound effects; mixed with FFmpeg, nothing over the narrator.
+  frames + low-res animated preview -> final on the GPU, frames kept as they finish, downloaded and checked, pod
+  stopped.
+- **GPU is pre-approved** (user, 2026-11-30: "U can always use GPU"): start the RunPod pod for previews and finals
+  without asking; still tell the user the cost, stop the pod right after each render, never leave it idle, never
+  terminate or delete it, no extra paid resources.
+- **Sound layers kept separate:** narration, signature soundtrack, ambience, the story's own music (effects named
+  `melody_*`: their own stem `story_music_only`), sound effects; mixed with FFmpeg, nothing over the narrator.
+- **Episode 001 toolkit (reusable):** `bounce/tools/outfit.py` (paint new clothes on the bundled characters: police,
+  ice cream man, the monster), `render/bedroom_kit.py` (a bedroom inside a real street house: the window shows the
+  street), sets `maple_street`, `pine_street`, `jake_bedroom`, `oliver_bedroom`, `window_room`, `police_station`,
+  `town_hall`; props in `render/proplib_ep001.py` (pictures from `bounce/tools/make_story_papers.py`); sounds from
+  `audio_tools/ep001_sounds.py`; grade `"flashback"` per beat; plan verbs `morph` (arms, glowing eyes),
+  `"raised"`, hand-placed shots `{"cam", "target"}`.
 - Episode files: `examples/ep001_ice_cream/` (script, voice.json, storyboard.py, STORYBOARD.md,
   PRODUCTION_PLAN.md); working folder `bounce/clips/ep001_ice_cream/`.
 

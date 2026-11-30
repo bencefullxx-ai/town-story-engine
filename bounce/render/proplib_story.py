@@ -76,13 +76,13 @@ def icecream_truck(k, menu=None, lit=False, jake=False, sign=True):
         k.box((2.4, 1.3, 0.2), (5.6, -6.1 + i * 1.3, 9.7), pink if i % 2 == 0 else white, rot=(-18, 0, 0), bevel=0.02)
     # menu board (children's names) beside the window
     k.box((0.2, 4.4, 5.6), (4.85, -8.6, 7.1), "#1d2d5a", rough=0.6)
-    _text(k, "MENU", (4.98, -8.6, 9.25), 0.7, "#ffd84d", face="+x", emit=0.6, extrude=0.03)
+    _text(k, "MENU", (4.98, -8.6, 9.45), 0.7, "#ffd84d", face="+x", emit=0.6, extrude=0.03)
     rows = names[:7]
     for i, nm in enumerate(rows):
-        _text(k, nm, (4.98, -8.6, 8.35 - i * 0.62), 0.46, "#f4f1e8", face="+x", emit=0.25, extrude=0.02,
+        _text(k, nm, (4.98, -8.6, 8.8 - i * 0.56), 0.44, "#f4f1e8", face="+x", emit=0.25, extrude=0.02,
               part="menu_%d" % i)
     for j, ch in enumerate("JAKE"):                                     # JAKE at the bottom, one letter each
-        t = _text(k, ch, (4.98, -9.25 + j * 0.42, 8.35 - len(rows) * 0.62), 0.46, "#ff5a5a", face="+x",
+        t = _text(k, ch, (4.98, -9.25 + j * 0.42, 8.8 - 7 * 0.56), 0.44, "#ff5a5a", face="+x",
                   emit=0.9, extrude=0.02, part="jake_%d" % j)
         t.hide_render = not jake
     # FREE ICE CREAM sign under the window (lit)

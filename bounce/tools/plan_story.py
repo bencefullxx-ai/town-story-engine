@@ -34,7 +34,8 @@ point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain)
 lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item), morph ("arms": 1.8 = arms grow that many
 times longer from the shoulder, "glow": 0..1 = eyes light up when the face has a .glow.png mask; over "dur").
 See STORY_PIPELINE "Using the set".
-Beat extras: "seated": {role: "floor" | "chair2"} (already sitting at the start), "flashes": [[ref, peak, color]].
+Beat extras: "seated": {role: "floor" | "chair2"} (already sitting at the start), "flashes": [[ref, peak, color]],
+"raised": {role: 2.6} (stands on a raised floor: inside a truck), "grade": "flashback" (this beat's colour grade).
 Dialogue (timings.json "lines" from audio_tools/dialogue_voice.py): speakers' mouths move on their words,
 listeners look at the speaker, speakers get one fitting gesture or nod and an emotion face; beats without
 "shots" get conversation coverage (over-the-shoulder, singles, reactions). Plan "tail": seconds of closing image.
@@ -585,6 +586,11 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, h in (b.get("raised") or {}).items():     # "raised": {"driver": 2.6} = stands on a floor that high
+        if name in actors:                                # (inside the ice cream truck): steady, no hover bob
+            def _raise(actor, t, hh=float(h)):
+                return {"root.z": hh}
+            actors[name].layer(_raise)
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     for name, on in (b.get("seated") or {}).items():     # "seated": {"mom": "floor" | "chair2"}: already sitting
@@ -991,8 +997,8 @@ def build_beat(plan, i):
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     add_timers(S, plan, b, i, T0, actors)
-    for name, tt, g in b.get("sfx", []):
-        S.effect(at(tt), "sfx", name=name, gain=g)
+    for sx_ in b.get("sfx", []):                     # [name, at, gain(, seconds: cut it there with a short fade)]
+        S.effect(at(sx_[1]), "sfx", name=sx_[0], gain=sx_[2], **({"dur": float(sx_[3])} if len(sx_) > 3 else {}))
     _add_blinks(S, i)
     # shots
     group = list(actors.values())

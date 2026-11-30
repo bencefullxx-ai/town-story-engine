@@ -21,6 +21,8 @@ RENDERABLE_HELD = set(propinfo.HAND)            # hand items the renderer builds
 def _evidence(b):
     ev = set()
     ev.add("set:" + b.get("set", ""))
+    if b.get("set", "").endswith("_bedroom") or b.get("set") == "window_room":   # bedroom_kit rooms are bedrooms
+        ev.add("set:bedroom")
     for p in b.get("props", []):
         for nm in {p.get("name"), p.get("prop")} - {None}:
             ev.add("prop:" + nm.lower())
@@ -28,6 +30,8 @@ def _evidence(b):
                 ev.add("model:" + nm.lower())
         if p.get("prop") in ("homework", "homework_desk"):
             ev.add("prop:homework")
+        if p.get("prop") == "icecream_truck" and (p.get("anim") or {}).get("door"):   # the driver's door opens
+            ev.add("prop:door")
     for d in b.get("do", []):
         v = d.get("do")
         ev.add("verb:" + str(v))

@@ -61,9 +61,9 @@ PROPS = {
     "cassette": dict(size=(1.6, 1.0, 0.6)),
     "bedside_clock": dict(size=(1.3, 0.6, 0.7)),
     "piggy_bank": dict(size=(1.3, 1.8, 1.4)),
-    "money": dict(size=(1.0, 0.45, 0.05), grip=(0.0, 0.0, -1.95), hold_rot=(-90.0, 0.0, 0.0)),
-    "cone": dict(size=(0.7, 0.7, 1.4), grip=(0.0, 0.2, -2.0), hold_rot=(-90.0, 0.0, 0.0)),
-    "flashlight": dict(size=(0.4, 1.0, 0.4), grip=(0.0, 0.0, -1.9), hold_rot=(0.0, 0.0, 0.0)),
+    "money": dict(size=(1.0, 0.45, 0.05), hand=True, grip=(0.0, 0.0, -1.95), hold_rot=(-90.0, 0.0, 0.0)),
+    "cone": dict(size=(0.7, 0.7, 1.4), hand=True, grip=(0.0, 0.2, -2.0), hold_rot=(-90.0, 0.0, 0.0)),
+    "flashlight": dict(size=(0.4, 1.0, 0.4), hand=True, grip=(0.0, 0.0, -1.9), hold_rot=(0.0, 0.0, 0.0)),
     "music_note": dict(size=(1.4, 0.5, 2.0)),
     "police_car": dict(size=(15.0, 7.0, 6.2)),
     "frost_marks": dict(size=(26.0, 8.0, 0.2)),          # front +y; serving window + menu on the right (+x)
