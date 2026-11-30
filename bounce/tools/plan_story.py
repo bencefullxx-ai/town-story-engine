@@ -589,6 +589,12 @@ def build_beat(plan, i):
             st_ = dict(h=0.0) if on == "floor" else propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
             SI.sit(actors[name], -1.6, seat=st_, scene=S)
+    if b.get("lamps") == "off":                          # "lamps": "off": street lamps start this beat dark
+        S.effect(0.0, "lights_init", state="off")
+    for li in b.get("lights", []):                       # "lights": [["w3", "off", 0.15, "ends"], ["w9", "on"]]:
+        S.effect(at(li[0]), "lights", state=li[1],       # street lamps flicker off / on one by one (stagger s,
+                 stagger=li[2] if len(li) > 2 else 0.12,  # order ends | left | right | all)
+                 order=li[3] if len(li) > 3 else "ends")
     for fl in b.get("flashes", []):                      # "flashes": [["w5", 0.5, "#fff7d6"]]: soft screen flash
         S.effect(at(fl[0]), "flash", color=fl[2] if len(fl) > 2 else "#ffffff", half=2.5, peak=fl[1], frames=12)
     busy, falls, walkers, reactions = set(), [], [], []

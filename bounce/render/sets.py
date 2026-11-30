@@ -118,6 +118,24 @@ LOOKS["alley"] = dict(         # a narrow brick alley: almost no sky light, one 
     ambient=dict(color="#4b5577", strength=0.42),
     sky=[(0.0, "#aeb7c4"), (0.25, "#8f9aab"), (0.7, "#5e6a7e"), (1.0, "#434c5c")],
     clouds=[(0.5, "#7d8696"), (0.8, "#a9b0bc")])
+LOOKS["street_night"] = dict(  # DanBloxStory night street (REFERENCE_BENCHMARK): deep blue moonlight, lit windows,
+    exposure=0.1, sat=1.15, contrast=0.08, lift=(0.0, 0.004, 0.02),   # warm lamp pools, glows bleed
+    bloom=0.85, bloom_threshold=0.75, bloom_size=0.65,
+    haze=dict(color="#0b1838", start=40.0, scale=120.0, max=0.8),
+    dof=((18.0, 1.0), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=1.6, elev=38.0, az=30.0, color="#9db4ff", angle=3.0),
+    ambient=dict(color="#3f55b8", strength=0.5),
+    sky=[(0.0, "#3a5ca8"), (0.3, "#24458c"), (0.7, "#163064"), (1.0, "#0c1c44")],
+    clouds=[(0.5, "#2a3f7a"), (0.8, "#3a5290")], night=True, lights=1.0)
+LOOKS["fog_dawn"] = dict(      # grey morning fog (Emma walks back): pale low sun, heavy haze, soft and quiet
+    exposure=0.15, sat=0.72, contrast=0.0, lift=(0.01, 0.01, 0.015),
+    bloom=0.5, bloom_threshold=0.85, bloom_size=0.6,
+    haze=dict(color="#b9c4cf", start=8.0, scale=42.0, max=0.93),
+    dof=((18.0, 0.8), (10.0, 4.0), (5.5, 7.0)),
+    sun=dict(energy=1.0, elev=8.0, az=-60.0, color="#ffd9c0", angle=6.0),
+    ambient=dict(color="#aab4c4", strength=0.78),
+    sky=[(0.0, "#e3d9d2"), (0.3, "#c9ccd3"), (1.0, "#9aa6b8")],
+    clouds=[(0.5, "#c3c8d0"), (0.8, "#dfe1e6")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -581,7 +599,7 @@ def sky(scene, kind, lk):
     L(px, comb.inputs["X"])
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
-    if kind == "night":
+    if kind == "night" and not lk.get("sky"):      # a night look with its own "sky" (street_night) uses the gradient
         col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
@@ -1485,5 +1503,84 @@ def build_effects(data):
                     ob.keyframe_insert("scale", frame=f0 + j)
 
 
+_SWITCH = {}
+
+
+def _emission_node(o):
+    for ms in o.material_slots:
+        if ms.material and ms.material.node_tree:
+            for n in ms.material.node_tree.nodes:
+                if n.type == "EMISSION":
+                    return n
+    return None
+
+
+def _switchables():
+    """street lamps (street_kit: switch_lamp) and police light bars (police_flash), found once per render."""
+    if "lamps" not in _SWITCH:
+        lamps, flashes = [], []
+        for o in bpy.data.objects:
+            if o.get("switch_lamp"):
+                if o.get("lamp_kind") == "light":
+                    lamps.append((o.data, "light", float(o["lamp_x"]), float(o["lamp_on"])))
+                else:
+                    n = _emission_node(o)
+                    if n is not None:
+                        lamps.append((n, "emit", float(o["lamp_x"]), float(o["lamp_on"])))
+            if "police_flash" in o.keys():
+                n = _emission_node(o)
+                if n is not None:
+                    flashes.append((n, int(o["police_flash"]), o))
+        _SWITCH["lamps"], _SWITCH["flashes"] = lamps, flashes
+    return _SWITCH
+
+
+def _flicker(u):
+    """a dying / starting lamp over u in [0, 1]: on-off stutter (deterministic)."""
+    return (1.0, 0.15, 1.0, 0.0, 0.7, 0.0, 0.35, 0.0)[min(7, int(u * 8))]
+
+
+def lamp_level(events, x, xs, t):
+    """1 = on .. 0 = off for the lamp at x at time t. events: the "lights" effects (t, state, stagger, order)."""
+    lvl = 1.0
+    for e in sorted(events, key=lambda e: e["t"]):
+        if e["kind"] == "lights_init":
+            lvl = 0.0 if e["state"] == "off" else 1.0
+            continue
+        order = e.get("order", "ends")
+        if order == "left":
+            rank = sorted(xs).index(x)
+        elif order == "right":
+            rank = sorted(xs, reverse=True).index(x)
+        elif order == "all":
+            rank = 0
+        else:                                        # "ends": the far ends first, toward the middle (the camera)
+            rank = sorted(xs, key=lambda v: -abs(v)).index(x)
+        ts = e["t"] + rank * e.get("stagger", 0.12)
+        dur = e.get("flicker", 0.32)
+        if t < ts:
+            continue
+        u = (t - ts) / dur
+        if e["state"] == "off":
+            lvl = 0.0 if u >= 1 else _flicker(u)
+        else:
+            lvl = 1.0 if u >= 1 else 1.0 - _flicker(u)
+    return lvl
+
+
 def update_effects(frame, data, fr):
-    pass
+    """per frame: switchable street lamps (plan beat "lights") and flashing police light bars."""
+    sw = _switchables()
+    t = (frame - 1) / data["fps"]
+    if sw["lamps"]:
+        ev = [e for e in data.get("effects", []) if e["kind"] in ("lights", "lights_init")]
+        xs = sorted(set(x for _, _, x, _ in sw["lamps"]))
+        for target, kind, x, on in sw["lamps"]:
+            lvl = lamp_level(ev, x, xs, t) if ev else 1.0
+            if kind == "light":
+                target.energy = on * lvl
+            else:
+                target.inputs["Strength"].default_value = on * lvl
+    for node, i, o in sw["flashes"]:                  # red / blue alternate ~3 times a second
+        on = (int(t * 6.0) + i) % 2 == 0
+        node.inputs["Strength"].default_value = 9.0 if on else 0.4
