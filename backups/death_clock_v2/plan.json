@@ -1,0 +1,1749 @@
+{
+ "title": "The Death Clock",
+ "grade": "cinematic",
+ "music_db": 17,
+ "ambience": true,
+ "tail": 1.8,
+ "structure": {
+  "hook": 0,
+  "conflict": 3,
+  "revelation": 6,
+  "twist": 7,
+  "resolution": 8,
+  "ending": 11
+ },
+ "cast": {
+  "jax": "jax",
+  "mom": "mom",
+  "old_man": "teacher",
+  "nora": "nora",
+  "kai": "kai",
+  "zoe": "zoe",
+  "lily": "lily",
+  "grandma": "grandma"
+ },
+ "timers": {
+  "people": {
+   "jax": {
+    "keys": [
+     [
+      4.482,
+      1310541150
+     ],
+     [
+      4.932,
+      1310541150.45
+     ],
+     [
+      21.805,
+      1310541167.323
+     ],
+     [
+      24.134,
+      1310627567.323
+     ],
+     [
+      54.595,
+      1310627597.784
+     ],
+     [
+      72.08000000000001,
+      1310628297.184
+     ],
+     [
+      74.38000000000001,
+      1208079677
+     ]
+    ],
+    "rate0": -1,
+    "rate": -1,
+    "colors": [
+     [
+      0,
+      "#67e8f9"
+     ],
+     [
+      4.932,
+      "#a5f3fc"
+     ],
+     [
+      25.843,
+      "#ff2a2a"
+     ],
+     [
+      73.28000000000002,
+      "#67e8f9"
+     ]
+    ],
+    "pulse": [
+     [
+      25.843,
+      0.35
+     ],
+     [
+      54.595,
+      0.6
+     ],
+     [
+      74.38000000000001,
+      0.0
+     ]
+    ],
+    "glitch": [
+     [
+      4.482,
+      4.932
+     ]
+    ]
+   },
+   "mom": {
+    "keys": [
+     [
+      5.736,
+      66661413
+     ],
+     [
+      17.227,
+      66661401.509
+     ],
+     [
+      54.595,
+      9.99
+     ],
+     [
+      72.08000000000001,
+      4.99
+     ],
+     [
+      74.38000000000001,
+      1208079677
+     ]
+    ],
+    "rate0": -1,
+    "rate": -1,
+    "colors": [
+     [
+      0,
+      "#fbbf24"
+     ],
+     [
+      53.595,
+      "#ff2a2a"
+     ],
+     [
+      73.28000000000002,
+      "#67e8f9"
+     ]
+    ],
+    "pulse": [
+     [
+      0,
+      0.2
+     ],
+     [
+      53.595,
+      0.9
+     ],
+     [
+      74.38000000000001,
+      0.0
+     ]
+    ]
+   },
+   "nora": {
+    "keys": [
+     [
+      0,
+      1996465622
+     ],
+     [
+      21.805,
+      1996465600.195
+     ],
+     [
+      24.134,
+      1996379197.866
+     ],
+     [
+      74.55,
+      1996379147.45
+     ],
+     [
+      75.05,
+      1996465546.95
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#67e8f9"
+     ],
+     [
+      21.805,
+      "#fbbf24"
+     ],
+     [
+      74.55,
+      "#67e8f9"
+     ]
+    ]
+   },
+   "old_man": {
+    "keys": [
+     [
+      0,
+      2505702069
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#bae6fd"
+     ]
+    ]
+   },
+   "kai": {
+    "keys": [
+     [
+      0,
+      1829926964
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#67e8f9"
+     ]
+    ]
+   },
+   "zoe": {
+    "keys": [
+     [
+      0,
+      2107393153
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#67e8f9"
+     ]
+    ]
+   },
+   "lily": {
+    "keys": [
+     [
+      0,
+      2242930131
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#67e8f9"
+     ]
+    ]
+   },
+   "grandma": {
+    "keys": [
+     [
+      0,
+      371589
+     ]
+    ],
+    "colors": [
+     [
+      0,
+      "#fbbf24"
+     ]
+    ],
+    "pulse": [
+     [
+      0,
+      0.25
+     ]
+    ]
+   }
+  },
+  "extras": {
+   "years": [
+    8,
+    75
+   ],
+   "colors": [
+    [
+     0,
+     "#67e8f9"
+    ]
+   ],
+   "scale": 0.82
+  }
+ },
+ "highlight": [
+  "up",
+  "two",
+  "wrong",
+  "day",
+  "stealing",
+  "feeding",
+  "loves",
+  "zero",
+  "minutes",
+  "back",
+  "split",
+  "down"
+ ],
+ "sound": {
+  "ticks": {
+   "t0": 0.0,
+   "t1": 72.08000000000001,
+   "period": 1.0,
+   "gain": [
+    [
+     0,
+     0.16
+    ],
+    [
+     16.947,
+     0.2
+    ],
+    [
+     34.395,
+     0.28
+    ],
+    [
+     54.595,
+     0.5
+    ],
+    [
+     72.08000000000001,
+     0.75
+    ]
+   ]
+  },
+  "heartbeats": [
+   [
+    55.342,
+    0.3
+   ],
+   [
+    56.202,
+    0.32999999999999996
+   ],
+   [
+    57.062,
+    0.36
+   ],
+   [
+    57.922,
+    0.39
+   ],
+   [
+    58.782,
+    0.42
+   ],
+   [
+    59.641999999999996,
+    0.44999999999999996
+   ],
+   [
+    60.501999999999995,
+    0.48
+   ],
+   [
+    61.361999999999995,
+    0.51
+   ],
+   [
+    62.222,
+    0.54
+   ],
+   [
+    63.082,
+    0.5700000000000001
+   ],
+   [
+    63.942,
+    0.6
+   ],
+   [
+    64.80199999999999,
+    0.6299999999999999
+   ],
+   [
+    65.662,
+    0.6599999999999999
+   ],
+   [
+    66.52199999999999,
+    0.69
+   ],
+   [
+    67.382,
+    0.72
+   ],
+   [
+    68.242,
+    0.75
+   ],
+   [
+    69.102,
+    0.78
+   ],
+   [
+    69.962,
+    0.81
+   ],
+   [
+    70.822,
+    0.8400000000000001
+   ]
+  ],
+  "extra": []
+ },
+ "music": {
+  "end": 87.06,
+  "total": 87.06,
+  "ending": "fade",
+  "sections": [
+   [
+    0.0,
+    "open"
+   ],
+   [
+    3.525,
+    "tension"
+   ],
+   [
+    5.736,
+    "warm"
+   ],
+   [
+    16.947,
+    "tension"
+   ],
+   [
+    25.843,
+    "stare"
+   ],
+   [
+    34.395,
+    "alley"
+   ],
+   [
+    38.76,
+    "reveal"
+   ],
+   [
+    45.242,
+    "sad"
+   ],
+   [
+    54.595,
+    "home"
+   ],
+   [
+    55.342,
+    "sad"
+   ],
+   [
+    64.175,
+    "home"
+   ],
+   [
+    72.08000000000001,
+    "resolve"
+   ]
+  ]
+ },
+ "beats": [
+  {
+   "set": "school_front",
+   "look": "gloom",
+   "life": [
+    2,
+    2
+   ],
+   "bus": "w5",
+   "place": {
+    "kai": [
+     -12.0,
+     2.0,
+     -90
+    ],
+    "nora": [
+     -15.5,
+     3.4,
+     -90
+    ],
+    "grandma": [
+     -7.5,
+     -3.4,
+     20
+    ],
+    "jax": [
+     1.6,
+     -3.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "run",
+     "to": [
+      11.0,
+      2.2
+     ],
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "walk",
+     "to": [
+      -3.5,
+      2.9
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "jax",
+     "do": "walk",
+     "to": [
+      1.1,
+      0.8
+     ],
+     "at": 0.9
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "grandma",
+     "do": "look",
+     "turn": -10,
+     "nod": 14,
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": 0.45,
+     "height": "ground",
+     "az": 35,
+     "follow": true,
+     "amount": 0.3
+    },
+    {
+     "at": "w4",
+     "on": "grandma",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "top_y": 0.5,
+     "amount": 0.3
+    },
+    {
+     "at": "w9",
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "text": "Everyone in my town can see exactly how long they have left to live.",
+   "contacts": []
+  },
+  {
+   "set": "school_front",
+   "look": "gloom",
+   "life": [
+    0,
+    3
+   ],
+   "place": {
+    "jax": [
+     1.1,
+     0.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 0,
+     "nod": -18,
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": "w4+0.35"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     0.957,
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "amount": 0.2
+    },
+    {
+     "at": "w2",
+     "on": "jax",
+     "size": 0.72,
+     "height": "shoulder",
+     "az": 8,
+     "top_y": 0.52,
+     "amount": 0.3
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "top_y": 0.5,
+     "punch": "w5"
+    }
+   ],
+   "text": "This morning, mine started counting up.",
+   "contacts": []
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "jax": [
+     -4.0,
+     -9.8,
+     0
+    ],
+    "mom": [
+     -12.4,
+     -5.8,
+     -55
+    ]
+   },
+   "seated": {
+    "jax": "chair2"
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "eat",
+     "item": "cookie",
+     "at": "w1",
+     "until": "w6-0.10"
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "yaw": 95,
+     "at": "w20+0.25"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "worried",
+     "at": "w20+0.45"
+    }
+   ],
+   "text": "Eat something, Jax. You're late again. Mom, yesterday your clock said eleven years. Now it says two. Clocks glitch, sweetheart. Go.",
+   "contacts": []
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "jax": [
+     0.5,
+     -0.9,
+     38.5
+    ],
+    "nora": [
+     -11.0,
+     0.0,
+     -90
+    ],
+    "zoe": [
+     8.0,
+     1.4,
+     48.1
+    ],
+    "lily": [
+     11.0,
+     -1.2,
+     39.8
+    ]
+   },
+   "contacts": [
+    [
+     "nora",
+     "jax",
+     0.4,
+     7.687
+    ]
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "run",
+     "to": [
+      -2.1,
+      -0.7
+     ],
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "turn",
+     "yaw": -42.5,
+     "at": 1.4
+    },
+    {
+     "who": "nora",
+     "do": "turn",
+     "yaw": -94.4,
+     "at": 4.608
+    },
+    {
+     "who": "jax",
+     "do": "turn",
+     "yaw": 64.19999999999999,
+     "at": 4.6579999999999995
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "happy",
+     "at": 4.858,
+     "hold": 1.2
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 4.9079999999999995,
+     "hold": 1.2
+    },
+    {
+     "who": "jax",
+     "do": "turn",
+     "yaw": 38.5,
+     "at": "w15+0.30"
+    },
+    {
+     "who": "nora",
+     "do": "backwards",
+     "dist": 1.3,
+     "dur": 0.6,
+     "at": "w15+0.10"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w15+0.05"
+    },
+    {
+     "who": "nora",
+     "do": "look",
+     "turn": 0,
+     "nod": -20,
+     "at": "w17"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "sus",
+     "at": "w19"
+    }
+   ],
+   "drains": [
+    {
+     "from": "nora",
+     "to": "jax",
+     "at": 4.858,
+     "until": 7.187,
+     "n": 7,
+     "r": 0.15,
+     "color": "#fde68a"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": 0.48,
+     "height": "chest",
+     "az": -45,
+     "amount": 0.2
+    },
+    {
+     "at": "w1",
+     "kind": "ots",
+     "on": "nora",
+     "over": "jax",
+     "side": "right"
+    },
+    {
+     "at": "w9",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -45,
+     "top_y": 0.5
+    },
+    {
+     "at": 4.6579999999999995,
+     "on": "jax",
+     "size": 0.62,
+     "height": "chest",
+     "az": 25,
+     "top_y": 0.6,
+     "amount": 0.2
+    },
+    {
+     "at": "w15+0.10",
+     "on": "nora",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "top_y": 0.5,
+     "punch": "w19"
+    },
+    {
+     "at": "w21",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -45,
+     "top_y": 0.5
+    }
+   ],
+   "text": "Jax! Why is your clock going the wrong way? I don't know. It just started. Wait. My clock just lost a whole day."
+  },
+  {
+   "set": "school_hall",
+   "life": [
+    2,
+    0
+   ],
+   "place": {
+    "jax": [
+     0.5,
+     -0.9,
+     -20.2
+    ],
+    "nora": [
+     -3.0,
+     -0.5,
+     -43.4
+    ],
+    "kai": [
+     3.8,
+     2.4,
+     54.0
+    ],
+    "zoe": [
+     7.4,
+     0.2,
+     44.6
+    ],
+    "lily": [
+     10.6,
+     2.6,
+     49.1
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "backwards",
+     "dist": 2.2,
+     "dur": 1.2,
+     "at": "w3+0.05"
+    },
+    {
+     "who": "lily",
+     "do": "backwards",
+     "dist": 2.4,
+     "dur": 1.3,
+     "at": "w3+0.15"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "face": "terror",
+     "at": "w3"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.10"
+    },
+    {
+     "who": "nora",
+     "do": "turn",
+     "yaw": 95,
+     "at": "w17+0.35"
+    },
+    {
+     "who": "nora",
+     "do": "walk",
+     "to": [
+      -12.0,
+      1.4
+     ],
+     "at": "w17+0.55"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     "w1",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kai",
+     "size": "medium",
+     "height": "chest",
+     "az": -35,
+     "punch": "w1"
+    },
+    {
+     "at": "w3",
+     "on": [
+      "jax",
+      "nora",
+      "kai"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": 12,
+     "top_y": 0.5
+    },
+    {
+     "at": "w14",
+     "kind": "ots",
+     "on": "nora",
+     "over": "jax",
+     "side": "left"
+    },
+    {
+     "at": "w17+0.40",
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "amount": 0.2
+    }
+   ],
+   "text": "He's stealing time! Get away from him! Nora, please. I would never hurt you. I'm sorry. I can't.",
+   "contacts": []
+  },
+  {
+   "set": "alley",
+   "not_shown": {
+    "run": "figurative: 'clocks don't run backwards'"
+   },
+   "place": {
+    "jax": [
+     1.85,
+     -1.2,
+     25
+    ],
+    "old_man": [
+     -1.4,
+     -7.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "sad",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 0,
+     "nod": 22,
+     "at": 0.1
+    },
+    {
+     "who": "old_man",
+     "do": "walk",
+     "to": [
+      -1.85,
+      -1.2
+     ],
+     "at": 0
+    },
+    {
+     "who": "old_man",
+     "do": "turn",
+     "yaw": -40.5,
+     "at": 1.9
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": 0.42,
+     "height": "chest",
+     "az": 0,
+     "amount": 0.2
+    },
+    {
+     "at": 1.0,
+     "on": "old_man",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "top_y": 0.45,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "top_y": 0.5
+    }
+   ],
+   "text": "Clocks don't run backwards, boy. Then what's happening to me?",
+   "contacts": []
+  },
+  {
+   "set": "alley",
+   "not_shown": {
+    "home": "he is told to go home: he runs out, the next scene is at home"
+   },
+   "place": {
+    "jax": [
+     1.85,
+     -1.2,
+     40.5
+    ],
+    "old_man": [
+     -1.85,
+     -1.2,
+     -40.5
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": "w6+0.20"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "terror",
+     "at": "w29+0.10"
+    },
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      1.6,
+      7.6
+     ],
+     "at": "w33+0.15"
+    }
+   ],
+   "text": "Someone is feeding yours. Someone who loves you. Every second you gain, they lose. Mine counted up for sixty years. I found out why the day her clock hit zero. Go home, son. Now.",
+   "contacts": []
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "gave": "she gave him her TIME: shown by the clocks, not an object"
+   },
+   "place": {
+    "mom": [
+     -1.6,
+     -6.999999999999999,
+     0
+    ],
+    "jax": [
+     13.5,
+     1.5,
+     124.2
+    ]
+   },
+   "contacts": [
+    [
+     "mom",
+     "jax",
+     0.5,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "on": "sofa1",
+     "at": 0.15,
+     "face": "sad"
+    },
+    {
+     "who": "jax",
+     "do": "run",
+     "to": [
+      0.3,
+      -6.6
+     ],
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "shock",
+     "at": 0
+    },
+    {
+     "who": "jax",
+     "do": "sit",
+     "on": "sofa2",
+     "at": "w5",
+     "face": "teary"
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": 0.45,
+     "height": "chest",
+     "az": 105,
+     "world_az": true,
+     "follow": true
+    },
+    {
+     "at": 0.75,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "top_y": 0.52,
+     "amount": 0.25
+    },
+    {
+     "at": 2.6,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.55
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "top_y": 0.5
+    },
+    {
+     "at": "w10",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -5,
+     "top_y": 0.5
+    },
+    {
+     "at": "w14",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.55
+    },
+    {
+     "at": "w18",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "top_y": 0.5,
+     "amount": 0.3
+    },
+    {
+     "at": "w20+0.10",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "top_y": 0.5
+    }
+   ],
+   "text": "Mom! You were born with ten minutes on your clock. Nobody could save you. So I gave you mine. A little every day."
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mom": [
+     -3.0,
+     -9.0,
+     0
+    ],
+    "jax": [
+     0.0,
+     -9.0,
+     0
+    ]
+   },
+   "seated": {
+    "mom": "sofa1",
+    "jax": "sofa2"
+   },
+   "contacts": [
+    [
+     "mom",
+     "jax",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "teary",
+     "at": 0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "teary",
+     "at": 9.805
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": 10.555
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "happy",
+     "at": 10.705
+    },
+    {
+     "who": "mom",
+     "do": "nod",
+     "at": 10.805
+    }
+   ],
+   "drains": [
+    {
+     "from": "jax",
+     "to": "mom",
+     "at": 7.905,
+     "until": 10.205,
+     "n": 9,
+     "r": 0.17,
+     "color": "#fde68a",
+     "speed": 0.8
+    }
+   ],
+   "flashes": [
+    [
+     10.205,
+     0.45,
+     "#fff7d6"
+    ]
+   ],
+   "sfx": [
+    [
+     "boom",
+     7.905,
+     0.4
+    ],
+    [
+     "ui_maximize",
+     10.205,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -5,
+     "top_y": 0.5
+    },
+    {
+     "at": "w3",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.55
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 5,
+     "top_y": 0.5
+    },
+    {
+     "at": "w7",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": -5,
+     "top_y": 0.5
+    },
+    {
+     "at": "w10",
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.55
+    },
+    {
+     "at": 7.855,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": 0.5,
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.64,
+     "amount": 0.35
+    },
+    {
+     "at": 10.305,
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "top_y": 0.48
+    }
+   ],
+   "text": "Then I'm giving it back. Jax, no. It's your life. Then we split it. Half each. Like always."
+  },
+  {
+   "set": "driveway",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "jax": [
+     0.4,
+     -3.0,
+     -38.1
+    ],
+    "nora": [
+     4.6,
+     -9.5,
+     8.4
+    ]
+   },
+   "contacts": [
+    [
+     "nora",
+     "jax",
+     "w13",
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "nora",
+     "do": "walk",
+     "to": [
+      3.6,
+      -2.7
+     ],
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "turn",
+     "yaw": 42.9,
+     "at": 0.75
+    },
+    {
+     "who": "nora",
+     "do": "walk",
+     "to": [
+      2.0,
+      -2.85
+     ],
+     "at": "w13"
+    },
+    {
+     "who": "jax",
+     "do": "turn",
+     "yaw": -67.67999999999999,
+     "at": "w13+0.10"
+    },
+    {
+     "who": "nora",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "happy",
+     "at": "w13+0.55",
+     "hold": 1.5
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "happy",
+     "at": "w13+0.60",
+     "hold": 1.5
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "kind": "ots",
+     "on": "nora",
+     "over": "jax",
+     "side": "left"
+    },
+    {
+     "at": "w7",
+     "on": "jax",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "world_az": true,
+     "top_y": 0.5
+    },
+    {
+     "at": "w13+0.30",
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "top_y": 0.5
+    }
+   ],
+   "text": "My missing day came back last night. Because I'm not taking anyone's time anymore."
+  },
+  {
+   "set": "dining_room",
+   "look": "room_warm",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "mom": [
+     -4.0,
+     -9.8,
+     0
+    ],
+    "jax": [
+     0.0,
+     -9.8,
+     0
+    ]
+   },
+   "seated": {
+    "mom": "chair2",
+    "jax": "chair3"
+   },
+   "contacts": [
+    [
+     "mom",
+     "jax",
+     -1,
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 30,
+     "at": "w1"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "turn": -28,
+     "at": "w2+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mom",
+      "jax"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "top_y": 0.55,
+     "amount": 0.2
+    },
+    {
+     "at": "w3",
+     "on": "jax",
+     "size": 0.72,
+     "height": "shoulder",
+     "az": 6,
+     "top_y": 0.52,
+     "amount": 0.25
+    },
+    {
+     "at": "w6+0.2",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "top_y": 0.5
+    }
+   ],
+   "text": "Now my clock counts down, just like everyone else's."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    3
+   ],
+   "place": {
+    "jax": [
+     -1.9,
+     -3.6,
+     0
+    ],
+    "nora": [
+     1.9,
+     -3.8,
+     0
+    ],
+    "old_man": [
+     -7.6,
+     1.6,
+     -90.9
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "walk",
+     "to": [
+      -1.8,
+      1.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "nora",
+     "do": "walk",
+     "to": [
+      1.9,
+      1.3
+     ],
+     "at": 0.05
+    },
+    {
+     "who": "old_man",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "old_man",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 45,
+     "at": "w4"
+    },
+    {
+     "who": "jax",
+     "do": "nod",
+     "at": "w5"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "turn": 0,
+     "nod": -14,
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "jax",
+      "nora"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "world_az": true,
+     "follow": true,
+     "amount": 0.15
+    },
+    {
+     "at": "w3",
+     "on": "old_man",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "top_y": 0.42
+    },
+    {
+     "at": "w6",
+     "on": "jax",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "top_y": 0.42,
+     "amount": 0.2
+    },
+    {
+     "at": "w12+0.1",
+     "on": "jax",
+     "size": 0.72,
+     "height": "shoulder",
+     "az": 5,
+     "top_y": 0.5,
+     "amount": 0.25
+    }
+   ],
+   "text": "And for the first time, I know exactly what to do with mine.",
+   "contacts": []
+  }
+ ]
+}

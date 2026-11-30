@@ -1,0 +1,33 @@
+{
+  "provider": "edge-dialogue",
+  "voices": {
+    "jax": {
+      "voice": "en-US-BrianNeural",
+      "pitch": "+12Hz",
+      "rate": "+3%"
+    },
+    "mom": {
+      "voice": "en-US-JennyNeural",
+      "pitch": "-2Hz",
+      "rate": "-2%"
+    },
+    "nora": {
+      "voice": "en-US-AnaNeural",
+      "rate": "+2%"
+    },
+    "kai": {
+      "voice": "en-US-RogerNeural",
+      "pitch": "+22Hz",
+      "rate": "+6%"
+    },
+    "old_man": {
+      "voice": "en-GB-ThomasNeural",
+      "pitch": "-9Hz",
+      "rate": "-6%"
+    }
+  },
+  "gap": 0.26,
+  "gap_change": 0.36,
+  "gap_scene": 0.62,
+  "rate": "+6%"
+}

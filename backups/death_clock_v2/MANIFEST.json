@@ -1,0 +1,35 @@
+{
+  "video": "death_clock_v2",
+  "made": "2026-11-30 00:32:26",
+  "pod": "sm539bzevmxeak",
+  "files": {
+    "plan.json": {
+      "bytes": 23815,
+      "sha256": "fa81acf8a3fcb9801df1ae37b6cf6d2d2748d0f1c24ce5e056f256870724edf5"
+    },
+    "script.txt": {
+      "bytes": 1623,
+      "sha256": "383121100bfc12bf5d59382823e4e80f0b441b5adc512ba5b959cdc04313ad74"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 12997,
+      "sha256": "826b59af97cb061ac0a53cb21d284f4fe4239ed0cb6b04fb0eb04803f9e8bcc5"
+    },
+    "voice.json": {
+      "bytes": 604,
+      "sha256": "aa764acc8551c71378970a577cf67cc22188f71ceec6c9ceab92532574c276a5"
+    },
+    "audio/music.wav": {
+      "bytes": 8357804,
+      "sha256": "3a58e7c05cc1d2b6bd98e1eb09c349ac6f9492409b32ce7c1f4ec9985229b924"
+    },
+    "audio/vo.wav": {
+      "bytes": 8184980,
+      "sha256": "b3d525f593e2c93a0f3ccf36800ca5c62964ff0c8bb483131cc86ac75a3d1c5a"
+    }
+  }
+}
