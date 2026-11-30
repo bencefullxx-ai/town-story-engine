@@ -1212,7 +1212,9 @@ def _dialogue_shots(S, i, b, T0, actors, falls, walkers, dur):
             size = {"close": "close", "react": "close", "single": "medium", "ots": "medium"}[kind]
             # singles from the front of the room (conversations are cheated to the lens), on the side the subject
             # turns toward; rotate until no one blocks the lens
-            sgn = 1.0 if (other is not None and other.value("root.x", t) > subj.value("root.x", t)) else -1.0
+            # world az +a puts the camera toward -x: when the partner is at +x the subject turns that way, so the
+            # camera goes to the +x side (negative az) to see the face
+            sgn = -1.0 if (other is not None and other.value("root.x", t) > subj.value("root.x", t)) else 1.0
             rest = [a for a in cast if a is not subj]
             for waz in (12 * sgn, 26 * sgn, -8 * sgn, 40 * sgn, -24 * sgn):
                 C.shot(S, t, subj, size=size, height="chest", az=waz, world_az=True, move="push", amount=0.18,

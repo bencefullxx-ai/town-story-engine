@@ -11,7 +11,7 @@ import bpy
 import sets as S
 from sets import Batch, mat, emit_mat, plane
 
-W, D0, D1, H = 16.0, -14.0, 9.0, 13.0         # half width, back wall y, open front y, wall height
+W, D0, D1, H = 16.0, -14.0, 9.0, 24.0         # half width, back wall y, open front y, wall height (tall: no sky)
 
 
 def build(rng, lk):
@@ -53,7 +53,8 @@ def build(rng, lk):
                             (8.9, 8.0, 2.2, 1.7, "#e07a5f")):                          # framed pictures
         B.box((x, D0 + 0.05, z), (w + 0.3, 0.1, h + 0.3), wood)
         B.box((x, D0 + 0.1, z), (w, 0.06, h), mat("lr_pic_%s" % c[1:], c, 0.8))
-    B.build()
+    objs = B.build()
+    S.cutaway(objs if isinstance(objs, list) else [objs], (0.0, D0, 0.0), (0.0, 1.0, 0.0))   # a camera behind it
     for side, m in ((-1, wall_side), (1, wall_side)):
         Wb = Batch("lr_wall_%d" % side)
         Wb.box((side * (W + 0.5), (D0 + D1) / 2, H / 2), (1.0, D1 - D0 + 2, H), m)
