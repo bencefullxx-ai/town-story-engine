@@ -65,7 +65,11 @@ scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
 scene.frame_start, scene.frame_end = 1, len(frames)
-if FR:
+STILLS = None
+if FR and "," in FR:                                   # --frames 5,40,77: just these stills (staging reviews)
+    STILLS = sorted(int(x) for x in FR.split(",") if x.strip())
+    scene.frame_start, scene.frame_end = STILLS[0], STILLS[-1]
+elif FR:
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
 scene.frame_step = max(1, int(opt("--step", 1)))     # --step N: every Nth frame (quick staging reviews)
@@ -761,5 +765,11 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
-bpy.ops.render.render(animation=True)
+if STILLS:
+    for f_ in STILLS:
+        scene.frame_set(f_)
+        scene.render.filepath = os.path.join(outdir, "%04d.png" % f_)
+        bpy.ops.render.render(write_still=True)
+else:
+    bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)
