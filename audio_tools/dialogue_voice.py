@@ -145,7 +145,18 @@ def make(clip):
     items = parse(open(os.path.join(clip, "script.txt"), encoding="utf8").read())
     voices = dict(cfg.get("voices") or {})
     voices.setdefault("narrator", {"voice": "en-US-AndrewNeural"})
-    missing = sorted({it["speaker"] for it in items if "speaker" in it} - set(voices))
+    # the narrator (settings.json "narrator": Fish Audio "roblox rant", 0.95x): the character who has the
+    # "(voiceover)" lines (all of their lines, so they sound the same on and off screen) and any NARRATOR role
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fish_tts as FT
+    nar = FT.config()
+    fish_on = nar.get("provider") == "fish"
+    narr_roles = set(cfg.get("narrator_roles") or
+                     {it["speaker"] for it in items if "speaker" in it and "voiceover" in (it.get("note") or "")})
+    narr_roles.add("narrator")
+    if not fish_on:
+        narr_roles = set()
+    missing = sorted({it["speaker"] for it in items if "speaker" in it} - set(voices) - narr_roles)
     if missing:
         raise SystemExit("voice.json has no voice for: %s" % ", ".join(missing))
     adir = os.path.join(clip, "audio")
@@ -153,7 +164,7 @@ def make(clip):
     os.makedirs(ldir, exist_ok=True)
     proxy = _edge_setup()
     gap, gap_change, gap_scene = cfg.get("gap", 0.30), cfg.get("gap_change", 0.42), cfg.get("gap_scene", 0.75)
-    pieces, words, times, lines = [], [], [], []
+    pieces, words, times, lines, fish_lines = [], [], [], [], []
     t, prev, pend = 0.0, None, 0.0
     for it in items:
         if "pause" in it:
@@ -162,29 +173,23 @@ def make(clip):
         if it.get("scene"):
             pend += gap_scene - gap
             continue
-        v = voices[it["speaker"]]
-        rate, pitch, vol = _prosody(v, it["emotion"], cfg.get("rate"))
-        key = hashlib.sha1(json.dumps([it["text"], v["voice"], rate, pitch, vol]).encode()).hexdigest()[:16]
-        mp3, mj = os.path.join(ldir, key + ".mp3"), os.path.join(ldir, key + ".json")
-        if not (os.path.exists(mp3) and os.path.getsize(mp3) > 1500 and os.path.exists(mj)):
-            for attempt in range(4):
-                try:
-                    marks = asyncio.run(_tts(it["text"], v["voice"], rate, pitch, vol, mp3, proxy))
-                    if os.path.getsize(mp3) > 1500:
-                        break
-                except Exception as e:                                # noqa: BLE001 - network hiccups
-                    if attempt == 3:
-                        raise SystemExit("voice failed for %r: %s" % (it["text"], e))
-            json.dump(marks, open(mj, "w"))
-        marks = json.load(open(mj))
-        audio = _decode(mp3)
-        nz = np.nonzero(np.abs(audio) > 0.01)[0]                     # trim the TTS's own lead/tail silence
-        a0 = max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0
-        a1 = min(len(audio), int(nz[-1]) + int(0.08 * SR)) if len(nz) else len(audio)
-        audio = audio[a0:a1]
-        off = a0 / SR
         lw = it["text"].split()
-        lt = _align(lw, [(m0 - off, m1 - off, tx) for m0, m1, tx in marks], len(audio))
+        if it["speaker"] in narr_roles:              # Fish Audio narrator: its own style, word times by alignment
+            key = hashlib.sha1(json.dumps([it["text"], "fish", nar["reference_id"], nar.get("model"),
+                                           nar.get("speed"), nar.get("pace")]).encode()).hexdigest()[:16]
+            wav, mj = os.path.join(ldir, key + ".wav"), os.path.join(ldir, key + ".fish.json")
+            if not (os.path.exists(wav) and os.path.exists(mj)):
+                info = FT.say_paced(it["text"], wav)               # even pace: fast takes are made again slower
+                audio = _trim(_decode(wav))
+                lt, found = FT.word_times(audio, lw)
+                json.dump(dict(times=lt, found=found, words=len(lw), speed=info["speed"], pace=info["pace"],
+                               tries=info["tries"]), open(mj, "w"))
+            audio = _trim(_decode(wav))
+            lt = json.load(open(mj))["times"]
+            fish_lines.append(json.load(open(mj)))
+        else:
+            v = voices[it["speaker"]]
+            audio, lt = _edge_line(it, v, cfg, ldir, proxy)
         if pieces or pend:
             g = (gap if prev == it["speaker"] else gap_change) + pend
             pieces.append(np.zeros(int(round(g * SR)), np.float32))
@@ -194,7 +199,8 @@ def make(clip):
         words += lw
         times += [[round(t + max(0.0, a), 3), round(t + max(0.0, b), 3)] for a, b in lt]
         lines.append(dict(speaker=it["speaker"], emotion=it["emotion"], note=it["note"], text=it["text"],
-                          t0=round(t, 3), t1=round(t + len(audio) / SR, 3), w0=w0, w1=len(words) - 1))
+                          t0=round(t, 3), t1=round(t + len(audio) / SR, 3), w0=w0, w1=len(words) - 1,
+                          voice="fish:" + nar.get("voice_name", "") if it["speaker"] in narr_roles else "edge"))
         pieces.append(audio)
         t += len(audio) / SR
         prev = it["speaker"]
@@ -210,9 +216,44 @@ def make(clip):
     dur = round(len(vo) / SR, 3)
     json.dump(dict(words=words, times=times, duration=dur, lines=lines),
               open(os.path.join(clip, "timings.json"), "w"), indent=1)
-    print("dialogue voice: %d lines, %d words, %.1f s -> %s" % (len(lines), len(words), dur,
-                                                                os.path.join(adir, "vo.wav")))
+    fw = sum(x["words"] for x in fish_lines)
+    print("dialogue voice: %d lines, %d words, %.1f s -> %s%s" % (
+        len(lines), len(words), dur, os.path.join(adir, "vo.wav"),
+        "  (narrator: Fish Audio '%s', %d lines, %d/%d words aligned)" % (
+            nar.get("voice_name"), len(fish_lines), sum(x["found"] for x in fish_lines), fw) if fish_lines else ""))
     return dur
+
+
+def _trim(audio):
+    nz = np.nonzero(np.abs(audio) > 0.01)[0]                         # trim the TTS's own lead/tail silence
+    a0 = max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0
+    a1 = min(len(audio), int(nz[-1]) + int(0.08 * SR)) if len(nz) else len(audio)
+    return audio[a0:a1]
+
+
+def _edge_line(it, v, cfg, ldir, proxy):
+    """one line in a Microsoft voice: (audio, word times) from the TTS's own word marks (cached)."""
+    rate, pitch, vol = _prosody(v, it["emotion"], cfg.get("rate"))
+    key = hashlib.sha1(json.dumps([it["text"], v["voice"], rate, pitch, vol]).encode()).hexdigest()[:16]
+    mp3, mj = os.path.join(ldir, key + ".mp3"), os.path.join(ldir, key + ".json")
+    if not (os.path.exists(mp3) and os.path.getsize(mp3) > 1500 and os.path.exists(mj)):
+        for attempt in range(4):
+            try:
+                marks = asyncio.run(_tts(it["text"], v["voice"], rate, pitch, vol, mp3, proxy))
+                if os.path.getsize(mp3) > 1500:
+                    break
+            except Exception as e:                                    # noqa: BLE001 - network hiccups
+                if attempt == 3:
+                    raise SystemExit("voice failed for %r: %s" % (it["text"], e))
+        json.dump(marks, open(mj, "w"))
+    marks = json.load(open(mj))
+    audio = _decode(mp3)
+    nz = np.nonzero(np.abs(audio) > 0.01)[0]                         # trim the TTS's own lead/tail silence
+    a0 = max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0
+    audio = _trim(audio)
+    off = a0 / SR
+    lw = it["text"].split()
+    return audio, _align(lw, [(m0 - off, m1 - off, tx) for m0, m1, tx in marks], len(audio))
 
 
 if __name__ == "__main__":

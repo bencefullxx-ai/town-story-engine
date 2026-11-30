@@ -35,13 +35,13 @@ python setup_check.py [--fix]                        is everything installed? (-
 python make_video.py demo                            the built-in test video
 python make_video.py cast                            who can be in a video (picture: assets/cast_lineup.jpg)
 python make_video.py new <name> --text "script..."   start a video
-python make_video.py voice <name> --target <sec>     narration (free voice by default) + word timings
+python make_video.py voice <name> --target <sec>     voices: the Fish Audio narrator + the characters' voices + word timings
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
 python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off,
                                                      voice export
-python make_video.py restyle <name> [--signature]    house voice style on an episode rendered before it: video retimed, no render
+python make_video.py restyle <name> [--signature]    old voice style on an episode rendered with it (Death Clock v2): video retimed, no render
                                                      (--signature: with the signature soundtrack -> <name>_final_signature.mp4)
 python make_video.py voices <name> export            voice_export/voices_only.wav (ALL voices, nothing else) + timing data
 python make_video.py voices <name> replace <folder>  the user's changed voices_only back in -> out_new_voices.mp4 (no render)
@@ -67,28 +67,38 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
+- **Narrator voice:** the Fish Audio voice "roblox rant" on every video (see below). Automatic.
 - **Signature soundtrack:** every video has the user's background track `assets/music/DanBloxStory_background.wav`
   (see below). Automatic, never ask about music.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
-## Voice style (the default voice, every episode)
+## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
 
-The user chose (2026-11-30, from previews A/B/C) **preview B: every voice 1.15x faster and 2 semitones higher**,
-formants kept (higher but the same person, no chipmunk), clarity EQ, de-essing, light compression, loudness
-normalised. Saved in `settings.py` defaults and `settings.json` `"voice_style": {"enabled": true, "speed": 1.15,
-"semitones": 2.0}`; code in `audio_tools/voice_style.py` (FFmpeg rubberband, CPU only, never the GPU).
+The user's narrator for every DanBloxStory video (2026-11-30): **Fish Audio voice "roblox rant"**,
+https://fish.audio/m/5355e61fa47849b4bac5a3417837eb58/, reference_id **`5355e61fa47849b4bac5a3417837eb58`**.
+Code `audio_tools/fish_tts.py`; settings `"narrator"` in `settings.py` / `settings.json`.
 
-- **New episodes:** nothing to do. `make_video.py voice` (and `produce`) applies the style right after the voices are
-  made, BEFORE staging: `audio/vo.wav` and `timings.json` are the styled ones (originals kept as
-  `audio/vo_unstyled.wav`, `timings_unstyled.json`), so the animation, mouths, captions and effects are built on
-  the faster voice at normal 24 fps. The length check (>= 61 s) uses the styled length: write enough story.
-- **An episode rendered before the style** (Death Clock v2): `python make_video.py restyle <name>`: styled voice,
-  the existing video retimed by the same factor (every frame kept, picture not re-encoded, so mouths, captions and
-  cuts stay on the words; 24 -> 27.6 fps), effects and ambience moved to t / 1.15, music stretched (pitch kept),
-  remixed with ducking under the dialogue, then checked (every frame identical, every line and word in sync, no
-  missing line, clipping, QC with `--timescale`) -> `bounce/clips/<name>/<name>_final.mp4`. No render, no Runpod.
-- To try another style: `python audio_tools/voice_style.py preview <name> A=1.10,1 B=1.15,2 C=1.20,3` (short
-  excerpts to compare); change `voice_style` only when the user approves one.
+- **Who:** the narrator is the character with the `(voiceover)` lines in a dialogue script (all of their lines, so
+  they sound the same on and off screen) and any `NARRATOR:` role; a narration-only script is all narrator. The other
+  characters keep their own voices (`voice.json`, free Microsoft voices).
+- **How it sounds:** the voice's own pitch and speaking style, expressive and natural. Speed: Fish's own speed setting
+  **0.95** (the user's choice: a touch slower than the voice's own pace, generated slower, never stretched). Even
+  pace: a take faster than 5.5 syllables/s (the approved preview is 5.1) is made again a little slower by Fish (up to
+  3 takes, speed floor 0.7). No other change: the old voice style (1.15x, +2 semitones) is OFF and must not be
+  applied; `vo_prep` keeps the Fish narration's own pauses and pace (no tightening, no speed-up).
+- **Sync:** word timings come from forced alignment of the known words (the aligner cannot follow this fast, high
+  voice directly, so it runs on a lower, slower copy and the times are mapped back exactly; missing words are placed by
+  syllables). Staging, mouths, captions, cuts and effects are built on these timings, so everything follows the voice.
+- **The key:** `FISH_AUDIO_API_KEY` in `.env` (or `keys.env`), both git-ignored; never in code, logs, commits or the
+  chat. In a cloud session it is a network secret for `api.fish.audio` (the proxy adds it). If it is missing or
+  refused, ask the user for it: in the cloud with the secure credential form, locally by asking them to put the line
+  in `.env` themselves. Never paste or print it.
+- **Engine and cost:** `"model": "s2.1-pro-free"`, Fish's free engine (the account has no API credit; API credit is
+  separate from the fish.audio subscription). Paid engines only if the user adds API credit and asks.
+- **Never on RunPod:** voices are HTTPS requests from this computer; the GPU pod is only for drawing frames.
+- The narrator is never replaced by another voice silently: if Fish fails, stop and tell the user (no fallback).
+- **Old voice style** (`audio_tools/voice_style.py`, settings `voice_style` enabled false): only for re-timing an
+  episode that was rendered with it (`restyle`, Death Clock v2). Never on new episodes.
 
 ## Signature soundtrack (every video, automatic: a permanent requirement)
 
@@ -138,7 +148,8 @@ The user changes voices with their own voice changer. They get ONE file and send
 | `setup_check.py` | checks and installs everything |
 | `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
 | `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
-| `audio_tools/voice_style.py` | the house voice style (1.15x, +2 semitones): new voices, previews, restyle of a rendered episode |
+| `audio_tools/fish_tts.py` | the narrator: Fish Audio "roblox rant" (0.95, even pace), word timing for its fast voice |
+| `audio_tools/voice_style.py` | the old voice style (1.15x, +2 semitones, OFF): previews, restyle of a rendered episode |
 | `audio_tools/voice_tools.py` | voice export (voices_only.wav + timing) and voice replacement (align, remix, swap audio) |
 | `new_character.py`, `CHARACTERS.md` | making characters |
 | `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |

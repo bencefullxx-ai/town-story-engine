@@ -74,10 +74,11 @@ python make_video.py voice <name> --target <seconds>
 word timings come straight from the voices, so captions and mouths are exact. The video's length is the real
 audio length (+ the plan's tail): it must be at least 61 s.
 
-Narration scripts use the voice in settings.json (free Microsoft voice by default; falls back to free Kokoro if that fails).
-Every voice then gets the house voice style (settings.json "voice_style": 1.15x faster, 2 semitones higher, clearer)
-before staging, so the video is built on the styled voice. Plan enough story: the styled voice is shorter and the
-video must be >= 61 s.
+The narrator is always the Fish Audio voice "roblox rant" (settings.json "narrator", Fish speed 0.95, even pace):
+the `(voiceover)` character's lines in a dialogue script, or the whole narration. Other characters keep their own
+voices from voice.json. Needs the Fish key (FISH_AUDIO_API_KEY in .env, or the cloud's secure credential): if it is
+missing, ask the user for it, never in the chat. No old voice style (1.15x / +2 semitones) on new videos. Plan enough
+story: the video must be >= 61 s.
 `--target` is the length they wanted. If the user recorded their own voice, put it at
 `bounce/clips/<name>/audio/vo_raw.mp3` first; it always wins. `--redo` makes a fresh voice after a script change.
 

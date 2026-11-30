@@ -449,7 +449,14 @@ The user's standing production rules, built into the engine (see also town-story
   bar-aligned jumps with 120 ms crossfades into the track's continuation, click check, 3 s fade) and runs `mix.py`
   with `MUSIC_FILE`, `MUSIC_DB` 18 and `DUCK_DB` 4 (sidechain dip: 80 ms look-ahead, 0.3 s hold, 60 ms down, 0.45 s
   up). Plan `"soundtrack": "generated"` = an episode made before it (keeps `suspense_audio.py` music).
-- **Voice style (default, every episode; `audio_tools/voice_style.py`, settings `voice_style`):** 1.15x speed,
+- **Narrator (every video; `audio_tools/fish_tts.py`, settings `narrator`):** Fish Audio "roblox rant"
+  (reference_id 5355e61fa47849b4bac5a3417837eb58), engine s2.1-pro-free, Fish speed 0.95, even pace (a take over
+  5.5 syllables/s is made again slower, target 5.1). In dialogue scripts the `(voiceover)` character's lines (all of
+  them) and NARRATOR lines; narration-only scripts entirely (`make_voice.py` provider fish, `vo_prep` keeps its pauses
+  and pace). Word times: pocketsphinx on the voice, else on a 4 / 7 semitone lower resampled copy (times mapped
+  back), gaps by syllables. Key `FISH_AUDIO_API_KEY` (.env / keys.env) or the cloud network secret. No old voice
+  style, no fallback voice, never on RunPod.
+- **Old voice style (OFF since the Fish narrator; `audio_tools/voice_style.py`, settings `voice_style`):** 1.15x speed,
   +2 semitones, formants kept, clarity + loudness, applied by `make_video.py voice` before staging (timings scaled
   exactly: the chain's fixed delay is measured on beeps and removed). An episode rendered before it:
   `make_video.py restyle <name>` retimes the existing video (`-itsscale`, picture copied, 24 -> 27.6 fps), moves

@@ -41,9 +41,11 @@ def write(path, a, sr):
 
 
 a = read(raw, SR)
-a = N.tidy(a, SR, maxp)
+natural = os.path.exists(os.path.join(A, "voice_source.txt")) and \
+    open(os.path.join(A, "voice_source.txt")).read().strip() == "fish"      # the Fish narrator: its own pauses and pace
+a = N.tidy(a, SR, 10.0 if natural else maxp)                   # (10 s: only the ends are trimmed)
 d0 = len(a) / SR
-speed = min(1.25, max(1.0, d0 / target))
+speed = 1.0 if natural else min(1.25, max(1.0, d0 / target))
 tight = os.path.join(A, "_tight.wav")
 write(tight, a, SR)
 out48 = os.path.join(A, "vo.wav")
@@ -52,11 +54,18 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tight, "-filter:a", "atempo
 a = read(out48, SR)
 dur = len(a) / SR
 toks = open(script, encoding="utf8").read().split()
-align = N.aligner()
-T = align(a, toks)
-T = N.fill(T, toks, dur)
+if natural:                                                     # a fast, high voice: the robust aligner
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                    "audio_tools"))
+    import fish_tts
+    a48 = read(out48, 48000)
+    T, _found = fish_tts.word_times(a48, toks)
+else:
+    align = N.aligner()
+    T = align(a, toks)
+    T = N.fill(T, toks, dur)
 json.dump(dict(words=toks, times=[[round(s, 3), round(e, 3)] for s, e in T], duration=round(dur, 3)),
           open(os.path.join(clip, "timings.json"), "w"), indent=0)
-miss = sum(1 for x in align(a, toks) if x is None)
+miss = (len(toks) - _found) if natural else sum(1 for x in align(a, toks) if x is None)
 print("raw %.1fs  tidy %.1fs  speed %.3f  final %.1fs  words %d  unaligned %d" % (
     len(read(raw, SR)) / SR, d0, speed, dur, len(toks), miss))

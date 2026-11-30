@@ -23,7 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ",
+                 "fish": "5355e61fa47849b4bac5a3417837eb58"}
 SOME_VOICES = {
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
@@ -104,7 +105,17 @@ def elevenlabs(text, voice, speed, out_dir):
     return path
 
 
-PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs)
+def fish(text, voice, speed, out_dir):
+    """the narrator voice (Fish Audio "roblox rant", settings.json "narrator"): its own speed setting (0.95)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import fish_tts
+    path = os.path.join(out_dir, "vo_raw.wav")
+    fish_tts.say_paced(text, path)
+    open(os.path.join(out_dir, "voice_source.txt"), "w").write("fish\n")     # vo_prep: keep its pace
+    return path
+
+
+PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs, fish=fish)
 
 
 def make(clip, provider=None, voice=None, speed=None):
@@ -119,15 +130,18 @@ def make(clip, provider=None, voice=None, speed=None):
         for k in ("speed", "pitch"):
             if k in over:
                 cfg[k] = over[k]
+    nar = settings.load().get("narrator") or {}
+    if not provider and nar.get("provider") == "fish" and not os.path.exists(clip_cfg):
+        provider = "fish"                             # the narrator of every video (settings.json "narrator")
     provider = provider or cfg.get("provider", "edge")
     speed = float(speed or cfg.get("speed", 1.1))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
     out_dir = os.path.join(clip, "audio")
     os.makedirs(out_dir, exist_ok=True)
-    for old in ("vo_raw.mp3", "vo_raw.wav"):
+    for old in ("vo_raw.mp3", "vo_raw.wav", "voice_source.txt"):
         if os.path.exists(os.path.join(out_dir, old)):
             os.remove(os.path.join(out_dir, old))
-    order = [provider] + [p for p in ("edge", "kokoro") if p != provider]
+    order = [provider] + ([] if provider == "fish" else [p for p in ("edge", "kokoro") if p != provider])
     for i, p in enumerate(order):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]

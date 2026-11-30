@@ -18,9 +18,15 @@ DEFAULTS = {
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
-    # the house voice style (chosen 2026-11-30, preview B): every voice 1.15x faster and 2 semitones higher, formants
-    # kept (no chipmunk), clarity EQ + loudness. Applied right after the voices are made (audio_tools/voice_style.py).
-    "voice_style": {"enabled": True, "speed": 1.15, "semitones": 2.0},
+    # the narrator of every video (2026-11-30): Fish Audio voice "roblox rant", its own pitch and style, Fish's speed
+    # 0.95 (the user's choice), free engine s2.1-pro-free. Key: FISH_AUDIO_API_KEY in .env / keys.env (never in files)
+    # or the cloud network secret. audio_tools/fish_tts.py; never on the GPU server.
+    "narrator": {"provider": "fish", "voice_name": "roblox rant", "reference_id": "5355e61fa47849b4bac5a3417837eb58",
+                 "model": "s2.1-pro-free", "speed": 0.95,
+                 # even pace (syllables per second): the 0.95 preview's pace is the target; a faster take is made again
+                 "pace": {"target": 5.1, "max": 5.5, "min_speed": 0.7}},
+    # the old house voice style (1.15x, +2 semitones): OFF since the Fish narrator (the user: no voice modification).
+    "voice_style": {"enabled": False, "speed": 1.15, "semitones": 2.0},
     # the signature background soundtrack (the user's, 2026-11-30) under EVERY video: looped seamlessly on the beat,
     # db_under_voice below the voice, dipped duck_db more whenever someone speaks (4: the user wants to hear
     # the music under the dialogue too, 2026-11-30), natural fade at the end
