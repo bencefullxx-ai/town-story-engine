@@ -8,6 +8,7 @@
     python make_video.py pod setup | check | sync      prepare the pod / test the GPU / send changes (then stops)
     python make_video.py pod watch <name>              follow a running render, then finish as above
     python make_video.py pod finish <name>             a render already done: download, verify, back up, stop
+    python make_video.py pod post <name>               redo grade/captions/sound/MP4 from the pod's frames, then finish
     python make_video.py pod backup <name>             back up a video's project files (backups/<name>, git push)
     python make_video.py pod cancel <name>             cancel a render (and stop the pod)
     python make_video.py pod start | stop | gpu        power by hand / nvidia-smi on a running pod
@@ -733,6 +734,7 @@ class power:
                 start=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self.t_enter)),
                 stop=time.strftime("%Y-%m-%d %H:%M:%S"), seconds=round(secs), usd=round(cost, 3),
                 hourly=self.hourly, started_by_us=bool(self.started), stopped=not (self.keep or self.hold),
+                pod_uptime_seconds=round(self.uptime), pod_uptime_usd=round(self.uptime / 3600.0 * self.hourly, 3),
                 pod_status_after=_status_or(self.c)))
         return False
 
@@ -971,6 +973,26 @@ def cmd_finish(c, argv):
         _finish(c, name, pw)
 
 
+def cmd_post(c, argv):
+    """Redo only the finishing steps (grade, captions, sound mix, MP4) on the RUNNING pod, reusing its rendered
+    frames; then download, verify, QC, back up and stop the pod. (A stopped pod has lost its frames: render.)"""
+    name = argv[0]
+    if pod_info(c).get("status") != "RUNNING":
+        raise PodError("the pod is stopped, so its frames are gone: use  pod render %s" % name)
+    with power(c, keep="--keep-running" in argv, clip=name) as pw:
+        upload_clip(c, name)
+        sync(c, quiet=True)
+        script = ("cd %s\nexport TSE_RENDER=local\npython3 bounce/tools/story_render.py bounce/clips/%s --only-post\n"
+                  % (q(c["dir"]), q(name)))
+        print("finishing %s on the pod again (grade, captions, sound, MP4) from its rendered frames..." % name,
+              flush=True)
+        start_job(c, "render_" + name, script)
+        t_job = time.time()
+        _watch(c, name)
+        log_production(c, name, post=dict(job_seconds=round(time.time() - t_job)))
+        _finish(c, name, pw)
+
+
 def cmd_backup(c, argv):
     backup(c, argv[0])
 
@@ -997,6 +1019,7 @@ def cmd_stop(c, argv):
 
 COMMANDS = {"status": cmd_status, "gpu": cmd_gpu, "setup": cmd_setup, "sync": cmd_sync, "check": cmd_check,
             "test": cmd_test, "render": cmd_render, "watch": cmd_watch, "finish": cmd_finish, "backup": cmd_backup,
+            "post": cmd_post,
             "cancel": cmd_cancel, "start": cmd_start, "stop": cmd_stop}
 POWERED = {"setup", "check", "test", "sync"}     # these start the pod when needed and stop it afterwards
 NEEDS_RUNNING = {"gpu"}                          # these never start it

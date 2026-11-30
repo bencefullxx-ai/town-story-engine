@@ -159,7 +159,7 @@ data = dict(fps=FPS, captions=caps, effects=[])
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode
-total = tm["duration"]
+total = tm["duration"] + float(PLAN.get("tail", 0.0))   # the closing image after the last line keeps its sound
 card = PLAN.get("end_card")              # {"text": "TO BE CONTINUED...", "dur": 2.0}: hard cut to black + title
 if card:
     total += post.end_card(fdir, FPS, int(round(tm["duration"] * FPS)), card)
