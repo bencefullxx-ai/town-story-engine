@@ -88,9 +88,14 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   `STORYBOARD.md`: every sentence = a visible action) -> sets / props / characters / sounds on the CPU -> GPU test
   frames + low-res animated preview -> final on the GPU, frames kept as they finish, downloaded and checked, pod
   stopped.
-- **GPU is pre-approved** (user, 2026-11-30: "U can always use GPU"): start the RunPod pod for previews and finals
-  without asking; still tell the user the cost, stop the pod right after each render, never leave it idle, never
-  terminate or delete it, no extra paid resources.
+- **GPU spending rule (permanent, user 2026-11-30):** start any compatible RunPod GPU automatically, without
+  asking, when the **total estimated cost of the job is $0.80 or less**. Above $0.80: tell the user the estimate and
+  ask first. During a render, watch the real spend (pod uptime x price per hour) and never go over the approved
+  budget (stop and ask instead). Stop the GPU the moment rendering is finished (frames downloaded and checked
+  first); never leave it idle. If the usual pod's GPU is unavailable, check alternative compatible GPUs
+  automatically (CUDA / OptiX, enough VRAM for Blender) within the same budget. Keep doing CPU preparation
+  (staging, checks, CPU review stills) while waiting for a GPU. Never terminate or delete the user's own pod.
+  When the budget does not cover a GPU preview plus the final, review on the CPU (stills) and spend it on the final.
 - **Sound layers kept separate:** narration, signature soundtrack, ambience, the story's own music (effects named
   `melody_*`: their own stem `story_music_only`), sound effects; mixed with FFmpeg, nothing over the narrator.
 - **Episode 001 toolkit (reusable):** `bounce/tools/outfit.py` (paint new clothes on the bundled characters: police,

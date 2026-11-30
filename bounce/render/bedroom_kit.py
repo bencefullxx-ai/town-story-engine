@@ -239,6 +239,7 @@ def room(street_build, rng, lk, house=(0, 0.0), storey=1, deco=None, street_kw=N
     if night:
         _light("br_bedlamp", "POINT", (-4.2, D0 + 1.2, 3.9), 240.0 * k, (1.0, 0.72, 0.42), size=0.6)
         _light("br_fill", "POINT", (2.0, 8.0, H - 1.0), 160.0 * k, (0.75, 0.8, 1.0), size=3.0)   # soft night fill
+        _light("br_underbed", "POINT", (bxc + 1.6, byc - 1.2, 0.9), 22.0, (0.6, 0.7, 1.0), size=0.8)  # under the bed
     else:
         _light("br_ceiling_l", "POINT", (0.0, 2.0, H - 0.8), 900.0, (1.0, 0.96, 0.9), size=1.5)
     return dict(bed=(bxc, byc), pillow=(bxc, by0 + 1.45, 3.8), window=(0.0, D0 + 1.6), desk=(7.6, D0 + 3.0),

@@ -137,6 +137,16 @@ def icecream_truck(k, menu=None, lit=False, jake=False, sign=True):
         o.hide_render = True
     fr = _pivot(k, "freezer", (0, -13.6, 2.2))
     fr["part"] = "freezer"
+    if lit:                                                            # a dim cab light (the empty seat reads)
+        Lc = bpy.data.lights.new("truck_cab", "POINT")
+        Lc.energy = 90.0
+        Lc.color = (1.0, 0.82, 0.6)
+        Lc.shadow_soft_size = 1.0
+        obc = bpy.data.objects.new("truck_cab", Lc)
+        bpy.context.scene.collection.objects.link(obc)
+        obc.parent = k.root
+        obc.location = (0.0, 7.4, 8.6)
+        obc["part"] = "cab_light"
     if lit:                                                            # eerie cold light inside the body
         L = bpy.data.lights.new("truck_inside", "POINT")
         L.energy = 220.0                                               # dim and cold: the driver stays visible
