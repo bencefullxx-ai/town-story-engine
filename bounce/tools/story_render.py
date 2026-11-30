@@ -36,6 +36,8 @@ ap.add_argument("--grade", default=None, help="colour grade preset from grade.py
                                            "\"grade\", else vivid)")
 ap.add_argument("--music-db", default=None, help="music bed level under the voice, dB (default: plan.json "
                                                 "\"music_db\", else 21)")
+ap.add_argument("--audio-only", action="store_true", help="no pictures: bake the scenes (no render), rebuild the "
+                "sound events and the mix; with STEMS_DIR set, also write the separate tracks (voice_tools.py export)")
 ap.add_argument("--gpu", action="store_true", help="draw the frames on the GPU server (settings.json remote_gpu)")
 ap.add_argument("--local", action="store_true", help="draw the frames on this computer even if remote_gpu.use")
 args = ap.parse_args()
@@ -55,7 +57,13 @@ args.music_db = str(args.music_db or PLAN.get("music_db", 21))
 segs = list(range(len(story.SEGMENTS))) if not args.segs else [int(s) for s in args.segs.split(",")]
 
 # ------------------------------------------------------------------ 1. render segments
-if not args.only_post:
+if args.audio_only:                     # only the bakes are needed (sound events come from the animation)
+    for i in segs:
+        if not os.path.exists(os.path.join(clip, "segs", str(i), "bake.json")):
+            subprocess.run([sys.executable, os.path.join(B, "run.py"), os.path.join(clip, "story.py"), "--fps",
+                            str(FPS), "--curves", "--out", os.path.join(clip, "segs", str(i))],
+                           env=dict(os.environ, SEG=str(i)), check=True, capture_output=True)
+elif not args.only_post:
     from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, ROOT)
     from remote_gpu import client as rgpu
@@ -87,15 +95,15 @@ if not args.only_post:
 # ------------------------------------------------------------------ 2. join frames
 fdir = os.path.join(clip, "frames")
 os.makedirs(fdir, exist_ok=True)
-for f in glob.glob(os.path.join(fdir, "*.png")):
+for f in ([] if args.audio_only else glob.glob(os.path.join(fdir, "*.png"))):     # audio-only never touches frames
     os.remove(f)
 import foley  # noqa: E402
 sfx, pairs, amb = [], [], []
 prev_set = None
 for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     f0, f1 = story.frames_of(t0, t1)
-    src = sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
-    if len(src) != f1 - f0:
+    src = [] if args.audio_only else sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
+    if len(src) != f1 - f0 and not args.audio_only:
         print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
     for k, s in enumerate(src[: f1 - f0]):
         pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
@@ -109,7 +117,9 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     for e in bake.get("effects", []):
         if e["kind"] == "sfx":
             sfx.append([round(base + e["t"], 3), e["name"], e.get("gain", 1.0), e.get("dur")])
-if args.grade != "none":
+if args.audio_only:
+    pass
+elif args.grade != "none":
     import grade
     grade.grade_files(pairs, args.grade)
 else:
@@ -156,15 +166,21 @@ for k, w in enumerate(words):
     if text:
         caps.append([t0, t1, text, "word_hl" if text in hl or text.strip("'") in hl else "word"])
 data = dict(fps=FPS, captions=caps, effects=[])
-post.captions(fdir, data)
+if not args.audio_only:
+    post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode
 total = tm["duration"] + float(PLAN.get("tail", 0.0))   # the closing image after the last line keeps its sound
 card = PLAN.get("end_card")              # {"text": "TO BE CONTINUED...", "dur": 2.0}: hard cut to black + title
-if card:
+if card and args.audio_only:              # same length, but never touch the frames
+    total += float(card.get("dur", 2.0))
+elif card:
     total += post.end_card(fdir, FPS, int(round(tm["duration"] * FPS)), card)
 subprocess.run([sys.executable, os.path.join(ROOT, "audio_tools", "mix.py"), "%.3f" % total], cwd=clip,
                check=True, env=dict(os.environ, MUSIC_DB=args.music_db))
+if args.audio_only:
+    print("audio done ->", os.path.join(clip, "audio", "final_audio.wav"))
+    sys.exit(0)
 post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)

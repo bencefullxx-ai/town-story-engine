@@ -39,7 +39,11 @@ python make_video.py voice <name> --target <sec>     narration (free voice by de
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
-python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off
+python make_video.py produce <name>                  everything after script+plan: checks, voices, GPU render, QC, backup, pod off,
+                                                     voice export
+python make_video.py voices <name> export            voice_export/voices_only.wav (ALL voices, nothing else) + timing data
+python make_video.py voices <name> replace <folder>  the user's changed voices_only back in -> out_new_voices.mp4 (no render)
+python make_video.py voices <name> selftest          proves the replacement on fake changed voices (exact timing)
 python make_video.py qc <name>                       quality control of the finished MP4 (>= 61 s, format, frames, audio, story)
 python new_character.py ...                          make a character (see CHARACTERS.md)
 python make_video.py gpu keygen|connect|setup|check|status   GPU server over SSH (remote_gpu/README.md)
@@ -63,6 +67,26 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - If the user gives their own script, use it word for word unless they ask for changes.
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
+## Voice replacement (the default workflow, every episode)
+
+The user changes voices with their own voice changer. They get ONE file and send ONE file back.
+
+1. **Export** (automatic at the end of `produce`; else `python make_video.py voices <name> export`, ~15 s, no
+   render, no GPU): send the user `bounce/clips/<name>/voice_export/voices_only.wav`: every narration and dialogue
+   line, no music, no effects, no ambience, original timestamps, pauses and silences, exactly the video's length,
+   original speed (48 kHz 24-bit PCM). Do NOT send per-character or per-line files unless asked (`export --split`).
+   Music, effects, ambience (`voice_export/stems/`) and `voice_timing.json` stay here for step 3.
+2. **Wait** for their changed file. Never start the Runpod pod for this: it is audio only.
+3. **Replace:** put the file(s) in a folder (e.g. `bounce/clips/<name>/voice_in/`), then
+   `python make_video.py voices <name> replace bounce/clips/<name>/voice_in`. It finds every line and word in the new
+   voice (forced alignment + speech envelope), corrects latency and speed drift, stretches only where needed (pitch
+   kept), level-matches each line, builds a new voice track from silence (no old voice left), mixes back the
+   episode's music, sound effects and ambience, swaps the audio of `out.mp4` without re-encoding the picture ->
+   `out_new_voices.mp4`, then checks duration, picture unchanged, loudness, peaks, clipping and runs the delivery QC.
+4. **Report** to the user: the new file, every line's timing (start/end/worst word off, in ms), the QC result.
+   Lines listed under "NEEDS LIP-SYNC / CAPTION WORK" are more than one frame off: tell the user which sections
+   (frames) and ask before any re-render of only those scenes. Remind them you cannot hear audio: they listen.
+
 ## Map
 
 | path | what |
@@ -71,6 +95,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 | `setup_check.py` | checks and installs everything |
 | `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
 | `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
+| `audio_tools/voice_tools.py` | voice export (voices_only.wav + timing) and voice replacement (align, remix, swap audio) |
 | `new_character.py`, `CHARACTERS.md` | making characters |
 | `bounce/STORY_PIPELINE.md` | all staging rules, sets, verbs, props, checks |
 | `bounce/tools/plan_story.py` | plan.json format (docstring) -> animated segments |

@@ -140,3 +140,9 @@ Run it in the background if you can. If the computer struggles, set `"render_job
   Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
   few seconds; it only redoes the sound and captions).
 - Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then `final` again.
+- **Their own voices (default way):** `produce` already made `bounce/clips/<name>/voice_export/voices_only.wav`
+  (all the voices, nothing else, same length and pauses as the video). Send them that ONE file. When they send the
+  changed file back, save it in `bounce/clips/<name>/voice_in/` and run
+  `python make_video.py voices <name> replace bounce/clips/<name>/voice_in` (a minute, no render, no GPU). Give them
+  `out_new_voices.mp4`, say how well every line lines up, and list any section it says needs lip-sync work (ask
+  before re-rendering just those scenes). You can't hear it: ask them to listen.

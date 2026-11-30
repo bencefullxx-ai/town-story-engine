@@ -14,6 +14,12 @@
     python make_video.py cast                                   list the characters you can use
     python make_video.py demo [--final]                         make the built-in test video (checks everything works)
     python make_video.py post <name>                            redo grade / captions / sound mix only
+    python make_video.py voices <name> export                   voices / music / effects / ambience as separate
+                                                                WAVs, one track per character, every line alone,
+                                                                voice_timing.json (made automatically by produce)
+    python make_video.py voices <name> replace <folder>         changed voice WAVs back in: aligned word by word,
+                                                                remixed, audio swapped without re-rendering ->
+                                                                out_new_voices.mp4 (+ report, QC)
     python make_video.py dub <name>_es                          translated copy of a finished clip: needs
                                                                 beats_es.json (one line per source beat); voice from
                                                                 audio/vo_raw.* or the voice in settings.json; reuses the
@@ -280,6 +286,14 @@ def cmd_produce(a):
         print("6/6 quality control")
         if subprocess.run([sys.executable, os.path.join(tools, "qc.py"), d]).returncode != 0:
             sys.exit("the video FAILED quality control (see above)")
+    print("+ voice export (separate voices, music, effects, ambience + timing data, for voice changes later)")
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+        import voice_tools
+        r = voice_tools.export(a.name)
+        print("   -> %s" % r["zip"])
+    except (Exception, SystemExit) as e:                                                 # noqa: BLE001
+        print("   voice export skipped (%s): run  python make_video.py voices %s export" % (e, a.name))
     print("\nDONE: %s" % os.path.join(d, "out.mp4"))
 
 
@@ -302,13 +316,17 @@ def main():
         sys.path.insert(0, ROOT)
         from remote_gpu import client
         sys.exit(client.main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == "voices":    # voices <name> export | replace <folder> | selftest
+        sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
+        import voice_tools
+        sys.exit(voice_tools.main(sys.argv[2:]))
     if len(sys.argv) > 1 and sys.argv[1] == "pod":       # Runpod pod over HTTPS only: status|setup|check|render ...
         sys.path.insert(0, ROOT)
         from remote_gpu import runpod_pod
         sys.exit(runpod_pod.main(sys.argv[2:]))
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["new", "voice", "check", "preview", "final", "post", "dub", "cast", "demo",
-                                    "gpu", "pod", "produce", "qc"])
+                                    "gpu", "pod", "produce", "qc", "voices"])
     ap.add_argument("name", nargs="?")
     ap.add_argument("--script")
     ap.add_argument("--text")

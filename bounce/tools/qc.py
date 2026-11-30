@@ -1,6 +1,7 @@
 """Quality control of a FINISHED video, before it is delivered. Every check reads the real exported MP4.
 
-    python bounce/tools/qc.py <clip_dir> [--video path/to.mp4]       -> <clip>/qc.json, qc_sheet_NN.jpg; exit 1 = FAIL
+    python bounce/tools/qc.py <clip_dir> [--video path/to.mp4] [--out dir]  -> qc.json, qc_sheet_NN.jpg in <clip> (or
+                                                                              dir); exit 1 = FAIL
 
 FAIL (must be fixed, then the affected scenes re-rendered):
   format        H.264 video 1080x1920 at the clip's fps, AAC audio, yuv420p (plays everywhere)
@@ -43,8 +44,9 @@ def probe(path):
     return json.loads(r.stdout) if r.returncode == 0 else None
 
 
-def run_qc(clip, video=None):
+def run_qc(clip, video=None, out_dir=None):
     video = video or os.path.join(clip, "out.mp4")
+    out_dir = out_dir or clip
     res = []
 
     def add(name, ok, detail, level="FAIL"):
@@ -150,7 +152,7 @@ def run_qc(clip, video=None):
     add("cast", not miss, "all characters and sets present, one avatar per role" if not miss else
         "; ".join(sorted(set(miss))[:6]))
 
-    for f in glob.glob(os.path.join(clip, "qc_sheet_*.jpg")):
+    for f in glob.glob(os.path.join(out_dir, "qc_sheet_*.jpg")):
         os.remove(f)
     per = 28
     n = max(1, int(dur / 1.45))
@@ -158,8 +160,8 @@ def run_qc(clip, video=None):
         t0 = k * 1.45
         _run(["ffmpeg", "-v", "error", "-y", "-ss", "%.2f" % t0, "-i", video, "-vf",
               "fps=1/1.45,scale=216:384,tile=7x4", "-frames:v", "1",
-              os.path.join(clip, "qc_sheet_%02d.jpg" % (k // per + 1))])
-    sheets = sorted(glob.glob(os.path.join(clip, "qc_sheet_*.jpg")))
+              os.path.join(out_dir, "qc_sheet_%02d.jpg" % (k // per + 1))])
+    sheets = sorted(glob.glob(os.path.join(out_dir, "qc_sheet_*.jpg")))
     add("sheets", bool(sheets), "%d contact sheet(s): %s" % (len(sheets), ", ".join(os.path.basename(s)
                                                                                  for s in sheets)), "WARN")
     return res
@@ -168,15 +170,16 @@ def run_qc(clip, video=None):
 def main(argv):
     clip = os.path.abspath(argv[0])
     video = argv[argv.index("--video") + 1] if "--video" in argv else None
-    res = run_qc(clip, video)
+    out_dir = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else clip
+    res = run_qc(clip, video, out_dir)
     failed = [r for r in res if not r["ok"] and r["level"] == "FAIL"]
     for r in res:
         tag = "ok  " if r["ok"] else ("FAIL" if r["level"] == "FAIL" else "warn")
         print("  %s %-20s %s" % (tag, r["name"], r["detail"]))
     out = dict(video=video or os.path.join(clip, "out.mp4"), passed=not failed, checks=res)
-    json.dump(out, open(os.path.join(clip, "qc.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(out_dir, "qc.json"), "w"), indent=1)
     print("QC %s (%d checks, %d failed) -> %s" % ("PASSED" if not failed else "FAILED", len(res), len(failed),
-                                                 os.path.join(clip, "qc.json")))
+                                                 os.path.join(out_dir, "qc.json")))
     return 0 if not failed else 1
 
 

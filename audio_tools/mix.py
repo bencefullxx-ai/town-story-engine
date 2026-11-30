@@ -94,6 +94,15 @@ e = smooth(np.abs(vo), int(0.12 * SR)); duck = 1 - 0.45 * np.clip(e / (e.max() *
 music *= 10 ** ((vr - float(os.environ.get("MUSIC_DB", 22)) - rms(music)) / 20); music *= duck
 mix = vo + music + sfx + amb; fade = int(0.05 * SR); mix[-fade:] *= np.linspace(1, 0, fade)
 save('audio/mix.wav', mix * 0.8)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5', '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
+MASTER_AF = 'acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-14:TP=-1:LRA=5'   # voice_tools.py uses the same chain
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/mix.wav', '-af', MASTER_AF, '-ar', '48000', '-ac', '2', 'audio/final_audio.wav'], check=True)
+if os.environ.get('STEMS_DIR'):   # separate tracks at their level in the mix: voices + music + sfx + ambience = audio/mix.wav (24-bit PCM)
+    sd = os.environ['STEMS_DIR']; os.makedirs(sd, exist_ok=True); fe = np.ones(n); fe[-fade:] = np.linspace(1, 0, fade)
+    def save24(path, x):
+        a = (np.clip(x, -1, 1 - 2 ** -23) * 8388608).astype(np.int32); b = np.zeros((len(a), 3), np.uint8)
+        b[:, 0], b[:, 1], b[:, 2] = a & 255, (a >> 8) & 255, (a >> 16) & 255
+        w = wave.open(path, 'w'); w.setnchannels(1); w.setsampwidth(3); w.setframerate(SR); w.writeframes(b.tobytes()); w.close()
+    for nm, x in (('voices_only', vo), ('music_only', music), ('sound_effects_only', sfx), ('ambience_only', amb)):
+        save24(os.path.join(sd, nm + '.wav'), x * fe * 0.8)
 print(json.dumps({'seconds': round(n / SR, 2), 'voice_rms_db': round(float(vr), 1), 'bed_rms_db': round(float(rms(music)), 1), 'sfx_events': int(len(json.load(open('sfx.json')))) if os.path.exists('sfx.json') else 0, 'sfx_rms_db': round(float(rms(sfx[np.abs(sfx) > 1e-4])) if np.abs(sfx).max() > 0 else -99, 1), 'amb_rms_db': round(float(rms(amb)), 1), 'music': mfile or 'synth bed'}))
 if os.path.exists('audio/_t.wav'): os.remove('audio/_t.wav')

@@ -442,6 +442,18 @@ The user's standing production rules, built into the engine (see also town-story
   `python make_video.py qc <name>` re-runs the QC alone. See `remote_gpu/README.md` for the GPU side (JupyterLab
   route, 20-minute self-stop safety net, duplicate-job guard, zero-GPU handling: never create or move pods).
 - **24 fps stays** (not 30): the walk/run cycles are built on the 24-fps grid (BOUNCE_ANIMATION_GUIDE 4.8).
+- **Voice replacement (default, every episode; `audio_tools/voice_tools.py`):** `produce` ends with
+  `voices <name> export`: the soundtrack rebuilt from the scene data (no pictures, checked against the delivered MP4)
+  as `voice_export/voices_only.wav` (every line, original timeline, nothing else: the one file the user runs through
+  a voice changer) + `stems/` music, effects, ambience + `voice_timing.json` (lines, words, captions, mouth windows
+  in s and frames). `voices <name> replace <folder>`: identifies the file(s) (name or speech pattern), measures
+  latency + speed drift, finds every line by envelope fit + pocketsphinx forced alignment of its words on the
+  original and the new voice; same performance (envelope match >= 0.97) = one even stretch at the file's speed,
+  a new take = word-by-word warp; ffmpeg atempo (pitch kept), level match; a new voice track from silence (each line
+  in its own region, nothing old left) + the original music / effects / ambience -> same master as mix.py -> muxed
+  into out.mp4 with `-c:v copy` -> `out_new_voices.mp4` + `voice_replace/replace_report.json` + delivery QC.
+  Lines > 1 frame off are listed with frames (lip-sync / captions would need those scenes only). `voices <name>
+  selftest`: fake changers with exact known timing (beep-measured): all words within 15 ms on Death Clock v2.
 
 ## 4. Render
 
