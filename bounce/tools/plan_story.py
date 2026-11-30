@@ -938,6 +938,21 @@ def build_beat(plan, i):
                 for k_ in range(len(lp["path"])):    # pad z with the prop's own height so 4-value keys keep it
                     if len(lp["path"][k_]) == 4:
                         lp["path"][k_] = lp["path"][k_] + (pz,)
+            if pr.get("opts"):                       # builder settings (story props: menu names, lit, ...)
+                lp["opts"] = dict(pr["opts"])
+            if pr.get("anim"):                       # timed part animations; times may be "wN"
+                def _tv(v):
+                    return at(v) if isinstance(v, str) else (float(v) if isinstance(v, (int, float)) else v)
+                lp["anim"] = {}
+                for key_, vals in pr["anim"].items():
+                    out_ = []
+                    for v in vals:
+                        if isinstance(v, (list, tuple)):
+                            out_.append([_tv(v[0])] + [_tv(x) if key_ != "door" or j == 0 else float(x)
+                                                       for j, x in enumerate(v[1:], 1)])
+                        else:
+                            out_.append(_tv(v))
+                    lp["anim"][key_] = out_
             if pr.get("show") is not None or pr.get("hide") is not None:      # {"show": "w3", "hide": "w9"}
                 sh = at(pr["show"]) if pr.get("show") is not None else 0.0
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])

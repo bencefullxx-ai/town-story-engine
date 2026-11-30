@@ -1300,7 +1300,7 @@ def prop(p, fps=24):
         x, y, z = p.get("pos", (0, 0, 0))
         if p.get("kind") == "lib":                    # prop library (render/proplib.py, core/propinfo.py)
             import proplib
-            r = proplib.build(p["prop"])
+            r = proplib.build(p["prop"], opts=p.get("opts"))
             r.location = (x, y, z)
             r.rotation_euler = (0, 0, math.radians(p.get("yaw", 0)))
             sc = p.get("scale", 1.0)
@@ -1330,6 +1330,9 @@ def prop(p, fps=24):
             if len(key) > 6:                  # 7th value: scale (creatures that grow / shrink)
                 r.scale = (key[6],) * 3
                 r.keyframe_insert("scale", frame=f)
+        if p.get("anim"):                     # story props: door / freezer / menu / sign animations
+            import proplib_story
+            proplib_story.animate(r, p["anim"], fps)
         wings = [o for o in _all_children(r) if o.name.startswith("bugwing")]
         if wings and p.get("path"):           # buzzing wings: flap on every frame of the path
             t_end = p["path"][-1][0]

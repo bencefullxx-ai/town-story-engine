@@ -614,9 +614,12 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
 
 
-def build(name, parent=None):
+def build(name, parent=None, opts=None):
     k = Kit("prop_" + name)
-    BUILDERS[name](k)
+    BUILDERS[name](k, **(opts or {}))
     if parent is not None:
         k.root.parent = parent
     return k.root
+
+
+import proplib_story  # noqa: E402,F401  (story props: the ice cream truck ..., registered into BUILDERS)
