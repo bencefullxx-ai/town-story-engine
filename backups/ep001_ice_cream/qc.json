@@ -1,0 +1,90 @@
+{
+ "video": "/home/user/town-story-engine/bounce/clips/ep001_ice_cream/out.mp4",
+ "passed": false,
+ "checks": [
+  {
+   "name": "format",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "name": "duration",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "178.47 s (minimum 61 s; the timeline says 178.48 s)"
+  },
+  {
+   "name": "frames",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "5354 frames (178.47 s at 30 fps); the timeline needs 5354"
+  },
+  {
+   "name": "decode",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "clean"
+  },
+  {
+   "name": "black",
+   "ok": false,
+   "level": "FAIL",
+   "detail": "black frames at 136.9-137.067 s"
+  },
+  {
+   "name": "static",
+   "ok": true,
+   "level": "WARN",
+   "detail": "none"
+  },
+  {
+   "name": "story",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "complete story (71 lines, 525 words)"
+  },
+  {
+   "name": "no cliffhanger card",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "no end card"
+  },
+  {
+   "name": "ending",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "1.8 s after the last word"
+  },
+  {
+   "name": "hook",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "first word at 0.00 s"
+  },
+  {
+   "name": "audio",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "-14.1 LUFS, true peak -3.4 dBTP, no long silences"
+  },
+  {
+   "name": "captions",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "525/525 words timed, in order, inside the audio"
+  },
+  {
+   "name": "cast",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "all characters and sets present, one avatar per role"
+  },
+  {
+   "name": "sheets",
+   "ok": true,
+   "level": "WARN",
+   "detail": "5 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg, qc_sheet_04.jpg, qc_sheet_05.jpg"
+  }
+ ]
+}

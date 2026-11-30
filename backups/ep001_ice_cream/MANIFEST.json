@@ -1,0 +1,49 @@
+{
+  "video": "ep001_ice_cream",
+  "made": "2026-11-30 21:04:52",
+  "pod": "2p917p7x4z5bdk",
+  "files": {
+    "plan.json": {
+      "bytes": 93769,
+      "sha256": "c66223212e739db532d1c6da1f392d5da22358b9eb54cbd8b9e1a4df09ae08a2"
+    },
+    "production.json": {
+      "bytes": 328,
+      "sha256": "b73ec4eaae6e6facc43f2ecb182e50c66965df8db1c603da63fccb3670eb1972"
+    },
+    "qc.json": {
+      "bytes": 1800,
+      "sha256": "03c63c14473d0eb9f77313770381b3d978a7db6c72bf49aa8c355d47546babdd"
+    },
+    "script.txt": {
+      "bytes": 4328,
+      "sha256": "318ccc42064d27bee7f57ee913ebe52d6d3ebce2ea9329c73a7531cb81fb93d7"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 37724,
+      "sha256": "ae4e3fef33db18366ce45e34fbcc6b1482b62f8d1a9e4b6b2b0bc9dfe1472f2c"
+    },
+    "voice.json": {
+      "bytes": 76,
+      "sha256": "221939598113fd76433a8e26fc832f15fe319a5a3fdd289265c7f5458c0fda6a"
+    },
+    "audio/vo.wav": {
+      "bytes": 16990390,
+      "sha256": "6663d8145fddb2c456833bc4dd88b983171a18df1e611d48be7dfa4e0da564a1"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 160454,
+      "sha256": "015d728b949e046e79bd5a13cb49583919012b4adb45aba32185e747aa1d1451"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep001_ice_cream/out.mp4",
+    "bytes": 1150562051,
+    "sha256": "42e8cd12b860fe120c21b7da2106fa1a2378ee5d597f3fe0a78e16d8c618c67a",
+    "check": "h264 1080x1920 + aac audio, 178.5 s, decodes cleanly"
+  }
+}

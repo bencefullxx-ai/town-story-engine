@@ -1,0 +1,7285 @@
+{
+ "title": "Never Buy Ice Cream After Sunset",
+ "episode": "DanBloxStory Episode 001",
+ "fps": 30,
+ "captions": "reference",
+ "grade": "cinematic",
+ "ambience": true,
+ "tail": 1.5,
+ "structure": {
+  "hook": 0,
+  "conflict": 8,
+  "revelation": 26,
+  "twist": 57,
+  "resolution": 64,
+  "ending": 72
+ },
+ "highlight": [
+  "rule",
+  "sunset",
+  "free",
+  "oliver",
+  "melody",
+  "strange",
+  "nobody",
+  "running",
+  "shaking",
+  "gone",
+  "emma",
+  "human",
+  "jake",
+  "smiled",
+  "froze",
+  "names",
+  "top",
+  "bottom",
+  "white",
+  "monster",
+  "safe",
+  "pillow",
+  "empty",
+  "voice",
+  "children",
+  "yours",
+  "outside"
+ ],
+ "cast": {
+  "jake": "remy",
+  "oliver": "oliver",
+  "emma": "emma",
+  "driver": "driver",
+  "monster": "driver_monster",
+  "officer": "officer",
+  "officer_old": "officer_old",
+  "cop2": "officer2",
+  "cop3": "officer3",
+  "mayor": "mayor",
+  "jake_mom": "rosa",
+  "o_mom": "mom",
+  "o_dad": "dad",
+  "kid": "ben",
+  "gran": "grandma",
+  "k1": "zoe",
+  "k2": "kai",
+  "t1": "theo",
+  "t2": "mia",
+  "n1": "gary",
+  "n2": "teacher",
+  "n3": "nora",
+  "q1": "ivy",
+  "q2": "jax",
+  "q3": "dex",
+  "nurse": "lunchlady",
+  "p1": "doctor",
+  "p2": "pizza_guy",
+  "r1": "gary",
+  "r2": "teacher",
+  "r3": "skye",
+  "c1": "gary",
+  "c2": "teacher",
+  "c3": "nora",
+  "c4": "doctor",
+  "c5": "pizza_guy",
+  "c6": "kai",
+  "c7": "zoe",
+  "c8": "grandma",
+  "_milo": "milo",
+  "_lily": "lily"
+ },
+ "beats": [
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "kid": [
+     6.0,
+     4.0,
+     90
+    ],
+    "gran": [
+     12.0,
+     6.5,
+     90
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -70.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    },
+    {
+     "prop": "rule_sign",
+     "name": "sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "rusty": true,
+      "lawn": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "kid",
+     "do": "run",
+     "to": [
+      -14.0,
+      3.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "run",
+     "to": [
+      -9.6,
+      4.6
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "kid",
+     "do": "turn",
+     "yaw": -20,
+     "at": "w6"
+    },
+    {
+     "who": "gran",
+     "do": "turn",
+     "yaw": 55,
+     "at": "w6"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "angry",
+     "at": "w6+0.15"
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "shock",
+     "at": "w6+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "kid",
+     "size": "medium",
+     "height": "chest",
+     "az": 35,
+     "follow": true,
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -12.0,
+      13.5,
+      4.6
+     ],
+     "target": [
+      -12.4,
+      3.3,
+      3.6
+     ],
+     "fov": 42,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "melody_far",
+     0.0,
+     0.35,
+     4.2
+    ],
+    [
+     "whoosh",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "In this town, everyone follows one strange rule."
+  },
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "k1": [
+     -7.0,
+     -4.0,
+     0
+    ],
+    "k2": [
+     -2.0,
+     -3.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "rule_sign",
+     "name": "sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "rusty": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "k1",
+     "do": "hold",
+     "item": "cone",
+     "until": "w3",
+     "at": 0.0
+    },
+    {
+     "who": "k2",
+     "do": "hold",
+     "item": "cone",
+     "until": "w3",
+     "at": 0.0
+    },
+    {
+     "who": "k1",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "k1",
+     "do": "run",
+     "to": [
+      -9.0,
+      17.0
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "k2",
+     "do": "run",
+     "to": [
+      -1.0,
+      17.5
+     ],
+     "at": "w3+0.15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      7.0,
+      6.6
+     ],
+     "target": [
+      -4.0,
+      15.6,
+      6.4
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w3",
+     "cam": [
+      6.0,
+      26.0,
+      5.0
+     ],
+     "target": [
+      -4.5,
+      8.0,
+      3.4
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "metal_0",
+     0.1,
+     0.3
+    ],
+    [
+     "door_close",
+     "w5",
+     0.5
+    ]
+   ],
+   "text": "Never buy ice cream after sunset."
+  },
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "paper",
+     "name": "newspaper",
+     "pos": [
+      6.0,
+      3.0,
+      0.0
+     ],
+     "opts": {
+      "image": "newspaper_old"
+     },
+     "path": [
+      [
+       0.0,
+       14.0,
+       6.0,
+       30,
+       3.2,
+       70
+      ],
+      [
+       "w2",
+       9.0,
+       4.0,
+       200,
+       2.0,
+       200
+      ],
+      [
+       "w4",
+       6.0,
+       3.0,
+       360,
+       0.0,
+       360
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      12.0,
+      3.5
+     ],
+     "target": [
+      10.0,
+      4.5,
+      1.8
+     ],
+     "fov": 48,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      6.0,
+      4.6,
+      4.6
+     ],
+     "target": [
+      6.0,
+      2.85,
+      0.1
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.5,
+     2.6
+    ],
+    [
+     "newspaper_flap",
+     0.0,
+     0.6
+    ],
+    [
+     "swell",
+     "w5",
+     0.35
+    ]
+   ],
+   "text": "And what happened twenty years ago will explain why."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "grade": "flashback",
+   "place": {
+    "t1": [
+     -10.0,
+     -16.5,
+     0
+    ],
+    "t2": [
+     -5.0,
+     -16.8,
+     -10
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -120.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": false,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     },
+     "path": [
+      [
+       0.0,
+       -120.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w9",
+       -52.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w12+0.4",
+       -40.0,
+       -2.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "t1",
+     "do": "turn",
+     "yaw": 45,
+     "at": "w8"
+    },
+    {
+     "who": "t2",
+     "do": "turn",
+     "yaw": 40,
+     "at": "w8+0.2"
+    },
+    {
+     "who": "t1",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      10.0,
+      6.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -6.0,
+      8.0,
+      4.6
+     ],
+     "target": [
+      -7.5,
+      -16.6,
+      3.6
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.5,
+     4.0
+    ],
+    [
+     "melody_truck",
+     "w4",
+     0.32,
+     7.0
+    ]
+   ],
+   "text": "It all started when a mysterious ice cream truck appeared in the neighborhood."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    1
+   ],
+   "grade": "flashback",
+   "place": {
+    "n1": [
+     -12.0,
+     16.5,
+     -60
+    ],
+    "n2": [
+     -8.5,
+     16.5,
+     60
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -12.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": false,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "n1",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w2"
+    },
+    {
+     "who": "n2",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w6"
+    },
+    {
+     "who": "n2",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -10.25,
+      27.0,
+      5.0
+     ],
+     "target": [
+      -10.25,
+      16.5,
+      3.8
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -4.0,
+      -14.0,
+      7.0
+     ],
+     "target": [
+      -14.0,
+      -6.5,
+      7.0
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.25,
+     2.6
+    ]
+   ],
+   "text": "Nobody knew who owned it or where it came from."
+  },
+  {
+   "set": "oliver_bedroom",
+   "look": "street_night",
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "bedside_clock",
+     "name": "clock",
+     "pos": [
+      -4.2,
+      -6.9,
+      2.5
+     ],
+     "anim": {
+      "flip": [
+       "w4"
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.2,
+      -3.6,
+      3.3
+     ],
+     "target": [
+      -4.2,
+      -6.9,
+      2.8
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     0.0,
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w2",
+     0.4
+    ],
+    [
+     "clock_flip",
+     "w4",
+     0.6
+    ],
+    [
+     "clock_bell",
+     "w4+0.1",
+     0.35
+    ]
+   ],
+   "text": "Every night, at exactly 11 PM,",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -60.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     },
+     "path": [
+      [
+       0.0,
+       -60.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w9+0.8",
+       20.0,
+       -2.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -8.0,
+      14.0,
+      4.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      20.0,
+      10.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -2.0,
+      5.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.45,
+     4.8
+    ],
+    [
+     "melody_truck",
+     0.0,
+     0.45,
+     5.0
+    ]
+   ],
+   "text": "it drove through the streets, playing the same strange melody.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "place": {
+    "driver": [
+     2.5,
+     0.5,
+     0
+    ],
+    "q1": [
+     2.5,
+     4.8,
+     180
+    ],
+    "q2": [
+     2.5,
+     6.6,
+     180
+    ],
+    "q3": [
+     3.0,
+     8.3,
+     170
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "hold",
+     "item": "cone",
+     "at": "w2"
+    },
+    {
+     "who": "q1",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.4,
+      6.6,
+      4.5
+     ],
+     "target": [
+      2.2,
+      2.85,
+      4.3
+     ],
+     "fov": 32,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w3",
+     "cam": [
+      5.2,
+      11.0,
+      4.8
+     ],
+     "target": [
+      2.5,
+      0.5,
+      6.0
+     ],
+     "fov": 42,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "melody_truck",
+     0.0,
+     0.25,
+     1.9
+    ],
+    [
+     "ui_pop",
+     "w5",
+     0.2
+    ]
+   ],
+   "text": "The ice cream was completely free."
+  },
+  {
+   "set": "oliver_bedroom",
+   "look": "street_night",
+   "grade": "flashback",
+   "place": {
+    "oliver": [
+     -1.0,
+     -5.8,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -24.0,
+      -42.0,
+      -10.7
+     ],
+     "yaw": 90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "oliver",
+     "do": "hide",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      1.0,
+      6.4
+     ],
+     "target": [
+      -8.0,
+      -40.0,
+      -6.0
+     ],
+     "fov": 38,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      2.0,
+      14.0,
+      6.5
+     ],
+     "target": [
+      -6.0,
+      -3.5,
+      2.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "melody_far",
+     0.0,
+     0.4,
+     2.4
+    ],
+    [
+     "wind",
+     "w6",
+     0.45,
+     1.5
+    ]
+   ],
+   "text": "Until a little boy named Oliver disappeared.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "place": {
+    "o_mom": [
+     -33.5,
+     -25.5,
+     -150
+    ],
+    "o_dad": [
+     -30.0,
+     -26.0,
+     165
+    ]
+   },
+   "props": [
+    {
+     "prop": "cone",
+     "name": "cone",
+     "pos": [
+      -31.0,
+      -29.5,
+      0.0
+     ],
+     "opts": {
+      "melted": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "o_mom",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "o_mom",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "o_dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -26.0,
+      -31.0,
+      4.6
+     ],
+     "target": [
+      -32.0,
+      -25.8,
+      4.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -28.4,
+      -28.2,
+      1.5
+     ],
+     "target": [
+      -31.0,
+      -29.5,
+      0.5
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -39.0,
+      -20.5,
+      3.0
+     ],
+     "target": [
+      -36.0,
+      -36.0,
+      14.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "bedroom": "outside his bedroom window: the window is in the last shot, seen from the garden"
+   },
+   "sfx": [
+    [
+     "gasp",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "His parents found an unfinished ice cream cone outside his bedroom window."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     -10.0,
+     3.0,
+     90
+    ],
+    "cop2": [
+     6.0,
+     -20.0,
+     30
+    ],
+    "cop3": [
+     24.0,
+     20.0,
+     200
+    ]
+   },
+   "props": [
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -24.0,
+      4.0,
+      0.0
+     ],
+     "opts": {
+      "night": false
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      30.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "night": false
+     }
+    },
+    {
+     "prop": "poster",
+     "name": "poster",
+     "pos": [
+      -18.0,
+      -10.3,
+      3.0
+     ],
+     "opts": {
+      "image": "missing_oliver"
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "walk",
+     "to": [
+      -2.0,
+      3.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "cop2",
+     "do": "walk",
+     "to": [
+      10.0,
+      -24.0
+     ],
+     "at": 0.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      60.0,
+      150.0,
+      120.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      0.0
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -18.0,
+      -4.2,
+      4.3
+     ],
+     "target": [
+      -18.0,
+      -10.3,
+      4.2
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "radio",
+     0.2,
+     0.4
+    ],
+    [
+     "siren_far",
+     0.0,
+     0.3,
+     2.7
+    ]
+   ],
+   "text": "The police searched the entire town, but they couldn\u2019t find him."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "poster",
+     "name": "poster oliver",
+     "pos": [
+      18.3,
+      -35.8,
+      3.5
+     ],
+     "opts": {
+      "image": "missing_oliver"
+     }
+    },
+    {
+     "prop": "poster",
+     "name": "poster mia",
+     "pos": [
+      20.3,
+      -35.8,
+      3.5
+     ],
+     "opts": {
+      "image": "missing_mia"
+     },
+     "show": "w4"
+    }
+   ],
+   "flashes": [
+    [
+     "w0",
+     0.5,
+     "#ffffff"
+    ],
+    [
+     "w1",
+     0.5,
+     "#0b1030"
+    ],
+    [
+     "w2",
+     0.5,
+     "#ffffff"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      19.3,
+      -27.0,
+      3.6
+     ],
+     "target": [
+      19.3,
+      -35.8,
+      3.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     0.0,
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w1",
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w2",
+     0.4
+    ],
+    [
+     "staple",
+     "w4",
+     0.8
+    ]
+   ],
+   "text": "Three days later, another child disappeared."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "poster",
+     "name": "poster oliver",
+     "pos": [
+      18.3,
+      -35.8,
+      3.5
+     ],
+     "opts": {
+      "image": "missing_oliver"
+     }
+    },
+    {
+     "prop": "poster",
+     "name": "poster mia",
+     "pos": [
+      20.3,
+      -35.8,
+      3.5
+     ],
+     "opts": {
+      "image": "missing_mia"
+     }
+    },
+    {
+     "prop": "poster",
+     "name": "poster lucas",
+     "pos": [
+      19.3,
+      -35.8,
+      0.8
+     ],
+     "opts": {
+      "image": "missing_lucas"
+     },
+     "show": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      19.3,
+      -27.6,
+      3.4
+     ],
+     "target": [
+      19.3,
+      -35.8,
+      3.2
+     ],
+     "fov": 50,
+     "move": "hold",
+     "punch": "w1"
+    }
+   ],
+   "sfx": [
+    [
+     "staple",
+     "w1",
+     0.9
+    ],
+    [
+     "hit_soft",
+     "w1",
+     0.6
+    ]
+   ],
+   "text": "Then another."
+  },
+  {
+   "set": "police_station",
+   "look": "room_night",
+   "grade": "flashback",
+   "seated": {
+    "officer": "desk_chair"
+   },
+   "props": [
+    {
+     "prop": "cassette",
+     "name": "cassette recorder",
+     "pos": [
+      1.0,
+      -6.4,
+      3.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "look",
+     "turn": 25,
+     "nod": -14,
+     "at": "w3"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.0,
+      10.0,
+      6.0
+     ],
+     "target": [
+      -1.0,
+      -9.0,
+      5.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "sfx": [
+    [
+     "radio",
+     0.3,
+     0.2
+    ],
+    [
+     "clock_tick",
+     "w2",
+     0.3
+    ],
+    [
+     "clock_tick",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "But one police officer noticed something strange.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "police_station",
+   "look": "room_night",
+   "grade": "flashback",
+   "seated": {
+    "officer": "desk_chair"
+   },
+   "props": [
+    {
+     "prop": "cassette",
+     "name": "cassette recorder",
+     "pos": [
+      1.0,
+      -6.4,
+      3.0
+     ],
+     "anim": {
+      "spin": [
+       [
+        0.0,
+        3.6
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.0,
+      -3.6,
+      4.6
+     ],
+     "target": [
+      1.0,
+      -6.4,
+      3.2
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -1.0,
+      -6.6,
+      6.6
+     ],
+     "target": [
+      -1.0,
+      -11.7,
+      6.9
+     ],
+     "fov": 42,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "on": "officer",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "top_y": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle",
+     0.0,
+     0.5
+    ],
+    [
+     "melody_tape_1",
+     0.1,
+     0.45,
+     1.2
+    ],
+    [
+     "melody_tape_2",
+     "w3",
+     0.45,
+     1.1
+    ],
+    [
+     "melody_tape_3",
+     "w6",
+     0.5,
+     1.5
+    ]
+   ],
+   "text": "Every time a child disappeared, the truck\u2019s melody changed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "path": [
+      [
+       0.0,
+       -70.0,
+       4.0,
+       0
+      ],
+      [
+       "w4",
+       -26.0,
+       4.0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180,
+     "path": [
+      [
+       0.0,
+       70.0,
+       -3.0,
+       180
+      ],
+      [
+       "w4+0.2",
+       28.0,
+       -3.0,
+       180
+      ]
+     ]
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": [
+      "prop:truck",
+      "prop:police car",
+      "prop:police car 2"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 20,
+     "amount": 0.15
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -12.0,
+      24.0,
+      2.0
+     ],
+     "target": [
+      0.0,
+      -2.0,
+      4.5
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "siren",
+     0.0,
+     0.55,
+     2.4
+    ],
+    [
+     "tyre_screech",
+     "w3",
+     0.6
+    ],
+    [
+     "car_door",
+     "w5",
+     0.6
+    ],
+    [
+     "car_door",
+     "w5+0.3",
+     0.5
+    ]
+   ],
+   "text": "One night, the police surrounded the truck.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     8.6,
+     5.2,
+     180
+    ],
+    "cop2": [
+     5.0,
+     7.0,
+     200
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     },
+     "anim": {
+      "door": [
+       [
+        "w2",
+        0
+       ],
+       [
+        "w3",
+        80
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      11.4,
+      10.6,
+      6.6
+     ],
+     "target": [
+      7.4,
+      2.0,
+      5.4
+     ],
+     "fov": 48,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      10.2,
+      7.2,
+      6.8
+     ],
+     "target": [
+      6.0,
+      -1.0,
+      6.0
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     "w2",
+     0.7
+    ],
+    [
+     "stinger",
+     "w6",
+     0.3
+    ]
+   ],
+   "text": "When they opened the driver\u2019s door, nobody was inside.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "not_shown": {
+    "running": "the engine is running: dashboard lights on, the idling engine heard"
+   },
+   "place": {
+    "officer": [
+     8.6,
+     5.2,
+     170
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     },
+     "anim": {
+      "door": [
+       [
+        0.0,
+        80
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.2,
+      2.6,
+      6.6
+     ],
+     "target": [
+      10.0,
+      -0.6,
+      5.7
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "engine_idle",
+     0.0,
+     0.7,
+     1.6
+    ]
+   ],
+   "text": "But the engine was still running.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     -19.0,
+     0.5,
+     -70
+    ],
+    "cop2": [
+     -19.5,
+     -4.5,
+     -100
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     },
+     "anim": {
+      "freezer_shake": [
+       [
+        "w3",
+        "w5+0.6"
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "cop2",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "cop2",
+     "do": "backwards",
+     "dist": 2.0,
+     "dur": 0.6,
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "prop:truck",
+     "size": "medium",
+     "height": "chest",
+     "az": -60
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -21.5,
+      -7.6,
+      4.6
+     ],
+     "target": [
+      -15.4,
+      -2.0,
+      4.4
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "freezer_rattle",
+     "w3",
+     0.7
+    ],
+    [
+     "heartbeat",
+     "w4",
+     0.5
+    ],
+    [
+     "frost_crackle",
+     "w3",
+     0.35
+    ]
+   ],
+   "text": "Suddenly, the truck\u2019s freezer started shaking.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "not_shown": {
+    "crying": "heard, not seen: muffled crying from inside the freezer"
+   },
+   "place": {
+    "officer": [
+     -17.6,
+     1.0,
+     -117
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "look",
+     "turn": 15,
+     "nod": 8,
+     "at": "w0"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    },
+    {
+     "who": "officer",
+     "do": "backwards",
+     "dist": 1.6,
+     "dur": 0.5,
+     "at": "w5"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -15.0,
+      3.0,
+      4.9
+     ],
+     "target": [
+      -17.6,
+      1.0,
+      4.4
+     ],
+     "fov": 38,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "cry_muffled",
+     "w1",
+     0.5
+    ],
+    [
+     "heartbeat",
+     "w3",
+     0.5
+    ]
+   ],
+   "text": "The officers heard children crying from inside.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     -19.0,
+     2.5,
+     0
+    ],
+    "cop2": [
+     -23.5,
+     0.5,
+     20
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "lights": [
+    [
+     "w5",
+     "off",
+     0.14,
+     "right"
+    ]
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "cop2",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "look",
+     "turn": -30,
+     "at": "w6"
+    },
+    {
+     "who": "cop2",
+     "do": "shock",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      60.0,
+      6.0,
+      6.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      5.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -14.0,
+      12.0,
+      5.0
+     ],
+     "target": [
+      -21.0,
+      1.5,
+      4.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "buzz",
+     "w3",
+     0.3
+    ],
+    [
+     "lamp_off",
+     "w5",
+     0.5
+    ],
+    [
+     "lamp_off",
+     "w5+0.3",
+     0.45
+    ],
+    [
+     "lamp_off",
+     "w6",
+     0.5
+    ],
+    [
+     "lamp_off",
+     "w7",
+     0.55
+    ],
+    [
+     "heartbeat",
+     "w7",
+     0.5
+    ]
+   ],
+   "text": "Before they could open it, every streetlight went out.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback",
+   "lamps": "off",
+   "place": {
+    "officer": [
+     -19.0,
+     2.5,
+     -80
+    ],
+    "cop2": [
+     -23.5,
+     0.5,
+     -60
+    ]
+   },
+   "props": [
+    {
+     "prop": "frost_marks",
+     "name": "frost",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ]
+    },
+    {
+     "prop": "police_car",
+     "name": "police car",
+     "pos": [
+      -26.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 2",
+     "pos": [
+      28.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 180
+    },
+    {
+     "prop": "police_car",
+     "name": "police car 3",
+     "pos": [
+      -9.0,
+      7.2,
+      0.0
+     ],
+     "yaw": 15
+    }
+   ],
+   "lights": [
+    [
+     "w3",
+     "on",
+     0.1,
+     "all"
+    ]
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "cop2",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -30.0,
+      14.0,
+      7.5
+     ],
+     "target": [
+      2.0,
+      -2.0,
+      1.5
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "lamp_on",
+     "w3",
+     0.5
+    ],
+    [
+     "wind",
+     "w5",
+     0.4,
+     2.0
+    ]
+   ],
+   "text": "When the lights came back on, the truck was gone.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "fog_dawn",
+   "grade": "flashback",
+   "place": {
+    "emma": [
+     70.0,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "emma",
+     "do": "walk",
+     "to": [
+      46.0,
+      0.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "blank",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      1.0,
+      3.6
+     ],
+     "target": [
+      52.0,
+      0.5,
+      2.8
+     ],
+     "fov": 28,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.5,
+     2.0
+    ]
+   ],
+   "text": "Only one child ever returned.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "fog_dawn",
+   "grade": "flashback",
+   "place": {
+    "emma": [
+     46.0,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "blank",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "emma",
+     "size": "close",
+     "height": "chest",
+     "az": 0,
+     "top_y": 0.45,
+     "amount": 0.15
+    }
+   ],
+   "text": "A little girl named Emma.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "police_station",
+   "look": "room",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     13.4,
+     1.4,
+     60
+    ],
+    "nurse": [
+     4.6,
+     1.2,
+     -60
+    ]
+   },
+   "seated": {
+    "emma": "emma_chair"
+   },
+   "do": [
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "blank",
+     "at": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w1"
+    },
+    {
+     "who": "nurse",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "flashes": [
+    [
+     "w3",
+     0.35,
+     "#fff1d6"
+    ],
+    [
+     "w5",
+     0.35,
+     "#fff1d6"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      14.0,
+      6.0
+     ],
+     "target": [
+      9.0,
+      0.5,
+      3.4
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     0.0,
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w2",
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w4",
+     0.4
+    ],
+    [
+     "clock_tick",
+     "w6",
+     0.4
+    ]
+   ],
+   "text": "She refused to speak for several days.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "police_station",
+   "look": "room",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     13.2,
+     1.6,
+     75
+    ]
+   },
+   "seated": {
+    "emma": "emma_chair"
+   },
+   "do": [
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "blank",
+     "at": 0.0
+    },
+    {
+     "who": "emma",
+     "do": "look",
+     "turn": -32,
+     "at": "w5"
+    },
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      8.6,
+      4.6
+     ],
+     "target": [
+      9.6,
+      0.6,
+      3.4
+     ],
+     "fov": 42,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "cam": [
+      10.8,
+      5.2,
+      4.7
+     ],
+     "target": [
+      9.0,
+      0.6,
+      4.0
+     ],
+     "fov": 34,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     "w5",
+     0.45
+    ],
+    [
+     "drone",
+     "w7",
+     0.3,
+     2.0
+    ]
+   ],
+   "text": "When she finally did, she told the police something terrifying.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "police_station",
+   "look": "room",
+   "grade": "flashback",
+   "place": {
+    "officer": [
+     13.2,
+     1.6,
+     75
+    ]
+   },
+   "seated": {
+    "emma": "emma_chair"
+   },
+   "props": [
+    {
+     "prop": "paper",
+     "name": "crayon drawing",
+     "pos": [
+      9.0,
+      2.0,
+      2.78
+     ],
+     "opts": {
+      "image": "crayon_drawing",
+      "w": 2.0
+     },
+     "path": [
+      [
+       0.0,
+       9.0,
+       2.0,
+       0,
+       2.78
+      ],
+      [
+       "w2",
+       9.0,
+       3.4,
+       0,
+       2.78
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "emma",
+     "do": "face",
+     "face": "blank",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      5.6,
+      7.4
+     ],
+     "target": [
+      9.0,
+      3.0,
+      2.8
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     0.0,
+     0.5
+    ],
+    [
+     "drone",
+     "w1",
+     0.45,
+     1.6
+    ],
+    [
+     "stinger",
+     "w3",
+     0.25
+    ]
+   ],
+   "text": "\u201cThe driver isn\u2019t human.\u201d",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "flashback",
+   "place": {
+    "mayor": [
+     0.0,
+     -7.4,
+     0
+    ],
+    "c1": [
+     -6.0,
+     4.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     5.0,
+     180
+    ],
+    "c3": [
+     3.0,
+     4.5,
+     180
+    ],
+    "c4": [
+     7.0,
+     5.0,
+     180
+    ],
+    "c5": [
+     -4.0,
+     8.0,
+     180
+    ],
+    "c6": [
+     1.0,
+     8.5,
+     180
+    ],
+    "c7": [
+     5.0,
+     9.0,
+     180
+    ],
+    "c8": [
+     -8.0,
+     8.5,
+     170
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "name": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      4.0,
+      2.2
+     ],
+     "target": [
+      0.0,
+      -7.2,
+      5.2
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w6",
+     "cam": [
+      0.0,
+      -12.0,
+      7.0
+     ],
+     "target": [
+      0.0,
+      6.0,
+      3.5
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.3,
+     2.6
+    ],
+    [
+     "mic_feedback",
+     "w3",
+     0.25
+    ]
+   ],
+   "text": "The following morning, the mayor introduced a new rule.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "flashback",
+   "place": {
+    "mayor": [
+     0.0,
+     -7.4,
+     0
+    ],
+    "c1": [
+     -6.0,
+     4.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     5.0,
+     180
+    ],
+    "c3": [
+     3.0,
+     4.5,
+     180
+    ],
+    "c4": [
+     7.0,
+     5.0,
+     180
+    ],
+    "c5": [
+     -4.0,
+     8.0,
+     180
+    ],
+    "c6": [
+     1.0,
+     8.5,
+     180
+    ],
+    "c7": [
+     5.0,
+     9.0,
+     180
+    ],
+    "c8": [
+     -8.0,
+     8.5,
+     170
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "name": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ]
+    },
+    {
+     "prop": "banner",
+     "name": "banner",
+     "pos": [
+      0.0,
+      -12.0,
+      2.4
+     ],
+     "anim": {
+      "unroll": [
+       [
+        0.0,
+        "w2"
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "c3",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      10.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -12.0,
+      8.0
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w5",
+     "cam": [
+      0.0,
+      -12.0,
+      7.0
+     ],
+     "target": [
+      0.0,
+      6.0,
+      3.5
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "crowd_murmur",
+     "w4",
+     0.35,
+     2.0
+    ]
+   ],
+   "text": "Nobody was allowed to buy ice cream after sunset.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    1
+   ],
+   "grade": "flashback",
+   "props": [
+    {
+     "prop": "rule_sign",
+     "name": "sign",
+     "pos": [
+      -20.0,
+      -19.0,
+      0.0
+     ],
+     "opts": {
+      "lawn": true
+     },
+     "show": "w1"
+    },
+    {
+     "prop": "rule_sign",
+     "name": "sign 2",
+     "pos": [
+      -50.0,
+      -19.5,
+      0.0
+     ],
+     "opts": {
+      "lawn": true
+     },
+     "show": "w2"
+    },
+    {
+     "prop": "rule_sign",
+     "name": "sign 3",
+     "pos": [
+      -40.0,
+      19.0,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "lawn": true
+     },
+     "show": "w3"
+    },
+    {
+     "prop": "rule_sign",
+     "name": "big sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "show": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -20.0,
+      -12.0,
+      3.0
+     ],
+     "target": [
+      -20.0,
+      -19.0,
+      2.6
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w2",
+     "cam": [
+      -50.0,
+      -12.5,
+      3.0
+     ],
+     "target": [
+      -50.0,
+      -19.5,
+      2.6
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": "prop:sign 3",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -4.0,
+      6.0,
+      6.5
+     ],
+     "target": [
+      -4.0,
+      15.6,
+      6.4
+     ],
+     "fov": 36,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "hammer",
+     "w1",
+     0.6
+    ],
+    [
+     "hammer",
+     "w2",
+     0.6
+    ],
+    [
+     "hammer",
+     "w3",
+     0.6
+    ],
+    [
+     "hammer",
+     "w4",
+     0.7
+    ]
+   ],
+   "text": "Warning signs appeared across the town."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "grade": "flashback",
+   "place": {
+    "p1": [
+     -6.0,
+     -16.0,
+     180
+    ],
+    "k1": [
+     -2.0,
+     -15.5,
+     180
+    ],
+    "p2": [
+     30.0,
+     -16.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "walk",
+     "to": [
+      -2.0,
+      -28.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "k1",
+     "do": "run",
+     "to": [
+      2.6,
+      -28.0
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "p2",
+     "do": "walk",
+     "to": [
+      36.0,
+      -28.5
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "p1",
+     "do": "hide",
+     "at": "w5"
+    },
+    {
+     "who": "k1",
+     "do": "hide",
+     "at": "w5"
+    },
+    {
+     "who": "p2",
+     "do": "hide",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      10.0,
+      8.0
+     ],
+     "target": [
+      6.0,
+      -30.0,
+      5.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "door_close",
+     "w2",
+     0.6
+    ],
+    [
+     "lock_click",
+     "w2+0.4",
+     0.7
+    ],
+    [
+     "window_shut",
+     "w5",
+     0.5
+    ],
+    [
+     "lock_click",
+     "w6",
+     0.7
+    ]
+   ],
+   "text": "Parents locked their doors and windows every night."
+  },
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "rule_sign",
+     "name": "sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "hide": "w3"
+    },
+    {
+     "prop": "rule_sign",
+     "name": "rusty sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "rusty": true
+     },
+     "show": "w3"
+    }
+   ],
+   "flashes": [
+    [
+     "w1",
+     0.4,
+     "#ffffff"
+    ],
+    [
+     "w3",
+     0.6,
+     "#ffffff"
+    ],
+    [
+     "w5",
+     0.4,
+     "#ffffff"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      5.0,
+      5.0
+     ],
+     "target": [
+      -4.0,
+      15.6,
+      6.0
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     0.0,
+     0.4
+    ],
+    [
+     "clock_tick",
+     0.25,
+     0.4
+    ],
+    [
+     "clock_tick",
+     0.5,
+     0.45
+    ],
+    [
+     "clock_tick",
+     0.75,
+     0.45
+    ],
+    [
+     "clock_tick",
+     1.0,
+     0.5
+    ],
+    [
+     "clock_tick",
+     1.2,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.5
+    ]
+   ],
+   "text": "For twenty years, nobody broke the rule."
+  },
+  {
+   "set": "maple_street",
+   "look": "dusk",
+   "life": [
+    0,
+    1
+   ],
+   "place": {
+    "jake": [
+     -18.0,
+     6.0,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "rule_sign",
+     "name": "rusty sign",
+     "pos": [
+      -4.0,
+      15.6,
+      0.0
+     ],
+     "yaw": 180,
+     "opts": {
+      "rusty": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "walk",
+     "to": [
+      8.0,
+      6.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "jake",
+     "size": "medium",
+     "height": "chest",
+     "az": 40,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "bike_tick",
+     0.0,
+     0.3
+    ]
+   ],
+   "text": "Until a boy named Jake did."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -3.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "bedside_clock",
+     "name": "clock",
+     "pos": [
+      -4.2,
+      -6.9,
+      2.5
+     ],
+     "anim": {
+      "flip": [
+       "w2"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "lie",
+     "x": -7.9,
+     "y": -3.2,
+     "z": 3.25,
+     "yaw": 0,
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -7.9,
+      -4.6,
+      8.6
+     ],
+     "target": [
+      -7.9,
+      -5.9,
+      3.6
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w2",
+     "cam": [
+      -4.2,
+      -4.4,
+      3.2
+     ],
+     "target": [
+      -4.2,
+      -6.9,
+      2.8
+     ],
+     "fov": 30,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -7.6,
+      -4.2,
+      8.0
+     ],
+     "target": [
+      -7.9,
+      -5.9,
+      3.6
+     ],
+     "fov": 34,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "clock_flip",
+     "w2",
+     0.6
+    ],
+    [
+     "melody_far",
+     "w4",
+     0.35,
+     9.0
+    ]
+   ],
+   "text": "One night, Jake heard a strange melody outside his bedroom.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -1.2,
+     -5.8,
+     190
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -14.0,
+      -42.0,
+      -10.7
+     ],
+     "yaw": 90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "look",
+     "nod": 12,
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.6,
+      -17.0,
+      5.2
+     ],
+     "target": [
+      -1.2,
+      -5.8,
+      4.6
+     ],
+     "fov": 38,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      3.2,
+      0.5,
+      7.4
+     ],
+     "target": [
+      -12.0,
+      -42.0,
+      -5.0
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "melody_truck",
+     "w5",
+     0.3,
+     4.0
+    ]
+   ],
+   "text": "He looked through his window and saw the ice cream truck.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     7.6,
+     -4.4,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "piggy_bank",
+     "name": "piggy bank",
+     "pos": [
+      6.2,
+      -6.6,
+      3.03
+     ]
+    },
+    {
+     "prop": "poster",
+     "name": "newspaper",
+     "pos": [
+      8.6,
+      -7.75,
+      4.6
+     ],
+     "opts": {
+      "image": "newspaper_old",
+      "w": 1.5,
+      "h": 2.0
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "money",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      -5.2,
+      5.4
+     ],
+     "target": [
+      7.4,
+      -5.8,
+      4.0
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "metal_1",
+     "w1",
+     0.3
+    ],
+    [
+     "money_flutter",
+     "w1+0.1",
+     0.3
+    ]
+   ],
+   "text": "Jake grabbed five dollars",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     0.0,
+     -29.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "walk",
+     "to": [
+      5.0,
+      -8.6
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "money",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      -4.0,
+      6.0
+     ],
+     "target": [
+      1.0,
+      -24.0,
+      3.0
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "door_close",
+     0.0,
+     0.3
+    ]
+   ],
+   "text": "and went outside.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    },
+    {
+     "prop": "paper",
+     "name": "newspaper",
+     "pos": [
+      30.0,
+      7.0,
+      0.0
+     ],
+     "opts": {
+      "image": "newspaper_old"
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "money",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      -9.2,
+      4.8
+     ],
+     "target": [
+      11.0,
+      -6.4,
+      5.8
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      30.0,
+      8.4,
+      4.2
+     ],
+     "target": [
+      30.0,
+      6.3,
+      0.1
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w9+0.2",
+     "cam": [
+      11.5,
+      -9.0,
+      7.2
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.4
+     ],
+     "fov": 38,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "melody_truck",
+     0.0,
+     0.3,
+     7.6
+    ],
+    [
+     "paper_rustle",
+     "w6",
+     0.5
+    ],
+    [
+     "stinger",
+     "w9",
+     0.35
+    ]
+   ],
+   "text": "The driver looked exactly like the man in the twenty-year-old newspaper.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      11.5,
+      -9.6,
+      7.0
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.4
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "text": "He hadn\u2019t aged at all.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "money",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": "w2"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile1",
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.2,
+      -9.4,
+      4.8
+     ],
+     "target": [
+      11.0,
+      -6.4,
+      5.8
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      11.5,
+      -9.4,
+      6.8
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.4
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     "w7",
+     0.3
+    ]
+   ],
+   "text": "Before Jake could order anything, the driver smiled.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile1",
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "look",
+     "nod": 10,
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      11.5,
+      -9.8,
+      6.6
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.4
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.0,
+     0.35
+    ],
+    [
+     "heartbeat",
+     "w4",
+     0.38
+    ]
+   ],
+   "text": "\u201cHello, Jake. We\u2019ve been waiting for you.\u201d",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     -40
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "freeze",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      17.4,
+      -7.4,
+      4.8
+     ],
+     "target": [
+      11.5,
+      -8.4,
+      4.7
+     ],
+     "fov": 24,
+     "move": "hold",
+     "punch": "w1"
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.0,
+     0.45
+    ],
+    [
+     "stinger",
+     "w1",
+     0.25
+    ]
+   ],
+   "text": "Jake froze.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     -40
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false,
+      "menu": [
+       "VANILLA",
+       "CHOCOLATE",
+       "STRAWBERRY",
+       "MINT",
+       "COOKIE",
+       "BANANA",
+       "CHERRY"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      17.6,
+      -7.4,
+      4.7
+     ],
+     "target": [
+      11.5,
+      -8.4,
+      4.7
+     ],
+     "fov": 28,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "breathing",
+     0.0,
+     0.35,
+     1.8
+    ]
+   ],
+   "text": "He had never told the driver his name.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "turn",
+     "yaw": 40,
+     "at": "w2"
+    },
+    {
+     "who": "jake",
+     "do": "look",
+     "nod": -10,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.6,
+      -7.4,
+      4.7
+     ],
+     "target": [
+      11.5,
+      -8.4,
+      4.7
+     ],
+     "fov": 28,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "breathing",
+     0.0,
+     0.3,
+     1.5
+    ]
+   ],
+   "text": "Then he looked at the menu.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.4,
+      -13.5,
+      7.0
+     ],
+     "target": [
+      5.4,
+      -7.0,
+      6.8
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w6",
+     "cam": [
+      5.4,
+      -11.6,
+      6.8
+     ],
+     "target": [
+      5.4,
+      -7.0,
+      6.6
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     "w1",
+     0.4,
+     3.0
+    ]
+   ],
+   "text": "But instead of ice cream flavors, it contained children\u2019s names.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.4,
+      -11.2,
+      8.8
+     ],
+     "target": [
+      5.4,
+      -7.0,
+      8.75
+     ],
+     "fov": 26,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.4,
+     1.9
+    ],
+    [
+     "hit_soft_light",
+     "w0",
+     0.3
+    ]
+   ],
+   "text": "Oliver\u2019s name was at the very top.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": false
+     },
+     "anim": {
+      "jake": [
+       [
+        "w4",
+        "w8"
+       ]
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.4,
+      -11.4,
+      5.0
+     ],
+     "target": [
+      5.4,
+      -7.0,
+      4.9
+     ],
+     "fov": 28,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w4",
+     0.5
+    ],
+    [
+     "ui_scratch",
+     "w5+0.2",
+     0.5
+    ],
+    [
+     "ui_scratch",
+     "w6+0.2",
+     0.5
+    ],
+    [
+     "ui_scratch",
+     "w7+0.3",
+     0.5
+    ],
+    [
+     "drone",
+     0.0,
+     0.4,
+     2.5
+    ]
+   ],
+   "text": "And Jake\u2019s name was slowly appearing at the bottom.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     3.0,
+     -8.4,
+     60
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "anim": {
+      "lid_jump": [
+       "w2",
+       "w2+0.45",
+       "w2+0.9"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -8.0,
+      -6.5,
+      4.6
+     ],
+     "target": [
+      -1.4,
+      -2.0,
+      4.6
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "jake",
+     "size": "close",
+     "height": "chest",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "knock3",
+     "w2",
+     0.8
+    ]
+   ],
+   "text": "Suddenly, something knocked from inside the freezer.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -3.6,
+     -3.2,
+     -90
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "look",
+     "turn": -15,
+     "nod": 10,
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -5.0,
+      1.8,
+      5.2
+     ],
+     "target": [
+      -2.0,
+      -3.0,
+      4.2
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "frost_crackle",
+     0.0,
+     0.3
+    ]
+   ],
+   "text": "A child\u2019s voice whispered,",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "anim": {
+      "show": [
+       [
+        "w1",
+        "handprint",
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -5.6,
+      -3.6,
+      3.8
+     ],
+     "target": [
+      -1.4,
+      -3.6,
+      3.6
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "whisper",
+     0.0,
+     0.55
+    ],
+    [
+     "frost_crackle",
+     "w1",
+     0.4
+    ]
+   ],
+   "text": "\u201cPlease don\u2019t let him take you too.\u201d",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile1",
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile2",
+     "at": "w3"
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile3",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      11.5,
+      -9.8,
+      7.0
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.4
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "sfx": [
+    [
+     "stretch_creak",
+     "w2",
+     0.5
+    ],
+    [
+     "growl",
+     "w5",
+     0.35
+    ]
+   ],
+   "text": "The driver\u2019s smile stretched across his entire face.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile3",
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "pose",
+     "pose": "hold_forward",
+     "keep": true,
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "morph",
+     "arms": 1.9,
+     "dur": 0.9,
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      18.5,
+      -9.0,
+      5.0
+     ],
+     "target": [
+      11.5,
+      -7.5,
+      6.2
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "bone_crack",
+     "w1",
+     0.6
+    ],
+    [
+     "growl",
+     "w2",
+     0.4
+    ]
+   ],
+   "text": "His arms grew longer.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     11.5,
+     -8.4,
+     0
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "creepy_smile3",
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "morph",
+     "arms": 1.9,
+     "dur": 0.01,
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "pose",
+     "pose": "hold_forward",
+     "keep": true,
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "white_eyes",
+     "at": "w2"
+    },
+    {
+     "who": "driver",
+     "do": "morph",
+     "glow": 1.0,
+     "dur": 0.25,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      11.5,
+      -8.6,
+      7.6
+     ],
+     "target": [
+      11.5,
+      -4.4,
+      7.6
+     ],
+     "fov": 26,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "buzz",
+     "w2",
+     0.45
+    ],
+    [
+     "growl",
+     "w2",
+     0.4
+    ]
+   ],
+   "text": "His eyes turned white.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     13.2,
+     -8.6,
+     90
+    ],
+    "driver": [
+     11.5,
+     -4.4,
+     180
+    ],
+    "monster": [
+     8.2,
+     -8.0,
+     180
+    ]
+   },
+   "raised": {
+    "driver": 2.6
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "lights": [
+    [
+     "w2",
+     "off",
+     0.03,
+     "all"
+    ],
+    [
+     "w3+0.2",
+     "on",
+     0.03,
+     "all"
+    ]
+   ],
+   "flashes": [
+    [
+     "w3",
+     0.5,
+     "#dfe8ff"
+    ]
+   ],
+   "do": [
+    {
+     "who": "driver",
+     "do": "face",
+     "face": "white_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "pose",
+     "pose": "hold_forward",
+     "keep": true,
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "morph",
+     "arms": 1.9,
+     "glow": 1.0,
+     "dur": 0.01,
+     "at": 0.0
+    },
+    {
+     "who": "driver",
+     "do": "hide",
+     "at": "w3"
+    },
+    {
+     "who": "monster",
+     "do": "show",
+     "at": "w3"
+    },
+    {
+     "who": "monster",
+     "do": "face",
+     "face": "white_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "morph",
+     "glow": 1.0,
+     "dur": 0.01,
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "pose",
+     "pose": "hold_forward",
+     "keep": true,
+     "at": "w5"
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      10.5,
+      -15.0,
+      2.0
+     ],
+     "target": [
+      11.0,
+      -6.8,
+      6.4
+     ],
+     "fov": 52,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      8.2,
+      -14.8,
+      1.1
+     ],
+     "target": [
+      8.2,
+      -8.0,
+      7.4
+     ],
+     "fov": 54,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "transform",
+     "w1",
+     0.7
+    ],
+    [
+     "roar",
+     "w5",
+     0.7
+    ]
+   ],
+   "text": "And his body transformed into a terrifying monster.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     13.2,
+     -8.6,
+     90
+    ],
+    "monster": [
+     8.2,
+     -8.0,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    },
+    {
+     "prop": "money",
+     "name": "money",
+     "pos": [
+      12.8,
+      -9.0,
+      3.2
+     ],
+     "path": [
+      [
+       0.0,
+       12.8,
+       -9.0,
+       0,
+       3.2,
+       0
+      ],
+      [
+       "w3",
+       13.2,
+       -8.7,
+       70,
+       0.12,
+       0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "face",
+     "face": "white_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "morph",
+     "glow": 1.0,
+     "dur": 0.01,
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "pose",
+     "pose": "hold_forward",
+     "keep": true,
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "run",
+     "to": [
+      1.0,
+      -28.5
+     ],
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      16.4,
+      -9.0,
+      3.0
+     ],
+     "target": [
+      13.0,
+      -8.8,
+      1.5
+     ],
+     "fov": 44,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -2.0,
+      -22.0,
+      4.2
+     ],
+     "target": [
+      8.0,
+      -12.0,
+      3.6
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "home": "he runs to his own house (it fills the background of the run)"
+   },
+   "sfx": [
+    [
+     "money_flutter",
+     "w1",
+     0.5
+    ],
+    [
+     "breathing",
+     "w4",
+     0.4,
+     2.0
+    ],
+    [
+     "growl",
+     "w4",
+     0.3
+    ]
+   ],
+   "text": "Jake dropped his money and ran home.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     9.0,
+     6.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "run",
+     "to": [
+      0.8,
+      -5.6
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "jake",
+     "do": "run",
+     "to": [
+      -4.0,
+      -1.6
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "jake",
+     "do": "lie",
+     "x": -7.9,
+     "y": -3.0,
+     "z": 0.0,
+     "yaw": 0,
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      10.0,
+      5.0
+     ],
+     "target": [
+      10.5,
+      7.0,
+      4.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      3.0,
+      2.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      4.6
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -3.4,
+      -1.2,
+      0.9
+     ],
+     "target": [
+      -7.9,
+      -3.4,
+      0.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "door_close",
+     0.0,
+     0.7
+    ],
+    [
+     "lock_click",
+     "w1",
+     0.7
+    ],
+    [
+     "lock_click",
+     "w2+0.2",
+     0.6
+    ],
+    [
+     "window_shut",
+     "w5",
+     0.7
+    ],
+    [
+     "bodyfall",
+     "w9",
+     0.4
+    ],
+    [
+     "breathing",
+     "w9",
+     0.4,
+     2.5
+    ]
+   ],
+   "text": "He locked every door, closed every window, and hid underneath his bed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "lie",
+     "x": -7.9,
+     "y": -3.0,
+     "z": 0.0,
+     "yaw": 0,
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "look",
+     "turn": -80,
+     "at": 0.5
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.2,
+      -4.8,
+      0.9
+     ],
+     "target": [
+      -7.6,
+      -5.0,
+      0.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "melody_far",
+     0.0,
+     0.3,
+     0.9
+    ],
+    [
+     "breathing",
+     0.0,
+     0.35,
+     1.9
+    ]
+   ],
+   "text": "Eventually, the music stopped.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "lie",
+     "x": -7.9,
+     "y": -3.0,
+     "z": 0.0,
+     "yaw": 0,
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "look",
+     "turn": -80,
+     "at": 0.5
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "neutral",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.2,
+      -4.8,
+      0.9
+     ],
+     "target": [
+      -7.6,
+      -5.0,
+      0.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "breath_out",
+     0.0,
+     0.5
+    ]
+   ],
+   "text": "Jake thought he was safe.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "lie",
+     "x": -7.9,
+     "y": -3.0,
+     "z": 0.0,
+     "yaw": 0,
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "look",
+     "turn": -80,
+     "at": 0.5
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.2,
+      -4.8,
+      0.9
+     ],
+     "target": [
+      -7.6,
+      -5.0,
+      0.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -5.0,
+      -2.0,
+      4.6
+     ],
+     "target": [
+      -7.9,
+      -6.35,
+      3.6
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "sfx": [
+    [
+     "melody_muffled",
+     "w4",
+     0.55,
+     5.0
+    ]
+   ],
+   "text": "But then he heard something coming from underneath his pillow.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "music_note",
+     "name": "note",
+     "pos": [
+      -6.6,
+      -6.2,
+      3.5
+     ],
+     "opts": {
+      "kid": "jake",
+      "glow": 2.0
+     },
+     "scale": 0.5,
+     "path": [
+      [
+       0.0,
+       -6.6,
+       -6.2,
+       0,
+       3.5
+      ],
+      [
+       "w4+0.4",
+       -6.4,
+       -6.0,
+       0,
+       4.2
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -5.0,
+      -3.6,
+      5.2
+     ],
+     "target": [
+      -6.6,
+      -6.2,
+      3.7
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "The same ice cream melody.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "day",
+   "place": {
+    "jake_mom": [
+     9.8,
+     7.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "jake_mom",
+     "do": "walk",
+     "to": [
+      5.0,
+      4.0
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "jake_mom",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.6,
+      11.5,
+      6.0
+     ],
+     "target": [
+      -3.0,
+      -3.0,
+      3.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      0.4,
+      -1.2,
+      5.2
+     ],
+     "target": [
+      5.0,
+      4.0,
+      4.4
+     ],
+     "fov": 42,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.6
+    ],
+    [
+     "bird",
+     "w2",
+     0.3
+    ],
+    [
+     "wind",
+     "w6",
+     0.35,
+     1.5
+    ]
+   ],
+   "text": "The next morning, his mother found his bedroom completely empty.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "day",
+   "place": {
+    "jake_mom": [
+     -4.0,
+     -1.0,
+     140
+    ]
+   },
+   "props": [
+    {
+     "prop": "cone",
+     "name": "ice cream cone",
+     "pos": [
+      -7.4,
+      -6.3,
+      3.75
+     ],
+     "opts": {
+      "melted": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake_mom",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "shock",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -5.6,
+      -3.4,
+      5.2
+     ],
+     "target": [
+      -7.4,
+      -6.3,
+      4.1
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "on": "jake_mom",
+     "size": "close",
+     "height": "chest",
+     "az": -30
+    }
+   ],
+   "sfx": [
+    [
+     "gasp",
+     "w8",
+     0.6
+    ]
+   ],
+   "text": "The only thing left behind was an unfinished ice cream cone.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -70.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "path": [
+      [
+       0.0,
+       -70.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w4+0.6",
+       -10.0,
+       -2.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      12.0,
+      5.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.45,
+     1.6
+    ],
+    [
+     "melody_jake",
+     0.2,
+     0.45,
+     11.5
+    ]
+   ],
+   "text": "That night, the truck returned.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "n1": [
+     -26.0,
+     -18.0,
+     0
+    ],
+    "n2": [
+     6.0,
+     -19.0,
+     0
+    ],
+    "n3": [
+     -40.0,
+     18.0,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -10.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "path": [
+      [
+       0.0,
+       -10.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w8",
+       20.0,
+       -2.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "n1",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    },
+    {
+     "who": "n2",
+     "do": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "n3",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -28.0,
+      -17.0,
+      4.5
+     ],
+     "target": [
+      0.0,
+      -1.0,
+      4.5
+     ],
+     "fov": 48,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "on": "n2",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "text": "But this time, the melody contained a new voice.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake_mom": [
+     0.0,
+     -6.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "jake_mom",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -17.0,
+      4.8
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.4
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "text": "Jake\u2019s voice.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "officer_old": [
+     -15.6,
+     -7.6,
+     20
+    ],
+    "r1": [
+     -8.0,
+     -6.0,
+     200
+    ],
+    "r2": [
+     -4.0,
+     5.0,
+     160
+    ],
+    "r3": [
+     -12.0,
+     4.0,
+     190
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "name": "poster jake",
+     "pos": [
+      -18.0,
+      -10.3,
+      3.0
+     ],
+     "opts": {
+      "image": "missing_jake"
+     }
+    },
+    {
+     "prop": "poster",
+     "name": "poster old",
+     "pos": [
+      -18.0,
+      -10.3,
+      5.7
+     ],
+     "opts": {
+      "image": "missing_oliver_old"
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "r1",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "r2",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "officer_old",
+     "do": "face",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      9.0,
+      5.5
+     ],
+     "target": [
+      -12.0,
+      -9.0,
+      4.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -14.0,
+      2.0,
+      5.0
+     ],
+     "target": [
+      -16.6,
+      -9.5,
+      4.6
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.25,
+     2.0
+    ]
+   ],
+   "text": "That\u2019s when the townspeople finally understood."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "anim": {
+      "sign_off": [
+       "w4"
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      -24.0,
+      6.5
+     ],
+     "target": [
+      14.0,
+      -2.0,
+      6.0
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "cam": [
+      11.5,
+      -14.5,
+      4.6
+     ],
+     "target": [
+      11.5,
+      -6.9,
+      4.3
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "sign_off",
+     "w4",
+     0.6
+    ]
+   ],
+   "text": "The truck wasn\u2019t selling ice cream.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.4,
+      -13.8,
+      7.0
+     ],
+     "target": [
+      5.4,
+      -7.0,
+      6.8
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.45,
+     1.6
+    ]
+   ],
+   "text": "It was collecting children.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      14.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    },
+    {
+     "prop": "music_note",
+     "name": "note",
+     "pos": [
+      19.5,
+      -2.0,
+      12.0
+     ],
+     "opts": {
+      "kid": "oliver"
+     },
+     "path": [
+      [
+       0.0,
+       19.5,
+       -2.0,
+       0,
+       12.0
+      ],
+      [
+       "w9+0.3",
+       30.0,
+       -2.0,
+       0,
+       22.0
+      ]
+     ]
+    },
+    {
+     "prop": "music_note",
+     "name": "note",
+     "pos": [
+      19.5,
+      -2.0,
+      12.0
+     ],
+     "opts": {
+      "kid": "mia"
+     },
+     "path": [
+      [
+       0.0,
+       19.5,
+       -2.0,
+       0,
+       12.0
+      ],
+      [
+       "w9+0.3",
+       27.0,
+       -2.0,
+       0,
+       18.0
+      ]
+     ]
+    },
+    {
+     "prop": "music_note",
+     "name": "note",
+     "pos": [
+      19.5,
+      -2.0,
+      12.4
+     ],
+     "opts": {
+      "kid": "lucas"
+     },
+     "path": [
+      [
+       0.0,
+       19.5,
+       -2.0,
+       0,
+       12.4
+      ],
+      [
+       "w9+0.3",
+       24.0,
+       -2.0,
+       0,
+       15.0
+      ]
+     ]
+    },
+    {
+     "prop": "music_note",
+     "name": "note",
+     "pos": [
+      19.5,
+      -2.0,
+      12.2
+     ],
+     "opts": {
+      "kid": "jake"
+     },
+     "path": [
+      [
+       0.0,
+       19.5,
+       -2.0,
+       0,
+       12.2
+      ],
+      [
+       "w9+0.3",
+       22.0,
+       -2.0,
+       0,
+       13.4
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      26.0,
+      12.0,
+      11.0
+     ],
+     "target": [
+      21.0,
+      -2.0,
+      14.0
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      34.0,
+      6.0,
+      14.0
+     ],
+     "target": [
+      25.0,
+      -2.0,
+      17.0
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "melody_voices",
+     0.0,
+     0.55,
+     7.2
+    ]
+   ],
+   "text": "And every missing child became another part of its melody.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "pine_street",
+   "look": "street_night",
+   "not_shown": {
+    "spotted": "spotted = seen: the truck is seen from above in the new neighbourhood"
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      -40.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "path": [
+      [
+       0.0,
+       -40.0,
+       -2.0,
+       -90
+      ],
+      [
+       "w8+0.4",
+       20.0,
+       -2.0,
+       -90
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -40.0,
+      140.0,
+      110.0
+     ],
+     "target": [
+      10.0,
+      -10.0,
+      0.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "melody_voices_far",
+     0.0,
+     0.45,
+     3.4
+    ]
+   ],
+   "text": "Tonight, it has been spotted in a different neighborhood.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "pine_street",
+   "look": "street_night",
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      -10.0,
+      5.8
+     ],
+     "target": [
+      8.0,
+      -35.7,
+      5.8
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "sfx": [
+    [
+     "melody_far",
+     0.0,
+     0.35,
+     1.2
+    ]
+   ],
+   "text": "Maybe yours.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "window_room",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      60.0,
+      -42.0,
+      -1.2
+     ],
+     "yaw": 90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     },
+     "path": [
+      [
+       0.0,
+       60.0,
+       -42.0,
+       90,
+       -1.2
+      ],
+      [
+       "w7",
+       2.0,
+       -42.0,
+       90,
+       -1.2
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.2,
+      4.0,
+      5.2
+     ],
+     "target": [
+      1.0,
+      -30.0,
+      2.0
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.4,
+     1.8
+    ],
+    [
+     "engine_idle",
+     "w7",
+     0.4,
+     1.0
+    ],
+    [
+     "melody_truck",
+     0.0,
+     0.4,
+     2.2
+    ]
+   ],
+   "text": "So if you hear an ice cream truck after sunset\u2026",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "window_room",
+   "look": "street_night",
+   "place": {
+    "monster": [
+     0.0,
+     -11.6,
+     0
+    ]
+   },
+   "raised": {
+    "monster": -1.2
+   },
+   "props": [
+    {
+     "prop": "icecream_truck",
+     "name": "truck",
+     "pos": [
+      2.0,
+      -42.0,
+      -1.2
+     ],
+     "yaw": 90,
+     "opts": {
+      "lit": true,
+      "jake": true
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "monster",
+     "do": "show",
+     "at": "w1"
+    },
+    {
+     "who": "monster",
+     "do": "face",
+     "face": "white_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "monster",
+     "do": "morph",
+     "glow": 1.0,
+     "dur": 0.01,
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      2.6,
+      4.9
+     ],
+     "target": [
+      0.0,
+      -11.0,
+      5.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "sfx": [
+    [
+     "swell",
+     0.0,
+     0.5
+    ],
+    [
+     "horror_hit",
+     "w1",
+     0.9
+    ]
+   ],
+   "text": "Don\u2019t look outside.",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
