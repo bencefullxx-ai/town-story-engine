@@ -777,10 +777,11 @@ def _expected_seconds(name):
     if not frames:
         return None
     try:
-        card = (json.load(open(os.path.join(clip, "plan.json"), encoding="utf8")).get("end_card") or {}).get("dur", 0)
+        plan = json.load(open(os.path.join(clip, "plan.json"), encoding="utf8"))
     except (OSError, ValueError):
-        card = 0
-    return frames / 24.0 + float(card or 0)
+        plan = {}
+    card = (plan.get("end_card") or {}).get("dur", 0)
+    return frames / float(plan.get("fps", 24)) + float(card or 0)        # the plan's own frame rate (30 since Ep 001)
 
 
 def verify_video(path, expect=None, res="1080x1920"):
