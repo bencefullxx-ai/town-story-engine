@@ -13,6 +13,11 @@
    "kind": "post",
    "at": "2026-11-30 01:10:36",
    "job_seconds": 596
+  },
+  {
+   "kind": "qc",
+   "at": "2026-11-30 01:12:08",
+   "passed": true
   }
  ],
  "gpu_total": {
