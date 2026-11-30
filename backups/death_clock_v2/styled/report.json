@@ -1,0 +1,371 @@
+{
+ "format": {
+  "codec": "h264",
+  "size": "1080x1920",
+  "fps": 27.6,
+  "frames": 2089,
+  "duration": 75.688,
+  "expected_frames": 2089,
+  "expected_duration": 75.688
+ },
+ "picture": {
+  "identical_frames": 2089,
+  "frames": 2089,
+  "every_frame_identical": true
+ },
+ "voice_sync": {
+  "lines": 26,
+  "missing_lines": [],
+  "lines_present": 26,
+  "min_envelope_match": 0.987,
+  "words_checked": 149,
+  "median_word_error_ms": 3.9,
+  "p95_word_error_ms": 13.5,
+  "worst_line_offset_ms": 0,
+  "one_frame_ms": 36.2,
+  "per_line": [
+   {
+    "id": "D01",
+    "speaker": "jax",
+    "start": 0.0,
+    "words_found": "14/14",
+    "line_offset_ms": 0,
+    "envelope_match": 0.987,
+    "level_db": -13.9,
+    "worst_word_ms": 23,
+    "median_word_ms": 4
+   },
+   {
+    "id": "D02",
+    "speaker": "jax",
+    "start": 3.065,
+    "words_found": "4/6",
+    "line_offset_ms": 0,
+    "envelope_match": 0.995,
+    "level_db": -13.8,
+    "worst_word_ms": 4,
+    "median_word_ms": 2
+   },
+   {
+    "id": "D03",
+    "speaker": "mom",
+    "start": 4.988,
+    "words_found": "6/6",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -17.5,
+    "worst_word_ms": 7,
+    "median_word_ms": 4
+   },
+   {
+    "id": "D04",
+    "speaker": "jax",
+    "start": 8.161,
+    "words_found": "11/11",
+    "line_offset_ms": 0,
+    "envelope_match": 0.993,
+    "level_db": -14.9,
+    "worst_word_ms": 6,
+    "median_word_ms": 3
+   },
+   {
+    "id": "D05",
+    "speaker": "mom",
+    "start": 11.506,
+    "words_found": "3/4",
+    "line_offset_ms": 0,
+    "envelope_match": 0.993,
+    "level_db": -18.2,
+    "worst_word_ms": 6,
+    "median_word_ms": 2
+   },
+   {
+    "id": "D06",
+    "speaker": "nora",
+    "start": 14.737,
+    "words_found": "0/9",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -15.4,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D07",
+    "speaker": "jax",
+    "start": 17.824,
+    "words_found": "3/6",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -15.6,
+    "worst_word_ms": 4,
+    "median_word_ms": 3
+   },
+   {
+    "id": "D08",
+    "speaker": "nora",
+    "start": 19.517,
+    "words_found": "0/8",
+    "line_offset_ms": 0,
+    "envelope_match": 0.995,
+    "level_db": -16.5,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D09",
+    "speaker": "kai",
+    "start": 22.472,
+    "words_found": "5/7",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -18.8,
+    "worst_word_ms": 23,
+    "median_word_ms": 5
+   },
+   {
+    "id": "D10",
+    "speaker": "jax",
+    "start": 24.846,
+    "words_found": "6/7",
+    "line_offset_ms": 0,
+    "envelope_match": 0.995,
+    "level_db": -15.2,
+    "worst_word_ms": 13,
+    "median_word_ms": 6
+   },
+   {
+    "id": "D11",
+    "speaker": "nora",
+    "start": 27.153,
+    "words_found": "0/4",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -17.4,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D12",
+    "speaker": "old_man",
+    "start": 29.909,
+    "words_found": "5/5",
+    "line_offset_ms": 0,
+    "envelope_match": 0.992,
+    "level_db": -18.6,
+    "worst_word_ms": 13,
+    "median_word_ms": 5
+   },
+   {
+    "id": "D13",
+    "speaker": "jax",
+    "start": 32.125,
+    "words_found": "0/5",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -14.7,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D14",
+    "speaker": "old_man",
+    "start": 33.26,
+    "words_found": "12/14",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -18.4,
+    "worst_word_ms": 17,
+    "median_word_ms": 4
+   },
+   {
+    "id": "D15",
+    "speaker": "old_man",
+    "start": 39.341,
+    "words_found": "16/16",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -17.6,
+    "worst_word_ms": 13,
+    "median_word_ms": 3
+   },
+   {
+    "id": "D16",
+    "speaker": "old_man",
+    "start": 44.678,
+    "words_found": "2/4",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -19.1,
+    "worst_word_ms": 10,
+    "median_word_ms": 7
+   },
+   {
+    "id": "D17",
+    "speaker": "jax",
+    "start": 47.474,
+    "words_found": "0/1",
+    "line_offset_ms": 0,
+    "envelope_match": 0.993,
+    "level_db": -14.6,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D18",
+    "speaker": "mom",
+    "start": 48.123,
+    "words_found": "12/13",
+    "line_offset_ms": 0,
+    "envelope_match": 0.995,
+    "level_db": -17.3,
+    "worst_word_ms": 15,
+    "median_word_ms": 3
+   },
+   {
+    "id": "D19",
+    "speaker": "mom",
+    "start": 52.537,
+    "words_found": "9/9",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -16.6,
+    "worst_word_ms": 13,
+    "median_word_ms": 7
+   },
+   {
+    "id": "D20",
+    "speaker": "jax",
+    "start": 55.804,
+    "words_found": "3/5",
+    "line_offset_ms": 0,
+    "envelope_match": 0.996,
+    "level_db": -14.9,
+    "worst_word_ms": 3,
+    "median_word_ms": 1
+   },
+   {
+    "id": "D21",
+    "speaker": "mom",
+    "start": 57.035,
+    "words_found": "5/5",
+    "line_offset_ms": 0,
+    "envelope_match": 0.995,
+    "level_db": -18.3,
+    "worst_word_ms": 12,
+    "median_word_ms": 4
+   },
+   {
+    "id": "D22",
+    "speaker": "jax",
+    "start": 60.163,
+    "words_found": "7/8",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -16.6,
+    "worst_word_ms": 10,
+    "median_word_ms": 3
+   },
+   {
+    "id": "D23",
+    "speaker": "nora",
+    "start": 65.261,
+    "words_found": "0/7",
+    "line_offset_ms": 0,
+    "envelope_match": 0.994,
+    "level_db": -14.4,
+    "worst_word_ms": null,
+    "median_word_ms": null
+   },
+   {
+    "id": "D24",
+    "speaker": "jax",
+    "start": 67.499,
+    "words_found": "5/7",
+    "line_offset_ms": 0,
+    "envelope_match": 0.993,
+    "level_db": -14.4,
+    "worst_word_ms": 10,
+    "median_word_ms": 6
+   },
+   {
+    "id": "D25",
+    "speaker": "jax",
+    "start": 69.41,
+    "words_found": "9/9",
+    "line_offset_ms": 0,
+    "envelope_match": 0.991,
+    "level_db": -14.5,
+    "worst_word_ms": 8,
+    "median_word_ms": 6
+   },
+   {
+    "id": "D26",
+    "speaker": "jax",
+    "start": 71.71,
+    "words_found": "13/13",
+    "line_offset_ms": 0,
+    "envelope_match": 0.992,
+    "level_db": -14.2,
+    "worst_word_ms": 17,
+    "median_word_ms": 3
+   }
+  ]
+ },
+ "captions": {
+  "method": "burned into the frames, retimed with the picture",
+  "words": 203,
+  "max_caption_vs_word_shift_ms": 0.0
+ },
+ "clipping": {
+  "clipped_samples": 0,
+  "peak_dbfs": -1.0
+ },
+ "qc": {
+  "passed": true,
+  "lines": [
+   "ok   format               h264 1080x1920 27.6 fps yuv420p, audio aac 48000 Hz",
+   "ok   duration             75.69 s (minimum 61 s; the timeline says 75.70 s)",
+   "ok   frames               2089 frames (75.69 s at 27.6 fps); the timeline needs 2089",
+   "ok   decode               clean",
+   "ok   black                none",
+   "ok   static               none",
+   "ok   story                complete story (26 lines, 203 words)",
+   "ok   no cliffhanger card  no end card",
+   "ok   ending               1.9 s after the last word",
+   "ok   hook                 first word at 0.00 s",
+   "ok   audio                -14.5 LUFS, true peak -4.0 dBTP, no long silences",
+   "ok   captions             203/203 words timed, in order, inside the audio",
+   "ok   cast                 all characters and sets present, one avatar per role",
+   "ok   sheets               2 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg",
+   "QC PASSED (14 checks, 0 failed) -> /home/user/town-story-engine/bounce/clips/death_clock_v2/styled/qc.json"
+  ]
+ },
+ "voice": {
+  "lufs": -16.1,
+  "true_peak": -1.4,
+  "seconds": 74.139,
+  "delay_removed_ms": 3.3,
+  "speed_measured": 1.15
+ },
+ "music": {
+  "delay_removed_ms": 3.8,
+  "speed_measured": 1.15
+ },
+ "mix": {
+  "seconds": 75.69,
+  "voice_rms_db": -14.4,
+  "bed_rms_db": -33.9,
+  "sfx_events": 151,
+  "sfx_rms_db": -31.1,
+  "amb_rms_db": -46.9,
+  "music": "audio/music.wav"
+ },
+ "effects_moved": 151,
+ "ambience_beds_moved": 8,
+ "style": {
+  "speed": 1.15,
+  "semitones": 2.0
+ },
+ "original_duration": 87.042
+}

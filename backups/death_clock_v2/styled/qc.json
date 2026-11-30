@@ -1,0 +1,90 @@
+{
+ "video": "/home/user/town-story-engine/bounce/clips/death_clock_v2/death_clock_v2_final.mp4",
+ "passed": true,
+ "checks": [
+  {
+   "name": "format",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "h264 1080x1920 27.6 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "name": "duration",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "75.69 s (minimum 61 s; the timeline says 75.70 s)"
+  },
+  {
+   "name": "frames",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "2089 frames (75.69 s at 27.6 fps); the timeline needs 2089"
+  },
+  {
+   "name": "decode",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "clean"
+  },
+  {
+   "name": "black",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "none"
+  },
+  {
+   "name": "static",
+   "ok": true,
+   "level": "WARN",
+   "detail": "none"
+  },
+  {
+   "name": "story",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "complete story (26 lines, 203 words)"
+  },
+  {
+   "name": "no cliffhanger card",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "no end card"
+  },
+  {
+   "name": "ending",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "1.9 s after the last word"
+  },
+  {
+   "name": "hook",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "first word at 0.00 s"
+  },
+  {
+   "name": "audio",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "-14.5 LUFS, true peak -4.0 dBTP, no long silences"
+  },
+  {
+   "name": "captions",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "203/203 words timed, in order, inside the audio"
+  },
+  {
+   "name": "cast",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "all characters and sets present, one avatar per role"
+  },
+  {
+   "name": "sheets",
+   "ok": true,
+   "level": "WARN",
+   "detail": "2 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg"
+  }
+ ]
+}

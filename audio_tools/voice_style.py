@@ -309,6 +309,8 @@ def verify_restyle(clip, video, final, work, tm, k, fps, fps2, nfr):
     vo0 = V.read(os.path.join(clip, "audio", "vo.wav"))
     vo1 = V.read(os.path.join(work, "audio", "vo.wav"))
     lines, errs, missing, env_errs = [], [], [], []
+    eb_all = V._env(vo1)
+    eb_t = np.arange(len(eb_all)) * 0.01 + 0.005
     for i, ln in enumerate(tm.get("lines") or []):
         toks = tm["words"][ln["w0"]:ln["w1"] + 1]
         a0 = max(0.0, ln["t0"] - 0.25)
@@ -320,26 +322,28 @@ def verify_restyle(clip, video, final, work, tm, k, fps, fps2, nfr):
         # the envelope of the whole line, original time-scaled by k, against the styled line (10 ms steps)
         seg = vo0[int(a0 * SR):int((ln["t1"] + 0.25) * SR)]
         ea = V._env(seg)
-        ta = np.arange(len(ea)) * 0.01
-        eb_all = V._env(vo1)
+        ta = np.arange(len(ea)) * 0.01 + 0.005                 # frame centres
         best, lag = -2.0, 0.0
         for L in np.arange(-0.15, 0.15001, 0.005):
-            tt = k * (a0 + ta) + L
-            g = np.interp(tt, np.arange(len(eb_all)) * 0.01 + 0.005, eb_all)
-            ga = np.interp(np.arange(len(ea)), np.arange(len(ea)), ea)
-            v = float(np.corrcoef(ga, g)[0, 1])
+            g = np.interp(k * (a0 + ta) + L, eb_t, eb_all)
+            v = float(np.corrcoef(ea, g)[0, 1])
             if v > best:
-                best, lag = v, L
+                best, lag = v, float(L)
         env_errs.append(abs(lag))
-        if found < max(1, len(toks) // 2):
+        level = V.db(vo1[int(k * ln["t0"] * SR):int(k * ln["t1"] * SR)])
+        # present = the line's own sound pattern is there, at a normal level (the word aligner cannot read every
+        # voice: e.g. a high child voice, so it only measures word timing where it can)
+        if best < 0.9 or level < -40:
             missing.append("D%02d" % (i + 1))
         errs += e
         lines.append(dict(id="D%02d" % (i + 1), speaker=ln["speaker"], start=round(k * ln["t0"], 3),
                           words_found="%d/%d" % (found, len(toks)), line_offset_ms=round(lag * 1000),
-                          envelope_match=round(best, 3),
+                          envelope_match=round(best, 3), level_db=round(level, 1),
                           worst_word_ms=round(max(e) * 1000) if e else None,
                           median_word_ms=round(float(np.median(e)) * 1000) if e else None))
-    rep["voice_sync"] = dict(lines=len(lines), missing_lines=missing, words_checked=len(errs),
+    rep["voice_sync"] = dict(lines=len(lines), missing_lines=missing, lines_present=len(lines) - len(missing),
+                             min_envelope_match=round(min(l["envelope_match"] for l in lines), 3) if lines else None,
+                             words_checked=len(errs),
                              median_word_error_ms=round(float(np.median(errs)) * 1000, 1) if errs else None,
                              p95_word_error_ms=round(float(np.percentile(errs, 95)) * 1000, 1) if errs else None,
                              worst_line_offset_ms=round(max(env_errs) * 1000) if env_errs else None,
@@ -372,10 +376,11 @@ def main(argv):
         vs = rep["voice_sync"]
         print(json.dumps({k: v for k, v in vs.items() if k != "per_line"}, indent=1))
         for l in vs["per_line"]:
-            print("  %(id)s %(speaker)-8s at %(start)6.2f s  words %(words_found)s  line offset %(line_offset_ms)s ms"
-                  "  word median/worst %(median_word_ms)s/%(worst_word_ms)s ms" % l)
+            print("  %(id)s %(speaker)-8s at %(start)6.2f s  sound match %(envelope_match)s, offset %(line_offset_ms)s ms"
+                  " | words read %(words_found)s, median/worst %(median_word_ms)s/%(worst_word_ms)s ms" % l)
         print("final video ->", final)
-        return 0 if rep["qc"]["passed"] and rep["picture"]["every_frame_identical"] else 1
+        return 0 if (rep["qc"]["passed"] and rep["picture"]["every_frame_identical"]
+                     and not vs["missing_lines"]) else 1
     if len(argv) >= 3 and argv[0] == "apply":
         sp = float(argv[argv.index("--speed") + 1]) if "--speed" in argv else 1.15
         st = float(argv[argv.index("--semitones") + 1]) if "--semitones" in argv else 2.0
