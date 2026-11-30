@@ -23,3 +23,7 @@ id_ecdsa*
 id_ed25519*
 known_hosts
 tse_known_hosts
+
+# Episode deliverables: the video and thumbnail are delivered to the user, not published in this public repository
+Episode_*/*.mp4
+Episode_*/Thumbnail.png

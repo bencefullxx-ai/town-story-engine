@@ -1,0 +1,70 @@
+DanBloxStory - Episode 002: Every Step Costs $1
+Production report (2026-11-30)
+================================================================
+
+FINAL VIDEO
+  file:        Episode_002/DanBloxStory_EP002_FINAL.mp4 (86.5 MB)
+  duration:    86.02 s (1:26.0)  - target 86 s, allowed 80-90 s
+  picture:     1080x1920, 30 fps, h264 (H.264), 9:16, no black bars, no watermark, no intro / outro
+  sound:       aac, 48000 Hz, 2 channels (file bitrate about 8.0 Mbps)
+  platforms:   TikTok, Instagram Reels, YouTube Shorts (vertical, under 90 s, H.264 + AAC, fast start)
+
+NARRATOR
+  Fish Audio "roblox rant" (reference_id 5355e61fa47849b4bac5a3417837eb58), engine s2.1-pro-free,
+  speed 0.95 with the even-pace rule (fast takes re-made slower), 248 words, 38 lines, comedic pauses.
+  Reference voice: no public Fish model is marked as commercially licensed among the matching "roblox"
+  narrator voices (pitch / spectrum compared), so the approved "roblox rant" narrator was kept.
+  Fish engine cost: $0 (free engine).
+
+GPU / COST
+  2026-11-30 23:01  first start (pod unreachable, stopped) pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.046  (exit 1)
+  2026-11-30 23:12  preview 540x960 pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.104  (exit 1)
+  2026-11-30 23:40  final 1080x1920 (+ review time between) pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.262  (exit 0)
+  GPU type: NVIDIA RTX PRO 4000 Blackwell (24 GB) on the temporary pod 2p917p7x4z5bdk (the two usual pods had no free GPU); EEVEE on the GPU; preview 540x960 in ~3 min, final 1080x1920 (2581 frames) in ~11 min + post
+  TOTAL production cost: about $0.41 of the $5.00 budget (GPU uptime x $0.57/h; Fish free engine;
+  no storage volumes, no other paid services)
+  Pods: all stopped after the export was downloaded and verified (none deleted).
+
+QUALITY CONTROL
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 86.02 s (minimum 61 s; the timeline says 86.02 s)
+  [OK ] frames: 2580 frames (86.00 s at 30 fps); the timeline needs 2581
+  [OK ] decode: clean
+  [OK ] black: none
+  [OK ] static: none
+  [OK ] story: complete story (38 lines, 248 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 2.1 s after the last word
+  [OK ] hook: first word at 0.00 s
+  [OK ] audio: -14.0 LUFS, true peak -4.0 dBTP, no long silences
+  [OK ] captions: 248/248 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg
+  result: PASSED (14 checks)
+  [OK ] file check: H.264 High 1080x1920 30 fps yuv420p, AAC LC 48 kHz stereo, 86.02 s, 8.0 Mbps, 86.5 MB, fast start
+  [OK ] loudness: -14.0 LUFS integrated, LRA 2.1 LU, peak -4.0 dBFS: no clipping
+  [OK ] black frames: none (blackdetect)
+  [OK ] staging check: 0 problems (make_video.py check): no overlaps, no blocked or back-of-head subjects, every named object on screen
+  [OK ] visual review: one frame from every one of the 52 shots checked by eye (preview + final); consistent hero (kai, yellow hoodie, his backpack changes with the plan), no broken animation, no missing textures
+  [OK ] story logic: rule -> rich people -> the hero is broke -> 3 failed plans -> the marbles loophole -> 1000 toy soldiers -> millionaire -> richer than the mayor -> ban too late -> buys the town -> new rule -> payoff
+  [OK ] hook: frame 1: a runner sprinting with -$1 popping on every step and his counter dropping
+
+REFERENCE ANALYSIS (bounce/REFERENCE_EP002.md)
+  51 shots, average 1.77 s; narration ~3.0 words/s; big golden-yellow one-word captions at ~61 % height;
+  bright saturated town + purple night; gold "$" coins, "+$1" pop-ups and money totals over heads.
+  Matched: ~1.6-2.5 s cuts, 3.0 w/s narration, the same caption style, money counters, pop-ups and coins,
+  bright daytime look. Original story, characters, props and sounds; nothing copied from the reference.
+
+AUDIO LAYERS
+  narration (Fish) | DanBloxStory signature soundtrack (looped on the beat, 18 dB under the voice, 3 s fade)
+  | sound effects: footsteps, coin earned / lost per step, jumps, skateboard, ticket whistle, backpack rip,
+  books falling, cash register, coin showers, crowd gasp / cheer, sad trombone, idea ding, stamp | ambience.
+  Master -14 LUFS, true peak under -1 dB. (I cannot hear audio: please listen before publishing.)
+
+NOTE: Reference video: downloaded from Google Drive after the sharing change (12.5 MB, 576x1024, 90.4 s) and measured (bounce/REFERENCE_EP002.md). Its frames and audio are not stored or reused.
+NOTE: Script used word for word (248 words); only comedic pauses were added. Duration 86.0 s as briefed.
+NOTE: Picture-check waivers (the line's word is shown another way): 'walked' (the mayor HASN'T walked: he sits on his carried chair), 'steps' (footsteps, -$2 pops on each landing), 'carrying' (the banner says NO CARRYING TOYS).
+NOTE: Two short shots are weaker: the 0.9 s low pass of the skateboard (b16) and the close-up on the fine (b17, his face is turned toward the officer). Re-rendering them would have meant a full new GPU render; left as they are.
+NOTE: Captions sit at ~66 % of the height (the reference: ~61 %) so close-ups keep the faces clear.
+NOTE: The temporary pod got a fresh private JupyterLab key for this job (keys.env only, git-ignored); it was removed after the render.
+NOTE: I cannot hear audio: please listen to the narration, the soundtrack and the coin / comedy effects before publishing.

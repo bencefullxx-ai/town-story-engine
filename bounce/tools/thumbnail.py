@@ -1,6 +1,7 @@
 """A vertical thumbnail (1080x1920 PNG) from a frame of the finished video plus a big title in the caption style.
 
     python bounce/tools/thumbnail.py <video.mp4> <seconds> <out.png> "LINE ONE" "LINE TWO" [...]
+    python bounce/tools/thumbnail.py <frame.png> 0 <out.png> "LINE ONE" ...    (a clean render: no captions)
 
 The frame is taken from the video itself (captions included if any: pick a moment between words), slightly
 brightened and saturated; the title sits in the top third: Fredoka Bold in golden yellow with a very thick black
@@ -59,9 +60,14 @@ def title(img, lines, top=0.06):
 def main():
     video, t, out = sys.argv[1], float(sys.argv[2]), sys.argv[3]
     lines = sys.argv[4:] or ["EVERY STEP", "COSTS $1"]
-    tmp = out + ".frame.png"
-    img = frame(video, t, tmp)
-    os.remove(tmp)
+    if video.lower().endswith(".png"):                 # a clean frame (rendered without captions)
+        img = Image.open(video).convert("RGB")
+    else:
+        tmp = out + ".frame.png"
+        img = frame(video, t, tmp)
+        os.remove(tmp)
+    if img.size != (1080, 1920):
+        img = img.resize((1080, 1920), Image.LANCZOS)
     img = ImageEnhance.Color(img).enhance(1.15)
     img = ImageEnhance.Brightness(img).enhance(1.04)
     img = title(img, lines)
