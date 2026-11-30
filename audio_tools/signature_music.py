@@ -1,7 +1,7 @@
 """The signature background soundtrack: one music track under every video, looped seamlessly to the last frame.
 
 Settings (settings.py defaults, settings.json "signature_music"):
-    {"enabled": true, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 8,
+    {"enabled": true, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 4,
      "fade_out": 3.0}
 Every video uses the signature track (no plan setting needed). A plan.json "soundtrack" changes that only for
 episodes made before it ("generated": their own mood music, suspense_audio.py) or when the user asks for different
@@ -28,7 +28,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SR = 48000
-DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 8,
+DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 4,
            "fade_out": 3.0}
 
 

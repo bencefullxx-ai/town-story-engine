@@ -95,14 +95,15 @@ normalised. Saved in `settings.py` defaults and `settings.json` `"voice_style": 
 The user's signature background track **`assets/music/DanBloxStory_background.wav`** (2026-11-30) is the music of
 EVERY video. Do not ask about music, do not generate mood music for new episodes, do not swap it for another track
 unless the user asks. Code: `audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` /
-`settings.json` (`db_under_voice` 18, `duck_db` 8, `fade_out` 3.0).
+`settings.json` (`db_under_voice` 18, `duck_db` 4, `fade_out` 3.0).
 
 - **How it plays:** the track is 10 s of music, then a closing hit and silence. Only the music part is used: from
   its start, then looped seamlessly by jumping back by whole bars at beat-aligned points where the music matches
   (found once, cached in `assets/music/DanBloxStory_background.loop.json`), each jump crossfaded with the track's own
   continuation, from the first frame to the final frame, ending in a natural 3 s fade on the last frame.
 - **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** 18 dB under the
-  voice, dipped 8 dB more whenever anyone speaks (starts just before the words, holds through the gaps between
+  voice, dipped only 4 dB more whenever anyone speaks (the user wants to hear the music under the
+  dialogue too) (starts just before the words, holds through the gaps between
   words, comes back up gently), dialogue, narration, sound effects and ambience untouched, same master
   (-14 LUFS, true peak under -1 dB).
 - **Older episodes** (`death_clock`, `death_clock_v2`) were made before it: their plans say
