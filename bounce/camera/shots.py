@@ -492,6 +492,16 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
                 follow, lead, start, fg)
 
 
+def place(S, t, pos, target, fov=50.0, move="hold", amount=None, drift=None, roll=0.0):
+    """A hand-placed camera exactly at `pos` looking at `target` (world studs): out of a window down onto the
+    street, under a bed, through a doorway. Moves (push / pull / orbit / hold) work as in shot()."""
+    d = _sub(tuple(pos), tuple(target))
+    dist = math.sqrt(_dot(d, d)) or 1e-6
+    v = dict(tx=target[0], ty=target[1], tz=target[2], dist=dist, az=math.degrees(math.atan2(-d[0], d[1])),
+             el=math.degrees(math.asin(max(-1.0, min(1.0, d[2] / dist)))), fov=fov, roll=0.0, sx=0.0, sy=0.0)
+    return _cut(S, t, v, [], "place", move, amount, drift, roll)
+
+
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,
         drift=None, **kw):
     """Over-the-shoulder (V3 S6/S10, V3 S9): the camera sits behind `over`'s shoulder at shoulder height and

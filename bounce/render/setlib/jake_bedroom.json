@@ -1,0 +1,58 @@
+{
+ "use": "Jake's bedroom, upstairs in his house on maple_street: bed (hide under it), pillow, bedside lamp, desk with a piggy bank, corkboard (the newspaper clipping), window onto the street (the ice cream truck outside)",
+ "look": "street_night",
+ "surface": "wood",
+ "ambience": [
+  "amb_house",
+  30
+ ],
+ "stage": [
+  -10,
+  -7,
+  10,
+  11
+ ],
+ "lanes": [],
+ "spots": [],
+ "outside": {
+  "truck_under_lamp": [
+   -14.0,
+   -39.5,
+   -10.7,
+   90
+  ],
+  "truck_curb": [
+   4.0,
+   -39.5,
+   -10.7,
+   90
+  ]
+ },
+ "anchors": {
+  "bed": [
+   -7.9,
+   -3.5
+  ],
+  "pillow": [
+   -7.9,
+   -6.35,
+   3.8
+  ],
+  "window": [
+   0.0,
+   -6.4
+  ],
+  "desk": [
+   7.6,
+   -5.0
+  ],
+  "door": [
+   9.5,
+   7.5
+  ],
+  "bedside": [
+   -4.2,
+   -6.9
+  ]
+ }
+}

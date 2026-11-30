@@ -23,7 +23,10 @@ FAR_X = [-108.0, -72.0, -36.0, 0.0, 36.0, 72.0, 108.0]
 NEAR_X = [-90.0, -54.0, -18.0, 18.0, 54.0, 90.0]
 
 
-def build(rng, lk, palette=None, seed=11):
+def build(rng, lk, palette=None, seed=11, skip=(), jake=(0, 0.0), oliver=(0, -36.0), vary=0):
+    """skip: houses (row, x) left out (a bedroom set builds its own room there, see render/bedroom_kit.py).
+    jake / oliver: which houses get Jake's blue and Oliver's yellow colours (None = none).
+    vary: another mix of storeys / garages / doors (another neighbourhood)."""
     night = bool(lk.get("night"))
     R = random.Random(seed)
     plane("lawn", -900, -900, 900, 900, 0.0, S.grass_mat("st_lawn"))
@@ -52,16 +55,19 @@ def build(rng, lk, palette=None, seed=11):
     for row, (yy, xs, f) in enumerate(((FAR_Y, FAR_X, 1), (NEAR_Y, NEAR_X, -1))):
         for k, x in enumerate(xs):
             style = dict(siding=pal[(k * 3 + row * 5) % len(pal)], roof=T.ROOFS[(k + row) % len(T.ROOFS)],
-                         door=T.DOORS[(k * 2 + row) % len(T.DOORS)], storeys=2 if (k + row) % 3 else 1,
-                         garage=(1 if k % 2 else -1) if (k + row) % 2 == 0 else 0,
+                         door=T.DOORS[(k * 2 + row + vary) % len(T.DOORS)], storeys=2 if (k + row + vary) % 3 else 1,
+                         garage=(1 if k % 2 else -1) if (k + row + vary) % 2 == 0 else 0,
                          shutter=T.shade(pal[(k * 3 + row * 5 + 2) % len(pal)], 0.6))
-            if row == 0 and x == 0.0:                               # Jake's house: blue, two storeys, garage right
+            if (row, x) == jake:                                     # Jake's house: blue, two storeys, garage right
                 style.update(siding="#8fc4ec", roof="#3e4f6b", door="#b3322f", storeys=2, garage=1, shutter="#2c4a73")
-            if row == 0 and x == -36.0:                              # Oliver's house: yellow, two storeys
+            if (row, x) == oliver:                                   # Oliver's house: yellow, two storeys
                 style.update(siding="#f7d774", roof="#6b3f35", door="#2f5fb3", storeys=2, garage=0, shutter="#6b4f2a")
-            B = Batch("house_%d_%d" % (row, k))
-            a = T.house(B, x, yy, f, style, R, night, lit_share=0.6 if night else 0.0)
-            B.build()
+            if (row, x) in skip:                                     # no house, but keep its yard
+                a = dict(skipped=True, style=style)
+            else:
+                B = Batch("house_%d_%d" % (row, k))
+                a = T.house(B, x, yy, f, style, R, night, lit_share=0.6 if night else 0.0)
+                B.build()
             houses[(row, x)] = a
             # front walk (sidewalk -> porch steps), driveway (sidewalk -> garage), mailbox, fence or hedge
             y_side, y_porch = -f * 14.5, yy + f * 7.0

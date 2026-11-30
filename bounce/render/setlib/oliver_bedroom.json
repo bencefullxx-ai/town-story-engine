@@ -1,0 +1,44 @@
+{
+ "use": "Oliver's bedroom, upstairs in his yellow house on maple_street (twenty years ago): bed, window onto the street",
+ "look": "street_night",
+ "surface": "wood",
+ "ambience": [
+  "amb_house",
+  30
+ ],
+ "stage": [
+  -10,
+  -7,
+  10,
+  11
+ ],
+ "lanes": [],
+ "spots": [],
+ "outside": {
+  "truck_curb": [
+   -24.0,
+   -39.5,
+   -10.7,
+   90
+  ]
+ },
+ "anchors": {
+  "bed": [
+   -7.9,
+   -3.5
+  ],
+  "pillow": [
+   -7.9,
+   -6.35,
+   3.8
+  ],
+  "window": [
+   0.0,
+   -6.4
+  ],
+  "door": [
+   9.5,
+   7.5
+  ]
+ }
+}

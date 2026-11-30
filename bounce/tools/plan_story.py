@@ -18,6 +18,7 @@ plan.json
             {"who": "leo", "do": "face", "face": "love", "at": "w5"},
             {"who": "leo", "do": "fall", "at": "w9"}],                          fall: the IMPACT lands at that word
      "shots": [{"at": "w0", "on": "leo", "size": "medium", "height": "chest", "az": 45, "follow": true}],  optional
+               (or a hand-placed camera: {"at": "w3", "cam": [x, y, z], "target": [x, y, z], "fov": 40, "move": "push"})
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
@@ -995,6 +996,13 @@ def build_beat(plan, i):
     group = list(actors.values())
     if b.get("shots"):
         for sh in b["shots"]:
+            if "cam" in sh:                          # hand-placed: {"cam": [x, y, z], "target": [x, y, z], "fov"}
+                t = at(sh.get("at", 0.0))
+                c = C.place(S, 0.0 if t < 0.06 else t, sh["cam"], sh["target"], fov=sh.get("fov", 50.0),
+                            move=sh.get("move", "hold"), amount=sh.get("amount"), roll=sh.get("roll", 0.0))
+                if "punch" in sh:
+                    C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
+                continue
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))

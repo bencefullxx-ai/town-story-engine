@@ -1,0 +1,61 @@
+{
+ "use": "a different neighborhood (other colours, other houses): the ending's street; same layout as maple_street",
+ "look": "day",
+ "surface": "concrete",
+ "ambience": [
+  "amb_suburb",
+  30
+ ],
+ "stage": [
+  -24,
+  -14,
+  24,
+  12
+ ],
+ "lanes": [
+  [
+   -90,
+   -12.0,
+   90,
+   -12.0
+  ],
+  [
+   -90,
+   12.0,
+   90,
+   12.0
+  ]
+ ],
+ "spots": [
+  [
+   -26,
+   -20,
+   20
+  ],
+  [
+   24,
+   -21,
+   -25
+  ],
+  [
+   -46,
+   -19,
+   10
+  ],
+  [
+   44,
+   -20,
+   -10
+  ],
+  [
+   -24,
+   19,
+   160
+  ],
+  [
+   26,
+   20,
+   200
+  ]
+ ]
+}

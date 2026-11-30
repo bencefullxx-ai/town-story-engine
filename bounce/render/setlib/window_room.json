@@ -1,0 +1,41 @@
+{
+ "use": "a ground-floor kid's room in another neighbourhood (pine_street), window onto the front yard and the street: the last shots",
+ "look": "street_night",
+ "surface": "wood",
+ "ambience": [
+  "amb_house",
+  28
+ ],
+ "stage": [
+  -10,
+  -7,
+  10,
+  11
+ ],
+ "lanes": [],
+ "spots": [],
+ "outside": {
+  "truck_curb": [
+   12.0,
+   -39.5,
+   -1.2,
+   90
+  ],
+  "yard_window": [
+   0.0,
+   -12.5,
+   -1.2,
+   0
+  ]
+ },
+ "anchors": {
+  "window": [
+   0.0,
+   -6.4
+  ],
+  "bed": [
+   -7.9,
+   -3.5
+  ]
+ }
+}
