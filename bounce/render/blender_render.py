@@ -181,6 +181,8 @@ for name, avatar in data["actors"].items():
 
 import timers as btimers  # noqa: E402  (floating death timers, plan "timers")
 btimers.build(data, cam)
+import money as bmoney  # noqa: E402  (money over heads, pops, coins: plan "money")
+bmoney.build(data, cam)
 
 # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
 HELD = {}
@@ -725,6 +727,7 @@ def _apply_frame(scn, *_):
             _morph(name, st, fn)
     bsets.update_effects(scn.frame_current, data, fr)
     btimers.update(scn.frame_current, data, fr)
+    bmoney.update(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 

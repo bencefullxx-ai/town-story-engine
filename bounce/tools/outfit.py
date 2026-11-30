@@ -413,6 +413,112 @@ def claws(av, k, colour="#1d1b1a"):
                                       tint=tint, verts=V, normals=N, uvs=[[0.0, 0.0]] * len(V), faces=F))
 
 
+def _box_acc(av, part, c, s, colour, aid, rot=0.0):
+    """a solid-colour box accessory on a body part (part-local studs; the character looks toward -z, so the back
+    is +z and up is +y). rot: degrees about the part's z axis (tilt sideways)."""
+    tint = (rgb(colour) / 255.0).tolist()
+    cx, cy, cz = c
+    hx, hy, hz = s[0] / 2, s[1] / 2, s[2] / 2
+    ca, sa = math.cos(math.radians(rot)), math.sin(math.radians(rot))
+    P = [(x, y, z) for x in (-hx, hx) for y in (-hy, hy) for z in (-hz, hz)]
+    P = [(cx + x * ca - y * sa, cy + x * sa + y * ca, cz + z) for x, y, z in P]
+    quads = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    V, N, F = [], [], []
+    for q in quads:
+        a, b, cc, d = (np.array(P[i], float) for i in q)
+        n = np.cross(b - a, cc - a)
+        n = (n / (np.linalg.norm(n) or 1.0)).tolist()
+        for tri in ((a, b, cc), (a, cc, d)):
+            F.append([len(V), len(V) + 1, len(V) + 2])
+            V += [list(v) for v in tri]
+            N += [n, n, n]
+    _merge_acc(av, part, aid, tint, V, N, F)
+
+
+def _merge_acc(av, part, aid, tint, V, N, F):
+    for a in av["accessories"]:                                     # same colour on the same part: one mesh
+        if a.get("id") == aid:
+            off = len(a["verts"])
+            a["verts"] += V
+            a["normals"] += N
+            a["uvs"] += [[0.0, 0.0]] * len(V)
+            a["faces"] += [[i + off for i in f] for f in F]
+            return
+    av["accessories"].append(dict(id=aid, name=aid, part=part, texture=None, tint=tint, verts=V, normals=N,
+                                  uvs=[[0.0, 0.0]] * len(V), faces=F))
+
+
+def _gem_acc(av, part, c, r, colour, aid):
+    """an octahedron (a cut diamond) accessory."""
+    tint = (rgb(colour) / 255.0).tolist()
+    cx, cy, cz = c
+    tips = [(cx, cy + r * 1.3, cz), (cx, cy - r * 1.1, cz)]
+    ring = [(cx + r * math.cos(k * math.pi / 3), cy, cz + r * math.sin(k * math.pi / 3)) for k in range(6)]
+    V, N, F = [], [], []
+    for tip in tips:
+        for k in range(6):
+            a, b, cc = np.array(tip, float), np.array(ring[k], float), np.array(ring[(k + 1) % 6], float)
+            n = np.cross(b - a, cc - a)
+            n = n / (np.linalg.norm(n) or 1.0)
+            if np.dot(n, a - np.array(c)) < 0:
+                b, cc, n = cc, b, -n
+            F.append([len(V), len(V) + 1, len(V) + 2])
+            V += [list(a), list(b), list(cc)]
+            N += [n.tolist()] * 3
+    _merge_acc(av, part, aid, tint, V, N, F)
+
+
+def backpack(av, kind="school"):
+    """a backpack on the torso's back (+z), its straps over the shoulders. kind: school (plain), books (books
+    sticking out of the top), soldiers (bulging, a heap of tiny green toy soldiers spilling out), torn (ripped open,
+    empty, a flap hanging), diamonds (a pink bag full of diamonds)."""
+    body = {"diamonds": "#f472b6", "soldiers": "#2563eb", "torn": "#2563eb"}.get(kind, "#2563eb")
+    dark = {"diamonds": "#be185d"}.get(kind, "#1e3a8a")
+    big = 1.25 if kind == "soldiers" else 1.0
+    T = "Torso"
+    if kind == "torn":                                              # ripped: lower half, flap hanging open
+        _box_acc(av, T, (0, -0.45, 0.95), (1.5, 0.75, 0.85), body, "pack_body")
+        _box_acc(av, T, (0.38, 0.05, 0.98), (0.62, 0.35, 0.75), body, "pack_body", rot=18)
+        _box_acc(av, T, (-0.55, 0.2, 1.05), (0.5, 0.7, 0.1), dark, "pack_dark", rot=-35)
+    else:
+        _box_acc(av, T, (0, -0.1, 0.5 + 0.45 * big), (1.5 * big, 1.65 * big, 0.9 * big), body, "pack_body")
+        _box_acc(av, T, (0, 0.62 * big, 0.5 + 0.47 * big), (1.56 * big, 0.3, 0.95 * big), dark, "pack_dark")
+        _box_acc(av, T, (0, -0.45 * big, 0.5 + 0.92 * big), (1.0, 0.6, 0.12), dark, "pack_dark")   # front pocket
+    for x in (-0.5, 0.5):                                           # straps: over the shoulder, down the chest
+        _box_acc(av, T, (x, 0.95, 0.0), (0.24, 0.12, 1.08), dark, "pack_dark")
+        _box_acc(av, T, (x, 0.25, -0.53), (0.24, 1.45, 0.07), dark, "pack_dark")
+    top = -0.1 + 0.83 * big
+    if kind == "books":
+        cols = ["#ef4444", "#22c55e", "#facc15", "#a855f7", "#f97316", "#06b6d4"]
+        for k, x in enumerate((-0.55, -0.33, -0.1, 0.12, 0.34, 0.56)):
+            h = 0.75 + 0.18 * (k % 3)
+            _box_acc(av, T, (x, top + h / 2 - 0.1, 0.95), (0.2, h, 0.78), cols[k], "pack_book%d" % k,
+                     rot=(-8 + 5 * k) if k % 2 else 4)
+    if kind == "soldiers":
+        rng = np.random.RandomState(5)
+        for k in range(70):
+            x = rng.uniform(-0.85, 0.85)
+            hgt = 0.55 * (1 - (abs(x) / 0.95) ** 2) * rng.uniform(0.4, 1.0)
+            y = top + hgt + rng.uniform(-0.05, 0.08)
+            z = 0.5 + 0.45 * big + rng.uniform(-0.45, 0.45)
+            col = ["#4d7c0f", "#3f6212", "#65a30d"][k % 3]
+            _box_acc(av, T, (x, y, z), (0.11, 0.26, 0.11), col, "pack_soldier%d" % (k % 3),
+                     rot=rng.uniform(-90, 90))
+            _box_acc(av, T, (x, y + 0.17, z), (0.09, 0.09, 0.09), col, "pack_soldier%d" % (k % 3))
+        for k in range(10):                                         # a few falling down the sides
+            x = rng.choice([-1, 1]) * rng.uniform(0.95, 1.1)
+            y = rng.uniform(-0.9, 0.6)
+            _box_acc(av, T, (x, y, 1.0 + rng.uniform(-0.3, 0.3)), (0.11, 0.26, 0.11), "#4d7c0f", "pack_soldier0",
+                     rot=rng.uniform(-90, 90))
+    if kind == "diamonds":
+        rng = np.random.RandomState(9)
+        for k in range(9):
+            x = -0.6 + 1.2 * k / 8 + rng.uniform(-0.05, 0.05)
+            col = ["#67e8f9", "#a5f3fc", "#22d3ee"][k % 3]
+            _gem_acc(av, T, (x, top + 0.22 + rng.uniform(0, 0.25), 0.95 + rng.uniform(-0.25, 0.25)),
+                     0.2 + rng.uniform(0, 0.08), col, "pack_gem%d" % (k % 3))
+
+
 OUTFITS = {
     # name: base character; paint = outfit painter (none: the base's own clothes); height (metadata); scale (drawn
     # size, 1 = everyone; the renderer scales from the feet); drop / add / recolor accessories; skin; arms (longer
@@ -434,6 +540,15 @@ OUTFITS = {
                            face="white_eyes", role="what the driver really is (Episode 001): tall, long arms, "
                                                     "glowing white eyes, a huge smile, the uniform torn",
                            drop=["Mailman Bag", "mustache"], add=[("pizza_guy", "Red Cap", "#c9c4b6")]),
+    # Episode 002 (Every Step Costs $1): the hero is kai in his yellow hoodie; his backpack changes with the plan
+    "hero_pack": dict(base="kai", pack="school", role="the hero, school backpack (Episode 002)"),
+    "hero_books": dict(base="kai", pack="books", role="the hero, backpack stuffed with schoolbooks (Episode 002)"),
+    "hero_torn": dict(base="kai", pack="torn", role="the hero, backpack ripped open (Episode 002)"),
+    "hero_soldiers": dict(base="kai", pack="soldiers", role="the hero, backpack of 1000 toy soldiers (Episode 002)"),
+    "rich_girl": dict(base="skye", pack="diamonds", role="the richest girl in school: backpack of diamonds (Episode 002)"),
+    "baby": dict(base="ben", height=0.5, scale=0.5, role="a millionaire baby (Episode 002)"),
+    "bodyguard": dict(base="principal", role="the mayor's bodyguard: black suit, shades (Episode 002)",
+                      drop=["Stache"], add=[("skye", "Glasses", None)]),
 }
 
 
@@ -510,6 +625,8 @@ def build(name, spec):
         stretch_arms(av, spec["arms"])
         if spec.get("claws"):
             claws(av, spec["arms"])
+    if spec.get("pack"):                                              # Episode 002 backpacks (solid accessories)
+        backpack(av, spec["pack"])
     if spec.get("face"):                                              # its own face (+ glow mask if there is one)
         fdir = os.path.join(ROOT, "assets", "generated", "faces")
         shutil.copy(os.path.join(fdir, spec["face"] + ".png"), os.path.join(dst, "face.png"))

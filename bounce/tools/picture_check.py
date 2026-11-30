@@ -55,6 +55,10 @@ def _evidence(b):
             ev.add("held:*")
         if v == "ride":
             ev.add("prop:bike")
+        if v == "skate":                                 # Episode 002: riding a skateboard
+            ev.update({"verb:ride", "prop:skateboard"})
+        if v == "glide" and d.get("legs"):               # carriers marching under a chair (the mayor's bodyguards)
+            ev.update({"verb:carry", "verb:walk", "held:*"})
         if v == "bug":                                   # cooties stages: 0-1 spots, 2 antennae, 3 wings
             st = float(d.get("to", 1))
             ev.update({"bug:spots"} | ({"bug:antennae"} if st >= 2 else set()) | ({"bug:wings"} if st >= 3 else set()))

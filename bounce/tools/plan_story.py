@@ -556,6 +556,99 @@ def add_timers(S, plan, b, i, T0, actors):
     S.drains = drains
 
 
+# ------------------------------------------------------------------ money over heads (Episode 002)
+#
+# beat "money": {role: {"v": 302 | "keys": [[ref, dollars], ...], "per_step": -1 (each footstep), "per_land": -2
+#     (each jump landing), "pops": true ("+$1" / "-$1" pop-ups on those steps), "pop_text": "-$1", "coins": 0
+#     (coins flying out per step), "z": 6.6, "scale": 1.0, "hide": false}}
+# "money_events": [{"at": ref, "who": role, "dv": -50, "pop": "-$50"}]   a one-off change (a fine, a payout)
+# "coins": [{"kind": "burst" | "spray" | "rain", "at": ref, "until": ref, "who": role, "pos": [x, y, z], "n": 12,
+#            "area": [x0, y0, x1, y1], "z": 16}]                       gold "$" coins (render/money.py)
+# "dollars": [{"who": role, "at": ref, "until": ref, "rate": 2.5}]   green "$" signs floating up around someone
+# Every pop also plays a coin sound (coin_up / coin_down, quiet and varied).
+GOLD_POP, RED_POP, GREEN_POP = "#ffd21a", "#ff4040", "#4dff7a"
+
+
+def add_money(S, plan, b, i, T0, actors):
+    spec_all = b.get("money") or {}
+    if not (spec_all or b.get("money_events") or b.get("coins") or b.get("dollars")):
+        return
+    dur = S.duration
+    R = lambda v: round(_ref(plan, b, T0, v, dur), 4)  # noqa: E731
+    money, pops, coins = {}, [], []
+    snd_n = [0]
+
+    def snd(t, up, gain=None):
+        if t < 0 or t > dur:
+            return
+        snd_n[0] += 1
+        g = gain if gain is not None else (0.16 if up else 0.2)
+        S.effect(max(0.0, t), "sfx", name="coin_up" if up else "coin_down", gain=g)
+
+    for role, sp in spec_all.items():
+        if role not in actors:
+            continue
+        a = actors[role]
+        out = {k: sp[k] for k in ("z", "scale", "hide") if k in sp}
+        out["keys"] = sorted([[R(t), float(v)] for t, v in sp["keys"]]) if sp.get("keys") else [[0.0, float(sp.get("v", 0))]]
+        steps = []
+        ps, pl = sp.get("per_step", 0), sp.get("per_land", 0)
+        evs = sorted(a.events, key=lambda e: e["t"])
+        ptxt = sp.get("pop_text")
+        for e in evs:
+            dv = ps if e["name"] == "step" else (pl if e["name"] == "land" else 0)
+            if not dv or not (0.0 <= e["t"] <= dur):
+                continue
+            if sp.get("from") is not None and e["t"] < R(sp["from"]):
+                continue
+            if sp.get("until") is not None and e["t"] > R(sp["until"]):
+                continue
+            if not sp.get("pop_only"):                   # pop_only: the pop-ups and sounds, the keys set the value
+                steps.append([round(e["t"], 4), dv])
+            if sp.get("pops", True):
+                txt = ptxt or (("+$" if dv > 0 else "-$") + "{:,}".format(abs(int(dv))))
+                pops.append([round(e["t"], 4), role, txt, GOLD_POP if dv > 0 else RED_POP])
+                snd(e["t"], dv > 0)
+            if sp.get("coins"):
+                coins.append({"kind": "burst", "t0": round(e["t"], 4), "who": role, "n": sp["coins"], "h": 3.4,
+                              "up": 9, "spread": 3.5, "seed": 1000 * i + len(coins), "life": 1.1, "size": 0.8})
+        out["steps"] = steps
+        money[role] = out
+    for ev in b.get("money_events", []):
+        if ev["who"] not in actors:
+            continue
+        t = R(ev["at"])
+        if ev["who"] in money:
+            money[ev["who"]]["steps"].append([t, float(ev["dv"])])
+        if ev.get("pop", True):
+            txt = ev["pop"] if isinstance(ev.get("pop"), str) else (("+$" if ev["dv"] > 0 else "-$") + "{:,}".format(abs(int(ev["dv"]))))
+            pops.append([t, ev["who"], txt, GOLD_POP if ev["dv"] > 0 else RED_POP, ev.get("dx"), ev.get("dz")])
+        snd(t, ev["dv"] > 0, gain=ev.get("gain", 0.4))
+    for c in b.get("coins", []):
+        cc = {k: c[k] for k in ("kind", "who", "pos", "n", "area", "z", "h", "up", "spread", "life", "size") if k in c}
+        cc["t0"] = R(c.get("at", 0.0))
+        cc["t1"] = R(c.get("until", "end")) if c.get("kind", "burst") != "burst" else cc["t0"]
+        cc["seed"] = 77 * i + len(coins)
+        if cc.get("who") and cc["who"] not in actors:
+            continue
+        coins.append(cc)
+    for d in b.get("dollars", []):
+        if d["who"] not in actors:
+            continue
+        t0, t1 = R(d.get("at", 0.0)), R(d.get("until", "end"))
+        rate = d.get("rate", 2.5)
+        import random as _r
+        rng = _r.Random(i * 13 + len(pops))
+        t = t0
+        while t < t1:
+            pops.append([round(t, 4), d["who"], d.get("text", "$"), d.get("color", GREEN_POP),
+                         rng.uniform(-1.8, 1.8), rng.uniform(1.0, 4.5)])
+            t += 1.0 / rate * rng.uniform(0.7, 1.3)
+    for m in money.values():
+        m["steps"].sort()
+    S.money, S.pops, S.coins = money, pops, coins
+
+
 def build_beat(plan, i):
     global BELLY
     BELLY = plan.p.get("belly", True)
@@ -649,6 +742,52 @@ def build_beat(plan, i):
             S.effect(t + 0.1, "sfx", name="whoosh", gain=0.5)
         elif verb == "backwards":
             backwards(a, t, t + d.get("dur", 1.4), d.get("dist", 5.0))
+        elif verb == "glide":                        # moves with no steps (carried on a chair): {"to": [x, y], "dur"}
+            e = t + d.get("dur", 2.0)               # "legs": true = marching legs (carriers in step with a chair)
+            a.hold(t, ["root.x", "root.y"])
+            a.ch["root.x"].key(e, d["to"][0], "linear")
+            a.ch["root.y"].key(e, d["to"][1], "linear")
+            if d.get("legs"):
+                per = d.get("period", 0.5)
+                tp = t + per / 2
+                while tp < e:
+                    a.event(tp, "step", gait="walk")
+                    tp += per / 2
+
+                def _march(actor, tt, s_=t, e_=e, P=per, ph=d.get("phase", 0.0)):
+                    if tt < s_ or tt > e_:
+                        return {}
+                    k = math.sin(2 * math.pi * ((tt - s_) / P + ph))
+                    return {"lleg.swing": 24 * k, "rleg.swing": -24 * k, "root.z": 0.06 * abs(k)}
+                a.layer(_march)
+        elif verb == "skate":                        # rides a skateboard to "to" over "dur", pushing with the back
+            e = t + d.get("dur", 2.0)               # foot every "push" s: every push is a step event (it costs!)
+            a.hold(t, ["root.x", "root.y"])
+            a.ch["root.x"].key(e, d["to"][0], "linear")
+            a.ch["root.y"].key(e, d["to"][1], "linear")
+            per = d.get("push", 0.7)
+            pushes = []
+            tp = t + 0.1
+            while tp < e - 0.25:
+                pushes.append(tp)
+                a.event(tp + 0.18, "step", gait="walk")
+                tp += per
+
+            def _skate(actor, tt, s_=t, e_=e, P=tuple(pushes), hb=d.get("board", 0.45)):
+                if tt < s_ - 0.05 or tt > e_ + 0.4:
+                    return {}
+                out = {"root.z": hb, "larm.swing": -14, "rarm.swing": 14, "torso.pitch": 6,
+                       "lleg.swing": 10, "rleg.swing": -4}
+                for p in P:
+                    u = (tt - p) / 0.36
+                    if 0 <= u <= 1:
+                        k = math.sin(math.pi * u)
+                        out["rleg.swing"] = -40 * k
+                        out["root.z"] = hb - 0.22 * k
+                        out["torso.pitch"] = 6 + 10 * k
+                return out
+            a.layer(_skate)
+            S.effect(t, "sfx", name="skate_roll", gain=d.get("gain", 0.45), dur=max(0.5, e - t))
         elif verb == "get_up":
             FL.get_up(a, t, scene=S)
         elif verb == "help_up":
@@ -997,6 +1136,7 @@ def build_beat(plan, i):
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     add_timers(S, plan, b, i, T0, actors)
+    add_money(S, plan, b, i, T0, actors)
     for sx_ in b.get("sfx", []):                     # [name, at, gain(, seconds: cut it there with a short fade)]
         S.effect(at(sx_[1]), "sfx", name=sx_[0], gain=sx_[2], **({"dur": float(sx_[3])} if len(sx_) > 3 else {}))
     _add_blinks(S, i)

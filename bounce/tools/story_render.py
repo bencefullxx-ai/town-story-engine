@@ -165,11 +165,13 @@ caps = []
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    text = w.strip('".,!?;:¿¡\u201c\u201d').lower()
+    raw = w.strip('".,!?;:¿¡\u201c\u201d')
+    text = raw.lower()
     hl = {h.lower() for h in PLAN.get("highlight", [])}      # plan "highlight": key words in yellow
     if text:
-        st = "ref_word" if PLAN.get("captions") == "reference" else "word"      # DanBloxStory: reference captions
-        caps.append([t0, t1, text, st + "_hl" if text in hl or text.strip("'") in hl else st])
+        st = {"reference": "ref_word", "reference2": "ref2_word"}.get(PLAN.get("captions"), "word")
+        shown = raw.replace("\u2019", "'") if st == "ref2_word" else text    # Episode 002 reference: own case
+        caps.append([t0, t1, shown, st + "_hl" if text in hl or text.strip("'") in hl else st])
 data = dict(fps=FPS, captions=caps, effects=[])
 if not args.audio_only:
     post.captions(fdir, data)

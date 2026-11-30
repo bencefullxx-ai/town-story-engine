@@ -235,3 +235,4 @@ def animate(root, anim, fps):
 PL.BUILDERS.update(icecream_truck=icecream_truck)
 
 import proplib_ep001  # noqa: E402,F401  (Episode 001 props: posters, signs, the evidence board, ...)
+import proplib_ep002  # noqa: E402,F401  (Episode 002 props: palanquin, coins, signs, marbles, soldiers, ...)

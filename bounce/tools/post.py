@@ -57,6 +57,12 @@ REF_FONTS = [(os.path.join(ROOT, "assets", "fonts", "Montserrat-900.ttf"), None)
 STYLES["ref_word"] = dict(fonts=REF_FONTS, cap=36.0 / 540, base=0.785, pitch=60 / 960, stroke=6.0 / 540, track=0.0,
                           wrap=0.9, color=(226, 253, 7), pop=True)
 STYLES["ref_word_hl"] = dict(STYLES["ref_word"], cap=48.0 / 540)
+# "ref2_word": the Episode 002 reference (a comedy Roblox story Short, measured 2026-11-30): ONE big word in its
+# own case (not lowercase), rounded heavy (Fredoka Bold), golden yellow #FFEC43, very thick black outline + soft
+# shadow, centred at ~61 % of the height, a bouncy pop-in (0.85 -> 1.08 -> 1.0); long words shrink to fit.
+STYLES["ref2_word"] = dict(fonts=WORD_FONTS, cap=66.0 / 540, base=0.645, pitch=60 / 960, stroke=9.0 / 540,
+                           track=0.0, wrap=0.9, color=(255, 236, 67), pop="bounce", fit=True)
+STYLES["ref2_word_hl"] = dict(STYLES["ref2_word"], cap=76.0 / 540)
 
 
 def _setvar(f, var):
@@ -121,6 +127,13 @@ def _layout(img, text, style, baseline_px=None, scale=1.0):
     font = _font(style, round(cap * 4) / 4)
     track = st["track"] * font.size
     sw = max(1, int(round(st["stroke"] * W * scale)))
+    if st.get("fit"):                          # one long word: shrink it to fit the width
+        w0 = _advances(font, text, track)[1]
+        if w0 > st["wrap"] * W:
+            cap *= st["wrap"] * W / w0
+            font = _font(style, round(cap * 4) / 4)
+            track = st["track"] * font.size
+            sw = max(1, int(round(st["stroke"] * W * scale * min(1.0, st["wrap"] * W / w0 + 0.25))))
     lines = _wrap(font, text, track, st["wrap"] * W)
     y = baseline_px if baseline_px is not None else st["base"] * H
     out = []
@@ -161,7 +174,11 @@ def _draw_caps(img, live, t, fps):
         style = style if style in STYLES else "title"
         st = STYLES[style]
         scale = 1.0
-        if st.get("pop"):
+        if st.get("pop") == "bounce":              # 0.85 -> 1.08 -> 1.0 over 4 frames (the Episode 002 reference)
+            k = (t - t0) * 30.0
+            if k < 4:
+                scale = [0.85, 1.08, 1.03, 1.0][max(0, min(3, int(k)))]
+        elif st.get("pop"):
             k = (t - t0) * 30.0                    # 30-fps frames since the caption appeared
             if k < 3:
                 u = min(1.0, max(0.0, k / 3.0))

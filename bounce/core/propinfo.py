@@ -66,7 +66,20 @@ PROPS = {
     "flashlight": dict(size=(0.4, 1.0, 0.4), hand=True, grip=(0.0, 0.0, -1.9), hold_rot=(0.0, 0.0, 0.0)),
     "music_note": dict(size=(1.4, 0.5, 2.0)),
     "police_car": dict(size=(15.0, 7.0, 6.2)),
-    "frost_marks": dict(size=(26.0, 8.0, 0.2)),          # front +y; serving window + menu on the right (+x)
+    "frost_marks": dict(size=(26.0, 8.0, 0.2)),
+    # Episode 002 story props (render/proplib_ep002.py)
+    "palanquin": dict(size=(5.0, 12.0, 7.7)),
+    "coin_pile": dict(size=(3.8, 3.8, 1.3)),
+    "sign_board": dict(size=(4.4, 0.4, 6.5)),
+    "banner2": dict(size=(12.6, 0.4, 9.8)),
+    "marble_bag": dict(size=(1.3, 1.1, 1.5), hand=True, grip=(0.0, 0.0, -2.1), hold_rot=(-90.0, 0.0, 0.0)),
+    "money_bag": dict(size=(1.7, 1.6, 1.9), hand=True, grip=(0.0, 0.0, -2.3), hold_rot=(-90.0, 0.0, 0.0)),
+    "fine_ticket": dict(size=(1.64, 0.05, 1.06), hand=True),
+    "soldier_bin": dict(size=(4.4, 3.0, 2.3)),
+    "book": dict(size=(1.0, 1.3, 0.28)),
+    "cash_register": dict(size=(2.0, 1.6, 2.2)),
+    "sneaker": dict(size=(0.7, 1.5, 0.7)),
+    "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),          # front +y; serving window + menu on the right (+x)
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
