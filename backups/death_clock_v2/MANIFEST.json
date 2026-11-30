@@ -1,11 +1,19 @@
 {
   "video": "death_clock_v2",
-  "made": "2026-11-30 00:32:26",
-  "pod": "sm539bzevmxeak",
+  "made": "2026-11-30 01:12:10",
+  "pod": "ukdjbax8mkfe71",
   "files": {
     "plan.json": {
       "bytes": 23815,
       "sha256": "fa81acf8a3fcb9801df1ae37b6cf6d2d2748d0f1c24ce5e056f256870724edf5"
+    },
+    "production.json": {
+      "bytes": 407,
+      "sha256": "39978a9ccd7c993e29efd1f7d96e6df2d14b9f38a23fa3e9c30f41b14488801f"
+    },
+    "qc.json": {
+      "bytes": 1733,
+      "sha256": "23e34b001c5051a2c21c5c9b12743e86991848e82543eea21f01b8a7020aa5f9"
     },
     "script.txt": {
       "bytes": 1623,
@@ -30,6 +38,16 @@
     "audio/vo.wav": {
       "bytes": 8184980,
       "sha256": "b3d525f593e2c93a0f3ccf36800ca5c62964ff0c8bb483131cc86ac75a3d1c5a"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 182702,
+      "sha256": "970baf797019bbb779b561282a8aa0abeeb3d223d96a4d8120173c98b8a26410"
     }
+  },
+  "finished_video": {
+    "file": "bounce/clips/death_clock_v2/out.mp4",
+    "bytes": 62039732,
+    "sha256": "6adebea5bff868e8eb2636a716f5185d4b372cf2db32a1c28fa0355c309c15f0",
+    "check": "h264 1080x1920 + aac audio, 87.0 s, decodes cleanly"
   }
 }
