@@ -10,6 +10,7 @@ FAIL (must be fixed, then the affected scenes re-rendered):
   frames        frame count = duration x fps (no missing frames)
   decode        a full decode of the file finds no errors
   black         no black frames anywhere (blackdetect); no "to be continued" card
+  flash         no 1-6 frame flash of one flat colour between detailed frames (a camera passing through a hedge)
   story         complete-story rules (story_check.py): no cliffhanger text, the last line ends the story
   ending        the last spoken word ends >= 1.0 s before the video does (the characters get to react)
   hook          a line starts in the first 0.6 s
@@ -43,6 +44,33 @@ def probe(path):
               "duration:"
               "format=duration", "-of", "json", path])
     return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def blank_flashes(video, fps, max_run=6):
+    """1-6 nearly featureless frames (one flat colour: a camera inside a hedge, a wall, the ground) between
+    detailed frames: a flash the viewer sees. The caption band (below 57 % height) is ignored.
+    -> [(start seconds, frames)]"""
+    import numpy as np
+    W, H = 54, 55
+    p = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", "crop=iw:ih*0.57:0:0,scale=%d:%d,format=gray"
+                        % (W, H), "-f", "rawvideo", "-pix_fmt", "gray", "-"], capture_output=True)
+    a = np.frombuffer(p.stdout, np.uint8)
+    if not len(a):
+        return []
+    std = a[: len(a) // (W * H) * W * H].reshape(-1, H, W).astype(np.float32).reshape(-1, W * H).std(axis=1)
+    flat = std < 4.0
+    out, i, n = [], 0, len(std)
+    while i < n:
+        if flat[i]:
+            j = i
+            while j < n and flat[j]:
+                j += 1
+            if j - i <= max_run and i > 0 and j < n and std[i - 1] > 15 and std[j] > 15:
+                out.append((i / float(fps), j - i))
+            i = j
+        else:
+            i += 1
+    return out
 
 
 def run_qc(clip, video=None, out_dir=None, timescale=1.0):
@@ -102,6 +130,9 @@ def run_qc(clip, video=None, out_dir=None, timescale=1.0):
     frozen = re.findall(r"freeze_start: ([\d.]+)", fz.stderr)
     add("static", not frozen, "none" if not frozen else "3 s+ with almost no change at %s s" % ", ".join(frozen[:5]),
         "WARN")
+    fl = blank_flashes(video, fps)
+    add("flash", not fl, "none" if not fl else "%d blank flash(es) (camera inside something?) at %s s" % (
+        len(fl), ", ".join("%.2f (%d fr)" % f for f in fl[:6])))
 
     import story_check
     sc = story_check.check(clip)

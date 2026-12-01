@@ -46,7 +46,7 @@ python make_video.py restyle <name> [--signature]    old voice style on an episo
 python make_video.py voices <name> export            voice_export/voices_only.wav (ALL voices, nothing else) + timing data
 python make_video.py voices <name> replace <folder>  the user's changed voices_only back in -> out_new_voices.mp4 (no render)
 python make_video.py voices <name> selftest          proves the replacement on fake changed voices (exact timing)
-python make_video.py qc <name>                       quality control of the finished MP4 (>= 61 s, format, frames, audio, story)
+python make_video.py qc <name>                       quality control of the finished MP4 (>= 61 s, format, frames, flashes, audio, story)
 python new_character.py ...                          make a character (see CHARACTERS.md)
 python make_video.py gpu keygen|connect|setup|check|status   GPU server over SSH (remote_gpu/README.md)
 python make_video.py final <name> --gpu              draw the frames on the GPU server
@@ -131,7 +131,14 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   JupyterLab password): print only the fields you need (status, uptime, cost). Set the temporary pod's key once per
   job and wait ~60 s before starting it (a key change right before a start answered 404 and failed the run). The
   pod's 20-minute idle safety net stops it between a kept-on preview and the final: review the preview and start
-  the final within 15 minutes, or accept a fresh setup (~3 min).
+  the final within 15 minutes, or accept a fresh setup (~3 min). If this session restarts while a render or its
+  download is running, the pod keeps running and billing: check it at once (status field only) and run
+  `make_video.py pod finish <name>` (download, verify, QC, back up, stop; settings `runpod.pod_id` must name that
+  pod), then put `pod_id` back and remove the temporary key from keys.env.
+- **Review every frame before delivering (lesson 2026-12-01):** contact sheets miss 0.1 s glitches. QC's `flash`
+  check finds 1-6 frame flashes of one flat colour (Episode 003 had four: a camera passing through a hedge). A
+  glitch that short can be fixed in the finished MP4 without a re-render (FFmpeg `freezeframes`: hold the shot's
+  first clean frame), then encode the delivery file from that.
 - Episode 002 files: `examples/ep002_every_step/` (script.txt, voice.json, make_plan.py); working folder
   `bounce/clips/ep002_every_step/`; deliverables `Episode_002/`.
 
@@ -170,7 +177,8 @@ Every script and every storyboard is checked against it before staging.
   eyes, a slow turn, a move toward someone, a glowing crack (the moon is an egg). Plan beat `"moon": {"eyes":
   [[ref, 0..1]], "blink": [ref], "flicker": [ref], "turn": [[ref, deg]], "move": [[ref, x, y, z]], "crack": [[ref,
   0..1]], "widen": [[ref, w]], "shake": [[ref, ref, amp]], "glow": [[ref, x]]}`. Telephoto shots of it stay sharp
-  (depth of field is off beyond 150 studs).
+  (depth of field is off beyond 150 studs). Hand-placed shots aimed at something over 60 studs away (the moon)
+  push / pull with the lens only (`shots.FAR_LENS_ONLY`), so the camera never backs into hedges or the ground.
 - Props in `render/proplib_ep003.py`: `curtains` (anim `close`, `dark`), `siren_pole` (anim `alarm`), `planks`
   (anim `nail`), `hammer`, `teddy_bear` / `teddy` (hand), `newspaper` (hand), `phone_big`; pictures
   `bounce/tools/make_ep003_papers.py`; sounds `audio_tools/ep003_sounds.py` (town siren, phone buzz, curtains, door

@@ -494,12 +494,18 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
 
 def place(S, t, pos, target, fov=50.0, move="hold", amount=None, drift=None, roll=0.0):
     """A hand-placed camera exactly at `pos` looking at `target` (world studs): out of a window down onto the
-    street, under a bed, through a doorway. Moves (push / pull / orbit / hold) work as in shot()."""
+    street, under a bed, through a doorway. Moves (push / pull / orbit / hold) work as in shot().
+    A far target (the moon, a sign across town: over FAR_LENS_ONLY studs) is pushed / pulled with the lens only:
+    a dolly share of a 500-stud distance would start the camera ~10 studs back, under the ground, through hedges
+    (Episode 003: three 3-frame flashes of empty sky at the start of the moon push-ins)."""
     d = _sub(tuple(pos), tuple(target))
     dist = math.sqrt(_dot(d, d)) or 1e-6
     v = dict(tx=target[0], ty=target[1], tz=target[2], dist=dist, az=math.degrees(math.atan2(-d[0], d[1])),
              el=math.degrees(math.asin(max(-1.0, min(1.0, d[2] / dist)))), fov=fov, roll=0.0, sx=0.0, sy=0.0)
-    return _cut(S, t, v, [], "place", move, amount, drift, roll)
+    return _cut(S, t, v, [], "place", move, amount, drift, roll, dolly=0.0 if dist > FAR_LENS_ONLY else None)
+
+
+FAR_LENS_ONLY = 60.0
 
 
 def ots(S, t, subject, over, side="right", size=0.30, fov=55.0, height=None, move="push", amount=None,
