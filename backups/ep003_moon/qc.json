@@ -1,5 +1,5 @@
 {
- "video": "/home/user/town-story-engine/bounce/clips/ep003_moon/out.mp4",
+ "video": "Episode_003/DanBloxStory_EP003_FINAL.mp4",
  "passed": true,
  "checks": [
   {
@@ -36,6 +36,12 @@
    "name": "static",
    "ok": true,
    "level": "WARN",
+   "detail": "none"
+  },
+  {
+   "name": "flash",
+   "ok": true,
+   "level": "FAIL",
    "detail": "none"
   },
   {

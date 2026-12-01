@@ -1,0 +1,82 @@
+DanBloxStory - Episode 003: Never Look at the Moon After Midnight
+Production report (2026-12-01)
+================================================================
+
+FINAL VIDEO
+  file:        Episode_003/DanBloxStory_EP003_FINAL.mp4 (123.5 MB)
+  duration:    122.40 s (2:02.4)  - target 90-110 s; the approved 371-word script at the approved narrator pace
+  picture:     1080x1920, 30 fps, h264 (H.264), 9:16, no black bars, no watermark, no intro / outro
+  sound:       aac, 48000 Hz, 2 channels (file bitrate about 8.1 Mbps)
+  platforms:   TikTok, Instagram Reels, YouTube Shorts (vertical 9:16, under 3:00, H.264 + AAC, fast start)
+
+NARRATOR
+  Fish Audio "roblox rant" (reference_id 5355e61fa47849b4bac5a3417837eb58), engine s2.1-pro-free,
+  speed 0.95 with the even-pace rule (fast takes re-made slower), 371 words, 50 lines, suspense pauses.
+  Your brief asked for the permanent narrator, so the approved voice was used unchanged (no other voice,
+  no pitch or speed change after generation).
+  Fish engine cost: $0 (free engine).
+
+GPU / COST
+  2026-12-01 01:21  preview  pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.131  (exit 1)
+      540x960 preview for review; its QC 'format' check fails by design (not 1080x1920)
+  2026-12-01 01:24  final    pod 2p917p7x4z5bdk    ~$0.003  (exit 1)
+      proxy answered 404 right after a key change; stopped after 19 s
+  2026-12-01 02:09  final    pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.415  (exit 0)
+      2621 s uptime; 3,672 frames, download resumed after a session restart
+  GPU type: NVIDIA RTX PRO 4000 Blackwell (24 GB) on the temporary Runpod pod 2p917p7x4z5bdk, EEVEE on the GPU (your two usual pods had no free GPU)
+  TOTAL production cost: about $0.55 of the $5.00 budget (GPU uptime x $0.57/h; Fish free engine;
+  no storage volumes, no other paid services)
+  Pods: all stopped after the export was downloaded and verified (none deleted).
+
+QUALITY CONTROL
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 122.40 s (minimum 61 s; the timeline says 122.41 s)
+  [OK ] frames: 3672 frames (122.40 s at 30 fps); the timeline needs 3672
+  [OK ] decode: clean
+  [OK ] black: none
+  [OK ] static: none
+  [OK ] flash: none
+  [OK ] story: complete story (50 lines, 371 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 2.0 s after the last word
+  [OK ] hook: first word at 0.00 s
+  [OK ] audio: -14.1 LUFS, true peak -3.9 dBTP, no long silences
+  [OK ] captions: 371/371 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg
+  result: PASSED (15 checks)
+  [OK ] full review: every shot looked at (contact sheets + frame-by-frame scans of all 3,672 frames)
+  [OK ] staging check: make_video.py check: 0 problems (5 picture waivers, listed below)
+  [OK ] camera framing: 57 / 32 / 11 % wide / medium / close (Episode 002: 20 / 75 / 5 %)
+
+CAMERA FRAMING (bounce/tools/framing_report.py: screen time of shots with people)
+  Episode 003: wide / full-body 57 %, medium 32 %, close 11 %  (target 60 / 30 / 10)
+  Episode 002 for comparison: wide 20 %, medium 75 %, close 5 %  (the too-zoomed-in episode)
+  plus 32 shots without people: aerial views of the town, the moon, signs, the phone, the newspaper
+
+REFERENCE ANALYSIS (bounce/REFERENCE_EP003.md)
+  35 shots, average 1.96 s; most shots full-body or wide in deep night streets with lamps and the moon;
+  close-ups only for reactions; sepia black-and-white flashbacks; one-word yellow captions; comic sound words.
+  Matched: the same framing mix, night look with the moon in frame, sepia 1986, comic sound words, cuts every
+  1.5-2.5 s. Original story, characters, sets, props and sounds; nothing copied from the reference.
+
+STORY STRUCTURE (Hook - Progression - Climax)
+  Hook: frame 1 = people running home at night, the moon's eyes flick open on "moon" (the rule + a mystery).
+  Progression: 1986 Emily -> the blinking moon -> she vanishes -> the teddy bear -> the officer taken -> 12
+  missing -> the rule; Jake films from the roof -> the moon turns, eyes open -> the photo from the sky -> lights
+  out -> grandpa's 1986 newspaper: the moon disappeared -> Emily returns, not a day older.
+  Climax: "It's not a moon. It's an egg." -> the crack spreads and glows, something moves inside, the alarm
+  sends everyone running; the last shot turns to the viewer: another town's cracked moon opens its eye.
+
+AUDIO LAYERS
+  narration (Fish) | DanBloxStory signature soundtrack (looped on the beat, 18 dB under the voice, 3 s fade)
+  | sound effects: town emergency siren, wind, footsteps, curtains closing, door slams,
+  doors locking, police sirens, phone vibration, heartbeats, streetlights off, hammering, knocking, whispers,
+  deep rumbles, the moon cracking, distant screams | ambience (wind).
+  Master -14 LUFS, true peak under -1 dB. (I cannot hear audio: please listen before publishing.)
+
+NOTE: LENGTH: 2:02.4 instead of the 90-110 s target. The approved 371-word script at the approved narrator pace (Fish 0.95, natural pauses) takes 120.7 s; your brief said to prioritize natural narration and storytelling, so nothing was cut or sped up. It fits YouTube Shorts and Instagram Reels (under 3:00) and TikTok.
+NOTE: FIXED AFTER THE RENDER: the full review found 4 flashes of empty blue sky, 3 frames (0.1 s) each, at the start of four moon push-in shots (1:29.1, 1:47.3, 1:59.2, 2:00.5): the push-in started the camera ~10 studs back, at ground level, through a front-yard hedge. Each was fixed in the finished video by holding that shot's first clean frame for 3-7 frames (0.1-0.23 s); nothing else in the video changed and the sound is untouched. The camera code is fixed for the future (far targets such as the moon now zoom with the lens only) and the quality test has a new 'flash' check that catches this.
+NOTE: PICTURE WAIVERS (shown differently, on purpose): 'home' = she runs up to her house's porch; 'street' = the bear lies on the road of Maple Street; 'picture' = the photo on the phone screen; 'door' = the knock on the door on the right wall; 'pointed' = she points straight up at the sky.
+NOTE: SECURITY: during this job I printed a pod's full API record into this session's log, which included the JupyterLab password of your pod ukdjbax8mkfe71 (it was not sent anywhere else). Please change that pod's JupyterLab password in the Runpod console. The temporary pod's key has already been replaced with a new random one that is not stored anywhere, and its temporary key was removed from keys.env. No keys are in any committed file.
+NOTE: AUDIO: I cannot hear audio. Please listen to the narrator, the music and the sound effects before publishing.
