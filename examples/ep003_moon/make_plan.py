@@ -36,7 +36,7 @@ def cam(at, pos, target, fov=50, move="hold", amount=None, punch=None):
     return s
 
 
-def moon_cam(at, pos, fov=13, move="push", amount=0.08, target=None):
+def moon_cam(at, pos, fov=20, move="push", amount=0.08, target=None):
     return cam(at, pos, target or MOON, fov=fov, move=move, amount=amount)
 
 
@@ -79,7 +79,7 @@ beat(LINES[0], set="maple_street", look="street_night", life=[4, 1],
          {"who": "gran", "do": "face", "face": "shock", "at": "w8"}],
      moon={"eyes": [["w9", 0.0], ["w9+0.15", 0.35], ["w9+0.6", 0.0]]},
      shots=[on(0.0, ["kid", "gran"], "wide", "ground", 35, follow=True, amount=0.2),
-            moon_cam("w8", [0.0, 6.0, 3.0], fov=14)],
+            moon_cam("w8", [0.0, 6.0, 3.0], fov=20)],
      texts=[], sfx=[["whoosh", 0.0, 0.45], ["wind", 0.0, 0.3, 3.6], ["moon_blink", "w9", 0.5]])
 
 beat(LINES[1], set="maple_street", look="street_night", life=[3, 1],
@@ -87,7 +87,7 @@ beat(LINES[1], set="maple_street", look="street_night", life=[3, 1],
             prop("siren_pole", [10.0, -13.0, 0.0], name="alarm", anim={"alarm": [["w6", 99.0]]})],
      shots=[cam(0.0, [24.0, 10.0, 4.5], [-4.0, -18.0, 7.0], fov=55),
             cam("w4", [-24.0, -3.0, 7.6], [-24.0, -12.6, 7.8], fov=30, move="push", amount=0.12),
-            cam("w6", [14.0, -3.5, 1.4], [10.0, -13.0, 11.5], fov=58),
+            cam("w6", [14.0, -3.5, 1.4], [10.0, -13.0, 13.5], fov=58),
             cam("w9", [70.0, 90.0, 75.0], [0.0, -20.0, 0.0], fov=55, move="push", amount=0.06)],
      texts=[["w7", "WEEE-OOO", 1.4]],
      sfx=[["clock_tick", "w4", 0.4], ["town_siren", "w6", 0.55, 4.0]])
@@ -101,7 +101,7 @@ beat(LINES[2], set="maple_street", look="street_night", life=[1, 1],
             for k, (x, z) in enumerate(CURT)],
      do=[{"who": "nb", "do": "walk", "to": [HOUSE_X + 1.0, -33.4], "at": 0.0},
          {"who": "nb", "do": "hide", "at": "w5"}],
-     shots=[cam(0.0, [HOUSE_X, 6.0, 8.0], [HOUSE_X, -36.0, 9.0], fov=52),
+     shots=[cam(0.0, [HOUSE_X, -4.0, 12.0], [HOUSE_X, -36.0, 9.0], fov=52),
             cam("w8", [72.0, 7.0, 5.0], [30.0, -30.0, 9.0], fov=52)],
      sfx=[["curtain_swish", "w1", 0.45], ["curtain_swish", "w2+0.2", 0.35], ["door_slam", "w5", 0.45],
           ["lock_click", "w6", 0.5], ["lamp_off", "w9", 0.35]])
@@ -124,13 +124,13 @@ beat(LINES[4], set="maple_street", look="street_night", life=[0, 1], **FB,
          {"who": "emily", "do": "turn", "yaw": 175, "at": "w12"},
          {"who": "emily", "do": "pose", "pose": LOOKUP, "face": "worried", "at": "w13"}],
      shots=[cam(0.0, [-6.0, 34.0, 24.0], [-36.0, -8.0, 2.0], fov=50, move="push", amount=0.08),
-            cam("w5", [-26.0, 16.0, 3.4], [-36.0, 4.0, 2.4], fov=46),
+            cam("w5", [-27.0, 10.6, 3.4], [-36.0, 4.0, 2.4], fov=46),
             cam("w12", [-36.0, -7.0, 1.0], [-36.0, 4.4, 4.4], fov=50)],
      sfx=[["wind", 0.0, 0.25, 5.7], ["hit_soft_light", 1.0, 0.3], ["hit_soft_light", 3.4, 0.3]])
 
 beat(LINES[5], set="maple_street", look="street_night", **FB,
      moon={"flicker": ["w2", "w3+0.05"]},
-     shots=[moon_cam(0.0, [-36.0, 4.0, 3.0], fov=13)],
+     shots=[moon_cam(0.0, [-36.0, 4.0, 3.0], fov=20)],
      sfx=[["moon_blink", "w2", 0.6], ["moon_blink", "w3+0.05", 0.5]])
 
 beat(LINES[6], set="maple_street", look="street_night", **FB,
@@ -174,7 +174,7 @@ beat(LINES[10], set="maple_street", look="day", life=[1, 1], **FB,
          {"who": "o1", "do": "pose", "pose": {"torso.pitch": 40, "head.nod": 24, "rarm.swing": 70}, "face": "worried",
           "at": "w7"}],
      not_shown={"street": "the bear lies on the road of Maple Street"},
-     shots=[cam(0.0, [-30.0, 17.0, 4.0], [-28.0, -1.0, 1.6], fov=50),
+     shots=[cam(0.0, [-30.0, 11.2, 4.2], [-28.0, -1.0, 1.6], fov=52),
             cam("w5", [-30.6, 4.6, 0.9], [-30.0, 0.6, 1.1], fov=42)],
      sfx=[["wind", 0.0, 0.2, 2.7], ["sad", "w5", 0.2]])
 
@@ -269,7 +269,7 @@ beat(LINES[20], set="maple_street", look="street_night",
 beat(LINES[21], set="maple_street", look="street_night",
      place=ROOF, raised={"jake": RZ},
      moon={"turn": [[0.0, -80.0], ["end", 0.0]], "eyes": [[0.0, 0.04]]},
-     shots=[moon_cam(0.0, [0.0, -44.0, 30.0], fov=14, amount=0.12)],
+     shots=[moon_cam(0.0, [5.0, -45.0, 31.0], fov=18, amount=0.12)],
      sfx=[["moon_rumble", 0.0, 0.4, 2.3], ["heartbeat", "w4", 0.35]])
 
 beat(LINES[22], set="maple_street", look="street_night",
@@ -277,8 +277,8 @@ beat(LINES[22], set="maple_street", look="street_night",
      do=[{"who": "jake", "do": "hold", "item": "phone", "at": 0.0},
          {"who": "jake", "do": "face", "face": "terror", "at": "w4"}],
      moon={"eyes": [[0.0, 0.04], ["w1", 0.04], ["w3", 1.0]]},
-     shots=[moon_cam(0.0, [0.0, -44.0, 30.0], fov=11, amount=0.1),
-            cam("w5", [-2.2, -53.5, 30.4], [0.0, -47.0, 29.9], fov=40)],
+     shots=[moon_cam(0.0, [5.0, -45.0, 31.0], fov=16, amount=0.1),
+            cam("w5", [-2.2, -53.5, 32.6], [0.0, -47.0, 32.2], fov=40)],
      sfx=[["eyes_open", "w1", 0.6], ["heartbeat", "w2", 0.5], ["horror_hit", "w3", 0.35]])
 
 beat(LINES[23], set="jake_bedroom", look="street_night",
@@ -295,7 +295,7 @@ beat(LINES[24], set="jake_bedroom", look="street_night",
      do=[{"who": "jake", "do": "hold", "item": "phone", "at": 0.0},
          {"who": "jake", "do": "face", "face": "worried", "at": 0.0},
          {"who": "jake", "do": "shock", "at": "w2"}],
-     shots=[cam(0.0, [-2.6, 8.0, 4.8], [-7.6, -2.0, 3.2], fov=52)],
+     shots=[cam(0.0, [-2.6, 8.0, 5.2], [-7.6, -2.0, 4.6], fov=52)],
      texts=[["w3", "BZZZ BZZZ", 1.3]],
      sfx=[["phone_buzz", "w2", 0.6]])
 
@@ -312,7 +312,7 @@ beat(LINES[26], set="jake_bedroom", look="street_night",
      do=[{"who": "jake", "do": "hold", "item": "phone", "at": 0.0},
          {"who": "jake", "do": "face", "face": "terror", "at": "w5"}],
      shots=[cam(0.0, [12.0, 5.2, 3.4], [12.0, -1.0, 3.4], fov=36, move="push", amount=0.12),
-            cam("w5", [-5.4, 1.8, 4.4], [-7.9, -2.0, 4.3], fov=40)],
+            cam("w5", [-5.2, 1.9, 5.8], [-7.9, -2.0, 5.6], fov=40)],
      not_shown={"photograph": "the photo on the phone screen", "roof": "the photo shows him on the roof"},
      sfx=[["stinger", "w5", 0.35]])
 
@@ -361,14 +361,17 @@ beat(LINES[32], set="living_room", look="room_night", props=[GPLANKS, NEWS],
 beat(LINES[33], set="living_room", look="room_night",
      place={"jake": [2.4, -7.6, 60], "grandpa": [-2.0, -9.4, -50]}, props=[GPLANKS],
      do=[{"who": "jake", "do": "pose", "pose": "headscrub", "face": "sus", "at": 0.0}],
-     shots=[cam(0.0, [4.2, -4.6, 4.4], [2.4, -7.6, 4.3], fov=42)])
+     shots=[cam(0.0, [4.8, -3.6, 5.9], [2.4, -7.6, 5.7], fov=42)])
 
-beat(LINES[34], set="living_room", look="room_night",
+beat("If the moon disappeared forty years ago,", set="living_room", look="room_night",
      place={"jake": [-1.0, -8.6, 165], "grandpa": [-4.6, -9.0, 200]}, props=[GPLANKS],
-     not_shown={"looking": "they stare at the boarded window, then the moon"},
+     not_shown={"disappeared": "they stare at the boarded window: the moon behind it"},
      shots=[cam(0.0, [2.6, 3.6, 5.2], [-5.2, -13.0, 6.0], fov=52)],
-     sfx=[["drone", 0.0, 0.3, 3.7], ["wind", 0.0, 0.2, 3.7]])
-B[-1]["shots"].append(moon_cam("w7", [0.0, 6.0, 3.0], fov=12, amount=0.14))
+     sfx=[["drone", 0.0, 0.3, 3.7], ["wind", 0.0, 0.2, 2.0]])
+beat("what had everyone been looking at?", set="maple_street", look="street_night", lamps="off",
+     shots=[moon_cam(0.0, [0.0, 6.0, 3.0], fov=18, amount=0.14)],
+     not_shown={"looking": "the moon everyone has been looking at"},
+     sfx=[["wind", 0.0, 0.25, 1.8]])
 
 # ================================================================ PROGRESSION 3: Emily returns (91 - 104 s)
 beat(LINES[35], set="living_room", look="room_night",
@@ -381,18 +384,19 @@ beat(LINES[35], set="living_room", look="room_night",
      sfx=[["knock3", "w3", 0.7]])
 
 PORCH = {"emily": [0.5, -29.4, 180]}
+TORCH = prop("flashlight", [0.0, -35.4, 4.6], 0, name="torch")            # Jake's torch behind the camera: lights her
 beat(LINES[36], set="maple_street", look="street_night", lamps="off",
-     place=PORCH,
+     place=PORCH, props=[TORCH],
      do=[{"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"},
          {"who": "emily", "do": "face", "face": "neutral", "at": 0.0}],
      shots=[cam(0.0, [0.0, -35.0, 3.4], [0.5, -27.0, 3.0], fov=64, move="push", amount=0.06)],
      sfx=[["wind", 0.0, 0.35, 2.3], ["creak", 0.2, 0.25]])
 
 beat(LINES[37], set="maple_street", look="street_night", lamps="off",
-     place=PORCH,
+     place=PORCH, props=[TORCH],
      do=[{"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"},
          {"who": "emily", "do": "face", "face": "neutral", "at": 0.0}],
-     shots=[cam(0.0, [0.4, -32.6, 3.5], [0.5, -29.4, 3.6], fov=40)],
+     shots=[cam(0.0, [0.4, -32.8, 3.8], [0.5, -29.4, 3.7], fov=40)],
      sfx=[["stinger", 0.0, 0.35]])
 
 DUO = {"jake": [-2.0, -31.6, -50], "emily": [2.0, -29.6, 60]}
@@ -412,27 +416,27 @@ beat(LINES[39], set="maple_street", look="street_night", lamps="off",
      shots=[cam(0.0, [6.0, -22.0, 4.4], [0.0, -30.8, 3.4], fov=46)])
 
 beat(LINES[40], set="maple_street", look="street_night", lamps="off",
-     place={"emily": [0.5, -29.4, 180]},
+     place={"emily": [0.5, -25.5, 180]},
      do=[{"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"},
          {"who": "emily", "do": "pose", "pose": UP, "face": "neutral", "at": "w1"}],
      moon={"move": [[0.0, 60.0, 480.0, 210.0]]},
      not_shown={"pointed": "she points straight up at the sky"},
-     shots=[cam(0.0, [-1.2, -34.6, 1.4], [0.5, -26.0, 6.4], fov=62)],
+     shots=[cam(0.0, [-1.0, -31.0, 1.3], [0.5, -22.0, 6.5], fov=62)],
      sfx=[["wind", 0.0, 0.3, 1.3]])
 
 beat(LINES[41], set="maple_street", look="street_night", lamps="off",
-     place={"emily": [0.5, -29.4, 180]},
+     place={"emily": [0.5, -29.4, 180]}, props=[TORCH],
      do=[{"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"},
          {"who": "emily", "do": "face", "face": "neutral", "at": 0.0}],
-     shots=[cam(0.0, [0.3, -31.8, 3.5], [0.5, -29.4, 3.6], fov=40, move="push", amount=0.12)],
+     shots=[cam(0.0, [0.35, -32.4, 3.8], [0.5, -29.4, 3.7], fov=40, move="push", amount=0.12)],
      sfx=[["whisper", 0.0, 0.5]])
 
 beat(LINES[42], set="maple_street", look="street_night", lamps="off",
-     place={"emily": [0.5, -29.4, 180]},
+     place={"emily": [0.5, -29.4, 180]}, props=[TORCH],
      do=[{"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"},
          {"who": "emily", "do": "face", "face": "creepy_smile1", "at": "w4"}],
      not_shown={"egg": "the moon cracks open next (the reveal)"},
-     shots=[cam(0.0, [0.4, -31.2, 3.55], [0.5, -29.4, 3.6], fov=34, move="push", amount=0.18)],
+     shots=[cam(0.0, [0.4, -31.8, 3.8], [0.5, -29.4, 3.75], fov=36, move="push", amount=0.18)],
      sfx=[["whisper", 0.0, 0.6], ["heartbeat", "w3", 0.5]])
 
 # ================================================================ CLIMAX: the egg (104 - 122 s)
@@ -442,14 +446,14 @@ beat(LINES[43], set="maple_street", look="street_night", lamps="off",
          {"who": "emily", "do": "hold", "item": "teddy", "at": 0.0, "arm": "down"}],
      moon={"crack": [["w1", 0.0], ["w4+0.4", 1.0]], "shake": [["w1", "w5", 2.5]], "glow": [["w1", 1.0], ["end", 1.3]]},
      flashes=[["w1", 0.6, "#fff1c9"]],
-     shots=[moon_cam(0.0, [0.0, 4.0, 3.0], fov=14, amount=0.1),
+     shots=[moon_cam(0.0, [0.0, 4.0, 3.0], fov=20, amount=0.1),
             cam("w5", [12.0, 2.0, 1.4], [-34.0, -150.0, 66.0], fov=62)],
      sfx=[["moon_crack", "w1", 0.85], ["boom", "w1", 0.45]])
 
 beat(LINES[44], set="maple_street", look="street_night", lamps="off",
      moon={"crack": [[0.0, 1.0]], "widen": [[0.0, 1.0], ["end", 2.8]], "shake": [[0.0, "end", 3.5]],
            "glow": [[0.0, 1.3]]},
-     shots=[moon_cam(0.0, [0.0, 4.0, 3.0], fov=9, amount=0.12)],
+     shots=[moon_cam(0.0, [0.0, 4.0, 3.0], fov=14, amount=0.12)],
      sfx=[["moon_rumble", 0.0, 0.7, 1.8]])
 
 CRACKED = {"crack": [[0.0, 1.0]], "widen": [[0.0, 2.8]], "glow": [[0.0, 1.3]]}
@@ -491,8 +495,8 @@ beat(LINES[49], set="pine_street", look="street_night", life=[0, 0],
            "eyes": [[0.0, 0.0], ["w9", 0.0], ["w9+0.25", 1.0]]},
      not_shown={"your": "the last shot turns to the viewer: the moon over another town opens its eye"},
      shots=[cam(0.0, [8.0, 8.0, 2.4], [-40.0, -150.0, 70.0], fov=60, move="push", amount=0.12),
-            moon_cam("w7", [8.0, 8.0, 2.4], fov=13, amount=0.12),
-            moon_cam("w9+0.6", [8.0, 8.0, 2.4], fov=8, amount=0.15)],
+            moon_cam("w7", [8.0, 8.0, 2.4], fov=18, amount=0.12),
+            moon_cam("w9+0.6", [8.0, 8.0, 2.4], fov=12, amount=0.15)],
      sfx=[["heartbeat", 0.0, 0.4], ["moon_rumble", "w3", 0.4, 2.0], ["eyes_open", "w9", 0.6],
           ["horror_hit", "w9+0.25", 0.6]])
 
