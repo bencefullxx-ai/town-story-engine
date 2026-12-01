@@ -193,6 +193,9 @@ if card and args.audio_only:              # same length, but never touch the fra
     total += float(card.get("dur", 2.0))
 elif card:
     total += post.end_card(fdir, FPS, int(round(tm["duration"] * FPS)), card)
+if not args.audio_only:                   # the sound must never be shorter than the picture: "-shortest" on the
+    _nfr = len([f for f in os.listdir(fdir) if f.endswith(".png")])     # final mux would cut the copied video a
+    total = max(total, _nfr / float(FPS) + 0.5 / FPS)                    # few frames early (Episode 004 preview)
 sys.path.insert(0, os.path.join(ROOT, "audio_tools"))
 import signature_music  # noqa: E402
 menv = signature_music.mix_env(clip, total, PLAN, music_db_cli)    # the signature soundtrack (unless the plan says
