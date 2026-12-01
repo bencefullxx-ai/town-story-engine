@@ -1,0 +1,98 @@
+DanBloxStory - Episode 005: Everyone Had 10 Minutes of Oxygen Left
+Production report (2026-12-01)
+================================================================
+
+FINAL VIDEO
+  file:        Episode_005/DanBloxStory_EP005_FINAL.mp4 (87.0 MB)
+  duration:    110.73 s (1:50.7) - target 90-120 s, ideal ~110 s
+  picture:     1080x1920, 30 fps, 3322 frames, H.264, 9:16, no watermark, no intro / outro card
+  sound:       aac, 48000 Hz, 2 channels
+  platforms:   TikTok, Instagram Reels, YouTube Shorts (vertical 9:16, under 3:00, H.264 + AAC, fast start)
+  ending:      a hard cut to black at 109.95 s right after "Who turned on the lights?" (the impact sound rings on)
+
+STORY (your outline, tightened for retention)
+  Hook (0-7 s): the aerial of the glowing city racing toward the oxygen tower, its fans spinning, the rule sign
+  NEVER TURN IT OFF - 10 MINUTES OF AIR WITHOUT IT. Blackout at 2:13 AM (9-11 s), every screen turns red.
+  Escalation: OXYGEN FAILURE 10:00 -> 08:00 -> 05:00 -> 01:00 -> 00:10, 00:09, 00:08 on every screen; panic,
+  a car crash, the buildings shutting down one by one; Daniel's phone (UNKNOWN NUMBER: RESTART THE MACHINE);
+  the facility's doors already open; something sliding past the tunnel grates; the emergency lights; the pipe
+  hall; the dead engine; the MAIN POWER lever pulled down on purpose, its lock broken; breathing; the quake.
+  Climax: the giant eye opens over the engine (69 s); the machine was keeping it alive; the warning
+  RESTARTING WILL WAKE THE SUBJECT; the 10-9-8 countdown; the press; the engine bursts into cyan light.
+  Twist: the city cheers - then every screen shows SUBJECT AWAKE and the voice asks "Who turned on the
+  lights?" Cut to black. Planted clues for a rewatch: the city's logo is an eye (screens, tower, sign), the
+  facility sign says SUBJECT HOLDING - LEVEL 9, the lever was pulled down on purpose (who? left open).
+
+SCENES
+  49 scenes (one per narration line), 74 camera shots, 6 places: oxy_city, oxy_roof, oxy_gate, oxy_tunnel, oxy_pipes, oxy_core.
+  New: the futuristic night city (neon towers, lit floors, adverts, street lights, the oxygen tower with
+  spinning turbines, giant screens), a rooftop over it, the facility gate in the hill, the maintenance tunnel,
+  the pipe hall over an abyss, the main chamber with the engine and the creature.
+  Lighting changes with the story: blue night -> blackout (street lights, neon and the tower die in a wave;
+  red emergency beacons switch on) -> building windows go out one by one -> dark tunnel -> red emergency
+  lights -> red chamber -> cyan restart -> the city lights back on -> red SUBJECT AWAKE.
+
+NARRATOR
+  Your cloned ElevenLabs voice "Roblox" (voice_id YI8fMPPBcN5KuatqXMzv), eleven_multilingual_v2, speed 0.95
+  (your approved setting), 47 narrator lines, 309 words, every word timed by ElevenLabs (309/309).
+  Voice test first (3 lines + the two characters), then the full narration: ~1,760 characters (credits).
+  Daniel's line and the creature's line: free Microsoft voices; the creature has a new deep "monster" effect
+  (two pitched-down layers + an underground echo, word times unchanged); all character lines are levelled to
+  the narrator.
+
+MUSIC AND SOUND
+  Signature soundtrack v2 (assets/music/DanBloxStory_background_v2.mp3) at 12 dB under the voice = 3 dB
+  louder than Episode 004 (your brief), dipping 4 dB more under every spoken word and rising in the gaps;
+  seamless loop, 3 s fade. Its commercial rights are NOT confirmed yet: confirm them before publishing.
+  Layers kept separate: narration | soundtrack | sound effects | ambience. 14 new sounds synthesised in code
+  (power failure, klaxon, car crash, sparks, relays, the giant breath, scraping behind the walls, pipe groans,
+  the eye opening, the quake, the machine restart, steam, the final impact, the message ping).
+  Master -14 LUFS, true peak under -1 dB.
+
+CAPTIONS
+  One yellow word at a time (house style, "reference3": the reference look one size smaller at ~70 %
+  height so faces stay clear), timed word by word from the ElevenLabs alignment; also as a file:
+  Episode_005/DanBloxStory_EP005_CAPTIONS.srt (sentence level).
+
+GPU / RENDER TIME / COST
+  2026-12-01 19:52  final    pod 86qlucscgjz9ba    ~$0.415
+  2026-12-01 20:21  fix (9 beats) pod xrfzt5riqh8izi  NVIDIA RTX PRO 4000 Blackwell  ~$0.133
+  GPU: NVIDIA RTX PRO 4000 Blackwell (24 GB), EEVEE, on two new pods in EU-RO-1 (86qlucscgjz9ba for the full render, xrfzt5riqh8izi for the fix): your three usual pods had no free GPU for 3 hours
+  Render time: full video 43.4 min on the pod (frames ~27 min, then sound, captions, encode); the 9-beat fix 13.9 min
+  TOTAL GPU cost: about $0.55 (pod uptime x $0.57/h). Within the CLAUDE.md automatic limit of $0.80 per
+  job (guard at $0.78). No GPU preview (the shots were reviewed on CPU stills in 3 rounds instead).
+  ElevenLabs: ~1,760 characters of your Creator plan. No other paid services. Pods stopped (none deleted).
+
+QUALITY CONTROL (the finished MP4)
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 110.73 s (minimum 61 s; the timeline says 110.72 s)
+  [OK ] frames: 3322 frames (110.73 s at 30 fps); the timeline needs 3322
+  [OK ] decode: clean
+  [OK ] black: none; planned cut to black at the end 109.967-110.7 s (plan "cut_to_black")
+  [OK ] static: none
+  [OK ] flash: none
+  [OK ] story: complete story (49 lines, 319 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 1.3 s after the last word
+  [OK ] hook: first word at 0.04 s
+  [OK ] audio: -14.1 LUFS, true peak -3.9 dBTP, no long silences
+  [OK ] captions: 319/319 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg
+  result: PASSED (15 checks)
+  [OK ] staging check: make_video.py check 0 problems (3 picture waivers below)
+  [OK ] framing: wide 64 %, medium 23 %, close 13 % of the shots with people (target 60 / 30 / 10), plus
+        30 object shots (screens, the eye, the phone, signs: the story told through screens and props)
+
+PROBLEMS AND HOW THEY WERE SOLVED
+  1. No free GPU on your three pods (16:07-19:05): with your OK I created a new pod on a free machine (same GPU type and price); you approved its address once (and once more for a second new pod when that machine was taken too). Both new pods are stopped, not deleted.
+  2. QC found two shots that were black (12.4-13.5 s and 93.6-95.1 s): their camera stood inside a tower on the far side of the avenue. Moved the camera; re-drawn on the GPU.
+  3. Full review found more: the tower stayed lit at 'went dark' (the blackout wave reached it after the cut: now everything dies at once on 'went'), the tunnel grate and the 08:00 monitor faced the wall (turned round), the emergency lights came on too late / too dim (wave from near to far, 5x brighter), pink dust blobs in the quake (removed), Daniel's face hidden by his hat (camera + pose).
+  4. Instead of a second full render (would have passed the $0.80 limit), only those 9 beats (627 frames) were re-drawn on the GPU ($0.13), then graded and captioned with the pipeline's own code and spliced in frame-exactly; the sound was not touched.
+  5. The story check flags a last line ending in '?'. Your brief asks for exactly that twist line after a resolved story, so the plan carries a documented waiver; QC also allows the declared final cut to black (plan 'cut_to_black').
+  6. A session restart stopped the first retry loop (nothing was running or billing; checked).
+
+PICTURE WAIVERS: 'walls' (x2) = the tunnel's and the pipe hall's own walls; 'ran' = the pipes ran along the walls.
+
+NOT DONE ON PURPOSE: nothing was published, uploaded or scheduled.
+NOTE: I cannot hear audio. Please listen to the narrator, the creature's voice, the music level and the sounds.

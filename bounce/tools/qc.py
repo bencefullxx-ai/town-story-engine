@@ -124,8 +124,13 @@ def run_qc(clip, video=None, out_dir=None, timescale=1.0):
     bl = _run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "blackdetect=d=0.08:pix_th=0.06:pic_th=0.97",
                "-an", "-f", "null", "-"])
     blacks = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", bl.stderr)
-    add("black", not blacks, "none" if not blacks else "black frames at %s" %
-        ", ".join("%s-%s s" % b for b in blacks[:5]))
+    cut = plan.get("cut_to_black")          # a planned hard cut to black at the very end (the user's own ending)
+    planned = [b_ for b_ in blacks if cut is not None and float(b_[0]) >= float(cut) - 0.1
+               and float(b_[1]) >= dur - 0.1]
+    blacks = [b_ for b_ in blacks if b_ not in planned]
+    add("black", not blacks, ("none" if not blacks else "black frames at %s" %
+                              ", ".join("%s-%s s" % b_ for b_ in blacks[:5]))
+        + ("; planned cut to black at the end %s-%s s (plan \"cut_to_black\")" % planned[0] if planned else ""))
     fz = _run(["ffmpeg", "-hide_banner", "-i", video, "-vf", "freezedetect=n=-60dB:d=3", "-an", "-f", "null", "-"])
     frozen = re.findall(r"freeze_start: ([\d.]+)", fz.stderr)
     add("static", not frozen, "none" if not frozen else "3 s+ with almost no change at %s s" % ", ".join(frozen[:5]),

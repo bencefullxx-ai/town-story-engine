@@ -153,7 +153,8 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   buildings, vehicles, trees, extras; never an empty stage.
 - **HPC on every episode** (see below): checked on the script and again on the storyboard.
 - **Rotate genres** so the channel never repeats itself: 001 creepy mystery (ice cream), 002 money comedy, 003 night
-  horror (moon), 004 superhero comedy-action (potato). Next: pick a genre that is not one of the last two.
+  horror (moon), 004 superhero comedy-action (potato), 005 sci-fi survival thriller (oxygen). Next: pick a genre that is
+  not one of the last two.
 - **Identity stays:** the narrator (the cloned ElevenLabs voice "Roblox" since 2026-12-01) and the yellow one-word
   caption style on every episode.
 - **Original stories, characters and environments** only (a reference video is a benchmark, never a source).
@@ -233,6 +234,36 @@ Every script and every storyboard is checked against it before staging.
   ledger: total = the pod's uptime); bright daytime episodes encode small (78 MB master: no extra phone copy).
 - Episode 004 files: `examples/ep004_potato/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working
   folder `bounce/clips/ep004_potato/`; deliverables `Episode_004/`.
+
+## Episode 005 toolkit (sci-fi survival thriller; reusable)
+
+- Sets (`render/setlib`): `oxy_city` (futuristic night city: avenue along x, plaza, giant screens on pylons; the city
+  itself is `render/oxy_kit.py`), `oxy_roof` (rooftop over it), `oxy_gate` (bunker doorway in a hill, red inside),
+  `oxy_tunnel`, `oxy_pipes` (catwalk over a shaft of pipes), `oxy_core` (cavern, giant engine, console spot).
+  Looks `city_night`, `city_dark`, `tunnel`, `tunnel_red`, `chamber`, `chamber_on`.
+- Lamps: switchable lamps have groups (`lamp_group`: "street", "windows") and inverted emergency lamps
+  (`lamp_invert`: ON while the power is off). Plan beat `"lamps": ["street"]` (only those groups start dark),
+  `"lights": [[ref, "off"|"on", stagger, order, group]]`. A power cut over many lamps: `0.0, "all"` (a wave over
+  ~120 lamps takes over a second and the middle lamp - the tower - comes last).
+- Props (`render/proplib_ep005.py`): `oxy_tower` (anim `fans` speed), `city_screen` (images, `pole`, anim `screen`,
+  `glow`, `blink` - no blink on big close screens: it strobes), `city_car` (anim `crash`), `grate_shadow` (anim
+  `slide`, `bang`), `restart_console` (anim `open`, `press`, `alarm`, `screen`), `power_lever`, `creature` (eye over the
+  engine; anim `open`, `look`, `glow_eye`, `shake`, `stir`), `steam`. Pictures `bounce/tools/make_ep005_papers.py`,
+  sounds `audio_tools/ep005_sounds.py`, Daniel = `outfit.py` "daniel".
+- Plan: shot `"shake": [ref0, ref1, amp %]`, `"handheld": true`; plan `"cut_to_black": <s>` (the final hard cut,
+  done in the delivery encode; QC accepts black only from there to the end); plan `"ending_waiver"` (story_check: a
+  final question line the user asked for, after a resolved story). Voices: voice.json `"fx": "monster"`, `"gain_db"`;
+  character lines are levelled to the narrator automatically.
+- Lessons (2026-12-01): prop `yaw` turns the front (+y) by yaw degrees: yaw 90 faces -x, yaw -90 faces +x (a wall
+  prop on the +x wall needs 90). A camera placed in the far-side buildings (oxy_city y > 44) renders black: re-check
+  stills after EVERY camera change. Fix a few bad shots without a second full render: `remote_gpu/fix_segments.py`
+  (GPU, only those segments) + `bounce/tools/splice_segments.py` (same grade + captions, frame-exact splice).
+- Pods: when the usual pods have no free GPU, the user allows a new pod on a free machine (2026-12-01: "U can choose
+  another one"); created `86qlucscgjz9ba` and `xrfzt5riqh8izi` (RTX PRO 4000 Blackwell, EU-RO-1, $0.57/h, hosts allowed
+  in the environment). They are stopped between jobs, never deleted. Live stock:
+  `api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD&count=1&cloud=SECURE`.
+- Episode 005 files: `examples/ep005_oxygen/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working folder
+  `bounce/clips/ep005_oxygen/`; deliverables `Episode_005/`.
 
 ## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
 

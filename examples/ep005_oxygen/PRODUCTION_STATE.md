@@ -32,8 +32,14 @@ Read this first after a context compaction or a restart, then continue from "Nex
       tunnel end walls (sky showed), cavern walls to the roof, eye lids 7.5 (iris poked through), Daniel at the
       console (20, -0.85) yaw 150, restart lights "all" at once, cameras out of walls / the engine's line
 - [x] Framing 64 / 23 / 13 % (+30 object shots: screens, eye, phone, signs)
-- [ ] GPU final (job <= $0.80 automatic), pods stopped
-- [ ] QC (incl. flash), every shot reviewed, deliverables `Episode_005/`, report, commit
+- [x] GPU final on the new pod 86qlucscgjz9ba ($0.42; usual pods had no free GPU, user: "U can choose another one")
+- [x] Review found 2 black shots (camera inside a far-side building) + 7 more issues -> 9 beats re-drawn on pod
+      xrfzt5riqh8izi ($0.13, remote_gpu/fix_segments.py) and spliced (bounce/tools/splice_segments.py); GPU total $0.55
+- [x] Delivery: cut to black at 109.95 s, two-pass 6113k -> Episode_005/DanBloxStory_EP005_FINAL.mp4 (87 MB, 110.73 s,
+      3322 frames); QC 15/15 (black = the planned cut only); every second reviewed
+- [x] Deliverables: FINAL mp4, THUMBNAIL png, SCRIPT, CAPTIONS srt, NARRATION wav, REPORT, titles/captions texts
+
+**DONE** (2026-12-01).
 
 ## Scene timings (real narration, seconds)
 
