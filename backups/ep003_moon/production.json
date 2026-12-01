@@ -41,6 +41,14 @@
    "pod_uptime_seconds": 918,
    "pod_uptime_usd": 0.145,
    "pod_status_after": "EXITED"
+  },
+  {
+   "kind": "render",
+   "at": "2026-12-01 02:00:07",
+   "job_seconds": 1897,
+   "engine": "eevee",
+   "quality": "final",
+   "frames_seconds": 957
   }
  ],
  "gpu_total": {
