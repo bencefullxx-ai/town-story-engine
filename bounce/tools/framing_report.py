@@ -34,17 +34,21 @@ def classify(S, t):
         w = a.world(t)
         x, y, z = w["loc"]
         sc = 1.0
-        mid = (x, y, z + 2.6 * sc)
-        v = [mid[i] - pos[i] for i in range(3)]
-        d = sum(v[i] * fwd[i] for i in range(3))
-        if d <= 0.5:
+        seen = None
+        for hz in (2.6, 4.6):                          # the body's middle, else the head (a face close-up)
+            pt = (x, y, z + hz * sc)
+            v = [pt[i] - pos[i] for i in range(3)]
+            d = sum(v[i] * fwd[i] for i in range(3))
+            if d <= 0.5:
+                continue
+            off = math.sqrt(max(0.0, sum(vv * vv for vv in v) - d * d))
+            half_v = d * math.tan(math.radians(fov) / 2)
+            if off <= half_v * 1.05:                   # inside the portrait frame (width = 9/16 of the height)
+                seen = 5.2 * sc / (2 * half_v)
+                break
+        if seen is None:
             continue
-        off = math.sqrt(max(0.0, sum(vv * vv for vv in v) - d * d))
-        half_v = d * math.tan(math.radians(fov) / 2)
-        if off > half_v * 1.05:                       # outside the portrait frame (width = 9/16 of the height)
-            continue
-        frac = 5.2 * sc / (2 * half_v)
-        best = max(best, frac)
+        best = max(best, seen)
     if best <= 0:
         return "object", 0.0
     return ("wide" if best < 0.45 else "medium" if best < 0.9 else "close"), best

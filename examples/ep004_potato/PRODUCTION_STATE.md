@@ -9,12 +9,14 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Fish narration "roblox rant", speed 0.95: **114.0 s** (331/345 words aligned) -> with a 1.5 s tail ~115.5 s
 - [x] CLAUDE.md permanent rules (90-120 s default, genre rotation, PRODUCTION_STATE, verify before delivery,
       signature-track rights note)
-- [ ] Sounds (`audio_tools/ep004_sounds.py`) + original score (`audio_tools/ep004_music.py` -> audio/music.wav)
-- [ ] Characters (`bounce/tools/outfit.py`: max, max_fry, titan, nova, blink, bolt, tick, fire1, fire2;
-      grandma laser face `assets/generated/faces/laser_eyes`)
-- [ ] Props (`bounce/render/proplib_ep004.py`) + pictures (`bounce/tools/make_ep004_papers.py`)
-- [ ] Sets: `fry_shop`, `arena` (stadium + city skyline), `field`
-- [ ] Plan (`examples/ep004_potato/make_plan.py` -> plan.json), check 0 problems, framing ~60/30/10
+- [x] Sounds (`audio_tools/ep004_sounds.py`, 18 new) + original score (`audio_tools/ep004_music.py` -> audio/music.wav,
+      115.52 s; regenerate: `python audio_tools/ep004_music.py bounce/clips/ep004_potato 115.52`)
+- [x] Characters (`bounce/tools/outfit.py`: max, max_fry, max_hero, titan, nova, blink, bolt, tick, fire1, fire2;
+      grandma laser face `assets/generated/faces/laser_eyes`); portraits p_max / p_max_shock / p_titan (thumb.py)
+- [x] Props (`bounce/render/proplib_ep004.py`, 25) + pictures (`bounce/tools/make_ep004_papers.py`, 23)
+- [x] Sets: `fry_shop`, `arena` (stadium + city skyline), `field`; coloured particles + plan "fx" key; new poses
+- [x] Plan (`examples/ep004_potato/make_plan.py` -> plan.json): 43 beats, check **0 problems** (4 picture waivers),
+      framing **61 / 31 / 8 %** (+ a Titan close-up the tool counts as an object)
 - [ ] CPU review stills, GPU preview, GPU final (job total <= $0.80, CLAUDE.md auto limit), pods stopped
 - [ ] QC 15/15 + flash scan + frame review, deliverables in `Episode_004/`, 90 MB phone copy, report, commit
 
@@ -83,4 +85,4 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-Sounds + music, then characters, props, sets, plan.
+CPU review stills of every shot (scratchpad stills2.py, CLIPNAME=ep004_potato), fix, then GPU preview + final.

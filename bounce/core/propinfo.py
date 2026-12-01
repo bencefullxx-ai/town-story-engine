@@ -100,7 +100,7 @@ PROPS = {
     "signup_desk": dict(size=(6.0, 2.3, 2.8)),
     "clipboard": dict(size=(1.1, 0.1, 1.5), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),
     "letter": dict(size=(1.22, 0.05, 1.62), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),
-    "confetti": dict(size=(20.0, 12.0, 14.0)),
+    "confetti": dict(size=(0.2, 0.2, 0.2)),            # falling paper: never blocks a shot
     "streak": dict(size=(0.8, 7.0, 0.9)),
     "aura": dict(size=(2.4, 2.4, 2.4)),
     "tp_ring": dict(size=(3.4, 3.4, 6.0)),
