@@ -127,6 +127,11 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   environment's network must allow (an approval only the user can give) and its own JupyterLab token (kept only in
   the git-ignored keys.env, removed after the job). Overnight, use the three existing pods (`ukdjbax8mkfe71`,
   `sm539bzevmxeak`, the temporary `2p917p7x4z5bdk`), trying each in turn when a GPU is taken.
+- **Pod lessons (2026-12-01):** never print a pod's API record (`GET /pods/<id>` includes the env, i.e. the
+  JupyterLab password): print only the fields you need (status, uptime, cost). Set the temporary pod's key once per
+  job and wait ~60 s before starting it (a key change right before a start answered 404 and failed the run). The
+  pod's 20-minute idle safety net stops it between a kept-on preview and the final: review the preview and start
+  the final within 15 minutes, or accept a fresh setup (~3 min).
 - Episode 002 files: `examples/ep002_every_step/` (script.txt, voice.json, make_plan.py); working folder
   `bounce/clips/ep002_every_step/`; deliverables `Episode_002/`.
 
