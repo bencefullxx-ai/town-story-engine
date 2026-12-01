@@ -191,6 +191,8 @@ def animate(root, anim, fps):
     proplib_ep001.animate(root, anim, fps, P)
     import proplib_ep003
     proplib_ep003.animate(root, anim, fps, P)
+    import proplib_ep004
+    proplib_ep004.animate(root, anim, fps, P)
     for t, part, on in anim.get("show", []):
         for o in P.get(part, []):
             o.hide_render = not bool(on)
@@ -239,3 +241,4 @@ PL.BUILDERS.update(icecream_truck=icecream_truck)
 import proplib_ep001  # noqa: E402,F401  (Episode 001 props: posters, signs, the evidence board, ...)
 import proplib_ep002  # noqa: E402,F401  (Episode 002 props: palanquin, coins, signs, marbles, soldiers, ...)
 import proplib_ep003  # noqa: E402,F401  (Episode 003 props: curtains, siren, planks, teddy bear, ...)
+import proplib_ep004  # noqa: E402,F401  (Episode 004 props: potatoes, meteor, lasers, fire, stadium screen, ...)

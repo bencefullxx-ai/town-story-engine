@@ -131,6 +131,20 @@ POSES = {
                "head.turn": 10, "torso.twist": 25},
     "wave": {"rarm.raise": -25, "rarm.swing": 162, "head.tilt": 10},
 }
+# Episode 004 (superhero comedy)
+POSES.update({
+    "superman": {"rarm.swing": 172, "rarm.raise": 4, "larm.raise": 8, "larm.swing": -10, "head.nod": -12,
+                 "torso.pitch": -4},                                       # flying: one fist up, chin up
+    "punch": {"rarm.swing": 92, "rarm.twist": -10, "larm.swing": 30, "larm.twist": 50, "torso.twist": -22,
+              "torso.pitch": 6, "head.turn": 10},                          # a straight right punch
+    "reach": {"rarm.swing": 78, "rarm.twist": -8, "torso.pitch": 10, "head.nod": 12},   # touching something
+    "touch_down": {"arms.swing": (52, 58), "arms.twist": (10, 10), "torso.pitch": 34, "head.nod": 18},  # the ground
+    "laugh": {"arms.swing": (38, 38), "arms.twist": (48, 48), "head.nod": -18, "torso.pitch": -8},
+    "laugh2": {"arms.swing": (52, 52), "arms.twist": (40, 40), "head.nod": 12, "torso.pitch": 14},
+    "strain": {"arms.swing": (96, 96), "arms.twist": (4, 4), "torso.pitch": 18, "head.nod": 8},   # pushing hard
+    "power": {"arms.swing": (88, 88), "arms.raise": (-12, -12), "arms.twist": (-20, -20), "head.nod": 6},
+})
+POSES["cheer"] = POSES["both_arms_up"]
 POSES["ta-da"] = POSES["tada"] = POSES["both_arms_up"]
 POSES["carry"] = POSES["hold_forward"]
 

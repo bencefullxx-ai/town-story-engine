@@ -1,0 +1,29 @@
+{
+ "use": "french fry restaurant, fries, SUPER FRIES, fast food, counter, fryer, restaurant, working at, the news on TV",
+ "look": "room",
+ "surface": "tile",
+ "ambience": [
+  "amb_house",
+  30
+ ],
+ "stage": [
+  -13,
+  -8,
+  13,
+  10
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": [
+  [
+   -12.0,
+   6.0,
+   120
+  ],
+  [
+   12.0,
+   9.0,
+   240
+  ]
+ ]
+}

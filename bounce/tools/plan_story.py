@@ -723,6 +723,8 @@ def build_beat(plan, i):
         S.effect(at(li[0]), "lights", state=li[1],       # street lamps flicker off / on one by one (stagger s,
                  stagger=li[2] if len(li) > 2 else 0.12,  # order ends | left | right | all)
                  order=li[3] if len(li) > 3 else "ends")
+    for fx in b.get("fx", []):                           # "fx": [["w3", "sparkle", {"pos": [x,y,z], "n": 8,
+        S.effect(at(fx[0]), fx[1], **dict(fx[2] if len(fx) > 2 else {}))   # "area": 1.5, "color": "#ffd23f"}]]
     for fl in b.get("flashes", []):                      # "flashes": [["w5", 0.5, "#fff7d6"]]: soft screen flash
         S.effect(at(fl[0]), "flash", color=fl[2] if len(fl) > 2 else "#ffffff", half=2.5, peak=fl[1], frames=12)
     busy, falls, walkers, reactions = set(), [], [], []

@@ -1,0 +1,18 @@
+{
+ "use": "superhero competition stadium, arena, challenge, contestants, the final, the crowd, judges, the city skyline",
+ "look": "day",
+ "surface": "concrete",
+ "ambience": [
+  "amb_park",
+  30
+ ],
+ "stage": [
+  -40,
+  -30,
+  40,
+  30
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

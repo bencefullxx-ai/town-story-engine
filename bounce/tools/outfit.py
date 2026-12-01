@@ -519,6 +519,153 @@ def backpack(av, kind="school"):
                      0.2 + rng.uniform(0, 0.08), col, "pack_gem%d" % (k % 3))
 
 
+
+# ------------------------------------------------------------------ Episode 004 (The World's Most Useless Superpower)
+def emblem(letter="T", fill="#e8c04a", edge="#8a6a1c", ink="#b3261e", shape="shield"):
+    """a hero chest emblem: a gold shield / circle with one big letter or symbol."""
+    im, d = _canvas()
+    if shape == "shield":
+        d.polygon([(20, 24), (236, 24), (236, 120), (128, 240), (20, 120)], fill=edge)
+        d.polygon([(34, 36), (222, 36), (222, 116), (128, 222), (34, 116)], fill=fill)
+    else:
+        d.ellipse([12, 12, 244, 244], fill=edge)
+        d.ellipse([26, 26, 230, 230], fill=fill)
+    if letter == "bolt":
+        d.polygon([(150, 30), (70, 140), (124, 140), (96, 230), (190, 108), (134, 108), (170, 30)], fill=ink)
+    elif letter == "clock":
+        d.ellipse([60, 60, 196, 196], outline=ink, width=14)
+        d.line([(128, 128), (128, 78)], fill=ink, width=14)
+        d.line([(128, 128), (166, 146)], fill=ink, width=12)
+    elif letter == "star":
+        pts = []
+        for k in range(10):
+            a = -math.pi / 2 + k * math.pi / 5
+            r = 100 if k % 2 == 0 else 42
+            pts.append((128 + r * math.cos(a), 128 + r * math.sin(a)))
+        d.polygon(pts, fill=ink)
+    elif letter == "potato":
+        d.ellipse([48, 70, 208, 190], fill=ink)
+        for x, y in ((92, 104), (150, 120), (118, 158), (168, 154)):
+            d.ellipse([x - 9, y - 7, x + 9, y + 7], fill="#5a3a1a")
+    elif letter == "ring":
+        d.ellipse([58, 58, 198, 198], outline=ink, width=22)
+        d.ellipse([104, 104, 152, 152], fill=ink)
+    else:
+        f = ImageFont.truetype(FONT, 170)
+        bb = f.getbbox(letter)
+        d.text((128 - (bb[0] + bb[2]) / 2, (112 if shape == "shield" else 128) - (bb[1] + bb[3]) / 2), letter,
+               font=f, fill=ink)
+    return im
+
+
+def fries_logo():
+    im, d = _canvas()
+    for k, x in enumerate(range(70, 190, 24)):                       # golden fries
+        d.rectangle([x, 30 + (k % 2) * 14, x + 16, 150], fill="#ffd23f", outline="#c99a12", width=3)
+    d.polygon([(48, 110), (208, 110), (190, 236), (66, 236)], fill="#e63946", outline="#9d1c26")
+    d.text((92, 150), "SF", font=ImageFont.truetype(FONT, 64), fill="#ffd23f")
+    return im
+
+
+def hoodie_max(P, skin, body="#ff7a1a", band="#ffd23f", pants="#1fa39a", shoe="#e63946"):
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    dark = (rgb(body) * 0.78).tolist()
+    P.fill(P.where(T), body)
+    P.fill(P.where(arms), body)
+    P.fill(P.where(arms, "FBRL", y=(-0.68, -0.5)), dark, edge=0.0)                # ribbed cuffs
+    _hands(P, skin, -0.68)
+    P.fill(P.where(T, "FBRL", y=(-0.12, 0.12)), band, edge=0.0)                    # a bright chest band
+    P.fill(P.where(arms, "FBRL", y=(0.18, 0.36)), band, edge=0.0)                  # matching sleeve bands
+    P.fill(P.where(T, "F", s=(-0.55, 0.55), y=(-0.78, -0.32)), dark, edge=0.0)     # front pocket
+    P.fill(P.where(T, "F", s=(-0.5, 0.5), y=(-0.74, -0.36)), body, edge=0.0)
+    for sx in (-0.18, 0.18):                                                       # drawstrings
+        P.fill(P.where(T, "F", s=(sx - 0.03, sx + 0.03), y=(0.45, 0.92)), "#fff4e0", edge=0.0)
+    P.fill(P.where(T, "FBRL", y=(-1.01, -0.86)), dark, edge=0.0)                    # hem
+    P.fill(P.where(legs), pants)
+    for leg, sd in (("Right Leg", "R"), ("Left Leg", "L")):
+        P.fill(P.where(leg, sd, s=(-0.05, 0.05)), (rgb(pants) * 0.8).tolist(), edge=0.0)
+    _shoes(P, shoe, "#f4f4f4")
+    P.fill(P.where(T, "T"), body)
+
+
+def fry_uniform(P, skin, shirt="#d62828", trim="#ffd23f", pants="#22252b"):
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    P.fill(P.where(T), shirt)
+    P.fill(P.where(arms), shirt)
+    P.fill(P.where(arms, "FBRL", y=(-0.1, 0.02)), trim, edge=0.0)                  # short sleeves with a stripe
+    _hands(P, skin, -0.02)
+    P.decal(T, "F", collar(trim, "#9d1c26"), (0, 0.88), (1.5, 0.6))
+    P.fill(P.where(T, "F", s=(-0.8, 0.8), y=(-1.0, 0.05)), "#f6f1e7", edge=0.0)     # white apron
+    P.fill(P.where(T, "F", s=(-0.8, 0.8), y=(0.02, 0.07)), "#c9c2b4", edge=0.0)
+    P.decal(T, "F", fries_logo(), (0.0, -0.45), (0.8, 0.8))
+    P.decal(T, "F", name_tag(), (-0.52, 0.42), (0.4, 0.12))
+    P.text(T, "B", "SUPER FRIES", (0, 0.4), 0.3, trim, outline="#7a1414", max_w=1.75)
+    P.fill(P.where(legs), pants)
+    _shoes(P)
+    P.fill(P.where(T, "T"), shirt)
+
+
+def hero_suit(P, skin, suit, trim, emblem_img=None, boots=None, gloves=None, belt=None, muscles=False,
+              trunks=None):
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    dark = (rgb(suit) * 0.72).tolist()
+    P.fill(P.where(T), suit, fabric=0.02)
+    P.fill(P.where(arms), suit, fabric=0.02)
+    P.fill(P.where(legs), suit, fabric=0.02)
+    if gloves:
+        P.fill(P.where(arms, "FBRL", y=(-2, -0.45)), gloves, edge=0.05)
+        P.fill(P.where(arms, "D"), gloves, edge=0.0)
+    else:
+        P.fill(P.where(arms, "FBRL", y=(-0.5, -0.4)), trim, edge=0.0)
+    if boots:
+        P.fill(P.where(legs, "FBRL", y=(-2, -0.25)), boots, edge=0.05)
+        P.fill(P.where(legs, "FBRL", y=(-0.3, -0.2)), trim, edge=0.0)
+        P.fill(P.where(legs, "D"), (rgb(boots) * 0.6).tolist(), edge=0.0)
+    else:
+        _shoes(P, dark, "#121214")
+    if trunks:
+        P.fill(P.where(T, "FBRL", y=(-1.01, -0.72)), trunks, edge=0.0)
+        P.fill(P.where(legs, "FBRL", y=(0.75, 1.01)), trunks, edge=0.0)
+    if belt:
+        P.fill(P.where(T, "FBRL", y=(-0.86, -0.7)), belt, edge=0.0)
+        P.fill(P.where(T, "F", s=(-0.16, 0.16), y=(-0.9, -0.66)), (rgb(belt) * 0.75).tolist(), edge=0.0)
+    for sd in ("R", "L"):                                                           # side stripes
+        P.fill(P.where(T, sd, s=(-0.08, 0.08)), trim, edge=0.0)
+        for leg in legs:
+            P.fill(P.where(leg, sd, s=(-0.06, 0.06), y=(-0.2, 1.0)), trim, edge=0.0)
+    if muscles:                                                                     # pecs and abs, drawn in shade
+        P.fill(P.where(T, "F", s=(-0.02, 0.02), y=(-0.6, 0.55)), dark, edge=0.0)
+        for yb in (-0.45, -0.2, 0.05):
+            P.fill(P.where(T, "F", s=(-0.45, 0.45), y=(yb - 0.02, yb + 0.02)), dark, edge=0.0)
+        for sx in (-0.5, 0.5):
+            P.fill(P.where(T, "F", s=(sx - 0.42, sx + 0.42), y=(0.2, 0.24)), dark, edge=0.0)
+    if emblem_img is not None:
+        P.decal(T, "F", emblem_img, (0.0, 0.5), (0.95, 0.95))
+    P.fill(P.where(T, "T"), suit)
+
+
+def firefighter(P, skin, coat="#c9a227", band="#e5e7eb", pants="#3b3b3b"):
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    P.fill(P.where(T), coat)
+    P.fill(P.where(arms), coat)
+    _hands(P, skin, -0.7)
+    P.fill(P.where(arms, "FBRL", y=(-0.74, -0.62)), "#2b2b2b", edge=0.0)
+    for yb in (-0.62, 0.0):                                                          # reflective bands
+        P.fill(P.where(T, "FBRL", y=(yb - 0.08, yb + 0.08)), band, edge=0.0)
+        P.fill(P.where(T, "FBRL", y=(yb - 0.03, yb + 0.03)), "#f4d03f", edge=0.0)
+    P.fill(P.where(arms, "FBRL", y=(-0.45, -0.3)), band, edge=0.0)
+    P.fill(P.where(T, "F", s=(-0.04, 0.04)), "#2b2b2b", edge=0.0)
+    P.fill(P.where(legs), pants)
+    P.fill(P.where(legs, "FBRL", y=(-0.35, -0.22)), band, edge=0.0)
+    _shoes(P)
+    P.text(T, "B", "FIRE", (0, 0.4), 0.42, band, outline="#3b2b06", max_w=1.6)
+    P.fill(P.where(T, "T"), coat)
+
+
+def _ep4(suit, trim, emb, **kw):
+    return lambda P, skin: hero_suit(P, skin, suit, trim, emb, **kw)
+
+
 OUTFITS = {
     # name: base character; paint = outfit painter (none: the base's own clothes); height (metadata); scale (drawn
     # size, 1 = everyone; the renderer scales from the feet); drop / add / recolor accessories; skin; arms (longer
@@ -549,6 +696,29 @@ OUTFITS = {
     "baby": dict(base="ben", height=0.5, scale=0.5, role="a millionaire baby (Episode 002)"),
     "bodyguard": dict(base="principal", role="the mayor's bodyguard: black suit, shades (Episode 002)",
                       drop=["Stache"], add=[("skye", "Glasses", None)]),
+    # Episode 004: The World's Most Useless Superpower
+    "max": dict(base="jax", paint=hoodie_max, role="Max, the potato hero: messy hair, orange hoodie, teal jeans"),
+    "max_fry": dict(base="jax", paint=fry_uniform, add=[("pizza_guy", "Red Cap", "#d62828")],
+                    role="Max at work: SUPER FRIES uniform, red cap"),
+    "max_hero": dict(base="jax", paint=_ep4("#ff7a1a", "#ffd23f", emblem("potato", "#ffd23f", "#a16207", "#8b5a2b", "circle"), boots="#e63946", gloves="#ffd23f",
+                                            belt="#1fa39a"), cape="#ffd23f",
+                     role="Max, the famous superhero: orange suit, yellow cape (the ending)"),
+    "titan": dict(base="dad", height=1.45, scale=1.25, cape="#c1121f",
+                  paint=_ep4("#1d4ed8", "#facc15", emblem("T", "#facc15", "#a16207", "#c1121f"), boots="#c1121f", gloves="#c1121f", belt="#facc15",
+                             muscles=True),
+                  role="Titan, the strongest superhero in the country: tall, blue suit, red cape, gold T"),
+    "nova": dict(base="zoe", cape="#f472b6", paint=_ep4("#7c3aed", "#f9a8d4", emblem("star", "#f9a8d4", "#be185d", "#7c3aed", "circle"), boots="#f472b6",
+                                                         gloves="#f472b6"), role="Nova, a flying hero"),
+    "blink": dict(base="dex", paint=_ep4("#111827", "#22d3ee", emblem("ring", "#111827", "#22d3ee", "#22d3ee", "circle"), boots="#22d3ee", belt="#22d3ee"),
+                  role="Blink, a teleporting hero"),
+    "bolt": dict(base="kai", paint=_ep4("#dc2626", "#facc15", emblem("bolt", "#facc15", "#a16207", "#dc2626", "circle"), boots="#facc15", gloves="#facc15"),
+                 role="Bolt, a super-speed hero"),
+    "tick": dict(base="theo", paint=_ep4("#15803d", "#fde68a", emblem("clock", "#fde68a", "#a16207", "#15803d", "circle"), belt="#fde68a"),
+                 role="Tick, the hero who stops time (only for homework)"),
+    "fire1": dict(base="dad_rain", paint=firefighter, recolor=[("Rain Protection Hat", "#c1121f")],
+                  role="a firefighter"),
+    "fire2": dict(base="gary", paint=firefighter, add=[("dad_rain", "Rain Protection Hat", "#c1121f")],
+                  role="a firefighter"),
 }
 
 
@@ -625,6 +795,9 @@ def build(name, spec):
         stretch_arms(av, spec["arms"])
         if spec.get("claws"):
             claws(av, spec["arms"])
+    if spec.get("cape"):                                              # Episode 004 hero capes (a thin box behind)
+        _box_acc(av, "Torso", (0.0, -0.4, 0.58), (1.9, 2.8, 0.07), spec["cape"], "cape")
+        _box_acc(av, "Torso", (0.0, 0.93, 0.5), (2.05, 0.16, 0.2), spec["cape"], "cape")
     if spec.get("pack"):                                              # Episode 002 backpacks (solid accessories)
         backpack(av, spec["pack"])
     if spec.get("face"):                                              # its own face (+ glow mask if there is one)

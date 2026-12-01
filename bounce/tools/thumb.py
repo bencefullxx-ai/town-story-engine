@@ -46,6 +46,12 @@ CHARS = {
     "shock": dict(avatar="jax", face="shock",
                   pose={"arms.swing": (150, 150), "arms.twist": (30, 30), "arms.raise": (12, 12),
                         "head.nod": -6, "torso.pitch": -4}, yaw=10),
+    # Episode 004 posters, billboard and thumbnail
+    "p_max": dict(avatar="max_hero", face="joy", pose="both_arms_up", yaw=-8),
+    "p_max_shock": dict(avatar="max", face="shock",
+                        pose={"arms.swing": (150, 150), "arms.twist": (30, 30), "arms.raise": (12, 12),
+                              "head.nod": -6, "torso.pitch": -4}, yaw=10),
+    "p_titan": dict(avatar="titan", face="smug", pose="flex_r", yaw=12),
 }
 
 

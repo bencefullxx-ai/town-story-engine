@@ -1419,6 +1419,12 @@ def build_effects(data):
         kind = e["kind"]
         f0 = int(round(e["t"] * fps)) + 1
         if kind == "dust":
+            if e.get("color"):                     # coloured puffs (grey smoke, golden dust, ...)
+                puff_c = mat("puff_" + e["color"].strip("#"), e["color"], rough=1.0, emit=e.get("emit", 0.35),
+                             spec=0.1)
+                puff_c["no_haze"] = True
+            else:
+                puff_c = puff
             n, size = e.get("n", 7), e.get("size", 0.55)
             spread = e.get("spread", 2.0)
             dur = max(4, int(round(e.get("dur", 0.45) * fps)))
@@ -1426,7 +1432,7 @@ def build_effects(data):
                 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
                 ob = bpy.context.object
                 bpy.ops.object.shade_smooth()
-                ob.data.materials.append(puff)
+                ob.data.materials.append(puff_c)
                 ob.visible_shadow = False
                 a = 2 * math.pi * i / n + rng.uniform(-0.35, 0.35)
                 dirv = Vector((math.cos(a), math.sin(a), 0))
@@ -1449,11 +1455,15 @@ def build_effects(data):
             hold = max(1, int(round(e.get("hold", 3) * k)))
             every = e.get("every", 4.5) * k
             if star_me is None:
-                star_me = _star_mesh("star")
-                star_me.materials.append(spark)
+                star_me = {}
+            col = e.get("color", "#ffffff")
+            if col not in star_me:                 # one star mesh per colour (golden power, cyan teleport, ...)
+                star_me[col] = _star_mesh("star_" + col.strip("#"))
+                star_me[col].materials.append(spark if col == "#ffffff" else
+                                              emit_mat("sparkle_" + col.strip("#"), col, 9.0))
             for i in range(n):
                 fs = f0 + int(round(i * every + (rng.uniform(-1, 1) * k if i else 0)))
-                ob = _link(bpy.data.objects.new("sparkle", star_me))
+                ob = _link(bpy.data.objects.new("sparkle", star_me[col]))
                 ob.visible_shadow = False
                 _billboard(ob)
                 off = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-1, 1))) * area if i else Vector()

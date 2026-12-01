@@ -1,0 +1,18 @@
+{
+ "use": "an empty field, farmland, meadow, outside the city, the landing spot",
+ "look": "day",
+ "surface": "grass",
+ "ambience": [
+  "amb_park",
+  30
+ ],
+ "stage": [
+  -40,
+  -30,
+  40,
+  30
+ ],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}
