@@ -47,3 +47,5 @@ def build(rng, lk):
     sign = K.picture("rule_sign", "ox_sign_tower", 12.0, 6.0, (0, -30.05, 6.4), 0.0, emit=1.4)
     K.tag(sign, 0.0, 1.4, "street")
     K.tag(S.point((0, -24, 9.0), "#7fe6ff", 900.0, 3.0), 0.0, 900.0, "street", kind="light")   # the sign's glow
+    for x in (-22.0, 22.0):                                                     # red light on people at the screens
+        K.tag(S.point((x, -6.0, 7.0), "#ff3a2a", 2500.0, 3.0), x, 2500.0, "street", invert=True, kind="light")

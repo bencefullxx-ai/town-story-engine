@@ -33,6 +33,13 @@ def build(rng, lk):
         B.box((sx * (HW + 0.5), yc, H / 2), (1.0, L, H + 1), wall)
         B.box((sx * (HW - 0.05), yc, 0.6), (0.2, L, 1.2), mat("oxt_stain", "#3a3d40", 0.95))   # damp line
     B.box((0, yc, 0.02), (1.6, L, 0.05), mat("oxt_drain", "#202326", 0.5, spec=0.5))
+    for sx in (-1, 1):                                                             # the entrance wall with a doorway
+        B.box((sx * 5.0, Y0 + 0.5, H / 2), (4.0, 1.0, H + 1), wall)
+    B.box((0, Y0 + 0.5, 10.0), (6.0, 1.0, 4.0), wall)
+    B.box((0, Y0 + 6.0, H / 2), (8.0, 1.0, H + 1), wall)                          # the stair landing behind it
+    for sx in (-1, 1):
+        B.box((sx * 3.5, Y0 + 3.2, H / 2), (1.0, 5.6, H + 1), wall)
+    B.box((0, Y1 - 0.5, H / 2), (HW * 2 + 2, 1.0, H + 1), wall)                    # the far end
     y = Y0 - 4
     while y > Y1:
         for sx in (-1, 1):
@@ -84,6 +91,6 @@ def build(rng, lk):
         i += 1
     for (y_, sx) in ((-34, 1), (-96, -1), (-150, 1)):                              # LEVEL 9 signs
         p = K.picture("lvl_%d" % y_, "ox_sign_level", 5.6, 2.4, (sx * (HW - 0.06), y_, 6.0), -90 * sx, emit=0.25)
-    K.light("oxt_fill", "POINT", (0, Y0 - 4, 8), 600.0, "#5f8fa8", 6.0, shadow=False)   # cold spill from the door
-    for y_ in (-20, -60, -100, -140):                                              # faint cold light far apart
-        K.light("oxt_cold", "POINT", (0, y_, H - 1.5), 350.0, "#6f9fb8", 3.0, shadow=False)
+    K.light("oxt_fill", "POINT", (0, Y0 + 3.0, 6), 900.0, "#7fa8c8", 3.0, shadow=False)  # cold spill from the stairs
+    for y_ in (8, -20, -45, -75, -105, -140):                                      # faint cold light far apart
+        K.light("oxt_cold", "POINT", (0, y_, H - 1.5), 1100.0, "#6f9fb8", 3.0, shadow=False)

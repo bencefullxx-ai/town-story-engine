@@ -64,5 +64,6 @@ def build(rng, lk):
     S.box("oxr_lampface", (6, 2.42, 5.2), (1.5, 0.05, 0.9), emit_mat("oxr_lampglow", "#fff2d0", 12.0), bevel=0)
     K.light("oxr_work", "SPOT", (6, 2.8, 5.4), 4000.0, "#fff0d0", 0.5, rot=(80, 0, 200), spot=95.0, blend=0.7)
     K.light("oxr_fill", "POINT", (0, 10, 6), 400.0, "#7f9cff", 4.0, shadow=False)
+    K.light("oxr_moonfill", "AREA", (4, 30, 12), 2500.0, "#9fb4ff", 12.0, rot=(75, 0, 180), shadow=False)
     lt = K.light("oxr_door_light", "POINT", (-14, -7.8, 5.6), 250.0, "#ffd08a", 0.4)
     S.box("oxr_door_bulb", (-14, -8.4, 5.8), (0.5, 0.3, 0.3), emit_mat("oxr_bulb", "#ffd08a", 10.0), bevel=0)

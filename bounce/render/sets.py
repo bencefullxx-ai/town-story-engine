@@ -151,33 +151,33 @@ LOOKS["city_dark"] = dict(     # the blackout: the city's lights out, cold moonl
     bloom=1.0, bloom_threshold=0.62, bloom_size=0.7,
     haze=dict(color="#120c1c", start=40.0, scale=160.0, max=0.86),
     dof=((18.0, 1.0), (10.0, 5.0), (5.5, 8.5)),
-    sun=dict(energy=1.0, elev=36.0, az=30.0, color="#8fa6ff", angle=3.0),
-    ambient=dict(color="#2a2f6e", strength=0.34),
+    sun=dict(energy=1.7, elev=36.0, az=30.0, color="#8fa6ff", angle=3.0),
+    ambient=dict(color="#323a80", strength=0.5),
     sky=[(0.0, "#2a2140"), (0.3, "#1a1633"), (0.7, "#0e0c22"), (1.0, "#060512")],
     clouds=[(0.5, "#1b1530"), (0.8, "#2a2040")], night=True, lights=1.0)
 LOOKS["tunnel"] = dict(        # underground in the dark: his flashlight, cold blue-green fill, thick close fog
-    exposure=0.15, sat=0.95, contrast=0.16, lift=(0.0, 0.006, 0.01),
+    exposure=0.55, sat=0.95, contrast=0.14, lift=(0.0, 0.008, 0.014),
     bloom=0.9, bloom_threshold=0.68, bloom_size=0.62,
     haze=dict(color="#0a1619", start=10.0, scale=55.0, max=0.9),
     dof=((16.0, 1.5), (10.0, 5.5), (5.5, 9.0)),
     sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
-    ambient=dict(color="#24404a", strength=0.3),
+    ambient=dict(color="#3a6a7a", strength=0.62),
     sky=[(0.0, "#05080a"), (1.0, "#020304")], night=True, lights=1.0)
 LOOKS["tunnel_red"] = dict(    # the emergency lights on: red light, red fog, hard shadows
-    exposure=0.15, sat=1.1, contrast=0.16, lift=(0.012, 0.0, 0.0),
+    exposure=0.4, sat=1.1, contrast=0.14, lift=(0.012, 0.002, 0.004),
     bloom=1.0, bloom_threshold=0.62, bloom_size=0.66,
     haze=dict(color="#260608", start=12.0, scale=60.0, max=0.88),
     dof=((16.0, 1.5), (10.0, 5.5), (5.5, 9.0)),
     sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
-    ambient=dict(color="#5a1a1e", strength=0.34),
+    ambient=dict(color="#6a2a3a", strength=0.6),
     sky=[(0.0, "#0a0303"), (1.0, "#030101")], night=True, lights=1.0)
 LOOKS["chamber"] = dict(       # the main chamber: red emergency light against the engine's dead teal, deep fog
-    exposure=0.15, sat=1.12, contrast=0.18, lift=(0.01, 0.0, 0.008),
+    exposure=0.4, sat=1.08, contrast=0.16, lift=(0.01, 0.003, 0.01),
     bloom=1.05, bloom_threshold=0.6, bloom_size=0.7,
     haze=dict(color="#1a0a10", start=22.0, scale=110.0, max=0.88),
     dof=((18.0, 1.2), (10.0, 5.0), (5.5, 8.5)),
     sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
-    ambient=dict(color="#4a2236", strength=0.3),
+    ambient=dict(color="#4a3050", strength=0.55),
     sky=[(0.0, "#080306"), (1.0, "#020102")], night=True, lights=1.0)
 LOOKS["chamber_on"] = dict(    # the machine restarted: bright cyan power, the fog lit up
     exposure=0.2, sat=1.12, contrast=0.14, lift=(0.0, 0.008, 0.014),

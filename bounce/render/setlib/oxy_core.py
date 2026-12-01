@@ -31,7 +31,7 @@ def build(rng, lk):
     for k in range(60):                                                            # the cavern walls
         a = 2 * math.pi * k / 60
         r = rng.uniform(72, 80)
-        h = rng.uniform(40, 80)
+        h = rng.uniform(88, 100)                                                 # up to the roof: no sky
         B.box((r * math.cos(a), r * math.sin(a), h / 2), (rng.uniform(14, 22), rng.uniform(10, 18), h), rock,
               yaw=math.degrees(a) + rng.uniform(-20, 20))
     conc = S.concrete_mat("oxc_conc", "#5f646c")

@@ -362,7 +362,7 @@ def creature(k, open=0.0, breathe=1.0):
     eb = k.sphere(6.0, (0, 0, 0), "#8a7d5a", rough=0.15)
     _reparent(eb, ball, (0, 0, 0))
     iris = k.sphere(3.9, (0, 0, 0), "#d6e21a", scale=(1.0, 0.22, 1.0), emit=1.0)
-    im = S.emit_mat("creature_iris", "#d6e21a", 1.4)
+    im = S.emit_mat("creature_iris", "#d6e21a", 1.0)
     iris.data.materials.clear()
     iris.data.materials.append(im)
     iris["part"] = "iris"
@@ -388,11 +388,13 @@ def creature(k, open=0.0, breathe=1.0):
     _reparent(gl, ball, (0, 0, 0))
     up = _empty(k, "lid_up", (0, 0, 0), parent=eye, part="lid_up")
     lo = _empty(k, "lid_lo", (0, 0, 0), parent=eye, part="lid_lo")
-    lu = _hemi(k, 6.7, (0, 0, 0), "#3a2534", upper=True)
+    lu = _hemi(k, 7.5, (0, 0, 0), "#3a2534", upper=True)
     _reparent(lu, up, (0, 0, 0))
-    ll = _hemi(k, 6.6, (0, 0, 0), "#33222f", upper=False)
+    ll = _hemi(k, 7.4, (0, 0, 0), "#33222f", upper=False)
     _reparent(ll, lo, (0, 0, 0))
     _set_lids(up, lo, open)
+    _light(k, "flesh_key", "POINT", (-22.0, 16.0, 18.0), 7000.0, "#c04a7a", 6.0)          # shows the hoses + flesh
+    _light(k, "flesh_key2", "POINT", (24.0, 12.0, 30.0), 6000.0, "#7a4ad0", 6.0)
     L = _light(k, "eye_light", "POINT", (0, 16.0, 52.0), 0.0, "#d6e21a", 4.0, part="eye_light")
     L.data.energy = 5000.0 * open
     L["on"] = 5000.0
@@ -520,7 +522,7 @@ def animate(root, anim, fps, parts):
             m = o.data.materials[0]
             n = next((nd for nd in m.node_tree.nodes if nd.type == "EMISSION"), None)
             if n is not None:
-                n.inputs["Strength"].default_value = 1.4 * float(x)
+                n.inputs["Strength"].default_value = 1.0 * float(x)
                 n.inputs["Strength"].keyframe_insert("default_value", frame=f(t))
     for t0, t1, amp in anim.get("shake", []):                            # the whole mass trembles
         for o in parts.get("mass", []) + parts.get("eye", []):

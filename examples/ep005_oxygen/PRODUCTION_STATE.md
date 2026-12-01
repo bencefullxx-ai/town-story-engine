@@ -27,7 +27,11 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Daniel: outfit.py "daniel" (navy coveralls, orange hi-vis, MAINTENANCE, yellow work hat)
 - [x] Plan shots: "shake": [ref0, ref1, amp %] and "handheld": true (plan_story._shot_extras)
 - [x] Plan (make_plan.py, 49 beats), check **0 problems** (3 waivers: walls x2, "pipes ran")
-- [ ] CPU stills review (scratchpad stills2.py CLIPNAME=ep005_oxygen), framing 60/30/10
+- [x] CPU stills review, 3 rounds (scratchpad stills2.py CLIPNAME=ep005_oxygen <out> [beats]); fixes: hook =
+      aerial push, screens without blink (strobing), red fill at the plaza screens, brighter underground looks,
+      tunnel end walls (sky showed), cavern walls to the roof, eye lids 7.5 (iris poked through), Daniel at the
+      console (20, -0.85) yaw 150, restart lights "all" at once, cameras out of walls / the engine's line
+- [x] Framing 64 / 23 / 13 % (+30 object shots: screens, eye, phone, signs)
 - [ ] GPU final (job <= $0.80 automatic), pods stopped
 - [ ] QC (incl. flash), every shot reviewed, deliverables `Episode_005/`, report, commit
 
@@ -101,4 +105,6 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-CPU stills review -> fixes -> GPU final (cut to black at 109.95 s: ffmpeg drawbox in the delivery encode) -> QC.
+GPU final: scratchpad gpu_ep005.py <log> final (guard $0.78, ledger ep005_spend.json; pods ukdjbax8mkfe71,
+sm539bzevmxeak, 2p917p7x4z5bdk). No GPU preview (budget: CPU stills instead). Then cut to black at 109.95 s
+(ffmpeg drawbox, keep out_raw.mp4), QC, thumbnail (bounce/tools/thumbnail.py), deliverables Episode_005/.
