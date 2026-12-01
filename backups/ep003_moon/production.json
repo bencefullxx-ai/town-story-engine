@@ -27,10 +27,24 @@
    "pod_uptime_seconds": 801,
    "pod_uptime_usd": 0.127,
    "pod_status_after": "RUNNING"
+  },
+  {
+   "kind": "gpu_session",
+   "at": "2026-12-01 01:23:30",
+   "start": "2026-12-01 01:23:11",
+   "stop": "2026-12-01 01:23:29",
+   "seconds": 19,
+   "usd": 0.003,
+   "hourly": 0.57,
+   "started_by_us": false,
+   "stopped": true,
+   "pod_uptime_seconds": 918,
+   "pod_uptime_usd": 0.145,
+   "pod_status_after": "EXITED"
   }
  ],
  "gpu_total": {
-  "seconds": 801,
-  "usd": 0.127
+  "seconds": 820,
+  "usd": 0.13
  }
 }
