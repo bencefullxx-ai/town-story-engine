@@ -13,10 +13,24 @@
    "kind": "qc",
    "at": "2026-12-01 01:21:12",
    "passed": false
+  },
+  {
+   "kind": "gpu_session",
+   "at": "2026-12-01 01:21:17",
+   "start": "2026-12-01 01:07:34",
+   "stop": "2026-12-01 01:21:17",
+   "seconds": 801,
+   "usd": 0.127,
+   "hourly": 0.57,
+   "started_by_us": true,
+   "stopped": false,
+   "pod_uptime_seconds": 801,
+   "pod_uptime_usd": 0.127,
+   "pod_status_after": "RUNNING"
   }
  ],
  "gpu_total": {
-  "seconds": 0,
-  "usd": 0
+  "seconds": 801,
+  "usd": 0.127
  }
 }
