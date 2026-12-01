@@ -33,11 +33,11 @@ DEFAULTS = {
     # the old house voice style (1.15x, +2 semitones): OFF since the Fish narrator (the user: no voice modification).
     "voice_style": {"enabled": False, "speed": 1.15, "semitones": 2.0},
     # the signature background soundtrack under EVERY video: v2 (the user's, 2026-12-01; v1 was 2026-11-30, 18 dB)
-    # 3 dB louder, looped seamlessly on the beat (a long track: straight through, one jump back near its end),
+    # 5 dB louder than v1 (15 dB, then 13 dB: user 2026-12-01 "a little bit louder"), looped seamlessly on the beat (a long track: straight through, one jump back near its end),
     # db_under_voice below the voice, dipped duck_db more whenever someone speaks (4: the user wants to hear
     # the music under the dialogue too, 2026-11-30), natural fade at the end
     # (audio_tools/signature_music.py). A plan.json "soundtrack": "generated" keeps an older episode's own music.
-    "signature_music": {"enabled": True, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 15,
+    "signature_music": {"enabled": True, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 13,
                         "duck_db": 4, "fade_out": 3.0},
 }
 

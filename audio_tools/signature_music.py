@@ -1,9 +1,9 @@
 """The signature background soundtrack: one music track under every video, looped seamlessly to the last frame.
 
 Settings (settings.py defaults, settings.json "signature_music"):
-    {"enabled": true, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 15, "duck_db": 4,
+    {"enabled": true, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 13, "duck_db": 4,
      "fade_out": 3.0}
-v2 (user, 2026-12-01): a 74.4 s MP3, 3 dB louder in the mix than v1 (18 dB). Any format: ffmpeg decodes it and
+v2 (user, 2026-12-01): a 74.4 s MP3, 13 dB under the voice (user 2026-12-01: v1 18 dB, v2 15 dB, then "a little bit louder"). Any format: ffmpeg decodes it and
 resamples to 48 kHz (speed and pitch unchanged). Leading digital silence is skipped; a long track (over 30 s) plays
 straight through and jumps back once, by whole bars, near its end (v1, 10 s, keeps the frequent bar jumps).
 Every video uses the signature track (no plan setting needed). A plan.json "soundtrack" changes that only for
@@ -31,8 +31,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SR = 48000
-DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 15, "duck_db": 4,
-           "fade_out": 3.0}                    # v2 (user, 2026-12-01): 74.4 s, 3 dB louder in the mix than v1 (18 dB)
+DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 13, "duck_db": 4,
+           "fade_out": 3.0}                    # v2 (user, 2026-12-01): 74.4 s, 13 dB under the voice (user 2026-12-01: v1 18 dB, v2 15 dB, then "a little bit louder")
 
 
 def config():
