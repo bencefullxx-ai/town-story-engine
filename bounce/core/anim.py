@@ -717,7 +717,7 @@ class Scene:
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}
-        for k in ("timers", "drains", "money", "pops", "coins"):          # plan_story death timers, money
+        for k in ("timers", "drains", "money", "pops", "coins", "moon"):          # plan_story death timers, money
             if getattr(self, k, None):
                 extra[k] = getattr(self, k)
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,

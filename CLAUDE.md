@@ -130,6 +130,50 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - Episode 002 files: `examples/ep002_every_step/` (script.txt, voice.json, make_plan.py); working folder
   `bounce/clips/ep002_every_step/`; deliverables `Episode_002/`.
 
+## Camera framing (permanent, user 2026-12-01: "Episode 002 was too zoomed in")
+
+- **Shot mix for every episode:** about **60 % wide and full-body shots** (the whole character, legs and feet,
+  with the street, houses, trees and extras around them), **30 % medium**, **10 % close-ups** kept for the big
+  reactions and reveals. Count it before the final: list every shot with its size and fix the plan if close /
+  medium shots dominate.
+- Open each new place with an **aerial or high establishing shot** of the town; use **tracking shots** that move with
+  walkers and runners; show characters **using their surroundings** (doors, windows, curtains, cars, signs).
+- Keep realistic perspective and depth: lenses around 40-60 degrees for people, telephoto only for far subjects
+  (the moon, a sign across the street). No long static shots, no repeated angles, no empty backgrounds (`life`).
+- Plan shots: prefer hand-placed `{"cam", "target"}` cameras 12-30 studs away for full-body shots; `"on"` shots
+  with `"size": "wide"` or a number around 0.3-0.4 for tracking; `"close"` only for the 10 %.
+- Captions must not hide the action: Episode 003 uses `"captions": "reference3"` (the reference look one size
+  smaller, ~70 % height) and frames full-body shots so faces sit above the caption.
+
+## Story structure: Hook - Progression - Climax (HPC, permanent, user 2026-12-01)
+
+Every script and every storyboard is checked against it before staging.
+
+- **Hook (first 1-3 s):** grab attention in the first second, show the town's mysterious rule immediately, with an
+  intriguing visual that raises a question (something big moving, a strange detail), and promise a payoff that is
+  only paid at the end.
+- **Progression:** every scene moves the story forward; each new beat adds a discovery, a clue or a new mystery;
+  suspense rises steadily; no filler, no dead pauses; a visual change every 1.5-2.5 s; never reveal the final
+  secret early (foreshadow it instead).
+- **Climax:** the biggest revelation comes last and gets the most impressive animation, sound and camera of the
+  episode; the ending is memorable and unsettling and makes people rewatch (details planted earlier pay off),
+  comment and share naturally (e.g. a last line that turns to the viewer).
+
+## Episode 003 toolkit (night horror; reusable)
+
+- **The moon** (`render/moon.py`, built by every night `maple_street` and the bedrooms): craters, two huge glowing
+  eyes, a slow turn, a move toward someone, a glowing crack (the moon is an egg). Plan beat `"moon": {"eyes":
+  [[ref, 0..1]], "blink": [ref], "flicker": [ref], "turn": [[ref, deg]], "move": [[ref, x, y, z]], "crack": [[ref,
+  0..1]], "widen": [[ref, w]], "shake": [[ref, ref, amp]], "glow": [[ref, x]]}`. Telephoto shots of it stay sharp
+  (depth of field is off beyond 150 studs).
+- Props in `render/proplib_ep003.py`: `curtains` (anim `close`, `dark`), `siren_pole` (anim `alarm`), `planks`
+  (anim `nail`), `hammer`, `teddy_bear` / `teddy` (hand), `newspaper` (hand), `phone_big`; pictures
+  `bounce/tools/make_ep003_papers.py`; sounds `audio_tools/ep003_sounds.py` (town siren, phone buzz, curtains, door
+  slam, distant screams, moon crack / rumble / blink, eyes opening, deep whoosh). Grade `"flashback_bw"` (1986:
+  sepia black and white). Comic sound words: plan beat `"texts": [["w3", "KNOCK KNOCK", 1.2]]`.
+- Episode 003 files: `examples/ep003_moon/`; working folder `bounce/clips/ep003_moon/`; deliverables
+  `Episode_003/`. Reference measurements: `bounce/REFERENCE_EP003.md`.
+
 ## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
 
 The user's narrator for every DanBloxStory video (2026-11-30): **Fish Audio voice "roblox rant"**,

@@ -36,6 +36,11 @@ PRESETS = {
     "flashback": dict(clarity=0.22, clarity_sigma=0.022, contrast=0.18, black=0.0, gamma=1.0, vibrance=0.1,
                       sat=0.62, warm=0.08, shadow_cool=0.0, green_damp=0.4, green_warm=0.1, vignette=0.42,
                       fade=0.07, tint=(1.0, 0.86, 0.66), tint_mix=0.22, grain=0.035),
+    # Episode 003 "1986" (the reference's old-photo look): almost black and white, a brown sepia wash, lifted
+    # blacks, strong grain and vignette: the past at a glance, faces and signs still readable
+    "flashback_bw": dict(clarity=0.26, clarity_sigma=0.022, contrast=0.24, black=0.0, gamma=0.98, vibrance=0.0,
+                         sat=0.12, warm=0.0, shadow_cool=0.0, green_damp=0.4, green_warm=0.0, vignette=0.5,
+                         fade=0.09, tint=(1.0, 0.84, 0.6), tint_mix=0.42, grain=0.05),
 }
 
 

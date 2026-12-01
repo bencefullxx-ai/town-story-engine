@@ -79,7 +79,16 @@ PROPS = {
     "book": dict(size=(1.0, 1.3, 0.28)),
     "cash_register": dict(size=(2.0, 1.6, 2.2)),
     "sneaker": dict(size=(0.7, 1.5, 0.7)),
-    "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),          # front +y; serving window + menu on the right (+x)
+    "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),
+    # Episode 003 story props (render/proplib_ep003.py)
+    "curtains": dict(size=(4.8, 0.3, 4.6)),
+    "siren_pole": dict(size=(2.8, 2.8, 15.7)),
+    "planks": dict(size=(6.6, 0.4, 5.4)),
+    "hammer": dict(size=(1.0, 0.3, 1.9), hand=True, grip=(0.0, 0.0, -1.9), hold_rot=(0.0, 0.0, 0.0)),
+    "teddy_bear": dict(size=(1.6, 1.5, 2.5)),
+    "teddy": dict(size=(0.75, 0.7, 1.15), hand=True, grip=(0.0, 0.1, -2.3), hold_rot=(-90.0, 0.0, 0.0)),
+    "newspaper": dict(size=(1.94, 0.05, 2.57), hand=True, grip=(0.0, 0.3, -2.4), hold_rot=(-90.0, 0.0, 180.0)),
+    "phone_big": dict(size=(3.2, 0.5, 5.8)),          # front +y; serving window + menu on the right (+x)
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),

@@ -63,6 +63,14 @@ STYLES["ref_word_hl"] = dict(STYLES["ref_word"], cap=48.0 / 540)
 STYLES["ref2_word"] = dict(fonts=WORD_FONTS, cap=66.0 / 540, base=0.69, pitch=60 / 960, stroke=9.0 / 540,
                            track=0.0, wrap=0.9, color=(255, 236, 67), pop="bounce", fit=True)
 STYLES["ref2_word_hl"] = dict(STYLES["ref2_word"], cap=76.0 / 540)
+# "ref3_word": Episode 003 (wide framing): the ref2 look a size smaller so full-body shots stay visible; key words
+# (plan "highlight") only a touch bigger (subtle emphasis)
+STYLES["ref3_word"] = dict(STYLES["ref2_word"], cap=56.0 / 540, base=0.705, stroke=8.0 / 540)
+STYLES["ref3_word_hl"] = dict(STYLES["ref3_word"], cap=62.0 / 540)
+# "comic": the Episode 003 reference's sound-effect words ("CLAP!", "toc toc"): big white Fredoka with a thick red
+# stroke, in the upper third, a bouncy pop (plan beat "texts": [["w3", "KNOCK KNOCK", 1.2], ...])
+STYLES["comic"] = dict(fonts=WORD_FONTS, cap=50.0 / 540, base=0.26, pitch=60 / 960, stroke=8.0 / 540, track=0.02,
+                       wrap=0.86, color=(255, 255, 255), stroke_color=(214, 30, 60), pop="bounce", fit=True)
 
 
 def _setvar(f, var):
@@ -143,7 +151,7 @@ def _layout(img, text, style, baseline_px=None, scale=1.0):
     return out, out[-1][2] if out else y
 
 
-def _render(img, items, color, shadow=True):
+def _render(img, items, color, shadow=True, stroke_color=(0, 0, 0)):
     W, H = img.size
     if shadow:
         sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -160,8 +168,8 @@ def _render(img, items, color, shadow=True):
             xs, _ = _advances(font, ln, track)
             for ch, cx in zip(ln, xs):
                 if pass_ == "stroke":
-                    d.text((x + cx, y), ch, font=font, anchor="ls", fill=(0, 0, 0, 255), stroke_width=sw,
-                           stroke_fill=(0, 0, 0, 255))
+                    d.text((x + cx, y), ch, font=font, anchor="ls", fill=tuple(stroke_color) + (255,),
+                           stroke_width=sw, stroke_fill=tuple(stroke_color) + (255,))
                 else:
                     d.text((x + cx, y), ch, font=font, anchor="ls", fill=color + (255,))
 
@@ -189,7 +197,7 @@ def _draw_caps(img, live, t, fps):
         items, lb = _layout(img, text, style, base, scale)
         if style == "title":
             last_title_base = lb
-        _render(img, items, st["color"])
+        _render(img, items, st["color"], stroke_color=st.get("stroke_color", (0, 0, 0)))
 
 
 def _flash_alpha(effects, t):

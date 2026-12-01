@@ -118,8 +118,8 @@ def build(rng, lk, palette=None, seed=11, skip=(), jake=(0, 0.0), oliver=(0, -36
     _distant_blocks(R, night, pal)                                   # the rest of the town (aerial shots)
 
     if night:                                                        # a big moon low over the far roofs + stars
-        moon = S.box("moon", (-160.0, -520.0, 190.0), (26.0, 1.0, 26.0), emit_mat("moon", "#eef2ff", 4.0), bevel=0)
-        moon["no_haze"] = True
+        import moon as _moon                                         # the one consistent moon (render/moon.py):
+        _moon.build()                                                # craters; eyes / crack from plan "moon"
         sb = Batch("stars")
         star = emit_mat("star", "#dfe6ff", 2.2)
         for k in range(220):

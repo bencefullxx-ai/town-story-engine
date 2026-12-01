@@ -649,6 +649,32 @@ def add_money(S, plan, b, i, T0, actors):
     S.money, S.pops, S.coins = money, pops, coins
 
 
+# ------------------------------------------------------------------ the moon (Episode 003, render/moon.py)
+# beat "moon": {"eyes": [[ref, 0..1]], "blink": [ref], "flicker": [ref], "turn": [[ref, deg]],
+#               "move": [[ref, x, y, z]], "crack": [[ref, 0..1]], "widen": [[ref, w]], "shake": [[ref, ref, amp]],
+#               "glow": [[ref, x]], "scale": 1.0}      refs: "wN", seconds into the beat, or "bN:wM" / "end"
+def add_moon(S, plan, b, i, T0):
+    spec = b.get("moon")
+    if not spec:
+        return
+    dur = S.duration
+    R = lambda v: round(_ref(plan, b, T0, v, dur), 4)  # noqa: E731
+    out = {}
+    for k in ("eyes", "turn", "crack", "widen", "glow"):
+        if spec.get(k):
+            out[k] = sorted([[R(e[0]), float(e[1])] for e in spec[k]])
+    if spec.get("move"):
+        out["move"] = sorted([[R(e[0])] + [float(v) for v in e[1:4]] for e in spec["move"]])
+    for k in ("blink", "flicker"):
+        if spec.get(k):
+            out[k] = [R(v) for v in spec[k]]
+    if spec.get("shake"):
+        out["shake"] = [[R(a), R(z), float(amp)] for a, z, amp in spec["shake"]]
+    if "scale" in spec:
+        out["scale"] = float(spec["scale"])
+    S.moon = out
+
+
 def build_beat(plan, i):
     global BELLY
     BELLY = plan.p.get("belly", True)
@@ -1137,6 +1163,7 @@ def build_beat(plan, i):
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     add_timers(S, plan, b, i, T0, actors)
     add_money(S, plan, b, i, T0, actors)
+    add_moon(S, plan, b, i, T0)
     for sx_ in b.get("sfx", []):                     # [name, at, gain(, seconds: cut it there with a short fade)]
         S.effect(at(sx_[1]), "sfx", name=sx_[0], gain=sx_[2], **({"dur": float(sx_[3])} if len(sx_) > 3 else {}))
     _add_blinks(S, i)

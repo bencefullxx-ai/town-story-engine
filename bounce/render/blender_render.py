@@ -183,6 +183,7 @@ import timers as btimers  # noqa: E402  (floating death timers, plan "timers")
 btimers.build(data, cam)
 import money as bmoney  # noqa: E402  (money over heads, pops, coins: plan "money")
 bmoney.build(data, cam)
+import moon as bmoon  # noqa: E402  (the night sets' moon: eyes, turn, crack; plan "moon")
 
 # hand props (phone / camera) on the right hand, shown in their windows; belly shell for heavy characters
 HELD = {}
@@ -669,6 +670,8 @@ for i, fr in enumerate(frames):
             h = 2 * D * math.tan(math.radians(c["fov"]) / 2)
             px = _interp(dof_table, h)
             N = auto_fstop(D, c["fov"], px)
+            if D > 150.0:                      # a far subject (the moon, an aerial view): keep everything sharp
+                N = 64.0
             cam.data.dof.aperture_fstop = N if N > 0 else 64.0
             cam.data.dof.keyframe_insert("aperture_fstop", frame=f)
             dof_log.append((f, round(h, 1), round(px, 1), round(N, 2)))
@@ -728,6 +731,7 @@ def _apply_frame(scn, *_):
     bsets.update_effects(scn.frame_current, data, fr)
     btimers.update(scn.frame_current, data, fr)
     bmoney.update(scn.frame_current, data, fr)
+    bmoon.update(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot
 
