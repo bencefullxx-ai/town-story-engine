@@ -88,7 +88,8 @@ PROPS = {
     "teddy_bear": dict(size=(1.6, 1.5, 2.5)),
     "teddy": dict(size=(0.75, 0.7, 1.15), hand=True, grip=(0.0, 0.1, -2.3), hold_rot=(-90.0, 0.0, 0.0)),
     "newspaper": dict(size=(1.94, 0.05, 2.57), hand=True, grip=(0.0, 0.3, -2.4), hold_rot=(-90.0, 0.0, 180.0)),
-    "phone_big": dict(size=(3.2, 0.5, 5.8)),          # front +y; serving window + menu on the right (+x)
+    "phone_big": dict(size=(3.2, 0.5, 5.8)),
+    "missing_poster": dict(size=(1.54, 0.05, 2.04), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),          # front +y; serving window + menu on the right (+x)
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),

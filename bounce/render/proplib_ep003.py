@@ -107,6 +107,11 @@ def newspaper(k):
     k.box((1.94, 0.02, 2.57), (0, -0.02, 1.27), "#d9d2bf", rough=0.95, bevel=0.0)
 
 
+def missing_poster(k):
+    E1.image_plane(k, "missing_emily", 1.5, 2.0, (0, 0, 1.0))
+    k.box((1.54, 0.02, 2.04), (0, -0.02, 1.0), "#e8e2d2", rough=0.95, bevel=0.0)
+
+
 def phone_big(k, image="phone_photo"):
     k.box((3.2, 0.35, 5.8), (0, 0, 2.9), "#16171b", rough=0.3, bevel=0.25)
     E1.image_plane(k, image, 2.9, 5.15, (0, 0.19, 2.9), emit=1.2)
@@ -165,4 +170,4 @@ def animate(root, anim, fps, parts):
 
 
 PL.BUILDERS.update(curtains=curtains, siren_pole=siren_pole, planks=planks, hammer=hammer, teddy_bear=teddy_bear,
-                   teddy=teddy, newspaper=newspaper, phone_big=phone_big)
+                   teddy=teddy, newspaper=newspaper, phone_big=phone_big, missing_poster=missing_poster)

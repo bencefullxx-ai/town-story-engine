@@ -165,7 +165,10 @@ def make_phone_photo(src):
     d.text((60, 62), "?", font=font(BLACK, 54), fill=(230, 230, 230))
     d.text((150, 52), "Unknown number", font=font(BOLD, 44), fill=(240, 240, 240))
     d.text((150, 108), "now", font=font(BOLD, 28), fill=(150, 150, 160))
+    from PIL import ImageEnhance
     ph = Image.open(src).convert("RGB")
+    ph = ImageEnhance.Brightness(ph).enhance(2.1)                    # a night photo, brightened by the phone
+    ph = ImageEnhance.Contrast(ph).enhance(1.15)
     ph = ImageOps.fit(ph, (760, 1100), Image.LANCZOS)
     im.paste(ph, (70, 230))
     d.rounded_rectangle([66, 226, 834, 1334], radius=30, outline=(60, 60, 70), width=6)
