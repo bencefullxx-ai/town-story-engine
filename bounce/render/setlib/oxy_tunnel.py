@@ -74,7 +74,7 @@ def build(rng, lk):
             for (z, r) in ((2.2, 0.75), (4.3, 0.5), (8.6, 0.9)):
                 k.cyl(r + 0.15, 0.5, (sx * (HW - 0.4 - r), y, z), "#2e3338", rot=(90, 0, 0), sides=14, bevel=0.0)
             y -= 8.0
-    red = emit_mat("oxt_lamp", "#ff2414", 9.0)
+    red = emit_mat("oxt_lamp", "#ff2414", 14.0)
     cage = mat("oxt_cage", "#2a2d31", 0.5)
     y, i = Y0 - 6, 0
     while y > Y1 + 6:                                                              # emergency lamps
@@ -83,10 +83,10 @@ def build(rng, lk):
         C.box((sx * (HW - 0.3), y, 9.6), (0.6, 1.6, 1.0), cage)
         C.build()
         b = S.box("oxt_bulb_%d" % i, (sx * (HW - 0.65), y, 9.6), (0.35, 1.0, 0.55), red, bevel=0)
-        K.tag(b, -y, 9.0)
-        lt = K.light("oxt_light_%d" % i, "POINT", (sx * (HW - 1.6), y, 9.2), 900.0, "#ff2a18", 0.6,
+        K.tag(b, -y, 14.0)
+        lt = K.light("oxt_light_%d" % i, "POINT", (sx * (HW - 1.6), y, 9.2), 4800.0, "#ff2a18", 0.6,
                      shadow=i < 10)
-        K.tag(lt, -y, 900.0, kind="light")
+        K.tag(lt, -y, 4800.0, kind="light")
         y -= 12.0
         i += 1
     for (y_, sx) in ((-34, 1), (-96, -1), (-150, 1)):                              # LEVEL 9 signs

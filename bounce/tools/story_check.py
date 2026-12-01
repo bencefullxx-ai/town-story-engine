@@ -5,7 +5,9 @@
 Checks (FAIL stops the production, WARN is printed):
   FAIL  no "to be continued" / "part 2" / "stay tuned" / "find out next" ... anywhere (every video stands alone)
   FAIL  estimated length under 61 s (the real length is checked again from the audio after the voice)
-  FAIL  the last line is a question or trails off ("...", "-")  -> the story must end, not stop
+  FAIL  the last line is a question or trails off ("...", "-")  -> the story must end, not stop (plan.json
+        "ending_waiver": "why" turns it into a printed warning: only for a deliberate twist line the user asked for,
+        after a story that is resolved)
   FAIL  plan.json has an "end_card" with cliffhanger text
   WARN  over 120 s; fewer than 2 speaking characters (dialogue scripts); the first line is long (> 16 words: a
         hook should land in about 3 s); no "structure" in plan.json (hook / twist / resolution / ending beats)
@@ -56,7 +58,11 @@ def check(clip):
     if lines:
         last = lines[-1][1].strip()
         if last.endswith("?") or last.endswith("...") or last.endswith("…") or last.endswith("-"):
-            fails.append("the last line does not end the story: %r" % last)
+            why = (plan.get("ending_waiver") or "").strip()
+            if why:       # a deliberate final twist line (the user's own script), the story itself resolved
+                warns.append("the last line is a question %r: waived (%s)" % (last, why))
+            else:
+                fails.append("the last line does not end the story: %r" % last)
         if len(lines[0][1].split()) > 16:
             warns.append("the first line has %d words: a hook should land in about 3 s" % len(lines[0][1].split()))
     if dialogue and len({s for s, _ in lines if s != "narrator"}) < 2:

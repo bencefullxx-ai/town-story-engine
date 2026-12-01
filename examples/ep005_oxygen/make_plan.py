@@ -147,8 +147,8 @@ beat(LINES[2], set="oxy_city", look="city_night", life=[2, 1],
          {"who": "p6", "do": "walk", "to": [-1.0, 15.2], "at": 0.0},
          {"who": "p1", "do": "shock", "at": "w13+0.2"},
          {"who": "p6", "do": "pose", "pose": LOOKUP, "face": "shock", "at": "w13+0.3"}],
-     props=city(fans=[["w13", 0.0]], cars=[car("car_a", "#2563eb", [[0.0, -80.0, -4.5, 0, 0.0], ["w13+1.0", 30.0, -4.5, 0, 0.0]])]),
-     lights=[["w13", "off", 0.012, "ends", "street"]],
+     props=city(fans=[["w12", 0.0]], cars=[car("car_a", "#2563eb", [[0.0, -80.0, -4.5, 0, 0.0], ["w13+1.0", 30.0, -4.5, 0, 0.0]])]),
+     lights=[["w12", "off", 0.0, "all", "street"]],
      texts=[["w3", "2:13 AM", 1.6]],
      sfx=[["power_down", "w13", 1.0], ["spark", "w13+0.2", 0.6]],
      shots=[cam(0.0, [-70.0, 5.0, 6.0], [40.0, 0.0, 14.0], 50, "push", 0.25),
@@ -162,7 +162,7 @@ beat(LINES[3], set="oxy_city", look="city_dark", lamps=["street"],
                 tower_screen=[["w2", 1]]),
      sfx=[["klaxon", "w2", 0.7], ["ui_glitch_1", "w2", 0.6]],
      shots=[cam(0.0, [-6.0, 2.0, 4.0], [-22.0, -20.0, 15.0], 50, "push", 0.25),
-            cam("w4", [0.0, 46.0, 10.0], [0.0, -34.0, 22.0], 58, "push", 0.2)])
+            cam("w4", [0.0, 38.0, 10.0], [0.0, -34.0, 22.0], 58, "push", 0.2)])
 beat(LINES[4], set="oxy_city", look="city_dark", lamps=["street"],
      place={"p3": [-14.0, -14.0, 180]},
      do=[{"who": "p3", "do": "pose", "pose": LOOKUP, "face": "shock", "at": 0.0}],
@@ -256,7 +256,7 @@ beat(LINES[15], set="oxy_tunnel", look="tunnel", lamps="off",
      place={D: [0.0, 6.0, 180]},
      do=[{"who": D, "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": D, "do": "walk", "to": [0.0, 0.0], "at": 0.0}],
-     props=[prop("city_screen", [-4.6, -2.0, 4.2], 90, name="screen", opts={"images": ["ox_t8"], "w": 5.2, "h": 2.9,
+     props=[prop("city_screen", [-4.6, -2.0, 4.2], -90, name="screen", opts={"images": ["ox_t8"], "w": 5.2, "h": 2.9,
                                                                            "glow": RED, "energy": 600.0})],
      sfx=[["klaxon", 0.0, 0.35], ["countdown_beep", 0.1, 0.6]],
      shots=[cam(0.0, [3.0, -7.0, 5.4], [-4.6, -2.0, 5.6], 48, "push", 0.25)])
@@ -266,16 +266,16 @@ beat(LINES[16], set="oxy_tunnel", look="tunnel", lamps="off",
          {"who": D, "do": "walk", "to": [0.0, -16.0], "at": 0.0},
          {"who": D, "do": "turn", "yaw": -90, "at": "w9"},
          {"who": D, "do": "face", "face": "terror", "at": "w9"}],
-     props=[prop("grate_shadow", [6.4, -20.0, 0.0], -90, name="grate", anim={"slide": [["w7", "w9+0.6"]], "bang": ["w10"]})],
+     props=[prop("grate_shadow", [6.4, -20.0, 0.0], 90, name="grate", anim={"slide": [["w7", "w9+0.6"]], "bang": ["w10"]})],
      not_shown={"walls": "the tunnel's own walls (oxy_tunnel) with a grate where something slides past"},
      sfx=[["wall_scrape", "w7", 0.9], ["pipe_groan", 0.0, 0.4]],
      shots=[cam(0.0, [2.0, -26.0, 5.0], [0.0, -6.0, 4.6], 50, "pull", 0.2, handheld=True),
-            cam("w8", [-4.0, -26.0, 4.0], [3.0, -15.0, 4.0], 52, "push", 0.25)])
+            cam("w8", [-5.0, -26.0, 4.2], [6.4, -20.0, 3.6], 50, "push", 0.25)])
 beat(LINES[17], set="oxy_tunnel", look="tunnel", lamps="off",
      place={D: [0.0, -16.0, -90]},
      do=[{"who": D, "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": D, "do": "face", "face": "terror", "at": 0.0}],
-     props=[prop("grate_shadow", [6.4, -20.0, 0.0], -90, name="grate")],
+     props=[prop("grate_shadow", [6.4, -20.0, 0.0], 90, name="grate")],
      sfx=[["breathing", 0.0, 0.3]],
      shots=[cam(0.0, [4.5, -11.5, 5.0], [0.0, -16.0, 4.8], 48, "push", 0.25, handheld=True),
             cam("w2", [-5.5, -10.0, 6.0], [3.0, -20.0, 4.0], 52, "push", 0.2)])
@@ -283,7 +283,7 @@ beat(LINES[18], set="oxy_tunnel", look="tunnel", lamps="off",
      place={D: [0.0, -18.0, 180]},
      do=[{"who": D, "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": D, "do": "shock", "at": "w4+0.2"}],
-     lights=[["w4", "on", 0.1, "right"]],
+     lights=[["w3", "on", 0.06, "left"]],
      sfx=[["relay_on", "w4", 1.0], ["horror_hit", "w4", 0.5]],
      shots=[cam(0.0, [0.0, 10.0, 6.0], [0.0, -80.0, 5.0], 55, "push", 0.2),
             front("w4+0.4", [0.0, -18.0], 180, 7.0, 5.0, ang=30, fov=50)])
@@ -365,7 +365,6 @@ beat(LINES[26], set="oxy_core", look="chamber", lamps="off",
      do=[{"who": D, "do": "hold", "item": "flashlight", "at": 0.0},
          {"who": D, "do": "pose", "pose": "cover", "face": "terror", "at": "w3"}],
      props=core_props(creature_anim={"shake": [["w2", "w4+0.6", 1.2]]}),
-     fx=[["w3", "dust", {"pos": [-6.0, -8.0, 22.0], "n": 16, "size": 1.0, "spread": 18.0, "dur": 1.2}]],
      sfx=[["quake", "w2", 1.0]],
      shots=[cam(0.0, [-22.0, 16.0, 6.0], [-4.0, -20.0, 14.0], 58, "hold", shake=["w2", "w4+0.6", 2.0])])
 beat(LINES[27], set="oxy_core", look="chamber", lamps="off",
@@ -465,7 +464,7 @@ beat(LINES[40], set="oxy_city", look="city_dark", lamps="off",
                 fans=[["w1+0.2", 1.0]], tower_screen=[["w1+0.2", 2]]),
      lights=[["w1", "on", 0.02, "ends"]],
      sfx=[["machine_start", "w1", 0.6], ["lamp_on", "w1+0.2", 0.6]],
-     shots=[cam(0.0, [0.0, 46.0, 10.0], [0.0, -34.0, 26.0], 58, "push", 0.25)])
+     shots=[cam(0.0, [0.0, 38.0, 10.0], [0.0, -34.0, 26.0], 58, "push", 0.25)])
 beat(LINES[41], set="oxy_city", look="city_night", life=[0, 0],
      place={"p1": [-6.0, 3.0, 20], "p6": [-14.0, -4.0, -10], "p3": [12.0, 5.0, 40]},
      do=[{"who": "p6", "do": "get_up", "at": 0.0}, {"who": "p3", "do": "get_up", "at": 0.2},
@@ -486,10 +485,10 @@ beat(LINES[42], set="oxy_city", look="city_night", life=[6, 3],
 beat(LINES[43], set="oxy_core", look="chamber_on",
      place={D: [20.0, -0.85, 20]},
      do=[{"who": D, "do": "face", "face": "happy", "at": 0.0},
-         {"who": D, "do": "pose", "pose": {"torso.pitch": 10, "head.nod": 12}, "at": 0.0}],
+         {"who": D, "do": "pose", "pose": {"torso.pitch": -4, "head.nod": -10}, "at": 0.0}],
      props=core_props(eye_open=0.0, console=2),
      sfx=[["breath_out", 0.0, 0.6], ["engine_idle", 0.0, 0.4]],
-     shots=[cam(0.0, [18.0, 5.0, 5.2], [20.0, -0.85, 5.0], 50, "push", 0.2)])
+     shots=[cam(0.0, [17.6, 5.4, 4.4], [20.0, -0.85, 5.4], 50, "push", 0.2)])
 
 # ================================================================ THE TWIST (99.8 - 110 s)
 beat(LINES[44], set="oxy_core", look="chamber_on",
@@ -535,6 +534,10 @@ beat(LINES[48], set="oxy_core", look="chamber_on",
             cam("w2", [0.0, -16.0, 60.0], [0.0, -48.0, 54.0], 40, "push", 0.6, shake=["w2", "w4+0.4", 1.0])])
 
 plan = {"fps": 30, "captions": "reference3", "tail": 0.6, "cut_to_black": 109.95,
+        "ending_waiver": "the user's brief: the creature's line 'Who turned on the lights?' is the twist ending, "
+                         "then cut to black; the story is resolved (the oxygen is restored), not a to-be-continued",
+        "structure": {"hook": [0, 1], "conflict": [2, 20], "revelation": [21, 30], "climax": [31, 39],
+                      "resolution": [40, 43], "twist": [44, 48]},
         "cast": dict(PEOPLE, daniel="daniel"), "beats": B}
 json.dump(plan, open(os.path.join(CLIP, "plan.json"), "w"), indent=1)
 print("wrote %d beats -> %s" % (len(B), os.path.join(CLIP, "plan.json")))
