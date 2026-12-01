@@ -1,6 +1,6 @@
 {
   "video": "ep004_potato",
-  "made": "2026-12-01 08:24:42",
+  "made": "2026-12-01 09:08:42",
   "pod": "2p917p7x4z5bdk",
   "files": {
     "plan.json": {
@@ -8,12 +8,12 @@
       "sha256": "0d9480a6f91371d746838e2d01997f3a1b7d4a1fd6be85ed7504de1a946538e5"
     },
     "production.json": {
-      "bytes": 325,
-      "sha256": "505c299c77ac9257aac63056ae515bf1d9b440ff9473acbdf91fd3090279de4f"
+      "bytes": 892,
+      "sha256": "b664a235eabd8e240c4d145204eb545f9e9f58923fd1467b7b57e810a3b5155e"
     },
     "qc.json": {
-      "bytes": 1819,
-      "sha256": "c28a49d73adf9342272864e3e18544912a5982ef3aa2bc7f5c6d9794d1061590"
+      "bytes": 1818,
+      "sha256": "e4a5cee138cc97ce711b1863ce5c15c486c9d200805598ccbe649ecd1ad30790"
     },
     "script.txt": {
       "bytes": 2743,
@@ -40,14 +40,14 @@
       "sha256": "79c38238b73916d40360a85426581e18dbb9ae627a8c8433ed398614269413fe"
     },
     "pod_sheet.jpg": {
-      "bytes": 226712,
-      "sha256": "1eaa181a5bd6eef6e90e8808fc7cf84f99e525dd0b3c04c6de7f3570b4d527f1"
+      "bytes": 232566,
+      "sha256": "f45eb07789b1c22e6069040924ce99ca48d540c1a4c9c99618e039441519b13d"
     }
   },
   "finished_video": {
     "file": "bounce/clips/ep004_potato/out.mp4",
-    "bytes": 33188835,
-    "sha256": "ffb1808a0d3b49235cdff073c8e87726c4a30ed164378e4156706a26db55d4ea",
-    "check": "h264 540x960 + aac audio, 115.5 s, decodes cleanly"
+    "bytes": 77953360,
+    "sha256": "d1dd4d455078f43566001f89b5ab1d0466cdeb9fffa336af5005482095a75f73",
+    "check": "h264 1080x1920 + aac audio, 115.5 s, decodes cleanly"
   }
 }

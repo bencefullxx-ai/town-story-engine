@@ -1,24 +1,24 @@
 {
  "video": "/home/user/town-story-engine/bounce/clips/ep004_potato/out.mp4",
- "passed": false,
+ "passed": true,
  "checks": [
   {
    "name": "format",
-   "ok": false,
+   "ok": true,
    "level": "FAIL",
-   "detail": "h264 540x960 30 fps yuv420p, audio aac 48000 Hz"
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
   },
   {
    "name": "duration",
    "ok": true,
    "level": "FAIL",
-   "detail": "115.52 s (minimum 61 s; the timeline says 115.52 s)"
+   "detail": "115.53 s (minimum 61 s; the timeline says 115.52 s)"
   },
   {
    "name": "frames",
-   "ok": false,
+   "ok": true,
    "level": "FAIL",
-   "detail": "3462 frames (115.40 s at 30 fps); the timeline needs 3466"
+   "detail": "3466 frames (115.53 s at 30 fps); the timeline needs 3466"
   },
   {
    "name": "decode",
@@ -72,7 +72,7 @@
    "name": "audio",
    "ok": true,
    "level": "FAIL",
-   "detail": "-14.1 LUFS, true peak -3.9 dBTP, no long silences"
+   "detail": "-14.1 LUFS, true peak -3.7 dBTP, no long silences"
   },
   {
    "name": "captions",
