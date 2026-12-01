@@ -1,0 +1,67 @@
+# DanBloxStory Episode 005: Everyone Had 10 Minutes of Oxygen Left (the official script)
+NARRATOR: In this city, if the oxygen machine ever stops, everyone has exactly ten minutes to live.
+NARRATOR: That's why nobody is ever allowed to turn it off.
+(pause 0.3)
+NARRATOR: But last night, at two thirteen in the morning, the entire city went dark.
+NARRATOR: Every screen turned red at the same time.
+NARRATOR: Oxygen failure.
+NARRATOR: Ten minutes remaining.
+---
+NARRATOR: People ran into the streets, gasping for air.
+NARRATOR: Cars crashed into each other.
+NARRATOR: One by one, the buildings started shutting down.
+---
+NARRATOR: Across town, a maintenance worker named Daniel got a message from an unknown number.
+NARRATOR: Only three words.
+NARRATOR: Restart the machine.
+NARRATOR: Daniel raced to the old facility under the city.
+NARRATOR: But when he got there, the doors were already open.
+NARRATOR: Nobody had been down here in over twenty years.
+---
+NARRATOR: Eight minutes left.
+NARRATOR: As he walked deeper, he heard something moving behind the walls.
+DANIEL [scared]: Hello? Is somebody down here?
+(pause 0.4)
+NARRATOR: Suddenly, the emergency lights turned on.
+NARRATOR: Hundreds of giant pipes ran along the walls, and every single one led deeper underground.
+NARRATOR: Daniel followed the cables all the way to the main chamber.
+---
+NARRATOR: Five minutes left.
+NARRATOR: The machine wasn't broken.
+NARRATOR: Someone had turned it off on purpose.
+NARRATOR: And behind the giant engine, something was breathing.
+(pause 0.3)
+NARRATOR: Daniel stepped closer.
+NARRATOR: The whole chamber started shaking.
+NARRATOR: And a massive eye opened.
+(pause 0.4)
+---
+NARRATOR: The oxygen machine was never making oxygen.
+NARRATOR: It was keeping something alive.
+NARRATOR: And the entire city had been built right on top of it.
+---
+NARRATOR: One minute left.
+NARRATOR: Daniel ran to the emergency restart button.
+NARRATOR: But a warning flashed on the screen.
+NARRATOR: Restarting will wake the subject.
+NARRATOR: Up in the city, people were dropping to their knees.
+NARRATOR: Ten seconds.
+(pause 0.35)
+NARRATOR: Nine.
+(pause 0.4)
+NARRATOR: Eight.
+(pause 0.2)
+NARRATOR: Daniel pressed the button.
+(pause 0.3)
+---
+NARRATOR: The lights came back on.
+NARRATOR: The air came rushing back.
+NARRATOR: The whole city cheered.
+NARRATOR: Daniel had saved everyone.
+(pause 0.3)
+NARRATOR: But deep underground, something started to move.
+NARRATOR: Every screen in the city changed at once.
+NARRATOR: Subject awake.
+NARRATOR: Then the entire city heard a voice.
+(pause 0.35)
+CREATURE [cold]: Who turned on the lights?

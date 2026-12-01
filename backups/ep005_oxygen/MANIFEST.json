@@ -1,0 +1,49 @@
+{
+  "video": "ep005_oxygen",
+  "made": "2026-12-01 19:51:46",
+  "pod": "86qlucscgjz9ba",
+  "files": {
+    "plan.json": {
+      "bytes": 92383,
+      "sha256": "ef0c4ad04c0309a7320dc66ff9b2ad871cd1569892b844494c038dae7577df2d"
+    },
+    "production.json": {
+      "bytes": 325,
+      "sha256": "78072f28a74adf87ee6bab9c7ad7b1ee49c8d62a775f4f3c89b896691f14859a"
+    },
+    "qc.json": {
+      "bytes": 1898,
+      "sha256": "c932c345c2662ffd0c98dcfafb1df4de419c5d7f7b176f3d9339acd4e0f33842"
+    },
+    "script.txt": {
+      "bytes": 2606,
+      "sha256": "696c6f7776dffa5ea0df9669e8d15bb7a75c934c7e5d9966244a17a4ed0e3861"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 23455,
+      "sha256": "05546b146427922145597d501e9786ad1ae2a83190adabd39a784cf3a37faa8f"
+    },
+    "voice.json": {
+      "bytes": 331,
+      "sha256": "5b74482a5eef7a4afd7aef0fac19f1c0be31fb5228a042b57d5edd5354372323"
+    },
+    "audio/vo.wav": {
+      "bytes": 10571244,
+      "sha256": "78ce0bd42092fc895943e0a32fabccc3f1692cf94d6c3cad715f57b0c0b12fe4"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 213465,
+      "sha256": "35af2351c3f08368eae8d8e15a96eaf313a72717ca08b36f65b9bb88a7227841"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep005_oxygen/out.mp4",
+    "bytes": 67855841,
+    "sha256": "35bfcd72edc85f898bff16ee5280021d34df78e873579afc8e84e45ca2a0499f",
+    "check": "h264 1080x1920 + aac audio, 110.7 s, decodes cleanly"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "voices": {
+    "daniel": {
+      "voice": "en-US-GuyNeural",
+      "pitch": "-2Hz",
+      "rate": "-4%"
+    },
+    "creature": {
+      "voice": "en-US-ChristopherNeural",
+      "pitch": "-10Hz",
+      "rate": "-22%",
+      "fx": "monster",
+      "gain_db": 2
+    }
+  },
+  "gap": 0.2,
+  "gap_change": 0.26,
+  "gap_scene": 0.5
+}

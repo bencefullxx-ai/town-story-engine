@@ -1,0 +1,96 @@
+{
+ "video": "/home/user/town-story-engine/bounce/clips/ep005_oxygen/out.mp4",
+ "passed": false,
+ "checks": [
+  {
+   "name": "format",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz"
+  },
+  {
+   "name": "duration",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "110.73 s (minimum 61 s; the timeline says 110.72 s)"
+  },
+  {
+   "name": "frames",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "3322 frames (110.73 s at 30 fps); the timeline needs 3322"
+  },
+  {
+   "name": "decode",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "clean"
+  },
+  {
+   "name": "black",
+   "ok": false,
+   "level": "FAIL",
+   "detail": "black frames at 12.3667-13.4667 s, 93.6333-95.0667 s"
+  },
+  {
+   "name": "static",
+   "ok": true,
+   "level": "WARN",
+   "detail": "none"
+  },
+  {
+   "name": "flash",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "none"
+  },
+  {
+   "name": "story",
+   "ok": false,
+   "level": "FAIL",
+   "detail": "the last line does not end the story: 'Who turned on the lights?'"
+  },
+  {
+   "name": "no cliffhanger card",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "no end card"
+  },
+  {
+   "name": "ending",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "1.3 s after the last word"
+  },
+  {
+   "name": "hook",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "first word at 0.04 s"
+  },
+  {
+   "name": "audio",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "-14.1 LUFS, true peak -3.9 dBTP, no long silences"
+  },
+  {
+   "name": "captions",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "319/319 words timed, in order, inside the audio"
+  },
+  {
+   "name": "cast",
+   "ok": true,
+   "level": "FAIL",
+   "detail": "all characters and sets present, one avatar per role"
+  },
+  {
+   "name": "sheets",
+   "ok": true,
+   "level": "WARN",
+   "detail": "3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg"
+  }
+ ]
+}

@@ -1,0 +1,6976 @@
+{
+ "fps": 30,
+ "captions": "reference3",
+ "tail": 0.6,
+ "cut_to_black": 109.95,
+ "cast": {
+  "p1": "mom",
+  "p2": "kai",
+  "p3": "skye",
+  "p4": "theo",
+  "p5": "gary",
+  "p6": "zoe",
+  "p7": "nora",
+  "p8": "dex",
+  "daniel": "daniel"
+ },
+ "beats": [
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "p1": [
+     -14.0,
+     12.5,
+     -90
+    ],
+    "p2": [
+     10.0,
+     11.5,
+     90
+    ],
+    "p3": [
+     -4.0,
+     -22.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "walk",
+     "to": [
+      -5.0,
+      12.8
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "p2",
+     "do": "walk",
+     "to": [
+      2.0,
+      10.8
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "p3",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "at": "w9"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.35
+    ],
+    [
+     "whoosh_deep",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      60.0,
+      110.0,
+      80.0
+     ],
+     "target": [
+      0.0,
+      -50.0,
+      30.0
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.55
+    },
+    {
+     "at": "w7",
+     "cam": [
+      16.0,
+      -38.0,
+      38.0
+     ],
+     "target": [
+      0.0,
+      -52.3,
+      40.0
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w12",
+     "cam": [
+      0.0,
+      -7.5,
+      6.6
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      6.4
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "text": "In this city, if the oxygen machine ever stops, everyone has exactly ten minutes to live."
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    5,
+    2
+   ],
+   "place": {
+    "p4": [
+     -7.0,
+     -24.0,
+     160
+    ],
+    "p5": [
+     -12.0,
+     -23.0,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "p4",
+     "do": "point",
+     "xy": [
+      0.0,
+      -62.0
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "p5",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      -16.0,
+      2.0
+     ],
+     "target": [
+      0.0,
+      -62.0,
+      46.0
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -2.0,
+      -6.0,
+      3.0
+     ],
+     "target": [
+      -9.0,
+      -26.0,
+      6.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "That's why nobody is ever allowed to turn it off."
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "p1": [
+     -8.0,
+     10.6,
+     -90
+    ],
+    "p6": [
+     8.0,
+     15.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "walk",
+     "to": [
+      2.0,
+      11.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "p6",
+     "do": "walk",
+     "to": [
+      -1.0,
+      15.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "p1",
+     "do": "shock",
+     "at": "w13+0.2"
+    },
+    {
+     "who": "p6",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w13+0.3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     },
+     "anim": {
+      "fans": [
+       [
+        "w13",
+        0.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     }
+    },
+    {
+     "prop": "city_car",
+     "pos": [
+      -80.0,
+      -4.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "car_a",
+     "opts": {
+      "color": "#2563eb",
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       -80.0,
+       -4.5,
+       0,
+       0.0
+      ],
+      [
+       "w13+1.0",
+       30.0,
+       -4.5,
+       0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "lights": [
+    [
+     "w13",
+     "off",
+     0.012,
+     "ends",
+     "street"
+    ]
+   ],
+   "texts": [
+    [
+     "w3",
+     "2:13 AM",
+     1.6
+    ]
+   ],
+   "sfx": [
+    [
+     "power_down",
+     "w13",
+     1.0
+    ],
+    [
+     "spark",
+     "w13+0.2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -70.0,
+      5.0,
+      6.0
+     ],
+     "target": [
+      40.0,
+      0.0,
+      14.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w9",
+     "cam": [
+      0.0,
+      40.0,
+      8.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      32.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "But last night, at two thirteen in the morning, the entire city went dark."
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "p1": [
+     -4.0,
+     12.0,
+     180
+    ],
+    "p6": [
+     4.0,
+     13.0,
+     200
+    ],
+    "p2": [
+     12.0,
+     11.0,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "p6",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "terror",
+     "at": "w2+0.2"
+    },
+    {
+     "who": "p2",
+     "do": "point",
+     "xy": [
+      -22.0,
+      -20.0
+     ],
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     },
+     "anim": {
+      "screen": [
+       [
+        "w2",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        "w2",
+        1
+       ]
+      ],
+      "glow": [
+       [
+        "w2",
+        "#ff2a1a",
+        9000.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        "w2",
+        1
+       ]
+      ],
+      "glow": [
+       [
+        "w2",
+        "#ff2a1a",
+        9000.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "klaxon",
+     "w2",
+     0.7
+    ],
+    [
+     "ui_glitch_1",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      2.0,
+      4.0
+     ],
+     "target": [
+      -22.0,
+      -20.0,
+      15.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w4",
+     "cam": [
+      0.0,
+      46.0,
+      10.0
+     ],
+     "target": [
+      0.0,
+      -34.0,
+      22.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Every screen turned red at the same time.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "p3": [
+     -14.0,
+     -14.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "p3",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "klaxon",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -22.0,
+      -4.0,
+      15.0
+     ],
+     "target": [
+      -22.0,
+      -20.0,
+      15.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "Oxygen failure.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "p7": [
+     -20.0,
+     -12.0,
+     0
+    ],
+    "p8": [
+     -15.0,
+     -13.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "p7",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.twist": [
+       38,
+       38
+      ],
+      "head.nod": -16,
+      "torso.pitch": 8
+     },
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "p8",
+     "do": "shock",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat_0",
+     0.0,
+     0.6
+    ],
+    [
+     "gasp",
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -21.941142838268906,
+      -4.755556302831987,
+      5.2
+     ],
+     "target": [
+      -20.0,
+      -12.0,
+      4.8
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Ten minutes remaining.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "p1": [
+     -40.0,
+     3.0,
+     -90
+    ],
+    "p2": [
+     -46.0,
+     -2.0,
+     -90
+    ],
+    "p3": [
+     -36.0,
+     -5.0,
+     -90
+    ],
+    "p4": [
+     -50.0,
+     5.0,
+     -90
+    ],
+    "p6": [
+     -44.0,
+     6.5,
+     -90
+    ],
+    "p5": [
+     -54.0,
+     0.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "run",
+     "to": [
+      20.0,
+      3.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "p2",
+     "do": "run",
+     "to": [
+      14.0,
+      -2.0
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "p3",
+     "do": "run",
+     "to": [
+      24.0,
+      -5.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "p4",
+     "do": "run",
+     "to": [
+      10.0,
+      5.0
+     ],
+     "at": 0.2
+    },
+    {
+     "who": "p6",
+     "do": "run",
+     "to": [
+      16.0,
+      6.5
+     ],
+     "at": 0.15
+    },
+    {
+     "who": "p5",
+     "do": "run",
+     "to": [
+      6.0,
+      0.0
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "p3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.twist": [
+       38,
+       38
+      ],
+      "head.nod": -16,
+      "torso.pitch": 8
+     },
+     "face": "terror",
+     "at": "w5"
+    },
+    {
+     "who": "p1",
+     "do": "face",
+     "face": "scream",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.8
+    ],
+    [
+     "gasp_crowd",
+     "w5",
+     0.7
+    ],
+    [
+     "step_concrete_1",
+     0.2,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "p1",
+     "size": 0.34,
+     "height": "chest",
+     "az": -55,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "cam": [
+      6.0,
+      14.0,
+      2.2
+     ],
+     "target": [
+      -20.0,
+      0.0,
+      4.5
+     ],
+     "fov": 55,
+     "move": "pull",
+     "amount": 0.2
+    }
+   ],
+   "text": "People ran into the streets, gasping for air.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_car",
+     "pos": [
+      -46.0,
+      -4.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "cars",
+     "opts": {
+      "color": "#e11d48",
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       -46.0,
+       -4.5,
+       0,
+       0.0
+      ],
+      [
+       "w1",
+       2.0,
+       -2.5,
+       0,
+       0.0
+      ],
+      [
+       "w1+0.4",
+       5.0,
+       -1.0,
+       25,
+       0.0
+      ],
+      [
+       "w1+1.2",
+       7.5,
+       1.0,
+       40,
+       0.0
+      ]
+     ],
+     "anim": {
+      "crash": [
+       [
+        "w1",
+        50.0,
+        6.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_car",
+     "pos": [
+      52.0,
+      4.5,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "car_b",
+     "opts": {
+      "color": "#f59e0b",
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       52.0,
+       4.5,
+       180,
+       0.0
+      ],
+      [
+       "w1",
+       12.0,
+       2.0,
+       200,
+       0.0
+      ],
+      [
+       "w1+0.4",
+       10.5,
+       4.0,
+       230,
+       0.0
+      ],
+      [
+       "w1+1.2",
+       10.0,
+       6.0,
+       250,
+       0.0
+      ]
+     ],
+     "anim": {
+      "crash": [
+       [
+        "w1",
+        -60.0,
+        -5.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "smoke",
+     "pos": [
+      8.0,
+      1.0,
+      1.0
+     ],
+     "yaw": 0,
+     "name": "smoke",
+     "show": "w1+0.2"
+    },
+    {
+     "prop": "fire",
+     "pos": [
+      9.0,
+      2.0,
+      1.2
+     ],
+     "yaw": 0,
+     "name": "fire",
+     "scale": 0.8,
+     "show": "w1+0.3"
+    }
+   ],
+   "fx": [
+    [
+     "w1",
+     "sparkle",
+     {
+      "pos": [
+       7.0,
+       0.0,
+       2.5
+      ],
+      "n": 16,
+      "area": 3.0,
+      "color": "#ffd23f",
+      "size": 1.2
+     }
+    ],
+    [
+     "w1",
+     "dust",
+     {
+      "pos": [
+       7.0,
+       0.0,
+       0.5
+      ],
+      "n": 12,
+      "size": 2.0,
+      "spread": 7.0,
+      "dur": 0.8
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "tyre_screech",
+     0.0,
+     0.6
+    ],
+    [
+     "car_crash",
+     "w1",
+     1.0
+    ]
+   ],
+   "flashes": [
+    [
+     "w1",
+     0.35,
+     "#fff1d6"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      22.0,
+      6.0
+     ],
+     "target": [
+      8.0,
+      0.0,
+      2.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w1",
+      "w1+0.5",
+      2.4
+     ]
+    }
+   ],
+   "text": "Cars crashed into each other.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "lights": [
+    [
+     "w0+0.3",
+     "off",
+     0.09,
+     "left",
+     "windows"
+    ]
+   ],
+   "sfx": [
+    [
+     "lamp_off",
+     "w0+0.4",
+     0.5
+    ],
+    [
+     "lamp_off",
+     "w3",
+     0.5
+    ],
+    [
+     "power_down",
+     "w5",
+     0.45
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -150.0,
+      170.0,
+      120.0
+     ],
+     "target": [
+      40.0,
+      -60.0,
+      10.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "One by one, the buildings started shutting down.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_roof",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "daniel": [
+     4.0,
+     9.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "sus",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": "rest",
+     "at": "w7"
+    },
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "phone",
+     "at": "w8",
+     "arm": "down"
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.4
+    ],
+    [
+     "phone_buzz",
+     "w8",
+     0.8
+    ],
+    [
+     "message_ping",
+     "w9",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      -2.0,
+      7.5
+     ],
+     "target": [
+      10.0,
+      40.0,
+      -14.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -0.22618261740699452,
+      18.0630778703665,
+      5.0
+     ],
+     "target": [
+      4.0,
+      9.0,
+      4.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w9",
+     "cam": [
+      5.247470144906556,
+      14.868885604402834,
+      5.0
+     ],
+     "target": [
+      4.0,
+      9.0,
+      4.6
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Across town, a maintenance worker named Daniel got a message from an unknown number.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_roof",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "daniel": [
+     4.0,
+     9.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      30.0,
+      0.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "phone",
+     "opts": {
+      "image": "ox_phone"
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "message_ping",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      6.2,
+      2.9
+     ],
+     "target": [
+      30.0,
+      0.0,
+      2.9
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Only three words.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_roof",
+   "look": "city_dark",
+   "lamps": [
+    "street"
+   ],
+   "place": {
+    "daniel": [
+     4.0,
+     9.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0,
+     "until": "w1",
+     "arm": "down"
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": 30,
+     "at": "w1"
+    }
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.798781617267879,
+      13.530115663856156,
+      5.0
+     ],
+     "target": [
+      4.0,
+      9.0,
+      4.6
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Restart the machine.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_gate",
+   "look": "city_dark",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -6.0,
+     48.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "run",
+     "to": [
+      0.0,
+      -12.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_2",
+     0.0,
+     0.5
+    ],
+    [
+     "siren_far",
+     0.0,
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "daniel",
+     "size": 0.34,
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "daniel",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    }
+   ],
+   "text": "Daniel raced to the old facility under the city.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_gate",
+   "look": "city_dark",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     -10.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      -18.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": 150,
+     "at": "w6"
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "sus",
+     "at": "w7"
+    }
+   ],
+   "sfx": [
+    [
+     "stretch_creak",
+     "w7",
+     0.5
+    ],
+    [
+     "drone",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      30.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -26.0,
+      10.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -1.0418890660015816,
+      -23.908846518073247,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -18.0,
+      4.6
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "But when he got there, the doors were already open.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_tunnel",
+   "look": "tunnel",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     22.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      8.0
+     ],
+     "at": 0.0,
+     "stop": false
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.3
+    ],
+    [
+     "step_concrete_3",
+     0.3,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.5,
+      -6.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      22.0,
+      5.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2,
+     "handheld": true
+    }
+   ],
+   "text": "Nobody had been down here in over twenty years.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_tunnel",
+   "look": "tunnel",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     6.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      0.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "city_screen",
+     "pos": [
+      -4.6,
+      -2.0,
+      4.2
+     ],
+     "yaw": 90,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_t8"
+      ],
+      "w": 5.2,
+      "h": 2.9,
+      "glow": "#ff2a1a",
+      "energy": 600.0
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "klaxon",
+     0.0,
+     0.35
+    ],
+    [
+     "countdown_beep",
+     0.1,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      -7.0,
+      5.4
+     ],
+     "target": [
+      -4.6,
+      -2.0,
+      5.6
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Eight minutes left.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_tunnel",
+   "look": "tunnel",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     -2.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      -16.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": -90,
+     "at": "w9"
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "terror",
+     "at": "w9"
+    }
+   ],
+   "props": [
+    {
+     "prop": "grate_shadow",
+     "pos": [
+      6.4,
+      -20.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "grate",
+     "anim": {
+      "slide": [
+       [
+        "w7",
+        "w9+0.6"
+       ]
+      ],
+      "bang": [
+       "w10"
+      ]
+     }
+    }
+   ],
+   "not_shown": {
+    "walls": "the tunnel's own walls (oxy_tunnel) with a grate where something slides past"
+   },
+   "sfx": [
+    [
+     "wall_scrape",
+     "w7",
+     0.9
+    ],
+    [
+     "pipe_groan",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      -26.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.6
+     ],
+     "fov": 50,
+     "move": "pull",
+     "amount": 0.2,
+     "handheld": true
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -4.0,
+      -26.0,
+      4.0
+     ],
+     "target": [
+      3.0,
+      -15.0,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "As he walked deeper, he heard something moving behind the walls.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_tunnel",
+   "look": "tunnel",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     -16.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "grate_shadow",
+     "pos": [
+      6.4,
+      -20.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "grate"
+    }
+   ],
+   "sfx": [
+    [
+     "breathing",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.5,
+      -11.5,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -16.0,
+      4.8
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25,
+     "handheld": true
+    },
+    {
+     "at": "w2",
+     "cam": [
+      -5.5,
+      -10.0,
+      6.0
+     ],
+     "target": [
+      3.0,
+      -20.0,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Hello? Is somebody down here?",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_tunnel",
+   "look": "tunnel",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     0.0,
+     -18.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "shock",
+     "at": "w4+0.2"
+    }
+   ],
+   "lights": [
+    [
+     "w4",
+     "on",
+     0.1,
+     "right"
+    ]
+   ],
+   "sfx": [
+    [
+     "relay_on",
+     "w4",
+     1.0
+    ],
+    [
+     "horror_hit",
+     "w4",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      10.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -80.0,
+      5.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w4+0.4",
+     "cam": [
+      3.500000000000001,
+      -24.06217782649107,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -18.0,
+      4.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "text": "Suddenly, the emergency lights turned on.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_pipes",
+   "look": "tunnel_red",
+   "place": {
+    "daniel": [
+     0.0,
+     36.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      20.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "pipe_groan",
+     0.0,
+     0.7
+    ],
+    [
+     "giant_breath",
+     "w6",
+     0.25
+    ]
+   ],
+   "not_shown": {
+    "ran": "the pipes 'ran' along the walls (no one runs)",
+    "walls": "the pipe hall's walls of pipes"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      37.0,
+      9.0
+     ],
+     "target": [
+      0.0,
+      4.0,
+      -5.0
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w8",
+     "cam": [
+      3.0,
+      12.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      -44.0,
+      4.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w13",
+     "cam": [
+      4.000000000000001,
+      13.071796769724491,
+      4.0
+     ],
+     "target": [
+      0.0,
+      20.0,
+      3.6
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "text": "Hundreds of giant pipes ran along the walls, and every single one led deeper underground.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     2.0,
+     46.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      3.0,
+      14.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "chamber",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.5
+    ],
+    [
+     "giant_breath",
+     "w3",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      20.0,
+      5.0
+     ],
+     "target": [
+      2.0,
+      40.0,
+      5.0
+     ],
+     "fov": 52,
+     "move": "pull",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -24.0,
+      44.0,
+      34.0
+     ],
+     "target": [
+      0.0,
+      -10.0,
+      12.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Daniel followed the cables all the way to the main chamber.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     3.0,
+     12.0,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "alarm": [
+       [
+        0.0,
+        1.2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "countdown_beep",
+     0.05,
+     0.7
+    ],
+    [
+     "klaxon",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      17.2,
+      5.0,
+      10.2
+     ],
+     "target": [
+      13.5,
+      -1.4,
+      9.6
+     ],
+     "fov": 45,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Five minutes left.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     2.0,
+     10.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      0.0,
+      -2.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_1",
+     0.1,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -14.0,
+      22.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      -24.0,
+      22.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The machine wasn't broken.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -10.0,
+     2.0,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy_1",
+     "w3",
+     0.5
+    ],
+    [
+     "stinger",
+     "w4",
+     0.45
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -11.0,
+      4.0,
+      4.5
+     ],
+     "target": [
+      -15.2,
+      -2.6,
+      4.2
+     ],
+     "fov": 45,
+     "move": "push",
+     "amount": 0.35
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -14.21324443715438,
+      -1.5353318532759666,
+      5.0
+     ],
+     "target": [
+      -10.0,
+      2.0,
+      4.6
+     ],
+     "fov": 48,
+     "move": "hold"
+    }
+   ],
+   "text": "Someone had turned it off on purpose.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -4.0,
+     0.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": 190,
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "giant_breath",
+     "w2",
+     1.0
+    ],
+    [
+     "pipe_groan",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -26.0,
+      10.0,
+      8.0
+     ],
+     "target": [
+      6.0,
+      -56.0,
+      30.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w6",
+     "cam": [
+      26.0,
+      -18.0,
+      20.0
+     ],
+     "target": [
+      0.0,
+      -52.0,
+      40.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "And behind the giant engine, something was breathing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -4.0,
+     0.0,
+     190
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "walk",
+     "to": [
+      -6.0,
+      -8.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_4",
+     0.1,
+     0.4
+    ],
+    [
+     "heartbeat_1",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      6.0,
+      1.2
+     ],
+     "target": [
+      -6.0,
+      -10.0,
+      4.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Daniel stepped closer.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -6.0,
+     -8.0,
+     190
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": "cover",
+     "face": "terror",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     },
+     "anim": {
+      "shake": [
+       [
+        "w2",
+        "w4+0.6",
+        1.2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "fx": [
+    [
+     "w3",
+     "dust",
+     {
+      "pos": [
+       -6.0,
+       -8.0,
+       22.0
+      ],
+      "n": 16,
+      "size": 1.0,
+      "spread": 18.0,
+      "dur": 1.2
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "quake",
+     "w2",
+     1.0
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -22.0,
+      16.0,
+      6.0
+     ],
+     "target": [
+      -4.0,
+      -20.0,
+      14.0
+     ],
+     "fov": 58,
+     "move": "hold",
+     "shake": [
+      "w2",
+      "w4+0.6",
+      2.0
+     ]
+    }
+   ],
+   "text": "The whole chamber started shaking.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -6.0,
+     -8.0,
+     190
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     },
+     "anim": {
+      "open": [
+       [
+        "w3",
+        1.0
+       ]
+      ],
+      "look": [
+       [
+        "w4+0.4",
+        -6.0,
+        -14.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "eye_open",
+     "w3",
+     1.0
+    ],
+    [
+     "horror_hit",
+     "w4",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -12.0,
+      62.0
+     ],
+     "target": [
+      0.0,
+      -48.0,
+      54.0
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "And a massive eye opened.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -6.0,
+     -8.0,
+     190
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "backwards",
+     "dist": 2.0,
+     "dur": 1.0,
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "look": [
+       [
+        0.0,
+        -6.0,
+        -14.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "giant_breath",
+     0.0,
+     0.8
+    ],
+    [
+     "swell",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      40.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      40.0
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The oxygen machine was never making oxygen.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -6.0,
+     -6.0,
+     190
+    ]
+   },
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "stir": [
+       [
+        0.0,
+        1.8
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "pipe_groan",
+     0.0,
+     0.6
+    ],
+    [
+     "heartbeat_0",
+     0.0,
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -30.0,
+      -22.0,
+      30.0
+     ],
+     "target": [
+      0.0,
+      -50.0,
+      28.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "It was keeping something alive.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": "off",
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "moon_rumble",
+     0.0,
+     0.6
+    ],
+    [
+     "giant_breath",
+     0.5,
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      120.0,
+      160.0,
+      150.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      -30.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.35
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -40.0,
+      20.0,
+      60.0
+     ],
+     "target": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "And the entire city had been built right on top of it.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": "off",
+   "place": {
+    "p7": [
+     -20.0,
+     -12.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "p7",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.twist": [
+       38,
+       38
+      ],
+      "head.nod": -16,
+      "torso.pitch": 8
+     },
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "klaxon",
+     0.0,
+     0.5
+    ],
+    [
+     "countdown_beep",
+     0.05,
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -17.0,
+      2.0,
+      5.5
+     ],
+     "target": [
+      -21.0,
+      -16.0,
+      9.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "One minute left.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     -8.0,
+     -6.0,
+     120
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0,
+     "until": "w1"
+    },
+    {
+     "who": "daniel",
+     "do": "run",
+     "to": [
+      20.0,
+      -0.85
+     ],
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "look": [
+       [
+        "w2",
+        10.0,
+        -10.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_2",
+     "w1",
+     0.5
+    ],
+    [
+     "heartbeat_1",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      20.0,
+      4.0
+     ],
+     "target": [
+      2.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w4",
+     "cam": [
+      10.0,
+      14.0,
+      3.0
+     ],
+     "target": [
+      19.0,
+      -1.5,
+      4.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "text": "Daniel ran to the emergency restart button.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ],
+       [
+        "w3",
+        1
+       ]
+      ],
+      "alarm": [
+       [
+        "w3",
+        "w6+0.4"
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error_2",
+     "w3",
+     0.8
+    ],
+    [
+     "klaxon",
+     "w3",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      17.2,
+      5.0,
+      10.2
+     ],
+     "target": [
+      13.5,
+      -1.4,
+      9.6
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "But a warning flashed on the screen.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": 200,
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "look": [
+       [
+        0.0,
+        12.0,
+        -12.0
+       ]
+      ],
+      "glow_eye": [
+       [
+        "w3",
+        2.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "giant_breath",
+     0.0,
+     0.6
+    ],
+    [
+     "stinger",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.5,
+      -3.5,
+      4.6
+     ],
+     "target": [
+      20.0,
+      -0.85,
+      4.9
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w3",
+     "cam": [
+      32.0,
+      6.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      -48.0,
+      50.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Restarting will wake the subject.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": "off",
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     20
+    ],
+    "p2": [
+     4.0,
+     -2.0,
+     -30
+    ],
+    "p3": [
+     12.0,
+     5.0,
+     40
+    ],
+    "p6": [
+     -14.0,
+     -4.0,
+     -10
+    ],
+    "p5": [
+     20.0,
+     -1.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "fall",
+     "at": "w4"
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.twist": [
+       38,
+       38
+      ],
+      "head.nod": -16,
+      "torso.pitch": 8
+     },
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "p3",
+     "do": "fall_back",
+     "at": "w7"
+    },
+    {
+     "who": "p6",
+     "do": "fall",
+     "at": "w8"
+    },
+    {
+     "who": "p5",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.twist": [
+       38,
+       38
+      ],
+      "head.nod": -16,
+      "torso.pitch": 8
+     },
+     "face": "pain",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "gasp_crowd",
+     0.0,
+     0.7
+    ],
+    [
+     "bodyfall_1",
+     "w4+0.3",
+     0.5
+    ],
+    [
+     "bodyfall_3",
+     "w8+0.3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      22.0,
+      8.0
+     ],
+     "target": [
+      4.0,
+      0.0,
+      2.5
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Up in the city, people were dropping to their knees.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": "off",
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        5
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "countdown_beep",
+     0.0,
+     1.0
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -22.0,
+      2.0,
+      15.6
+     ],
+     "target": [
+      -22.0,
+      -20.0,
+      15.6
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Ten seconds.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": "reach",
+     "face": "furious",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "open": [
+       "w0"
+      ],
+      "screen": [
+       [
+        0.0,
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "countdown_beep",
+     0.0,
+     1.0
+    ],
+    [
+     "lock_click",
+     "w0+0.2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      4.0,
+      8.0
+     ],
+     "target": [
+      18.4,
+      -3.7,
+      4.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Nine.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     150
+    ]
+   },
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "glow_eye": [
+       [
+        0.0,
+        3.0
+       ]
+      ],
+      "look": [
+       [
+        0.0,
+        12.0,
+        -14.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "countdown_beep",
+     0.0,
+     1.0
+    ],
+    [
+     "giant_breath",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      -14.0,
+      60.0
+     ],
+     "target": [
+      0.0,
+      -48.0,
+      54.0
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.5
+    }
+   ],
+   "text": "Eight.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber",
+   "lamps": "off",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": "punch",
+     "face": "furious",
+     "at": "w1-0.1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "open": [
+       0.0
+      ],
+      "press": [
+       "w1"
+      ],
+      "screen": [
+       [
+        0.0,
+        4
+       ],
+       [
+        "w1+0.3",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "lights": [
+    [
+     "w1+0.3",
+     "on",
+     0.0,
+     "all"
+    ]
+   ],
+   "flashes": [
+    [
+     "w1+0.3",
+     0.5,
+     "#bff4ff"
+    ]
+   ],
+   "sfx": [
+    [
+     "machine_start",
+     "w1+0.2",
+     1.0
+    ],
+    [
+     "punch_1",
+     "w1",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      23.5,
+      2.5,
+      7.0
+     ],
+     "target": [
+      18.4,
+      -3.7,
+      4.3
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3,
+     "punch": "w1"
+    },
+    {
+     "at": "w2",
+     "cam": [
+      -24.0,
+      34.0,
+      8.0
+     ],
+     "target": [
+      0.0,
+      -24.0,
+      20.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Daniel pressed the button.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_dark",
+   "lamps": "off",
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     20
+    ],
+    "p2": [
+     4.0,
+     -2.0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": true
+     },
+     "anim": {
+      "fans": [
+       [
+        "w1+0.2",
+        1.0
+       ]
+      ],
+      "screen": [
+       [
+        "w1+0.2",
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        7
+       ],
+       [
+        "w1+0.2",
+        8
+       ]
+      ],
+      "glow": [
+       [
+        "w1+0.2",
+        "#3ee8ff",
+        4000.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        7
+       ],
+       [
+        "w1+0.2",
+        8
+       ]
+      ],
+      "glow": [
+       [
+        "w1+0.2",
+        "#3ee8ff",
+        4000.0
+       ]
+      ]
+     }
+    }
+   ],
+   "lights": [
+    [
+     "w1",
+     "on",
+     0.02,
+     "ends"
+    ]
+   ],
+   "sfx": [
+    [
+     "machine_start",
+     "w1",
+     0.6
+    ],
+    [
+     "lamp_on",
+     "w1+0.2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      46.0,
+      10.0
+     ],
+     "target": [
+      0.0,
+      -34.0,
+      26.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The lights came back on.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     20
+    ],
+    "p6": [
+     -14.0,
+     -4.0,
+     -10
+    ],
+    "p3": [
+     12.0,
+     5.0,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "p6",
+     "do": "get_up",
+     "at": 0.0
+    },
+    {
+     "who": "p3",
+     "do": "get_up",
+     "at": 0.2
+    },
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "happy",
+     "at": 0.1
+    }
+   ],
+   "seated": {
+    "p6": "floor",
+    "p3": "floor"
+   },
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "steam",
+     "pos": [
+      -30.0,
+      -16.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "steam"
+    },
+    {
+     "prop": "steam",
+     "pos": [
+      30.0,
+      -16.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "steam2"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh_deep",
+     0.0,
+     0.7
+    ],
+    [
+     "breath_out",
+     0.3,
+     0.6
+    ],
+    [
+     "steam_hiss",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -17.0,
+      9.0,
+      4.2
+     ],
+     "target": [
+      -10.0,
+      -1.0,
+      3.8
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The air came rushing back."
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     0
+    ],
+    "p2": [
+     4.0,
+     2.0,
+     -20
+    ],
+    "p3": [
+     12.0,
+     5.0,
+     10
+    ],
+    "p4": [
+     -12.0,
+     6.0,
+     20
+    ],
+    "p5": [
+     18.0,
+     4.0,
+     -10
+    ],
+    "p6": [
+     -18.0,
+     3.0,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.1
+    },
+    {
+     "who": "p3",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.2
+    },
+    {
+     "who": "p4",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.05
+    },
+    {
+     "who": "p5",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.15
+    },
+    {
+     "who": "p6",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.25
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      30.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      6.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The whole city cheered."
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber_on",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "daniel",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 10,
+      "head.nod": 12
+     },
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "breath_out",
+     0.0,
+     0.6
+    ],
+    [
+     "engine_idle",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      18.0,
+      5.0,
+      5.2
+     ],
+     "target": [
+      20.0,
+      -0.85,
+      5.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Daniel had saved everyone.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber_on",
+   "place": {
+    "daniel": [
+     20.0,
+     -0.85,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "daniel",
+     "do": "turn",
+     "yaw": 200,
+     "at": "w5"
+    },
+    {
+     "who": "daniel",
+     "do": "backwards",
+     "dist": 2.5,
+     "dur": 1.0,
+     "at": "w6"
+    },
+    {
+     "who": "daniel",
+     "do": "face",
+     "face": "terror",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 0.0
+     },
+     "anim": {
+      "open": [
+       [
+        "w4",
+        0.6
+       ]
+      ],
+      "stir": [
+       [
+        "w5",
+        "w7+0.6"
+       ]
+      ],
+      "look": [
+       [
+        "w6",
+        12.0,
+        -12.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "quake",
+     "w4",
+     0.8
+    ],
+    [
+     "eye_open",
+     "w4",
+     0.8
+    ],
+    [
+     "giant_breath",
+     "w6",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -30.0,
+      16.0,
+      20.0
+     ],
+     "target": [
+      0.0,
+      -46.0,
+      44.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w5",
+      "w7+0.5",
+      1.2
+     ]
+    },
+    {
+     "at": "w6",
+     "cam": [
+      25.0,
+      -2.5,
+      5.6
+     ],
+     "target": [
+      20.5,
+      -0.5,
+      5.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "text": "But deep underground, something started to move.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     0
+    ],
+    "p2": [
+     4.0,
+     2.0,
+     -20
+    ],
+    "p4": [
+     -12.0,
+     6.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "p1",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w4+0.2"
+    },
+    {
+     "who": "p2",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w4+0.3"
+    },
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": "rest",
+     "face": "shock",
+     "at": "w4+0.3"
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": "rest",
+     "face": "shock",
+     "at": "w4+0.4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        2
+       ],
+       [
+        "w4",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ],
+       [
+        "w4",
+        9
+       ]
+      ],
+      "glow": [
+       [
+        "w4",
+        "#ff2a1a",
+        9000.0
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#7fe6ff",
+      "energy": 4000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        8
+       ],
+       [
+        "w4",
+        9
+       ]
+      ],
+      "glow": [
+       [
+        "w4",
+        "#ff2a1a",
+        9000.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch_2",
+     "w4",
+     0.8
+    ],
+    [
+     "horror_hit",
+     "w4",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.0,
+      12.0,
+      4.6
+     ],
+     "target": [
+      -1.0,
+      2.0,
+      4.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -14.0,
+      -4.0,
+      12.0
+     ],
+     "target": [
+      -22.0,
+      -20.0,
+      15.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Every screen in the city changed at once."
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        9
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "klaxon",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      22.0,
+      -5.0,
+      15.6
+     ],
+     "target": [
+      22.0,
+      -20.0,
+      15.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.45
+    }
+   ],
+   "text": "Subject awake.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oxy_city",
+   "look": "city_night",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "p1": [
+     -6.0,
+     3.0,
+     180
+    ],
+    "p2": [
+     4.0,
+     2.0,
+     160
+    ],
+    "p3": [
+     12.0,
+     5.0,
+     200
+    ],
+    "p4": [
+     -12.0,
+     6.0,
+     170
+    ],
+    "p5": [
+     18.0,
+     4.0,
+     190
+    ],
+    "p6": [
+     -18.0,
+     3.0,
+     175
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w3"
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w3+0.1"
+    },
+    {
+     "who": "p3",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w4"
+    },
+    {
+     "who": "p4",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w3+0.2"
+    },
+    {
+     "who": "p5",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w4+0.1"
+    },
+    {
+     "who": "p6",
+     "do": "pose",
+     "pose": {
+      "head.nod": 26,
+      "torso.pitch": 10
+     },
+     "face": "terror",
+     "at": "w4+0.2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "oxy_tower",
+     "pos": [
+      0.0,
+      -62.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "off": false
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      -22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        9
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "city_screen",
+     "pos": [
+      22.0,
+      -20.0,
+      9.0
+     ],
+     "yaw": 0,
+     "name": "screen2",
+     "opts": {
+      "images": [
+       "ox_logo",
+       "ox_fail",
+       "ox_t8",
+       "ox_t5",
+       "ox_t1",
+       "ox_t10s",
+       "ox_t9s",
+       "ox_t8s",
+       "ox_restored",
+       "ox_awake"
+      ],
+      "pole": 9.0,
+      "glow": "#ff2a1a",
+      "energy": 9000.0
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        9
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "moon_rumble",
+     0.0,
+     0.7
+    ],
+    [
+     "drone",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      90.0,
+      150.0,
+      110.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      0.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3,
+     "shake": [
+      "w4",
+      "w6+0.4",
+      0.8
+     ]
+    }
+   ],
+   "text": "Then the entire city heard a voice."
+  },
+  {
+   "set": "oxy_core",
+   "look": "chamber_on",
+   "props": [
+    {
+     "prop": "creature",
+     "pos": [
+      0.0,
+      -52.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "machine",
+     "opts": {
+      "open": 1.0
+     },
+     "anim": {
+      "look": [
+       [
+        0.0,
+        0.0,
+        -18.0
+       ]
+      ],
+      "glow_eye": [
+       [
+        0.0,
+        2.5
+       ]
+      ],
+      "shake": [
+       [
+        "w1",
+        "w4+0.4",
+        0.6
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "restart_console",
+     "pos": [
+      16.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": -30,
+     "name": "console",
+     "opts": {
+      "images": [
+       "ox_t5",
+       "ox_warn",
+       "ox_restored",
+       "ox_t1",
+       "ox_t10s"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        0.0,
+        2
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "power_lever",
+     "pos": [
+      -16.0,
+      -4.0,
+      0.0
+     ],
+     "yaw": 30,
+     "name": "lever"
+    }
+   ],
+   "sfx": [
+    [
+     "hit_black",
+     "w4+0.55",
+     1.0
+    ],
+    [
+     "quake",
+     "w1",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      28.0,
+      40.0,
+      8.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      44.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.3,
+     "shake": [
+      "w1",
+      "w2",
+      0.8
+     ]
+    },
+    {
+     "at": "w2",
+     "cam": [
+      0.0,
+      -16.0,
+      60.0
+     ],
+     "target": [
+      0.0,
+      -48.0,
+      54.0
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.6,
+     "shake": [
+      "w2",
+      "w4+0.4",
+      1.0
+     ]
+    }
+   ],
+   "text": "Who turned on the lights?",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

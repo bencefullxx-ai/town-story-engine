@@ -1,0 +1,22 @@
+{
+ "video": "ep005_oxygen",
+ "events": [
+  {
+   "kind": "render",
+   "at": "2026-12-01 19:49:41",
+   "job_seconds": 2290,
+   "engine": "eevee",
+   "quality": "final",
+   "frames_seconds": 1718
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-01 19:51:46",
+   "passed": false
+  }
+ ],
+ "gpu_total": {
+  "seconds": 0,
+  "usd": 0
+ }
+}
