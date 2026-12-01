@@ -120,9 +120,10 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   #FFEC43, very thick outline, at ~61 % height, bouncy pop); measurements in `bounce/REFERENCE_EP002.md`.
 - **Episode length is the user's call per episode:** Episode 002's brief asked for 80-90 s (86 s), overriding the
   120-150 s target above for that episode only.
-- **Delivery for the phone (lesson 2026-11-30):** the user could not save a 249 MB file in the app. Deliver the
-  final at about 8 Mbps (a 90 s video ~90 MB, a 3 min one ~180 MB: two-pass x264 `-b:v`, audio copied); keep the
-  big master next to it.
+- **Delivery for the phone (lessons 2026-11-30 / 2026-12-01):** the user could not save 249 MB or 123 MB files in
+  the app; 90 MB saves. Deliver the final **just under 90 MB, whatever its length** (user, 2026-12-01: "Make it
+  90"): two-pass x264, video `-b:v` = 90 MB x 8 / seconds - 0.2 Mbps audio - ~3 % margin (122 s -> 5500k, 180 s
+  -> 3700k), audio copied, `-movflags +faststart`; keep the big master next to it.
 - **New pods need the user:** a pod created from here gets its own `<id>-8888.proxy.runpod.net` host, which the
   environment's network must allow (an approval only the user can give) and its own JupyterLab token (kept only in
   the git-ignored keys.env, removed after the job). Overnight, use the three existing pods (`ukdjbax8mkfe71`,
