@@ -247,7 +247,7 @@ beat(LINES[7], set="dining_room", look="room", grade="vivid",
          {"who": "gran", "do": "shock", "at": "w11+0.2"}, {"who": "bro", "do": "shock", "at": "w11+0.1"}],
      fx=poof("w11", [0.0, -0.4, 1.0], big=False),
      shots=[front(0.0, [6.0, 1.2], 90, 9.0, z=5.8, tz=3.6, ang=-40, fov=50),
-            cam("w11", [-2.0, 20.0, 7.0], [2.0, -1.0, 3.0], fov=55, punch="w11+0.05")],
+            cam("w11", [15.0, 12.0, 7.0], [2.0, -1.0, 3.0], fov=55, punch="w11+0.05")],
      texts=[["w11", "POOF!", 1.0]],
      sfx=[["potato_poof", "w11", 0.9], ["ui_scratch", "w11-0.15", 0.4]])
 
@@ -278,7 +278,7 @@ beat(LINES[10], set="maple_street", look="day", grade="vivid", life=[2, 1],
          {"who": "max", "do": "pose", "pose": "reach", "face": "worried", "at": "w3"},
          {"who": "max", "do": "pose", "pose": "hands_on_face", "face": "shock", "at": "w6"}],
      fx=poof("w5", [2.0, -6.5, 1.0], big=True),
-     shots=[front(0.0, [-3.4, -10.4], -60, 9.5, z=5.4, tz=4.2, ang=25, fov=50),
+     shots=[cam(0.0, [-16.0, 16.0, 6.0], [0.0, -8.0, 3.0], fov=52, move="push", amount=0.1),
             cam("w5", [14.0, 14.0, 5.0], [0.0, -8.0, 3.0], fov=55)],
      texts=[["w5", "POOF!", 1.0]],
      sfx=[["potato_poof_big", "w5", 0.8]])
