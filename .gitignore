@@ -30,3 +30,5 @@ Episode_*/Thumbnail.png
 
 # sample videos (big files, kept on this computer only)
 Samples/*.mp4
+Episode_*/*.wav
+Episode_*/*_THUMBNAIL.png
