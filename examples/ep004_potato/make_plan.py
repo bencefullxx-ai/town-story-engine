@@ -16,6 +16,7 @@ Places
   field: open meadow round the origin, a fence at y 24, the barn far back left.
 """
 import json
+import math
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +34,14 @@ def cam(at, pos, target, fov=50, move="hold", amount=None, punch=None):
     if punch:
         s["punch"] = punch
     return s
+
+
+def front(at, pos, yaw, dist, z=5.0, tz=None, ang=0.0, fov=50, move="hold", amount=None):
+    """a camera `dist` studs in front of someone at pos facing `yaw` (ang turns it round them), aimed at the face."""
+    a = math.radians(yaw + ang)
+    fx, fy = -math.sin(a), math.cos(a)
+    return cam(at, [pos[0] + fx * dist, pos[1] + fy * dist, z], [pos[0], pos[1], z - 0.4 if tz is None else tz],
+               fov, move, amount)
 
 
 def on(at, who, size="wide", height="chest", az=0, **kw):
@@ -121,16 +130,17 @@ beat(LINES[0], set="maple_street", look="day", grade="vivid", life=[3, 1],
      flying={"nova": 11.0},
      do=[{"who": "nova", "do": "pose", "pose": "superman", "at": 0.0},
          {"who": "nova", "do": "glide", "to": [30.0, -6.0], "at": 0.0, "dur": 4.0},
-         {"who": "bolt", "do": "run", "to": [-40.0, -3.0], "at": "w4"},
+         {"who": "bolt", "do": "glide", "to": [-36.0, -3.0], "at": "w4", "dur": 0.9, "legs": True, "period": 0.16},
+         {"who": "bolt", "do": "face", "face": "grin", "at": "w4"},
          {"who": "blink", "do": "vanish", "at": "w8"}],
      props=[prop("streak", [44.0, -3.0, 2.6], -90, name="trail", path=[["w4", 44.0, -3.0, -90, 2.6],
                                                                        ["w4+0.9", -36.0, -3.0, -90, 2.6]],
                  show="w4", hide="w4+1.0"),
             prop("tp_ring", [6.0, 12.4, 0.0], name="ring", anim={"pop": ["w8"]})],
      fx=[["w8", "sparkle", {"pos": [6.0, 12.4, 3.0], "n": 8, "area": 1.6, "color": CYAN}]],
-     shots=[cam(0.0, [0.0, 30.0, 16.0], [0.0, -10.0, 8.0], fov=60, move="push", amount=0.15),
-            cam("w4", [-10.0, 18.0, 3.0], [10.0, -3.0, 2.8], fov=55),
-            cam("w8", [-2.0, 30.0, 6.0], [6.0, 8.0, 3.0], fov=50)],
+     shots=[cam(0.0, [-18.0, 12.0, 8.0], [-24.0, 1.0, 11.0], fov=58),
+            cam("w4", [-4.0, 14.0, 3.0], [6.0, -3.0, 3.4], fov=58),
+            cam("w7", [-2.0, 26.0, 6.0], [6.0, 8.0, 3.4], fov=50)],
      texts=[[0.2, "WHOOSH!", 1.0], ["w5", "ZOOM!", 0.8]],
      sfx=[["fly_by", 0.0, 0.7], ["whoosh", "w4", 0.6], ["teleport", "w8", 0.6]])
 
@@ -153,7 +163,7 @@ beat(LINES[2], set="maple_street", look="day", grade="vivid", life=[2, 1],
      moves_blink=[12.0, 4.0],
      fx=[["w1", "sparkle", {"pos": [-14.0, -11.0, 3.0], "n": 8, "area": 1.5, "color": CYAN}],
          ["w1+0.3", "sparkle", {"pos": [12.0, 4.0, 3.0], "n": 8, "area": 1.5, "color": CYAN}]],
-     shots=[cam(0.0, [0.0, 24.0, 5.0], [-1.0, -6.0, 3.5], fov=58)],
+     shots=[cam(0.0, [-3.0, 15.0, 4.6], [-1.0, -4.0, 3.6], fov=56)],
      sfx=[["teleport", "w1", 0.7]])
 
 beat(LINES[3], set="pine_street", look="day", grade="vivid", life=[0, 0],
@@ -168,7 +178,7 @@ beat(LINES[3], set="pine_street", look="day", grade="vivid", life=[0, 0],
      texts=[["w4", "TIME STOPPED", 1.3]],
      flashes=[["w4", 0.35, "#bfe3ff"]],
      shots=[cam(0.0, [6.0, 22.0, 8.0], [0.0, -6.0, 3.0], fov=58),
-            cam("w8", [-5.0, -4.0, 4.4], [-1.6, -11.0, 3.6], fov=46, move="push", amount=0.1)],
+            front("w8", [-2.0, -11.0], 0, 9.0, z=5.2, tz=4.0, ang=-25, fov=50)],
      sfx=[["time_stop", "w3", 0.7], ["paper_rustle", "w11", 0.5], ["clock_tick", "w12", 0.3]])
 
 # ================================================================ THE BIRTHDAY (11 - 29 s)
@@ -206,8 +216,8 @@ beat(LINES[5], set="dining_room", look="room", grade="vivid",
          ["w4", "sparkle", {"pos": AURA, "n": 8, "area": 2.0, "color": GOLD}]],
      flashes=[["w1", 0.45, "#ffe9a8"]],
      not_shown={"hands": "his hands are raised in front of him inside the golden light (aura prop)"},
-     shots=[cam(0.0, [0.0, 12.0, 4.6], [6.0, 1.0, 3.6], fov=46, move="push", amount=0.12),
-            cam("w5", [14.0, 9.0, 5.0], [5.0, 0.0, 3.4], fov=50)],
+     shots=[front(0.0, [6.4, 1.4], 90, 8.0, z=5.2, tz=4.2, ang=-40, fov=48, move="push", amount=0.1),
+            front("w5", [6.4, 1.4], 90, 11.0, z=6.0, tz=4.0, ang=-50, fov=52)],
      sfx=[["power_up", "w1", 0.8]])
 
 beat(LINES[6], set="dining_room", look="room", grade="vivid",
@@ -220,7 +230,7 @@ beat(LINES[6], set="dining_room", look="room", grade="vivid",
          {"who": "gran", "do": "pose", "pose": "hands_on_face", "face": "joy", "at": "w3"},
          {"who": "bro", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w5"}],
      fx=[["w5", "sparkle", {"pos": AURA, "n": 10, "area": 2.0, "color": GOLD}]],
-     shots=[cam(0.0, [2.5, 9.0, 4.8], [6.0, 1.4, 4.2], fov=45, move="push", amount=0.1)],
+     shots=[front(0.0, [6.4, 1.4], 60, 8.5, z=5.4, tz=4.2, ang=-25, fov=46, move="push", amount=0.1)],
      texts=[["w6", "LEGENDARY?!", 1.0]],
      sfx=[["cheer", "w1", 0.45], ["swell", "w4", 0.4]])
 
@@ -236,7 +246,7 @@ beat(LINES[7], set="dining_room", look="room", grade="vivid",
          {"who": "mom", "do": "shock", "at": "w11+0.1"}, {"who": "dad", "do": "shock", "at": "w11+0.15"},
          {"who": "gran", "do": "shock", "at": "w11+0.2"}, {"who": "bro", "do": "shock", "at": "w11+0.1"}],
      fx=poof("w11", [0.0, -0.4, 1.0], big=False),
-     shots=[cam(0.0, [12.0, 12.0, 4.2], [3.0, -0.5, 3.0], fov=50),
+     shots=[front(0.0, [6.0, 1.2], 90, 9.0, z=5.8, tz=3.6, ang=-40, fov=50),
             cam("w11", [-2.0, 20.0, 7.0], [2.0, -1.0, 3.0], fov=55, punch="w11+0.05"),
             cam("w12+0.1", [7.4, 5.9, 4.8], [10.4, 3.8, 4.6], fov=38)],
      texts=[["w11", "POOF!", 1.0]],
@@ -257,7 +267,7 @@ beat(LINES[9], set="dining_room", look="room", grade="vivid",
      props=BDAY_PROPS + [prop("potato", POTATO_AT, 20, name="giant potato", scale=1.6)],
      do=[{"who": "max", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w2"},
          {"who": "max", "do": "face", "face": "sad", "at": "w6"}] + laughs("bro", 0.0, 3),
-     shots=[cam(0.0, [9.0, 9.0, 5.4], [6.0, 1.2, 5.0], fov=38, move="push", amount=0.12)],
+     shots=[front(0.0, [6.0, 1.2], 30, 5.0, z=5.4, tz=5.0, ang=-10, fov=40, move="push", amount=0.1)],
      texts=[["w5", "USELESS!", 1.0]],
      sfx=[["sad_trombone", "w4", 0.6]])
 
@@ -275,44 +285,45 @@ beat(LINES[10], set="maple_street", look="day", grade="vivid", life=[2, 1],
      sfx=[["potato_poof_big", "w5", 0.8]])
 
 # ================================================================ REJECTED (31 - 41 s)
-ACAD = [0.0, -33.0, 0.0]
+ACAD = [0.0, -30.6, 0.0]
 beat(LINES[11], set="school_front", look="day", grade="vivid", life=[3, 1],
      place={"max": [-2.0, -26.5, 0]},
-     props=[board("academy_1", ACAD, 12.0, 3.73, 13.0, name="academy", hide="w2"),
-            board("academy_2", ACAD, 12.0, 3.73, 13.0, name="academy2", show="w2", hide="w3+0.3"),
-            board("academy_3", ACAD, 12.0, 3.73, 13.0, name="academy3", show="w3+0.3")],
+     props=[{"pos": [0.0, -31.2, 12.6], "size": [31.0, 0.3, 5.0], "color": "#1d4ed8"},
+            board("academy_1", ACAD, 16.0, 4.98, 17.8, name="academy", hide="w2"),
+            board("academy_2", ACAD, 16.0, 4.98, 17.8, name="academy2", show="w2", hide="w3+0.3"),
+            board("academy_3", ACAD, 16.0, 4.98, 17.8, name="academy3", show="w3+0.3")],
      do=[{"who": "max", "do": "hold", "item": "letter", "at": 0.0},
          {"who": "max", "do": "face", "face": "sad", "at": "w3"}],
-     shots=[cam(0.0, [0.0, -6.0, 6.5], [0.0, -30.0, 7.0], fov=55),
+     shots=[cam(0.0, [0.0, -4.0, 7.0], [0.0, -30.0, 9.0], fov=56),
             cam("w2", [3.0, -18.0, 4.8], [-2.0, -26.5, 4.2], fov=48),
-            cam("w3+0.3", [-9.0, -14.0, 5.0], [0.0, -30.0, 7.0], fov=55)],
+            cam("w3+0.3", [-9.0, -10.0, 6.0], [0.0, -30.0, 10.0], fov=56)],
      texts=[["w1", "REJECTED", 0.7], ["w2+0.1", "REJECTED", 0.7], ["w3+0.4", "REJECTED", 0.8]],
      sfx=[["stamp", "w1", 0.8], ["stamp", "w2+0.1", 0.8], ["stamp", "w3+0.4", 0.8]])
 
-GRAN = [27.0, -19.0, -90]
-CANS = [40.0, -21.0, 0.0]
+GRAN = [26.0, -12.0, -90]
+CANS = [38.0, -12.6, 0.0]
 beat(LINES[12], set="maple_street", look="day", grade="vivid", life=[2, 1],
-     place={"gran": GRAN, "max": [23.0, -15.5, -120]},
+     place={"gran": GRAN, "max": [22.0, -9.6, -120]},
      props=[prop("can_fence", CANS, name="cans")],
      do=[{"who": "max", "do": "face", "face": "sad", "at": 0.0},
          {"who": "gran", "do": "face", "face": "laser_eyes", "at": "w5"},
          {"who": "gran", "do": "morph", "glow": 1.0, "at": "w5", "dur": 0.4}],
-     shots=[cam(0.0, [34.0, -10.0, 5.0], [25.5, -17.5, 4.2], fov=50)],
+     shots=[cam(0.0, [30.5, -2.0, 5.4], [24.5, -11.0, 4.4], fov=50)],
      sfx=[["power_up", "w5", 0.4]])
 
 beat(LINES[13], set="maple_street", look="day", grade="vivid", life=[2, 1],
-     place={"gran": GRAN, "max": [23.0, -15.5, -120]},
+     place={"gran": GRAN, "max": [22.0, -9.6, -120]},
      props=[prop("can_fence", CANS, name="cans",
                  anim={"zap": [["w3", 0], ["w4", 1], ["w5", 2], ["w6", 3], ["w6+0.2", 4]]}),
-            prop("laser_beams", [28.0, -19.0, 5.05], -95, name="lasers", opts={"L": 12.5}, show="w2", hide="w6+0.5",
-                 path=[["w2", 28.0, -19.0, -95, 5.05, -8], ["w6+0.4", 28.0, -19.0, -84, 5.05, -8]])],
+            prop("laser_beams", [27.0, -12.0, 5.05], -94, name="lasers", opts={"L": 12.5}, show="w2", hide="w6+0.5",
+                 path=[["w2", 27.0, -12.0, -94, 5.05, -8], ["w6+0.4", 27.0, -12.0, -84, 5.05, -8]])],
      do=[{"who": "gran", "do": "face", "face": "laser_eyes", "at": 0.0},
          {"who": "gran", "do": "morph", "glow": 1.0, "at": 0.0, "dur": 0.1},
          {"who": "max", "do": "shock", "at": "w3"},
          {"who": "max", "do": "pose", "pose": "hands_on_head", "face": "shock", "at": "w5"}],
-     fx=[["w3", "sparkle", {"pos": [36.8, -21.0, 3.3], "n": 3, "area": 0.6, "color": RED}],
-         ["w5", "sparkle", {"pos": [40.0, -21.0, 3.3], "n": 3, "area": 0.6, "color": RED}]],
-     shots=[cam(0.0, [24.0, 8.0, 3.0], [34.0, -20.0, 4.0], fov=58)],
+     fx=[["w3", "sparkle", {"pos": [34.8, -12.6, 3.3], "n": 3, "area": 0.6, "color": RED}],
+         ["w5", "sparkle", {"pos": [38.0, -12.6, 3.3], "n": 3, "area": 0.6, "color": RED}]],
+     shots=[cam(0.0, [21.0, -2.0, 5.2], [29.0, -12.0, 4.2], fov=54)],
      texts=[["w3", "ZAP!", 0.8]],
      sfx=[["laser", "w2", 0.6], ["metal", "w3", 0.4], ["metal", "w5", 0.4]])
 
@@ -327,7 +338,7 @@ beat(LINES[14], set="fry_shop", look="room", grade="vivid",
          {"who": "c3", "do": "eat", "item": "fries_box", "at": 0.4},
          {"who": "cook", "do": "wave", "at": "w6"}],
      shots=[cam(0.0, [0.0, 22.0, 7.0], [0.0, -5.0, 4.0], fov=58, move="push", amount=0.1),
-            cam("w5", [-9.0, 6.0, 4.6], [-4.0, -6.2, 4.4], fov=42)],
+            cam("w5", [-1.0, 4.0, 5.0], [-4.0, -6.2, 4.6], fov=44)],
      sfx=[["sizzle", 0.0, 0.35, 3.0], ["cash_register", "w6", 0.4]])
 
 TV = [8.0, -10.7, 6.6]
@@ -337,8 +348,8 @@ beat(LINES[15], set="fry_shop", look="room", grade="vivid",
      do=[{"who": "max", "do": "turn", "yaw": -150, "at": "w4"},
          {"who": "max", "do": "face", "face": "shock", "at": "w6"},
          {"who": "c2", "do": "point", "xy": [8.0, -10.7], "at": "w5"}],
-     shots=[cam(0.0, [8.0, -2.0, 6.6], TV, fov=48, move="push", amount=0.15),
-            on("w5", "max", "medium", "chest", 20)],
+     shots=[cam(0.0, [8.0, 1.5, 6.6], TV, fov=46, move="push", amount=0.1),
+            cam("w5", [4.2, -8.8, 5.6], [-4.0, -6.2, 4.8], fov=46)],
      texts=[["w0", "BREAKING NEWS", 1.0]],
      sfx=[["ui_confirm", 0.0, 0.5], ["crowd_murmur", "w5", 0.3]])
 
@@ -378,7 +389,7 @@ beat(LINES[18], set="arena", look="day", grade="vivid",
          {"who": "nova", "do": "shock", "at": "w4+0.2"}],
      fx=[["w4", "dust", {"pos": [0.0, -6.0, 0.0], "n": 12, "size": 2.0, "spread": 7.0, "dur": 0.8}]],
      shots=[cam(0.0, [6.0, 34.0, 4.0], [0.0, -10.0, 9.0], fov=60),
-            cam("w4", [10.0, 20.0, 2.0], [0.0, -6.0, 6.5], fov=50, punch="w4+0.05"),
+            cam("w4", [-10.0, 14.0, 2.2], [0.0, -6.0, 6.5], fov=52, punch="w4+0.05"),
             cam("w6+0.2", [1.5, -1.0, 7.4], [0.0, -6.0, 7.0], fov=40)],
      texts=[["w4", "BOOM!", 1.0]],
      sfx=[["boom", "w4", 0.9], ["cheer", "w4+0.4", 0.5]])
@@ -388,7 +399,7 @@ beat(LINES[19], set="arena", look="day", grade="vivid",
      props=[screen(["screen_ch1"])],
      do=[{"who": "titan", "do": "point", "xy": [40.0, 30.0], "at": "w3", "face": "smug"},
          {"who": "max", "do": "face", "face": "sad", "at": "w4"}] + laughs("bolt", "w6", 3),
-     shots=[cam(0.0, [-4.8, 7.5, 5.2], [2.5, 0.7, 4.8], fov=48),
+     shots=[cam(0.0, [-9.5, 12.5, 6.0], [2.5, 0.7, 5.4], fov=50),
             cam("w6", [14.0, 12.0, 6.0], [1.0, -1.0, 5.6], fov=48)],
      texts=[["w6", "GO MAKE FRIES!", 1.2]],
      sfx=[["laugh_crowd", "w7", 0.4]])
@@ -510,7 +521,7 @@ beat(LINES[27], set="arena", look="day", grade="vivid",
          {"who": "titan", "do": "fly", "h": 5.6, "dur": 0.25, "at": "w11"},
          {"who": "titan", "do": "pose", "pose": FLAIL, "face": "shock", "at": "w11+0.1"}],
      fx=poof("w11", [0.0, -2.0, 1.0], big=True),
-     shots=[cam(0.0, [-12.0, 14.0, 2.6], [0.0, 1.0, 3.0], fov=52),
+     shots=[cam(0.0, [-12.0, 14.0, 2.6], [0.0, 1.0, 3.0], fov=46),
             cam("w10", [16.0, 22.0, 6.0], [0.0, -1.0, 4.5], fov=55, punch="w11+0.05"),
             cam("w12", [1.5, 4.5, 12.8], [0.0, -1.5, 12.4], fov=40)],
      texts=[["w11", "POOF!", 1.0]],
@@ -545,16 +556,16 @@ beat(LINES[29], set="arena", look="day", grade="vivid",
 # ================================================================ THE METEOR (83 - 102 s)
 MET0 = [-150.0, -340.0, 190.0]
 MET = [-70.0, -250.0, 120.0]
-MET_S = 18.0
+MET_S = 24.0
 beat(LINES[30], set="arena", look="day", grade="vivid",
      place={"max": [0.0, 6.0, 160], "nova": [-8.0, 9.0, 170], "bolt": [8.0, 10.0, 200], "blink": [-14.0, 4.0, 170]},
      props=[screen(["screen_winner", "screen_meteor"], [["w2", 1]]),
             prop("meteor", MET0, name="meteor", scale=MET_S, path=[[0.0] + MET0[:2] + [0] + [MET0[2]],
-                                                                   [3.2] + MET[:2] + [0] + [MET[2]]])],
+                                                                   [3.2, -50.0, -175.0, 0, 100.0]])],
      do=[{"who": "max", "do": "pose", "pose": LOOKUP, "face": "shock", "at": "w2"},
          {"who": "nova", "do": "pose", "pose": UP, "face": "scared", "at": "w4"},
          {"who": "bolt", "do": "pose", "pose": "hands_on_head", "face": "scared", "at": "w5"}],
-     shots=[cam(0.0, [20.0, 30.0, 3.0], [-40.0, -200.0, 90.0], fov=58),
+     shots=[cam(0.0, [20.0, 30.0, 3.0], [-35.0, -170.0, 80.0], fov=58),
             cam("w3", [-1.2, 2.5, 4.6], [0.0, 6.0, 4.8], fov=40),
             cam("w5+0.2", [0.0, -12.0, 3.0], [-2.0, 6.0, 4.0], fov=56)],
      texts=[["w4", "METEOR!", 1.0]],
@@ -599,7 +610,7 @@ beat(LINES[33], set="arena", look="day", grade="vivid",
          {"who": "titan", "do": "face", "face": "worried", "at": "w3"},
          {"who": "titan", "do": "nod", "at": "w6"}],
      flying={"titan": 6.0},
-     shots=[cam(0.0, [-1.0, 16.0, 5.0], [-1.0, 4.5, 4.4], fov=45),
+     shots=[cam(0.0, [-1.0, 20.0, 6.0], [-1.0, 4.5, 5.0], fov=50),
             cam("w5", [-8.0, 16.0, 2.5], MET3, fov=55)],
      sfx=[["thud", 0.3, 0.5], ["meteor_roar", 0.0, 0.3, 2.4]])
 
@@ -625,11 +636,11 @@ beat(LINES[35], set="arena", look="day", grade="vivid",
                  path=[[0.0] + MET3[:2] + [0, MET3[2]], [2.5, -52.0, -222.0, 0, 104.0]])],
      do=[{"who": "titan", "do": "pose", "pose": "superman", "face": "angry", "at": 0.0},
          {"who": "max", "do": "pose", "pose": "reach", "face": "angry", "at": "w5"},
-         {"who": "max", "do": "glide", "to": [-46.0, -200.0], "dur": 0.6, "at": "w5"},
-         {"who": "titan", "do": "glide", "to": [-47.0, -198.0], "dur": 0.6, "at": "w5"}],
+         {"who": "max", "do": "glide", "to": [-45.0, -196.0], "dur": 0.6, "at": "w5"},
+         {"who": "titan", "do": "glide", "to": [-46.4, -194.0], "dur": 0.6, "at": "w5"}],
      fx=[["w6", "sparkle", {"pos": [-48.0, -205.0, 101.0], "n": 6, "area": 2.0, "color": GOLD, "size": 1.4}]],
-     shots=[cam(0.0, [-10.0, -160.0, 100.0], [-48.0, -205.0, 102.0], fov=55),
-            cam("w5", [-36.0, -203.0, 107.0], [-45.0, -198.0, 106.5], fov=30)],
+     shots=[cam(0.0, [15.0, -135.0, 108.0], [-46.0, -205.0, 103.0], fov=62),
+            cam("w5", [-30.0, -192.0, 107.5], [-45.0, -196.0, 106.5], fov=20)],
      texts=[["w0", "3", 0.5], ["w2", "2", 0.5], ["w4", "1", 0.5]],
      sfx=[["countdown_beep", "w0", 0.3], ["countdown_beep", "w2", 0.3], ["countdown_beep", "w4", 0.3],
           ["riser", "w0-0.4", 0.5], ["meteor_roar", 0.0, 0.6, 2.4]])
@@ -676,7 +687,7 @@ beat(LINES[38], set="town_hall", look="day", grade="vivid", life=[3, 3],
          {"who": "c3", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": 0.3},
          {"who": "c5", "do": "wave", "at": 0.2}, {"who": "c6", "do": "pose", "pose": "both_arms_up", "at": 0.4}],
      shots=[cam(0.0, [16.0, 30.0, 14.0], [0.0, -4.0, 4.0], fov=60, move="push", amount=0.1),
-            cam(1.0, [0.5, -1.5, 5.5], [0.5, -9.0, 4.8], fov=50)],
+            cam(1.0, [-0.5, 4.0, 7.0], [0.5, -9.0, 6.0], fov=50)],
      sfx=[["cheer", 0.0, 0.8], ["fireworks", 0.2, 0.5], ["party_horn", 0.4, 0.4]])
 
 beat(LINES[39], set="town_hall", look="day", grade="vivid", life=[3, 3],
@@ -712,7 +723,7 @@ beat(LINES[41], set="field", look="day", grade="vivid",
          {"who": "titan", "do": "pose", "pose": "both_arms_up", "face": "joy", "at": "w9+0.2"}],
      fx=[["w6", "dust", {"pos": [0.0, -24.0, 4.0], "n": 6, "size": 1.6, "spread": 4.0, "color": "#9ca3af"}]] +
      poof("w9", [0.0, -24.0, 2.0], big=True),
-     shots=[cam(0.0, [-30.0, 16.0, 8.0], [-6.0, -16.0, 5.0], fov=60),
+     shots=[cam(0.0, [29.4, 12.8, 10.0], [-4.0, -16.0, 4.0], fov=60),
             cam("w8", [6.0, 18.0, 9.0], [-9.0, -12.0, 4.0], fov=60)],
      texts=[["w9", "SIZZLE!", 1.0]],
      sfx=[["laser", "w3", 0.6], ["laser", "w3+1.1", 0.5], ["sizzle", "w6", 0.6, 1.4], ["potato_poof_big", "w9", 0.8]])

@@ -257,18 +257,18 @@ def meteor(k):
     ob.data.materials.append(S.mat("ep4_meteor_rock", "#3b2f2a", 0.95))
     ob.parent = k.root
     ob.location = (0, 0, 0)
-    for i in range(16):                                           # glowing lava cracks
+    for i in range(34):                                           # glowing lava cracks
         a, b = rs.uniform(0, 2 * math.pi), rs.uniform(-1.2, 1.2)
         p = (math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))
-        c = k.box((0.5, 0.05, 0.05), (p[0] * 1.02, p[1] * 1.02, p[2] * 1.02), "#ff7b1c", emit=12.0,
+        c = k.box((0.6, 0.07, 0.07), (p[0] * 1.02, p[1] * 1.02, p[2] * 1.02), "#ff7b1c", emit=12.0,
                   rot=(rs.uniform(0, 180), rs.uniform(0, 180), rs.uniform(0, 180)), bevel=0.0)
         c.visible_shadow = False
     halo = k.sphere(1.25, (0, 0, 0), "#ff8a2a", emit=2.0)
     halo.visible_shadow = False
     halo.data.materials.clear()
-    halo.data.materials.append(S.emit_mat("ep4_meteor_halo", "#ff7a1a", 1.6, alpha=0.28))
-    for j, (r, L, c, e) in enumerate(((1.15, 5.0, "#ff5a1f", 6.0), (0.8, 6.5, "#ffb020", 8.0),
-                                      (0.45, 7.5, "#fff1a8", 10.0))):
+    halo.data.materials.append(S.emit_mat("ep4_meteor_halo", "#ff5a00", 2.2, alpha=0.12))
+    for j, (r, L, c, e) in enumerate(((1.2, 6.5, "#ff4a10", 7.0), (0.85, 8.0, "#ff9a1f", 9.0),
+                                      (0.5, 9.0, "#fff1a8", 12.0))):
         t = k.cyl(r, L, (0, -L / 2 * 0.8, L / 2 * 0.55), c, r2=0.02, rot=(-120, 0, 0), emit=e, bevel=0.0)
         t.visible_shadow = False
         _wobble(t, "scale", 2, 0.12, 3.0 + j)
