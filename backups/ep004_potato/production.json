@@ -27,6 +27,14 @@
    "pod_uptime_seconds": 710,
    "pod_uptime_usd": 0.112,
    "pod_status_after": "RUNNING"
+  },
+  {
+   "kind": "render",
+   "at": "2026-12-01 09:06:24",
+   "job_seconds": 2325,
+   "engine": "eevee",
+   "quality": "final",
+   "frames_seconds": 889
   }
  ],
  "gpu_total": {
