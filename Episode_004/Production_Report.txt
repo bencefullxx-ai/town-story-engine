@@ -1,0 +1,120 @@
+DanBloxStory - Episode 004: The World's Most Useless Superpower
+Production report (2026-12-01)
+================================================================
+
+FINAL VIDEO
+  file:        Episode_004/DanBloxStory_EP004_FINAL.mp4 (78.0 MB: under the 90 MB the phone app can save)
+  duration:    115.53 s (1:55.5) - target 90-120 s, ideal ~110 s
+  picture:     1080x1920, 30 fps, 3466 frames, H.264, 9:16, no black bars, no watermark, no intro / outro
+  sound:       aac, 48000 Hz, 2 channels (file bitrate about 5.4 Mbps)
+  platforms:   TikTok, Instagram Reels, YouTube Shorts (vertical 9:16, under 3:00, H.264 + AAC, fast start)
+  second copy: Episode_004/DanBloxStory_EP004_FINAL_signature_music.mp4 = the same picture with your signature
+               soundtrack instead of the original score (QC passed 15/15 too); see MUSIC below.
+
+SCENES
+  43 scenes (one per narration line), 78 camera shots, 8 places: maple_street, pine_street, dining_room, school_front, fry_shop, town_hall, arena, field.
+  New for this episode: the SUPER FRIES restaurant, the superhero stadium (cheering stands, big screen,
+  judges, the city skyline all round) and the field where the potato lands.
+  Characters: Max (orange hoodie / SUPER FRIES uniform / hero suit with a potato emblem), Titan (tall, muscular,
+  blue suit, red cape, gold T), Grandma (laser eyes that glow red), heroes Nova, Blink, Bolt and Tick, Max's family,
+  judges, firefighters, customers, crowds.
+
+NARRATOR
+  Fish Audio "roblox rant" (reference_id 5355e61fa47849b4bac5a3417837eb58), engine s2.1-pro-free, speed 0.95,
+  original pitch, 43 lines, 345 words, 114.0 s of narration (+1.5 s closing image). Comedy pacing: short gaps
+  between lines, pauses only after the punchlines. The engine has no tone setting: the delivery comes from the
+  words. Fish engine cost: $0 (free engine).
+
+GPU / RENDER TIME / COST
+  2026-12-01 08:25  preview  pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.122
+      540x960 preview for review (its QC 'format' check fails by design); pod kept on for the final
+  2026-12-01 09:09  final    pod 2p917p7x4z5bdk  RTX PRO 4000 Blackwell  ~$0.402
+      same pod session as the preview (kept on): 55.1 min uptime in all; this is the part after the preview
+  GPU: NVIDIA RTX PRO 4000 Blackwell (24 GB), EEVEE, on the temporary Runpod pod 2p917p7x4z5bdk (your pods
+  ukdjbax8mkfe71 and sm539bzevmxeak had no free GPU at 08:09-08:11).
+  Render time: preview 8.0 min (frames 4.6 min); final 38.8 min (frames 14.8 min, then grade, captions, sound
+  and encoding); the pod was on for 55.1 min in all.
+  TOTAL production cost: about $0.52 (GPU uptime x $0.57/h; Fish free engine; no other paid services). Within
+  the CLAUDE.md automatic limit of $0.80 per job; the guard would have stopped the pod at $0.78.
+  Pods: all three stopped after the export was downloaded and verified (none deleted); the temporary pod's
+  JupyterLab key was replaced with a new random one that is not stored anywhere. FableAI was not used.
+
+QUALITY CONTROL (the finished MP4)
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 115.53 s (minimum 61 s; the timeline says 115.52 s)
+  [OK ] frames: 3466 frames (115.53 s at 30 fps); the timeline needs 3466
+  [OK ] decode: clean
+  [OK ] black: none
+  [OK ] static: none
+  [OK ] flash: none
+  [OK ] story: complete story (43 lines, 345 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 1.9 s after the last word
+  [OK ] hook: first word at 0.00 s
+  [OK ] audio: -14.1 LUFS, true peak -3.7 dBTP, no long silences
+  [OK ] captions: 345/345 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg
+  result: PASSED (15 checks)
+  [OK ] staging check: make_video.py check 0 problems (4 picture waivers below)
+  [OK ] full review: every shot looked at (CPU stills in three rounds, the GPU preview, the final's sheets)
+
+CAMERA FRAMING (framing_report.py: screen time of shots with people)
+  Episode 004: wide / full-body 64 %, medium 28 %, close 8 % (target 60 / 30 / 10)
+  (+ a close-up of Titan's smug face that the tool counts as an object), 3 shots without people:
+  the news TV, the sky, the fries.
+  Episode 002 for comparison: wide 20 %, medium 75 %, close 5 % (the too-zoomed-in episode).
+
+STORY STRUCTURE (Hook - Progression - Climax)
+  Hook (0-11 s): a hero flies past the lens in the first second, a speedster streaks down the street, a
+  teleporter vanishes in a ring of light, time freezes for a homework joke - the random-superpower rule at once.
+  Progression: the golden birthday glow -> the table becomes a giant potato -> laughter -> three academies stamp
+  REJECTED -> Grandma's laser eyes -> the fry shop -> BREAKING NEWS -> sign-up -> Titan lands -> 'GO MAKE FRIES!'
+  -> the walls (Titan smashes, Max's wall becomes a potato) -> the burning building (the blocked exit becomes a
+  potato, everyone escapes) -> the final (Titan slips on a giant potato and flies out of the stadium).
+  Climax: an enormous burning meteor over the city, heroes bounce off it, Titan fails, Max and Titan fly up
+  together, a 3-2-1 countdown, the touch, a gigantic potato in the sky, pushed into the field (THUD!).
+  Ending: the city celebrates, Max's billboard, Grandma's glowing eyes, her lasers cook the potato into a
+  mountain of fries, FREE FRIES FOR 6 MONTHS.
+
+ANIMATION AND EFFECTS
+  Flying (superman pose), teleport rings and cyan sparkles, a super-speed sprint with a light streak, a frozen
+  street, the golden aura with sparkles, potato transformations (puff + golden sparkles + POOF!), laughing family,
+  rejection stamps, laser beams that knock cans off a fence, Titan's ground-shaking landing (dust), punches and a
+  concrete wall bursting into flying chunks, a burning building (flickering flames, rising smoke, people waving
+  on the roof), the exit door swinging open, a charge with a streak, the slip and the launch out of the stadium,
+  confetti, cheering stands that bounce all the time, the meteor (lava cracks, fire tail, glow), the giant potato
+  landing with a dust cloud, the fries mountain, comic sound words, screen flashes. Family friendly, no injuries.
+
+MUSIC
+  The brief: use the signature soundtrack only if its commercial usage rights are confirmed. The project has no
+  licence record for it, so the main video uses an ORIGINAL SCORE written in code for this episode
+  (audio_tools/ep004_music.py: heroic hook, birthday swell, comedy oom-pah, fry-shop groove, competition march,
+  Titan's riff, action drums, the meteor's epic build with a riser, a happy finale) - owned by the project, no
+  samples, free for commercial use. If you own the signature track's rights, use the _signature_music copy.
+
+AUDIO LAYERS
+  narration (Fish) | original score (20 dB under the voice) | sound effects (197): flying whooshes, teleport zaps,
+  the golden power-up, potato poofs, family and crowd laughter, the fryer's sizzle, cheering, concrete crashes,
+  fire crackle and sirens, running footsteps, the comedy slide whistle, punches, the meteor's roar, wind in flight,
+  a riser and countdown beeps before the impact, laser beams, party horns and fireworks | ambience.
+  All new sounds are synthesised in code (audio_tools/ep004_sounds.py); the library sounds are CC0 / royalty-free.
+  Master -14 LUFS, true peak under -1 dB, no clipping.
+
+PROBLEMS AND HOW THEY WERE SOLVED
+  1. The GPU preview had 4 frames too few (3462 of 3466): the mixed sound was 0.011 s shorter than the picture
+     and the final 'shortest stream' mux cut the copied video early. story_render.py now makes the sound at least
+     as long as the picture; the final has all 3466 frames.
+  2. Staging review on the CPU found faces turned away, a camera inside a parked car, Grandma hidden behind a
+     yard fence, the academy sign behind the school's own sign, a meteor too small and pink, and a first framing
+     of 87 % wide: fixed with cameras placed in front of faces, Grandma moved to the sidewalk, a sign over the
+     school sign, a bigger fierier meteor, and more medium / close shots (now 64 / 28 / 8).
+  3. The framing tool counted face close-ups as empty shots: it now also checks the head.
+  4. Your two pods had no free GPU: the job ran on the temporary pod (same GPU type as Episode 003).
+  5. The GPU driver counted the preview twice (the pod stayed on for the final): the ledger was corrected.
+
+PICTURE WAIVERS (shown differently, on purpose)
+  'hands' = his raised hands inside the golden light; 'wall' (x2) = the concrete-wall props the checker does not
+  know; 'crowd' = the stadium stands packed with cheering fans (part of the set).
+
+NOTE: I cannot hear audio. Please listen to the narrator, the score and the sound effects before publishing.

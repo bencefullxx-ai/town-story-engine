@@ -18,8 +18,11 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Plan (`examples/ep004_potato/make_plan.py` -> plan.json): 43 beats, check **0 problems** (4 picture waivers),
       framing **61 / 31 / 8 %** (+ a Titan close-up the tool counts as an object)
 - [x] CPU review stills (3 rounds: faces, framing, meteor size, grandma's scenes restaged)
-- [ ] GPU preview, GPU final (job total <= $0.80, CLAUDE.md auto limit), pods stopped
-- [ ] QC 15/15 + flash scan + frame review, deliverables in `Episode_004/`, 90 MB phone copy, report, commit
+- [x] GPU preview (8 min) + final (38.8 min) on 2p917p7x4z5bdk, $0.52 in all; pods stopped, temp key rotated (job total <= $0.80, CLAUDE.md auto limit), pods stopped
+- [x] QC 15/15 (3466 frames, no flashes), frame review, deliverables in `Episode_004/` (78 MB final + a
+      signature-music copy, thumbnail, texts, report), committed
+
+**DONE** (2026-12-01).
 
 ## Key decisions
 

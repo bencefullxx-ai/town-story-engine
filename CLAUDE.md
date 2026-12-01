@@ -208,6 +208,30 @@ Every script and every storyboard is checked against it before staging.
 - Episode 003 files: `examples/ep003_moon/`; working folder `bounce/clips/ep003_moon/`; deliverables
   `Episode_003/`. Reference measurements: `bounce/REFERENCE_EP003.md`.
 
+## Episode 004 toolkit (superhero comedy-action; reusable)
+
+- Sets: `fry_shop` (SUPER FRIES: counter, fryers, menu, the news TV), `arena` (sand floor 92 x 72, cheering stands
+  on all sides, banners, floodlights, the city skyline all round), `field` (open farmland, fence, barn, far city).
+- Characters (`outfit.py`): `max`, `max_fry`, `max_hero` (orange, potato emblem, cape), `titan` (tall, cape, gold
+  T), heroes `nova` `blink` `bolt` `tick`, firefighters `fire1` `fire2`; capes = spec `"cape": colour`; emblems
+  `emblem(letter|bolt|clock|star|ring|potato)`; grandma's face `laser_eyes` (+ glow mask: morph `glow` 1).
+- Props (`render/proplib_ep004.py`): potato (+ grow paths: scale keys), party_table, balloons, concrete_wall
+  (anim `smash`), fire, smoke, burning_building (anim `clear`), meteor (`tail_only`), laser_beams (path yaw/pitch),
+  fryer, fries_box / fries_pile, tv_wall, jumbotron (anim `screen`), judges_table (anim `cards`), signup_desk,
+  clipboard, letter, confetti (anim `fall`), streak, aura, tp_ring (anim `pop`), homework_desk, can_fence (anim
+  `zap`). Pictures `bounce/tools/make_ep004_papers.py`; sounds `audio_tools/ep004_sounds.py`.
+- Plan: beat `"fx": [[ref, kind, {pos, n, area, size, color}]]` (coloured sparkle / dust); poses `superman`,
+  `punch`, `reach`, `touch_down`, `laugh` / `laugh2`, `strain`, `power`, `cheer`; make_plan helper `front()`
+  (a camera in front of the face: use it for every medium / close reaction, then CPU stills to confirm).
+- Original score in code (`audio_tools/ep004_music.py`, plan `"soundtrack": "generated"` + audio/music.wav).
+  A signature-track copy needs no render: copy the clip, drop "soundtrack", `story_render.py <copy> --audio-only`,
+  swap the sound into out.mp4.
+- Lessons: the mixed sound must never be shorter than the picture (fixed in story_render: a 0.011 s shorter mix cut
+  4 frames); keeping the pod on between preview and final makes the driver count the preview twice (correct the
+  ledger: total = the pod's uptime); bright daytime episodes encode small (78 MB master: no extra phone copy).
+- Episode 004 files: `examples/ep004_potato/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working
+  folder `bounce/clips/ep004_potato/`; deliverables `Episode_004/`.
+
 ## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
 
 The user's narrator for every DanBloxStory video (2026-11-30): **Fish Audio voice "roblox rant"**,
