@@ -395,15 +395,15 @@ def streak(k, L=7.0, color="#fef08a"):
 def aura(k, r=1.2, color="#ffd23f"):
     a = k.sphere(r, (0, 0, 0), color, emit=4.0)
     a.data.materials.clear()
-    a.data.materials.append(S.emit_mat("ep4_aura_" + color.strip("#"), color, 5.0, alpha=0.35))
+    a.data.materials.append(S.emit_mat("ep4_aura_" + color.strip("#"), color, 2.6, alpha=0.3))
     a.visible_shadow = False
-    core = k.sphere(r * 0.45, (0, 0, 0), "#fff7cc", emit=12.0)
+    core = k.sphere(r * 0.4, (0, 0, 0), "#fff7cc", emit=6.0)
     core.visible_shadow = False
     for ob in (a, core):
         _wobble(ob, "scale", 0, 0.12, 3.0)
         _wobble(ob, "scale", 1, 0.12, 3.0)
         _wobble(ob, "scale", 2, 0.12, 3.0)
-    _light(k, "aura_light", (0, 0, 0), 1500.0, (1.0, 0.82, 0.35), 0.8)
+    _light(k, "aura_light", (0, 0, 0), 350.0, (1.0, 0.82, 0.35), 0.8)
 
 
 def tp_ring(k, color="#22d3ee"):

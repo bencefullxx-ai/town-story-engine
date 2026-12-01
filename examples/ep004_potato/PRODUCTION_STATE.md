@@ -17,7 +17,8 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Sets: `fry_shop`, `arena` (stadium + city skyline), `field`; coloured particles + plan "fx" key; new poses
 - [x] Plan (`examples/ep004_potato/make_plan.py` -> plan.json): 43 beats, check **0 problems** (4 picture waivers),
       framing **61 / 31 / 8 %** (+ a Titan close-up the tool counts as an object)
-- [ ] CPU review stills, GPU preview, GPU final (job total <= $0.80, CLAUDE.md auto limit), pods stopped
+- [x] CPU review stills (3 rounds: faces, framing, meteor size, grandma's scenes restaged)
+- [ ] GPU preview, GPU final (job total <= $0.80, CLAUDE.md auto limit), pods stopped
 - [ ] QC 15/15 + flash scan + frame review, deliverables in `Episode_004/`, 90 MB phone copy, report, commit
 
 ## Key decisions
@@ -85,4 +86,4 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-CPU review stills of every shot (scratchpad stills2.py, CLIPNAME=ep004_potato), fix, then GPU preview + final.
+GPU: scratchpad gpu_ep004.py <log> preview|final (guard $0.78 total, ledger ep004_spend.json, pods tried ukdjbax8mkfe71, sm539bzevmxeak, then the temporary 2p917p7x4z5bdk). Then QC, the 90 MB copy, report.
