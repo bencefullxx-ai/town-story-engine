@@ -42,7 +42,8 @@ def write(path, a, sr):
 
 a = read(raw, SR)
 natural = os.path.exists(os.path.join(A, "voice_source.txt")) and \
-    open(os.path.join(A, "voice_source.txt")).read().strip() == "fish"      # the Fish narrator: its own pauses and pace
+    open(os.path.join(A, "voice_source.txt")).read().strip() in ("fish", "narrator")   # the narrator (ElevenLabs
+#                                                                   clone / Fish before): its own pauses and pace
 a = N.tidy(a, SR, 10.0 if natural else maxp)                   # (10 s: only the ends are trimmed)
 d0 = len(a) / SR
 speed = 1.0 if natural else min(1.25, max(1.0, d0 / target))

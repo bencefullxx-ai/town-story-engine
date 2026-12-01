@@ -33,7 +33,11 @@ def config():
     sys.path.insert(0, ROOT)
     import settings
     c = dict(DEFAULT)
-    c.update(settings.load().get("narrator") or {})
+    st = settings.load()
+    n = st.get("narrator") or {}
+    if n.get("provider") != "fish":                  # the narrator is now ElevenLabs: Fish keeps its own settings
+        n = st.get("narrator_fish") or {}
+    c.update(n)
     return c
 
 

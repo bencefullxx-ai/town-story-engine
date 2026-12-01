@@ -35,7 +35,7 @@ python setup_check.py [--fix]                        is everything installed? (-
 python make_video.py demo                            the built-in test video
 python make_video.py cast                            who can be in a video (picture: assets/cast_lineup.jpg)
 python make_video.py new <name> --text "script..."   start a video
-python make_video.py voice <name> --target <sec>     voices: the Fish Audio narrator + the characters' voices + word timings
+python make_video.py voice <name> --target <sec>     voices: the narrator (ElevenLabs clone "Roblox", paid credits) + the characters' voices + word timings
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
@@ -67,7 +67,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
-- **Narrator voice:** the Fish Audio voice "roblox rant" on every video (see below). Automatic.
+- **Narrator voice:** the user's cloned ElevenLabs voice "Roblox" on every video (see below). Automatic.
 - **Signature soundtrack:** every video has the user's background track **v2**
   `assets/music/DanBloxStory_background_v2.mp3` (see below), every genre. Automatic, never ask about music; its
   commercial rights must be confirmed by the user before publishing (see "Rights" below).
@@ -86,7 +86,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   or a few trims (Episode 001: 5 sentences cut, 2:58.5).
 - **Captions:** plan `"captions": "reference"`: one lowercase word, Montserrat Black, #E2FD07, thick black
   outline + shadow, at ~75 % height, pop-in, key words (`"highlight"`) bigger. Word-exact from the narration.
-- **Order of work:** reference analysis -> Fish narration (one NARRATOR line per sentence, suspense pauses,
+- **Order of work:** reference analysis -> narration (one NARRATOR line per sentence, suspense pauses,
   section breaks `---`) -> storyboard from the real timings (`examples/<episode>/storyboard.py` ->
   `STORYBOARD.md`: every sentence = a visible action) -> sets / props / characters / sounds on the CPU -> GPU test
   frames + low-res animated preview -> final on the GPU, frames kept as they finish, downloaded and checked, pod
@@ -154,7 +154,8 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - **HPC on every episode** (see below): checked on the script and again on the storyboard.
 - **Rotate genres** so the channel never repeats itself: 001 creepy mystery (ice cream), 002 money comedy, 003 night
   horror (moon), 004 superhero comedy-action (potato). Next: pick a genre that is not one of the last two.
-- **Identity stays:** the Fish "roblox rant" narrator and the yellow one-word caption style on every episode.
+- **Identity stays:** the narrator (the cloned ElevenLabs voice "Roblox" since 2026-12-01) and the yellow one-word
+  caption style on every episode.
 - **Original stories, characters and environments** only (a reference video is a benchmark, never a source).
 - **Real character animation:** people walk, run, fly, react and use things in every scene; never static figures
   carried by camera moves alone.
@@ -233,31 +234,37 @@ Every script and every storyboard is checked against it before staging.
 - Episode 004 files: `examples/ep004_potato/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working
   folder `bounce/clips/ep004_potato/`; deliverables `Episode_004/`.
 
-## Narrator voice: Fish Audio "roblox rant" (every video, a permanent requirement)
+## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
 
-The user's narrator for every DanBloxStory video (2026-11-30): **Fish Audio voice "roblox rant"**,
-https://fish.audio/m/5355e61fa47849b4bac5a3417837eb58/, reference_id **`5355e61fa47849b4bac5a3417837eb58`**.
-Code `audio_tools/fish_tts.py`; settings `"narrator"` in `settings.py` / `settings.json`.
+The user's narrator for every DanBloxStory video from Episode 005 on (user, 2026-12-01): **their own cloned
+ElevenLabs voice "Roblox"**, voice_id **`YI8fMPPBcN5KuatqXMzv`** (category cloned, English). Code
+`audio_tools/elevenlabs_tts.py`; settings `"narrator"` in `settings.py` / `settings.json` (`"provider":
+"elevenlabs"`, `"model": "eleven_multilingual_v2"`, `"speed": 0.95`, `"stability": 0.45`, `"similarity_boost": 0.85`,
+`"style": 0.0`, `"use_speaker_boost": true`). Episodes 001-004 used Fish Audio "roblox rant" (reference_id
+`5355e61fa47849b4bac5a3417837eb58`, settings `"narrator_fish"`, `audio_tools/fish_tts.py`): kept only to re-make
+their voices.
 
 - **Who:** the narrator is the character with the `(voiceover)` lines in a dialogue script (all of their lines, so
   they sound the same on and off screen) and any `NARRATOR:` role; a narration-only script is all narrator. The other
   characters keep their own voices (`voice.json`, free Microsoft voices).
-- **How it sounds:** the voice's own pitch and speaking style, expressive and natural. Speed: Fish's own speed setting
-  **0.95** (the user's choice: a touch slower than the voice's own pace, generated slower, never stretched). Even
-  pace: a take faster than 5.5 syllables/s (the approved preview is 5.1) is made again a little slower by Fish (up to
-  3 takes, speed floor 0.7). No other change: the old voice style (1.15x, +2 semitones) is OFF and must not be
-  applied; `vo_prep` keeps the Fish narration's own pauses and pace (no tightening, no speed-up).
-- **Sync:** word timings come from forced alignment of the known words (the aligner cannot follow this fast, high
-  voice directly, so it runs on a lower, slower copy and the times are mapped back exactly; missing words are placed by
-  syllables). Staging, mouths, captions, cuts and effects are built on these timings, so everything follows the voice.
-- **The key:** `FISH_AUDIO_API_KEY` in `.env` (or `keys.env`), both git-ignored; never in code, logs, commits or the
-  chat. In a cloud session it is a network secret for `api.fish.audio` (the proxy adds it). If it is missing or
-  refused, ask the user for it: in the cloud with the secure credential form, locally by asking them to put the line
-  in `.env` themselves. Never paste or print it.
-- **Engine and cost:** `"model": "s2.1-pro-free"`, Fish's free engine (the account has no API credit; API credit is
-  separate from the fish.audio subscription). Paid engines only if the user adds API credit and asks.
+- **How it sounds:** the clone's own pitch and speaking style. Speed: ElevenLabs' own speed setting **0.95** (the
+  user's long-standing choice, a touch slower; generated that way, never stretched afterwards). `vo_prep` keeps the
+  narrator's own pauses and pace (no tightening, no speed-up). The old voice style (1.15x, +2 semitones) is OFF.
+- **Sync:** every line is made with `/v1/text-to-speech/{voice_id}/with-timestamps`: ElevenLabs returns the start and
+  end of every character, so every word's time is exact (shifted by the silence trimmed off the take). Staging,
+  mouths, captions, cuts and effects are built on these timings, so everything follows the voice.
+- **Cost (paid credits):** about 1 credit per character (eleven_multilingual_v2; flash / turbo cost half, v3 the
+  same). An episode of ~350 words is ~2,000 credits; the account is on the Creator plan (131,000 credits a month,
+  2026-12-01). Every line is cached (`audio/lines/<hash>.wav` + `.el.json`), so a line is never paid for twice; a
+  script change only pays for the changed lines. Never generate narration the user has not asked for.
+- **The key:** `ELEVENLABS_API_KEY` in `keys.env` / `.env` (git-ignored; never in code, logs, commits or the chat).
+  In a cloud session it is a network secret for `api.elevenlabs.io`, header `xi-api-key` (saved with the secure
+  credential form, 2026-12-01; the proxy adds it, code sends the placeholder `proxy-injected`). It needs the
+  permissions **Voices: read** and **Text to speech** (a first key without voices_read answered 401). Free checks:
+  `python audio_tools/elevenlabs_tts.py voices | check`.
 - **Never on RunPod:** voices are HTTPS requests from this computer; the GPU pod is only for drawing frames.
-- The narrator is never replaced by another voice silently: if Fish fails, stop and tell the user (no fallback).
+- The narrator is never replaced by another voice silently: if ElevenLabs fails (key, permission, credits), stop and
+  tell the user (no fallback to Fish or a free voice).
 - **Old voice style** (`audio_tools/voice_style.py`, settings `voice_style` enabled false): only for re-timing an
   episode that was rendered with it (`restyle`, Death Clock v2). Never on new episodes.
 
@@ -321,7 +328,8 @@ The user changes voices with their own voice changer. They get ONE file and send
 | `setup_check.py` | checks and installs everything |
 | `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
 | `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
-| `audio_tools/fish_tts.py` | the narrator: Fish Audio "roblox rant" (0.95, even pace), word timing for its fast voice |
+| `audio_tools/elevenlabs_tts.py` | the narrator: the user's cloned ElevenLabs voice "Roblox" (0.95, exact word times) |
+| `audio_tools/fish_tts.py` | the earlier narrator (Episodes 001-004): Fish Audio "roblox rant" |
 | `audio_tools/voice_style.py` | the old voice style (1.15x, +2 semitones, OFF): previews, restyle of a rendered episode |
 | `audio_tools/voice_tools.py` | voice export (voices_only.wav + timing) and voice replacement (align, remix, swap audio) |
 | `new_character.py`, `CHARACTERS.md` | making characters |

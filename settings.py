@@ -18,10 +18,15 @@ DEFAULTS = {
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
-    # the narrator of every video (2026-11-30): Fish Audio voice "roblox rant", its own pitch and style, Fish's speed
-    # 0.95 (the user's choice), free engine s2.1-pro-free. Key: FISH_AUDIO_API_KEY in .env / keys.env (never in files)
-    # or the cloud network secret. audio_tools/fish_tts.py; never on the GPU server.
-    "narrator": {"provider": "fish", "voice_name": "roblox rant", "reference_id": "5355e61fa47849b4bac5a3417837eb58",
+    # the narrator of every video (user, 2026-12-01): the user's own cloned ElevenLabs voice "Roblox", its own pitch
+    # and style, ElevenLabs speed 0.95, model eleven_multilingual_v2, exact word times from /with-timestamps. Key:
+    # ELEVENLABS_API_KEY in keys.env / .env (never in files) or the cloud network secret (api.elevenlabs.io,
+    # xi-api-key). audio_tools/elevenlabs_tts.py; never on the GPU server.
+    "narrator": {"provider": "elevenlabs", "voice_name": "Roblox", "voice_id": "YI8fMPPBcN5KuatqXMzv",
+                 "model": "eleven_multilingual_v2", "speed": 0.95, "stability": 0.45, "similarity_boost": 0.85,
+                 "style": 0.0, "use_speaker_boost": True},
+    # the narrator of Episodes 001-004 (Fish Audio "roblox rant"): kept for re-making their voices only
+    "narrator_fish": {"provider": "fish", "voice_name": "roblox rant", "reference_id": "5355e61fa47849b4bac5a3417837eb58",
                  "model": "s2.1-pro-free", "speed": 0.95,
                  # even pace (syllables per second): the 0.95 preview's pace is the target; a faster take is made again
                  "pace": {"target": 5.1, "max": 5.5, "min_speed": 0.7}},

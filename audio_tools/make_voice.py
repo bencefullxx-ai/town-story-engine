@@ -87,8 +87,9 @@ def kokoro(text, voice, speed, out_dir):
 
 
 def elevenlabs(text, voice, speed, out_dir):
-    key = settings.key("ELEVENLABS_API_KEY")
-    if not key:
+    key = settings.key("ELEVENLABS_API_KEY") or ("proxy-injected" if (os.environ.get("HTTPS_PROXY") or
+                                                                     os.environ.get("https_proxy")) else None)
+    if not key:                                       # (in a cloud session the network proxy adds the real key)
         raise RuntimeError("no ELEVENLABS_API_KEY in keys.env")
     req = urllib.request.Request(
         "https://api.elevenlabs.io/v1/text-to-speech/%s" % voice,
@@ -105,6 +106,16 @@ def elevenlabs(text, voice, speed, out_dir):
     return path
 
 
+def narrator_el(text, voice, speed, out_dir):
+    """the narrator voice (the user's cloned ElevenLabs voice "Roblox", settings.json "narrator")."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import elevenlabs_tts
+    path = os.path.join(out_dir, "vo_raw.wav")
+    elevenlabs_tts.say(text, path)
+    open(os.path.join(out_dir, "voice_source.txt"), "w").write("narrator\n")    # vo_prep: keep its pace
+    return path
+
+
 def fish(text, voice, speed, out_dir):
     """the narrator voice (Fish Audio "roblox rant", settings.json "narrator"): its own speed setting (0.95)."""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -115,7 +126,7 @@ def fish(text, voice, speed, out_dir):
     return path
 
 
-PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs, fish=fish)
+PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs, fish=fish, narrator_el=narrator_el)
 
 
 def make(clip, provider=None, voice=None, speed=None):
@@ -133,6 +144,8 @@ def make(clip, provider=None, voice=None, speed=None):
     nar = settings.load().get("narrator") or {}
     if not provider and nar.get("provider") == "fish" and not os.path.exists(clip_cfg):
         provider = "fish"                             # the narrator of every video (settings.json "narrator")
+    if not provider and nar.get("provider") == "elevenlabs" and not os.path.exists(clip_cfg):
+        provider = "narrator_el"                      # the user's cloned ElevenLabs narrator (2026-12-01)
     provider = provider or cfg.get("provider", "edge")
     speed = float(speed or cfg.get("speed", 1.1))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
@@ -141,7 +154,8 @@ def make(clip, provider=None, voice=None, speed=None):
     for old in ("vo_raw.mp3", "vo_raw.wav", "voice_source.txt"):
         if os.path.exists(os.path.join(out_dir, old)):
             os.remove(os.path.join(out_dir, old))
-    order = [provider] + ([] if provider == "fish" else [p for p in ("edge", "kokoro") if p != provider])
+    order = [provider] + ([] if provider in ("fish", "narrator_el") else      # the narrator: never a silent
+                          [p for p in ("edge", "kokoro") if p != provider])      # fallback to another voice
     for i, p in enumerate(order):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]

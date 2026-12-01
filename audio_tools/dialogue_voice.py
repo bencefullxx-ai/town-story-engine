@@ -145,12 +145,17 @@ def make(clip):
     items = parse(open(os.path.join(clip, "script.txt"), encoding="utf8").read())
     voices = dict(cfg.get("voices") or {})
     voices.setdefault("narrator", {"voice": "en-US-AndrewNeural"})
-    # the narrator (settings.json "narrator": Fish Audio "roblox rant", 0.95x): the character who has the
-    # "(voiceover)" lines (all of their lines, so they sound the same on and off screen) and any NARRATOR role
+    # the narrator (settings.json "narrator": the user's cloned ElevenLabs voice "Roblox" since 2026-12-01; Fish Audio
+    # "roblox rant" before): the character who has the "(voiceover)" lines (all of their lines, so they sound the
+    # same on and off screen) and any NARRATOR role
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import fish_tts as FT
-    nar = FT.config()
-    fish_on = nar.get("provider") == "fish"
+    import elevenlabs_tts as ET
+    import settings as _ST
+    prov = (_ST.load().get("narrator") or {}).get("provider")
+    nar = ET.config() if prov == "elevenlabs" else FT.config()
+    fish_on = prov in ("fish", "elevenlabs")         # a narrator voice is set (Fish or ElevenLabs)
     narr_roles = set(cfg.get("narrator_roles") or
                      {it["speaker"] for it in items if "speaker" in it and "voiceover" in (it.get("note") or "")})
     narr_roles.add("narrator")
@@ -174,7 +179,22 @@ def make(clip):
             pend += gap_scene - gap
             continue
         lw = it["text"].split()
-        if it["speaker"] in narr_roles:              # Fish Audio narrator: its own style, word times by alignment
+        if it["speaker"] in narr_roles and prov == "elevenlabs":   # the cloned narrator: exact word times
+            key = hashlib.sha1(json.dumps([it["text"], "elevenlabs", nar["voice_id"], nar.get("model"),
+                                           nar.get("speed"), nar.get("stability"), nar.get("similarity_boost"),
+                                           nar.get("style"), nar.get("use_speaker_boost")]).encode()).hexdigest()[:16]
+            wav, mj = os.path.join(ldir, key + ".wav"), os.path.join(ldir, key + ".el.json")
+            if not (os.path.exists(wav) and os.path.exists(mj)):  # cached: a line is never paid for twice
+                info = ET.say(it["text"], wav)
+                raw = _decode(wav)
+                nz = np.nonzero(np.abs(raw) > 0.01)[0]                # the same front trim as _trim
+                lead = (max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0) / SR
+                lt, found = ET.word_times(info["alignment"], lw, lead)
+                json.dump(dict(times=lt, found=found, words=len(lw), chars=len(it["text"])), open(mj, "w"))
+            audio = _trim(_decode(wav))
+            lt = json.load(open(mj))["times"]
+            fish_lines.append(json.load(open(mj)))
+        elif it["speaker"] in narr_roles:              # Fish Audio narrator: its own style, word times by alignment
             key = hashlib.sha1(json.dumps([it["text"], "fish", nar["reference_id"], nar.get("model"),
                                            nar.get("speed"), nar.get("pace")]).encode()).hexdigest()[:16]
             wav, mj = os.path.join(ldir, key + ".wav"), os.path.join(ldir, key + ".fish.json")
@@ -200,7 +220,8 @@ def make(clip):
         times += [[round(t + max(0.0, a), 3), round(t + max(0.0, b), 3)] for a, b in lt]
         lines.append(dict(speaker=it["speaker"], emotion=it["emotion"], note=it["note"], text=it["text"],
                           t0=round(t, 3), t1=round(t + len(audio) / SR, 3), w0=w0, w1=len(words) - 1,
-                          voice="fish:" + nar.get("voice_name", "") if it["speaker"] in narr_roles else "edge"))
+                          voice="%s:%s" % (prov, nar.get("voice_name", "")) if it["speaker"] in narr_roles
+                          else "edge"))
         pieces.append(audio)
         t += len(audio) / SR
         prev = it["speaker"]
@@ -219,8 +240,9 @@ def make(clip):
     fw = sum(x["words"] for x in fish_lines)
     print("dialogue voice: %d lines, %d words, %.1f s -> %s%s" % (
         len(lines), len(words), dur, os.path.join(adir, "vo.wav"),
-        "  (narrator: Fish Audio '%s', %d lines, %d/%d words aligned)" % (
-            nar.get("voice_name"), len(fish_lines), sum(x["found"] for x in fish_lines), fw) if fish_lines else ""))
+        "  (narrator: %s '%s', %d lines, %d/%d words timed)" % (
+            "ElevenLabs" if prov == "elevenlabs" else "Fish Audio", nar.get("voice_name"), len(fish_lines),
+            sum(x["found"] for x in fish_lines), fw) if fish_lines else ""))
     return dur
 
 
