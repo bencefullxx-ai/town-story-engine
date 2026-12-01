@@ -245,8 +245,15 @@ def burning_building(k):
 
 
 # ------------------------------------------------------------------ the meteor
-def meteor(k):
+def meteor(k, tail_only=False):
     rs = random.Random(21)
+    if tail_only:                                                # just the flames (behind a potato: the thumbnail)
+        for j, (r, L, c, e) in enumerate(((1.2, 6.5, "#ff4a10", 7.0), (0.85, 8.0, "#ff9a1f", 9.0),
+                                          (0.5, 9.0, "#fff1a8", 12.0))):
+            t = k.cyl(r, L, (0, -L / 2 * 0.8, L / 2 * 0.55), c, r2=0.02, rot=(-120, 0, 0), emit=e, bevel=0.0)
+            t.visible_shadow = False
+        _light(k, "meteor_light", (0, 0.0, 0.0), 2.0e6, (1.0, 0.5, 0.18), 1.0)
+        return
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1.0)
     ob = bpy.context.object
     for v in ob.data.vertices:
