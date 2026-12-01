@@ -1,0 +1,94 @@
+# Episode 005 "Everyone Had 10 Minutes of Oxygen Left": production state
+
+Read this first after a context compaction or a restart, then continue from "Next". Do not redo finished steps.
+
+## Stage
+
+- [x] Project inspected (git clean, ElevenLabs check OK, pods ukdjbax8mkfe71 / sm539bzevmxeak / 2p917p7x4z5bdk
+      all EXITED, RTX PRO 4000 Blackwell $0.57/h)
+- [x] Script (`script.txt`: 47 NARRATOR lines + DANIEL + CREATURE, 319 words), HPC: rule + stakes in line 1,
+      blackout at 7.6 s, countdown 10 -> 8 -> 5 -> 1 min -> 10, 9, 8 s, the eye at 69 s, the twist at 105-110 s
+- [x] Voice test (3 narrator lines + Daniel + creature): alignment 40/40, levels matched; Whisper model download is
+      blocked here (huggingface), so pronunciation was checked by ElevenLabs' character alignment (numbers written
+      as words: "two thirteen")
+- [x] New in `audio_tools/dialogue_voice.py`: voice.json `"fx": "monster"` (rubberband pitch 0.62 + 0.44 layers,
+      cavern echo; word times unchanged) and character lines levelled to the narrator's speech (+ `"gain_db"`)
+- [x] Full narration: ElevenLabs "Roblox" 0.95, 309/309 words timed, **110.1 s** (gap 0.2 / 0.26 / scene 0.5,
+      countdown pauses). ~1,760 credits (cached in bounce/clips/ep005_oxygen/audio/lines)
+- [x] Music: signature v2 at **12 dB under the voice** (brief: ~3 dB louder than Episode 004's 15 dB)
+- [ ] Sets / props / creature / screens / sounds
+- [ ] Plan (make_plan.py), check 0, framing 60/30/10, CPU stills
+- [ ] GPU final (job <= $0.80 automatic), pods stopped
+- [ ] QC (incl. flash), every shot reviewed, deliverables `Episode_005/`, report, commit
+
+## Scene timings (real narration, seconds)
+
+```
+ 0   0.00-  4.57 In this city, if the oxygen machine ever stops, everyone has exactly ten minutes to live.
+ 1   4.77-  7.10 That's why nobody is ever allowed to turn it off.
+ 2   7.60- 11.15 But last night, at two thirteen in the morning, the entire city went dark.
+ 3  11.35- 13.23 Every screen turned red at the same time.
+ 4  13.43- 14.51 Oxygen failure.
+ 5  14.71- 15.91 Ten minutes remaining.
+ 6  16.41- 18.79 People ran into the streets, gasping for air.
+ 7  18.99- 20.53 Cars crashed into each other.
+ 8  20.73- 23.24 One by one, the buildings started shutting down.
+ 9  23.74- 27.71 Across town, a maintenance worker named Daniel got a message from an unknown number.
+10  27.91- 29.03 Only three words.
+11  29.23- 30.59 Restart the machine.
+12  30.79- 33.17 Daniel raced to the old facility under the city.
+13  33.37- 36.04 But when he got there, the doors were already open.
+14  36.24- 38.74 Nobody had been down here in over twenty years.
+15  39.24- 40.47 Eight minutes left.
+16  40.67- 43.59 As he walked deeper, he heard something moving behind the walls.
+17  43.85- 46.40 DANIEL: Hello? Is somebody down here?
+18  47.06- 49.08 Suddenly, the emergency lights turned on.
+19  49.28- 53.93 Hundreds of giant pipes ran along the walls, and every single one led deeper underground.
+20  54.13- 56.64 Daniel followed the cables all the way to the main chamber.
+21  57.14- 58.18 Five minutes left.
+22  58.38- 59.56 The machine wasn't broken.
+23  59.76- 61.43 Someone had turned it off on purpose.
+24  61.63- 64.43 And behind the giant engine, something was breathing.
+25  64.93- 66.05 Daniel stepped closer.
+26  66.25- 67.92 The whole chamber started shaking.
+27  68.12- 69.59 And a massive eye opened.
+28  70.49- 72.69 The oxygen machine was never making oxygen.
+29  72.89- 74.66 It was keeping something alive.
+30  74.86- 77.63 And the entire city had been built right on top of it.
+31  78.13- 79.02 One minute left.
+32  79.22- 81.31 Daniel ran to the emergency restart button.
+33  81.51- 83.34 But a warning flashed on the screen.
+34  83.54- 85.22 Restarting will wake the subject.
+35  85.42- 87.74 Up in the city, people were dropping to their knees.
+36  87.94- 88.60 Ten seconds.
+37  89.15- 89.77 Nine.
+38  90.37- 91.13 Eight.
+39  91.53- 92.79 Daniel pressed the button.
+40  93.59- 94.84 The lights came back on.
+41  95.04- 96.35 The air came rushing back.
+42  96.55- 97.86 The whole city cheered.
+43  98.06- 99.31 Daniel had saved everyone.
+44  99.81-102.14 But deep underground, something started to move.
+45 102.34-104.35 Every screen in the city changed at once.
+46 104.55-105.49 Subject awake.
+47 105.69-107.36 Then the entire city heard a voice.
+48 107.97-109.77 CREATURE: Who turned on the lights?   (then cut to black)
+```
+
+## Key decisions
+
+- Genre: sci-fi survival thriller with a creature twist (night city, red emergency light, underground industry).
+- Planted rewatch clues: the city's logo is an EYE (screens, flags, the oxygen tower); the facility door says
+  "SUBJECT HOLDING - LEVEL 9" before the reveal; pipes pulse like breathing from the first tunnel shot.
+- The creature is shown in pieces: shadows / something moving behind grates -> breathing behind the engine ->
+  the eye opens (69 s) -> moving at the end; never fully shown (the voice is the last hit).
+- Captions: house style ("reference" yellow, ~75 %) unless the framing needs reference3.
+- GPU: no episode budget in the brief -> CLAUDE.md: automatic only if the whole job <= $0.80.
+
+## Spend
+
+- ElevenLabs: ~1,760 characters (credits). GPU: $0.00 so far.
+
+## Next
+
+Sets / props / creature / screens / sounds (examples/ep005_oxygen/, render/proplib_ep005.py, setlib).

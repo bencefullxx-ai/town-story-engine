@@ -169,7 +169,7 @@ def make(clip):
     os.makedirs(ldir, exist_ok=True)
     proxy = _edge_setup()
     gap, gap_change, gap_scene = cfg.get("gap", 0.30), cfg.get("gap_change", 0.42), cfg.get("gap_scene", 0.75)
-    pieces, words, times, lines, fish_lines = [], [], [], [], []
+    pieces, words, times, lines, fish_lines, line_idx = [], [], [], [], [], []
     t, prev, pend = 0.0, None, 0.0
     for it in items:
         if "pause" in it:
@@ -222,9 +222,11 @@ def make(clip):
                           t0=round(t, 3), t1=round(t + len(audio) / SR, 3), w0=w0, w1=len(words) - 1,
                           voice="%s:%s" % (prov, nar.get("voice_name", "")) if it["speaker"] in narr_roles
                           else "edge"))
+        line_idx.append((len(pieces), it))
         pieces.append(audio)
         t += len(audio) / SR
         prev = it["speaker"]
+    _level_characters(pieces, line_idx, narr_roles, voices)
     tail = np.zeros(int(0.35 * SR), np.float32)
     vo = np.concatenate(pieces + [tail]) if pieces else tail
     peak = float(np.abs(vo).max()) or 1.0
@@ -253,6 +255,51 @@ def _trim(audio):
     return audio[a0:a1]
 
 
+VOICE_FX = {   # voice.json "fx": a character's voice effect; pitch only (rubberband), so every word keeps its time
+    # "monster" (Episode 005's creature): two octave-ish layers, darker, with a huge underground echo
+    "monster": "[0:a]asplit=2[a][b];[a]rubberband=pitch=0.62:formant=shifted[x];"
+               "[b]rubberband=pitch=0.44:formant=shifted,volume=0.55[y];"
+               "[x][y]amix=inputs=2:normalize=0,lowpass=f=4200,bass=g=5:f=90,"
+               "aecho=0.8:0.55:70|160|320:0.35|0.25|0.15,apad=pad_dur=1.2",
+}
+
+
+def voice_fx(audio, kind):
+    """a voice effect (VOICE_FX) on one line: same speed and word times, changed pitch / colour / space."""
+    if kind not in VOICE_FX:
+        raise SystemExit("unknown voice fx %r (known: %s)" % (kind, ", ".join(VOICE_FX)))
+    r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                        "-filter_complex", VOICE_FX[kind], "-f", "f32le", "-ar", str(SR), "-ac", "1", "-"],
+                       input=audio.astype(np.float32).tobytes(), capture_output=True, check=True)
+    y = np.frombuffer(r.stdout, np.float32).copy()
+    pk = np.abs(y).max() if len(y) else 0
+    return y * (0.9 / pk) if pk > 0.9 else y
+
+
+def _speech_db(x):
+    """loudness of the speech in a line (the samples above 2 % of its peak), dB."""
+    if not len(x):
+        return -99.0
+    m = np.abs(x) > 0.02 * (float(np.abs(x).max()) or 1.0)
+    return float(10 * np.log10(np.mean(x[m] ** 2) + 1e-12))
+
+
+def _level_characters(pieces, line_idx, narr_roles, voices):
+    """the characters' lines as loud as the narrator's speech (Microsoft voices come out several dB quieter), keeping
+    each emotion's own volume (whisper stays quiet) and a voice's "gain_db" from voice.json."""
+    narr = [_speech_db(pieces[i]) for i, it in line_idx if it["speaker"] in narr_roles]
+    if not narr:
+        return
+    ref = float(np.median(narr))
+    for i, it in line_idx:
+        if it["speaker"] in narr_roles:
+            continue
+        vol = EMOTION.get(it["emotion"], (0, 0, 0))[2]
+        tgt = ref + 20 * np.log10(max(0.2, 1 + vol / 100.0)) + float((voices.get(it["speaker"]) or {}).get("gain_db", 0))
+        g = max(-6.0, min(12.0, tgt - _speech_db(pieces[i])))
+        pieces[i] = (pieces[i] * 10 ** (g / 20)).astype(np.float32)
+
+
 def _edge_line(it, v, cfg, ldir, proxy):
     """one line in a Microsoft voice: (audio, word times) from the TTS's own word marks (cached)."""
     rate, pitch, vol = _prosody(v, it["emotion"], cfg.get("rate"))
@@ -270,6 +317,8 @@ def _edge_line(it, v, cfg, ldir, proxy):
         json.dump(marks, open(mj, "w"))
     marks = json.load(open(mj))
     audio = _decode(mp3)
+    if v.get("fx"):
+        audio = voice_fx(audio, v["fx"])
     nz = np.nonzero(np.abs(audio) > 0.01)[0]                         # trim the TTS's own lead/tail silence
     a0 = max(0, int(nz[0]) - int(0.03 * SR)) if len(nz) else 0
     audio = _trim(audio)

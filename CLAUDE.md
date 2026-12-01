@@ -276,7 +276,7 @@ The user's official signature background track is **v2: `assets/music/DanBloxSto
 music, do not generate mood music for new episodes, do not swap it for another track unless the user asks. Never
 change its speed or pitch (it is only resampled to 48 kHz, which changes neither). Code:
 `audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` / `settings.json` (`file` v2,
-`db_under_voice` **13**, `duck_db` 4, `fade_out` 3.0). The old 10 s track (`DanBloxStory_background.wav`, v1) stays
+`db_under_voice` **12**, `duck_db` 4, `fade_out` 3.0). The old 10 s track (`DanBloxStory_background.wav`, v1) stays
 in the assets only for re-timing older episodes.
 
 - **Rights (user, 2026-12-01: "verify that the soundtrack is suitable for commercial use before publishing"):** the
@@ -291,12 +291,13 @@ in the assets only for re-timing older episodes.
   has one jump, 3:00 has two. Short tracks (v1) keep the old frequent bar jumps. Analysis cached in
   `assets/music/DanBloxStory_background_v2.loop.json`; each jump crossfaded with the track's own continuation, from
   the first frame to the final frame, ending in a natural 3 s fade on the last frame.
-- **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** **13 dB under the
-  voice** (user, 2026-12-01: 18 -> 15 dB "more noticeable without overpowering the narrator", then 15 -> 13 dB after the
-  cloned-voice sample: "a little bit louder", from the next episode on; nothing re-made for it), dipped
+- **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** **12 dB under the
+  voice** (user, 2026-12-01: 18 -> 15 dB "more noticeable without overpowering the narrator", then 15 -> 12 dB after the
+  cloned-voice sample ("a little bit louder") and the Episode 005 brief ("about 3 dB higher than our previous
+  background level"), from Episode 005 on; nothing re-made for it), dipped
   4 dB more whenever anyone speaks (starts just before the words, holds through the gaps between words, comes back
   up gently); narration (speed, pitch), dialogue, sound effects and ambience untouched; same master (-14 LUFS, true
-  peak under -1 dB, no clipping). Measured on Episode 004 at 15 dB: music bed -35.6 dB (was -38.6), voice -16.6 dB; 13 dB is ~-33.6 dB.
+  peak under -1 dB, no clipping). Measured on Episode 004 at 15 dB: music bed -35.6 dB (was -38.6), voice -16.6 dB; 12 dB is ~-32.6 dB.
 - **Older episodes** (`death_clock`, `death_clock_v2`) were made before it: their plans say
   `"soundtrack": "generated"` and keep their own music. Only if the user asks for different music on one video:
   plan `"soundtrack": "assets/music/<file>"` (looped the same way).
