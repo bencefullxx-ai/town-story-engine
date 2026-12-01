@@ -1,8 +1,11 @@
 """The signature background soundtrack: one music track under every video, looped seamlessly to the last frame.
 
 Settings (settings.py defaults, settings.json "signature_music"):
-    {"enabled": true, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 4,
+    {"enabled": true, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 15, "duck_db": 4,
      "fade_out": 3.0}
+v2 (user, 2026-12-01): a 74.4 s MP3, 3 dB louder in the mix than v1 (18 dB). Any format: ffmpeg decodes it and
+resamples to 48 kHz (speed and pitch unchanged). Leading digital silence is skipped; a long track (over 30 s) plays
+straight through and jumps back once, by whole bars, near its end (v1, 10 s, keeps the frequent bar jumps).
 Every video uses the signature track (no plan setting needed). A plan.json "soundtrack" changes that only for
 episodes made before it ("generated": their own mood music, suspense_audio.py) or when the user asks for different
 music for one video ("assets/music/<file>": looped the same way).
@@ -28,8 +31,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SR = 48000
-DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background.wav", "db_under_voice": 18, "duck_db": 4,
-           "fade_out": 3.0}
+DEFAULT = {"enabled": True, "file": "assets/music/DanBloxStory_background_v2.mp3", "db_under_voice": 15, "duck_db": 4,
+           "fade_out": 3.0}                    # v2 (user, 2026-12-01): 74.4 s, 3 dB louder in the mix than v1 (18 dB)
 
 
 def config():
@@ -101,13 +104,14 @@ def analyse(path=None, force=False):
     st = os.stat(path)
     if os.path.exists(cache) and not force:
         c = json.load(open(cache))
-        if c.get("size") == st.st_size and c.get("version") == 2:
+        if c.get("size") == st.st_size and c.get("version") == 3:
             return c
     x = _read(path)
     m = x.mean(1)
     lv = _levels(m, int(0.01 * SR))
     sound = np.nonzero(lv > -60)[0]
     last = sound[-1] if len(sound) else len(lv) - 1
+    start = float(max(0.0, (sound[0] if len(sound) else 0) * 0.01 - 0.01))   # skip leading digital silence (v2: 0.85 s)
     body_lv = float(np.median(lv[:max(10, int(0.8 * last))]))
     body_end = last * 0.01                     # a closing hit: the level jumps 10 dB over the music for 0.1 s+
     for i in range(int(0.6 * last), last - 10):
@@ -157,18 +161,21 @@ def analyse(path=None, force=False):
             bars[B] = float(np.mean(v))
     bar = max(bars, key=bars.get)
     jumps = []
-    for i in range(bar + 3, last_src + 1):
-        for back in (bar, 2 * bar, 3 * bar):
+    long_track = body_end - start > 30.0                    # v2 (74 s): play it through, loop back far, rarely
+    backs = [bar * k for k in range(1, K // bar + 1)] if long_track else [bar, 2 * bar, 3 * bar]
+    first_src = max(bar + 3, last_src - 4 * bar) if long_track else bar + 3
+    for i in range(first_src, last_src + 1):
+        for back in backs:
             j = i - back
-            if j >= 3:
+            if j >= 3 and ph + j * T >= start + 0.3:          # never jump back into the silent lead-in
                 a_, c_ = join(i, j), ctx(i, j)
                 if a_ >= 0.95 and c_ >= 0.70:
                     jumps.append(dict(src=i, dst=j, join=round(a_, 3), context=round(c_, 3)))
-    res = dict(version=2, file=os.path.relpath(path, ROOT), size=st.st_size, duration=round(len(m) / SR, 4),
-               body_end=round(body_end, 3), body_level_db=round(body_lv, 1), pulse=round(T, 5),
+    res = dict(version=3, file=os.path.relpath(path, ROOT), size=st.st_size, duration=round(len(m) / SR, 4),
+               start=round(start, 3), body_end=round(body_end, 3), body_level_db=round(body_lv, 1), pulse=round(T, 5),
                first_pulse=round(ph, 4), pulses=K, latest_jump_pulse=last_src, bar_pulses=bar,
                bar_scores={str(k): round(v, 3) for k, v in bars.items()}, xfade=xf, jumps=jumps,
-               stereo_correlation=round(float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]), 3))
+               stereo_correlation=round(float(np.corrcoef(x[:, 0], x[:, 1])[0, 1]), 3), long_track=bool(long_track))
     json.dump(res, open(cache, "w"), indent=1)
     return res
 
@@ -185,7 +192,27 @@ def _path(info, total, seed=7):
     if not srcs:
         raise SystemExit("no clean loop point found in the soundtrack")
     segs, t, cur, since, lastj = [], 0.0, 0, 99, None       # segments [from_s, to_s] of the track
-    start = 0.0
+    start = float(info.get("start", 0.0))                   # the first sound (no silent lead-in)
+    while cur > 0 or ph + cur * T < start:                  # begin counting pulses at the first sound
+        if ph + cur * T >= start:
+            break
+        cur += 1
+    if info.get("long_track"):                              # a long track: straight through, then one far jump back
+        best = {}                                            # per source: its best (farthest, clean) jump
+        for jp in info["jumps"]:
+            q = jp["join"] + jp["context"]
+            if q >= 1.75 and (jp["src"] not in best or jp["src"] - jp["dst"] > best[jp["src"]]["src"] - best[jp["src"]]["dst"]):
+                best[jp["src"]] = jp
+        if not best:
+            best = {jp["src"]: jp for jp in sorted(info["jumps"], key=lambda j: j["join"] + j["context"])}
+        src = max(best)                                      # as late as possible (the most of the song)
+        jp = best[src]
+        while t < total + 1.0:
+            end = ph + src * T
+            segs.append((start, end))
+            t += end - start
+            start = ph + jp["dst"] * T
+        return segs
     while t < total + 1.0:
         nxt = cur + 1
         if cur in J and since >= 4:

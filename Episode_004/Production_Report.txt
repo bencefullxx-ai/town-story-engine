@@ -8,8 +8,9 @@ FINAL VIDEO
   picture:     1080x1920, 30 fps, 3466 frames, H.264, 9:16, no black bars, no watermark, no intro / outro
   sound:       aac, 48000 Hz, 2 channels (file bitrate about 5.4 Mbps)
   platforms:   TikTok, Instagram Reels, YouTube Shorts (vertical 9:16, under 3:00, H.264 + AAC, fast start)
-  second copy: Episode_004/DanBloxStory_EP004_FINAL_signature_music.mp4 = the same picture with your signature
-               soundtrack instead of the original score (QC passed 15/15 too); see MUSIC below.
+  second copy: Episode_004/DanBloxStory_EP004_FINAL_signature_music.mp4 = the same picture with your NEW signature
+               soundtrack v2 (DanBloxStory_background_v2.mp3, 3 dB louder than before, one seamless loop) instead
+               of the original score (QC passed 15/15 too); see MUSIC below.
 
 SCENES
   43 scenes (one per narration line), 78 camera shots, 8 places: maple_street, pine_street, dining_room, school_front, fry_shop, town_hall, arena, field.

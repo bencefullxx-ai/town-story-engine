@@ -1,0 +1,1441 @@
+{
+ "version": 3,
+ "file": "assets/music/DanBloxStory_background_v2.mp3",
+ "size": 2978099,
+ "duration": 74.3735,
+ "start": 0.93,
+ "body_end": 74.36,
+ "body_level_db": -32.8,
+ "pulse": 0.3994,
+ "first_pulse": 0.1245,
+ "pulses": 185,
+ "latest_jump_pulse": 185,
+ "bar_pulses": 8,
+ "bar_scores": {
+  "6": 0.709,
+  "8": 0.709,
+  "12": 0.654,
+  "16": 0.632
+ },
+ "xfade": 0.12,
+ "jumps": [
+  {
+   "src": 153,
+   "dst": 129,
+   "join": 0.978,
+   "context": 0.746
+  },
+  {
+   "src": 153,
+   "dst": 121,
+   "join": 0.995,
+   "context": 0.971
+  },
+  {
+   "src": 153,
+   "dst": 97,
+   "join": 0.977,
+   "context": 0.733
+  },
+  {
+   "src": 153,
+   "dst": 89,
+   "join": 0.996,
+   "context": 0.977
+  },
+  {
+   "src": 153,
+   "dst": 65,
+   "join": 0.978,
+   "context": 0.742
+  },
+  {
+   "src": 153,
+   "dst": 57,
+   "join": 0.994,
+   "context": 0.967
+  },
+  {
+   "src": 153,
+   "dst": 33,
+   "join": 0.977,
+   "context": 0.747
+  },
+  {
+   "src": 153,
+   "dst": 25,
+   "join": 0.995,
+   "context": 0.958
+  },
+  {
+   "src": 154,
+   "dst": 122,
+   "join": 0.997,
+   "context": 0.977
+  },
+  {
+   "src": 154,
+   "dst": 90,
+   "join": 0.997,
+   "context": 0.975
+  },
+  {
+   "src": 154,
+   "dst": 58,
+   "join": 0.996,
+   "context": 0.972
+  },
+  {
+   "src": 154,
+   "dst": 26,
+   "join": 0.996,
+   "context": 0.971
+  },
+  {
+   "src": 155,
+   "dst": 147,
+   "join": 0.966,
+   "context": 0.733
+  },
+  {
+   "src": 155,
+   "dst": 123,
+   "join": 0.997,
+   "context": 0.976
+  },
+  {
+   "src": 155,
+   "dst": 115,
+   "join": 0.965,
+   "context": 0.714
+  },
+  {
+   "src": 155,
+   "dst": 91,
+   "join": 0.996,
+   "context": 0.974
+  },
+  {
+   "src": 155,
+   "dst": 83,
+   "join": 0.965,
+   "context": 0.746
+  },
+  {
+   "src": 155,
+   "dst": 59,
+   "join": 0.995,
+   "context": 0.971
+  },
+  {
+   "src": 155,
+   "dst": 51,
+   "join": 0.965,
+   "context": 0.762
+  },
+  {
+   "src": 155,
+   "dst": 27,
+   "join": 0.996,
+   "context": 0.967
+  },
+  {
+   "src": 155,
+   "dst": 19,
+   "join": 0.966,
+   "context": 0.761
+  },
+  {
+   "src": 156,
+   "dst": 148,
+   "join": 0.981,
+   "context": 0.779
+  },
+  {
+   "src": 156,
+   "dst": 124,
+   "join": 0.996,
+   "context": 0.98
+  },
+  {
+   "src": 156,
+   "dst": 116,
+   "join": 0.983,
+   "context": 0.747
+  },
+  {
+   "src": 156,
+   "dst": 92,
+   "join": 0.996,
+   "context": 0.968
+  },
+  {
+   "src": 156,
+   "dst": 84,
+   "join": 0.983,
+   "context": 0.791
+  },
+  {
+   "src": 156,
+   "dst": 76,
+   "join": 0.971,
+   "context": 0.706
+  },
+  {
+   "src": 156,
+   "dst": 60,
+   "join": 0.995,
+   "context": 0.979
+  },
+  {
+   "src": 156,
+   "dst": 52,
+   "join": 0.983,
+   "context": 0.802
+  },
+  {
+   "src": 156,
+   "dst": 44,
+   "join": 0.971,
+   "context": 0.734
+  },
+  {
+   "src": 156,
+   "dst": 28,
+   "join": 0.995,
+   "context": 0.974
+  },
+  {
+   "src": 156,
+   "dst": 20,
+   "join": 0.983,
+   "context": 0.775
+  },
+  {
+   "src": 156,
+   "dst": 12,
+   "join": 0.97,
+   "context": 0.709
+  },
+  {
+   "src": 157,
+   "dst": 149,
+   "join": 0.978,
+   "context": 0.824
+  },
+  {
+   "src": 157,
+   "dst": 125,
+   "join": 0.996,
+   "context": 0.98
+  },
+  {
+   "src": 157,
+   "dst": 117,
+   "join": 0.975,
+   "context": 0.802
+  },
+  {
+   "src": 157,
+   "dst": 93,
+   "join": 0.996,
+   "context": 0.957
+  },
+  {
+   "src": 157,
+   "dst": 85,
+   "join": 0.975,
+   "context": 0.849
+  },
+  {
+   "src": 157,
+   "dst": 61,
+   "join": 0.994,
+   "context": 0.975
+  },
+  {
+   "src": 157,
+   "dst": 53,
+   "join": 0.976,
+   "context": 0.836
+  },
+  {
+   "src": 157,
+   "dst": 29,
+   "join": 0.996,
+   "context": 0.981
+  },
+  {
+   "src": 157,
+   "dst": 21,
+   "join": 0.977,
+   "context": 0.816
+  },
+  {
+   "src": 158,
+   "dst": 126,
+   "join": 0.995,
+   "context": 0.982
+  },
+  {
+   "src": 158,
+   "dst": 94,
+   "join": 0.996,
+   "context": 0.961
+  },
+  {
+   "src": 158,
+   "dst": 62,
+   "join": 0.995,
+   "context": 0.981
+  },
+  {
+   "src": 158,
+   "dst": 30,
+   "join": 0.995,
+   "context": 0.983
+  },
+  {
+   "src": 159,
+   "dst": 127,
+   "join": 0.996,
+   "context": 0.984
+  },
+  {
+   "src": 159,
+   "dst": 95,
+   "join": 0.996,
+   "context": 0.96
+  },
+  {
+   "src": 159,
+   "dst": 63,
+   "join": 0.996,
+   "context": 0.981
+  },
+  {
+   "src": 159,
+   "dst": 31,
+   "join": 0.996,
+   "context": 0.984
+  },
+  {
+   "src": 160,
+   "dst": 152,
+   "join": 0.973,
+   "context": 0.769
+  },
+  {
+   "src": 160,
+   "dst": 128,
+   "join": 0.997,
+   "context": 0.982
+  },
+  {
+   "src": 160,
+   "dst": 120,
+   "join": 0.973,
+   "context": 0.753
+  },
+  {
+   "src": 160,
+   "dst": 96,
+   "join": 0.997,
+   "context": 0.96
+  },
+  {
+   "src": 160,
+   "dst": 88,
+   "join": 0.972,
+   "context": 0.765
+  },
+  {
+   "src": 160,
+   "dst": 64,
+   "join": 0.996,
+   "context": 0.978
+  },
+  {
+   "src": 160,
+   "dst": 56,
+   "join": 0.973,
+   "context": 0.765
+  },
+  {
+   "src": 160,
+   "dst": 32,
+   "join": 0.996,
+   "context": 0.982
+  },
+  {
+   "src": 160,
+   "dst": 24,
+   "join": 0.973,
+   "context": 0.744
+  },
+  {
+   "src": 161,
+   "dst": 153,
+   "join": 0.978,
+   "context": 0.735
+  },
+  {
+   "src": 161,
+   "dst": 129,
+   "join": 0.995,
+   "context": 0.981
+  },
+  {
+   "src": 161,
+   "dst": 121,
+   "join": 0.978,
+   "context": 0.734
+  },
+  {
+   "src": 161,
+   "dst": 97,
+   "join": 0.996,
+   "context": 0.962
+  },
+  {
+   "src": 161,
+   "dst": 89,
+   "join": 0.979,
+   "context": 0.713
+  },
+  {
+   "src": 161,
+   "dst": 65,
+   "join": 0.994,
+   "context": 0.979
+  },
+  {
+   "src": 161,
+   "dst": 57,
+   "join": 0.977,
+   "context": 0.729
+  },
+  {
+   "src": 161,
+   "dst": 33,
+   "join": 0.992,
+   "context": 0.982
+  },
+  {
+   "src": 161,
+   "dst": 25,
+   "join": 0.978,
+   "context": 0.701
+  },
+  {
+   "src": 162,
+   "dst": 130,
+   "join": 0.996,
+   "context": 0.982
+  },
+  {
+   "src": 162,
+   "dst": 98,
+   "join": 0.995,
+   "context": 0.968
+  },
+  {
+   "src": 162,
+   "dst": 66,
+   "join": 0.992,
+   "context": 0.982
+  },
+  {
+   "src": 162,
+   "dst": 34,
+   "join": 0.991,
+   "context": 0.982
+  },
+  {
+   "src": 163,
+   "dst": 131,
+   "join": 0.995,
+   "context": 0.982
+  },
+  {
+   "src": 163,
+   "dst": 99,
+   "join": 0.995,
+   "context": 0.978
+  },
+  {
+   "src": 163,
+   "dst": 67,
+   "join": 0.992,
+   "context": 0.975
+  },
+  {
+   "src": 163,
+   "dst": 35,
+   "join": 0.99,
+   "context": 0.982
+  },
+  {
+   "src": 164,
+   "dst": 132,
+   "join": 0.995,
+   "context": 0.981
+  },
+  {
+   "src": 164,
+   "dst": 100,
+   "join": 0.993,
+   "context": 0.978
+  },
+  {
+   "src": 164,
+   "dst": 68,
+   "join": 0.994,
+   "context": 0.973
+  },
+  {
+   "src": 164,
+   "dst": 36,
+   "join": 0.992,
+   "context": 0.987
+  },
+  {
+   "src": 164,
+   "dst": 4,
+   "join": 0.99,
+   "context": 0.817
+  },
+  {
+   "src": 165,
+   "dst": 133,
+   "join": 0.993,
+   "context": 0.985
+  },
+  {
+   "src": 165,
+   "dst": 101,
+   "join": 0.992,
+   "context": 0.979
+  },
+  {
+   "src": 165,
+   "dst": 69,
+   "join": 0.994,
+   "context": 0.978
+  },
+  {
+   "src": 165,
+   "dst": 37,
+   "join": 0.992,
+   "context": 0.976
+  },
+  {
+   "src": 165,
+   "dst": 5,
+   "join": 0.993,
+   "context": 0.98
+  },
+  {
+   "src": 166,
+   "dst": 134,
+   "join": 0.996,
+   "context": 0.988
+  },
+  {
+   "src": 166,
+   "dst": 102,
+   "join": 0.995,
+   "context": 0.975
+  },
+  {
+   "src": 166,
+   "dst": 70,
+   "join": 0.995,
+   "context": 0.98
+  },
+  {
+   "src": 166,
+   "dst": 38,
+   "join": 0.995,
+   "context": 0.977
+  },
+  {
+   "src": 166,
+   "dst": 6,
+   "join": 0.995,
+   "context": 0.981
+  },
+  {
+   "src": 167,
+   "dst": 135,
+   "join": 0.995,
+   "context": 0.986
+  },
+  {
+   "src": 167,
+   "dst": 103,
+   "join": 0.995,
+   "context": 0.977
+  },
+  {
+   "src": 167,
+   "dst": 71,
+   "join": 0.995,
+   "context": 0.979
+  },
+  {
+   "src": 167,
+   "dst": 39,
+   "join": 0.995,
+   "context": 0.975
+  },
+  {
+   "src": 167,
+   "dst": 7,
+   "join": 0.995,
+   "context": 0.987
+  },
+  {
+   "src": 168,
+   "dst": 136,
+   "join": 0.995,
+   "context": 0.987
+  },
+  {
+   "src": 168,
+   "dst": 104,
+   "join": 0.995,
+   "context": 0.976
+  },
+  {
+   "src": 168,
+   "dst": 72,
+   "join": 0.995,
+   "context": 0.978
+  },
+  {
+   "src": 168,
+   "dst": 40,
+   "join": 0.994,
+   "context": 0.977
+  },
+  {
+   "src": 168,
+   "dst": 8,
+   "join": 0.993,
+   "context": 0.967
+  },
+  {
+   "src": 169,
+   "dst": 137,
+   "join": 0.994,
+   "context": 0.988
+  },
+  {
+   "src": 169,
+   "dst": 105,
+   "join": 0.994,
+   "context": 0.968
+  },
+  {
+   "src": 169,
+   "dst": 73,
+   "join": 0.995,
+   "context": 0.986
+  },
+  {
+   "src": 169,
+   "dst": 41,
+   "join": 0.994,
+   "context": 0.965
+  },
+  {
+   "src": 169,
+   "dst": 9,
+   "join": 0.995,
+   "context": 0.971
+  },
+  {
+   "src": 170,
+   "dst": 138,
+   "join": 0.995,
+   "context": 0.987
+  },
+  {
+   "src": 170,
+   "dst": 106,
+   "join": 0.995,
+   "context": 0.942
+  },
+  {
+   "src": 170,
+   "dst": 74,
+   "join": 0.996,
+   "context": 0.97
+  },
+  {
+   "src": 170,
+   "dst": 42,
+   "join": 0.994,
+   "context": 0.965
+  },
+  {
+   "src": 170,
+   "dst": 10,
+   "join": 0.995,
+   "context": 0.961
+  },
+  {
+   "src": 171,
+   "dst": 139,
+   "join": 0.994,
+   "context": 0.975
+  },
+  {
+   "src": 171,
+   "dst": 107,
+   "join": 0.996,
+   "context": 0.946
+  },
+  {
+   "src": 171,
+   "dst": 75,
+   "join": 0.995,
+   "context": 0.962
+  },
+  {
+   "src": 171,
+   "dst": 43,
+   "join": 0.995,
+   "context": 0.975
+  },
+  {
+   "src": 171,
+   "dst": 11,
+   "join": 0.995,
+   "context": 0.952
+  },
+  {
+   "src": 172,
+   "dst": 156,
+   "join": 0.971,
+   "context": 0.743
+  },
+  {
+   "src": 172,
+   "dst": 148,
+   "join": 0.981,
+   "context": 0.803
+  },
+  {
+   "src": 172,
+   "dst": 140,
+   "join": 0.996,
+   "context": 0.97
+  },
+  {
+   "src": 172,
+   "dst": 124,
+   "join": 0.97,
+   "context": 0.719
+  },
+  {
+   "src": 172,
+   "dst": 116,
+   "join": 0.981,
+   "context": 0.778
+  },
+  {
+   "src": 172,
+   "dst": 108,
+   "join": 0.996,
+   "context": 0.943
+  },
+  {
+   "src": 172,
+   "dst": 92,
+   "join": 0.97,
+   "context": 0.722
+  },
+  {
+   "src": 172,
+   "dst": 84,
+   "join": 0.981,
+   "context": 0.809
+  },
+  {
+   "src": 172,
+   "dst": 76,
+   "join": 0.995,
+   "context": 0.954
+  },
+  {
+   "src": 172,
+   "dst": 60,
+   "join": 0.969,
+   "context": 0.734
+  },
+  {
+   "src": 172,
+   "dst": 52,
+   "join": 0.98,
+   "context": 0.81
+  },
+  {
+   "src": 172,
+   "dst": 44,
+   "join": 0.995,
+   "context": 0.974
+  },
+  {
+   "src": 172,
+   "dst": 28,
+   "join": 0.97,
+   "context": 0.756
+  },
+  {
+   "src": 172,
+   "dst": 20,
+   "join": 0.981,
+   "context": 0.795
+  },
+  {
+   "src": 172,
+   "dst": 12,
+   "join": 0.995,
+   "context": 0.952
+  },
+  {
+   "src": 173,
+   "dst": 141,
+   "join": 0.996,
+   "context": 0.974
+  },
+  {
+   "src": 173,
+   "dst": 109,
+   "join": 0.996,
+   "context": 0.945
+  },
+  {
+   "src": 173,
+   "dst": 77,
+   "join": 0.996,
+   "context": 0.953
+  },
+  {
+   "src": 173,
+   "dst": 45,
+   "join": 0.996,
+   "context": 0.979
+  },
+  {
+   "src": 173,
+   "dst": 13,
+   "join": 0.996,
+   "context": 0.953
+  },
+  {
+   "src": 174,
+   "dst": 142,
+   "join": 0.995,
+   "context": 0.974
+  },
+  {
+   "src": 174,
+   "dst": 110,
+   "join": 0.995,
+   "context": 0.947
+  },
+  {
+   "src": 174,
+   "dst": 78,
+   "join": 0.996,
+   "context": 0.954
+  },
+  {
+   "src": 174,
+   "dst": 46,
+   "join": 0.994,
+   "context": 0.978
+  },
+  {
+   "src": 174,
+   "dst": 14,
+   "join": 0.996,
+   "context": 0.949
+  },
+  {
+   "src": 175,
+   "dst": 151,
+   "join": 0.972,
+   "context": 0.725
+  },
+  {
+   "src": 175,
+   "dst": 143,
+   "join": 0.993,
+   "context": 0.972
+  },
+  {
+   "src": 175,
+   "dst": 119,
+   "join": 0.972,
+   "context": 0.714
+  },
+  {
+   "src": 175,
+   "dst": 111,
+   "join": 0.994,
+   "context": 0.954
+  },
+  {
+   "src": 175,
+   "dst": 87,
+   "join": 0.973,
+   "context": 0.733
+  },
+  {
+   "src": 175,
+   "dst": 79,
+   "join": 0.995,
+   "context": 0.95
+  },
+  {
+   "src": 175,
+   "dst": 55,
+   "join": 0.97,
+   "context": 0.743
+  },
+  {
+   "src": 175,
+   "dst": 47,
+   "join": 0.994,
+   "context": 0.991
+  },
+  {
+   "src": 175,
+   "dst": 23,
+   "join": 0.972,
+   "context": 0.748
+  },
+  {
+   "src": 175,
+   "dst": 15,
+   "join": 0.994,
+   "context": 0.949
+  },
+  {
+   "src": 176,
+   "dst": 144,
+   "join": 0.994,
+   "context": 0.974
+  },
+  {
+   "src": 176,
+   "dst": 112,
+   "join": 0.996,
+   "context": 0.98
+  },
+  {
+   "src": 176,
+   "dst": 80,
+   "join": 0.995,
+   "context": 0.966
+  },
+  {
+   "src": 176,
+   "dst": 48,
+   "join": 0.994,
+   "context": 0.978
+  },
+  {
+   "src": 176,
+   "dst": 16,
+   "join": 0.991,
+   "context": 0.958
+  },
+  {
+   "src": 177,
+   "dst": 145,
+   "join": 0.994,
+   "context": 0.975
+  },
+  {
+   "src": 177,
+   "dst": 113,
+   "join": 0.995,
+   "context": 0.976
+  },
+  {
+   "src": 177,
+   "dst": 81,
+   "join": 0.994,
+   "context": 0.973
+  },
+  {
+   "src": 177,
+   "dst": 49,
+   "join": 0.994,
+   "context": 0.975
+  },
+  {
+   "src": 177,
+   "dst": 17,
+   "join": 0.991,
+   "context": 0.964
+  },
+  {
+   "src": 178,
+   "dst": 146,
+   "join": 0.995,
+   "context": 0.981
+  },
+  {
+   "src": 178,
+   "dst": 114,
+   "join": 0.994,
+   "context": 0.985
+  },
+  {
+   "src": 178,
+   "dst": 82,
+   "join": 0.995,
+   "context": 0.975
+  },
+  {
+   "src": 178,
+   "dst": 50,
+   "join": 0.992,
+   "context": 0.967
+  },
+  {
+   "src": 178,
+   "dst": 18,
+   "join": 0.992,
+   "context": 0.939
+  },
+  {
+   "src": 179,
+   "dst": 155,
+   "join": 0.966,
+   "context": 0.751
+  },
+  {
+   "src": 179,
+   "dst": 147,
+   "join": 0.996,
+   "context": 0.972
+  },
+  {
+   "src": 179,
+   "dst": 123,
+   "join": 0.965,
+   "context": 0.739
+  },
+  {
+   "src": 179,
+   "dst": 115,
+   "join": 0.996,
+   "context": 0.968
+  },
+  {
+   "src": 179,
+   "dst": 91,
+   "join": 0.965,
+   "context": 0.724
+  },
+  {
+   "src": 179,
+   "dst": 83,
+   "join": 0.993,
+   "context": 0.975
+  },
+  {
+   "src": 179,
+   "dst": 59,
+   "join": 0.966,
+   "context": 0.749
+  },
+  {
+   "src": 179,
+   "dst": 51,
+   "join": 0.991,
+   "context": 0.967
+  },
+  {
+   "src": 179,
+   "dst": 27,
+   "join": 0.965,
+   "context": 0.746
+  },
+  {
+   "src": 179,
+   "dst": 19,
+   "join": 0.993,
+   "context": 0.935
+  },
+  {
+   "src": 180,
+   "dst": 172,
+   "join": 0.982,
+   "context": 0.795
+  },
+  {
+   "src": 180,
+   "dst": 156,
+   "join": 0.983,
+   "context": 0.787
+  },
+  {
+   "src": 180,
+   "dst": 148,
+   "join": 0.995,
+   "context": 0.967
+  },
+  {
+   "src": 180,
+   "dst": 140,
+   "join": 0.982,
+   "context": 0.757
+  },
+  {
+   "src": 180,
+   "dst": 124,
+   "join": 0.982,
+   "context": 0.774
+  },
+  {
+   "src": 180,
+   "dst": 116,
+   "join": 0.993,
+   "context": 0.966
+  },
+  {
+   "src": 180,
+   "dst": 108,
+   "join": 0.981,
+   "context": 0.801
+  },
+  {
+   "src": 180,
+   "dst": 92,
+   "join": 0.982,
+   "context": 0.743
+  },
+  {
+   "src": 180,
+   "dst": 84,
+   "join": 0.993,
+   "context": 0.971
+  },
+  {
+   "src": 180,
+   "dst": 76,
+   "join": 0.982,
+   "context": 0.773
+  },
+  {
+   "src": 180,
+   "dst": 60,
+   "join": 0.982,
+   "context": 0.788
+  },
+  {
+   "src": 180,
+   "dst": 52,
+   "join": 0.991,
+   "context": 0.967
+  },
+  {
+   "src": 180,
+   "dst": 44,
+   "join": 0.981,
+   "context": 0.807
+  },
+  {
+   "src": 180,
+   "dst": 28,
+   "join": 0.981,
+   "context": 0.766
+  },
+  {
+   "src": 180,
+   "dst": 20,
+   "join": 0.992,
+   "context": 0.953
+  },
+  {
+   "src": 180,
+   "dst": 12,
+   "join": 0.981,
+   "context": 0.801
+  },
+  {
+   "src": 181,
+   "dst": 157,
+   "join": 0.979,
+   "context": 0.824
+  },
+  {
+   "src": 181,
+   "dst": 149,
+   "join": 0.996,
+   "context": 0.968
+  },
+  {
+   "src": 181,
+   "dst": 125,
+   "join": 0.978,
+   "context": 0.809
+  },
+  {
+   "src": 181,
+   "dst": 117,
+   "join": 0.993,
+   "context": 0.964
+  },
+  {
+   "src": 181,
+   "dst": 93,
+   "join": 0.978,
+   "context": 0.764
+  },
+  {
+   "src": 181,
+   "dst": 85,
+   "join": 0.994,
+   "context": 0.968
+  },
+  {
+   "src": 181,
+   "dst": 61,
+   "join": 0.978,
+   "context": 0.83
+  },
+  {
+   "src": 181,
+   "dst": 53,
+   "join": 0.993,
+   "context": 0.966
+  },
+  {
+   "src": 181,
+   "dst": 29,
+   "join": 0.979,
+   "context": 0.801
+  },
+  {
+   "src": 181,
+   "dst": 21,
+   "join": 0.994,
+   "context": 0.952
+  },
+  {
+   "src": 182,
+   "dst": 150,
+   "join": 0.995,
+   "context": 0.968
+  },
+  {
+   "src": 182,
+   "dst": 118,
+   "join": 0.993,
+   "context": 0.963
+  },
+  {
+   "src": 182,
+   "dst": 86,
+   "join": 0.994,
+   "context": 0.971
+  },
+  {
+   "src": 182,
+   "dst": 54,
+   "join": 0.992,
+   "context": 0.969
+  },
+  {
+   "src": 182,
+   "dst": 22,
+   "join": 0.993,
+   "context": 0.941
+  },
+  {
+   "src": 183,
+   "dst": 175,
+   "join": 0.971,
+   "context": 0.725
+  },
+  {
+   "src": 183,
+   "dst": 151,
+   "join": 0.994,
+   "context": 0.978
+  },
+  {
+   "src": 183,
+   "dst": 119,
+   "join": 0.996,
+   "context": 0.966
+  },
+  {
+   "src": 183,
+   "dst": 111,
+   "join": 0.971,
+   "context": 0.717
+  },
+  {
+   "src": 183,
+   "dst": 87,
+   "join": 0.995,
+   "context": 0.969
+  },
+  {
+   "src": 183,
+   "dst": 55,
+   "join": 0.996,
+   "context": 0.973
+  },
+  {
+   "src": 183,
+   "dst": 47,
+   "join": 0.972,
+   "context": 0.725
+  },
+  {
+   "src": 183,
+   "dst": 23,
+   "join": 0.995,
+   "context": 0.938
+  },
+  {
+   "src": 183,
+   "dst": 15,
+   "join": 0.971,
+   "context": 0.737
+  },
+  {
+   "src": 184,
+   "dst": 160,
+   "join": 0.971,
+   "context": 0.818
+  },
+  {
+   "src": 184,
+   "dst": 152,
+   "join": 0.994,
+   "context": 0.976
+  },
+  {
+   "src": 184,
+   "dst": 128,
+   "join": 0.971,
+   "context": 0.807
+  },
+  {
+   "src": 184,
+   "dst": 120,
+   "join": 0.996,
+   "context": 0.961
+  },
+  {
+   "src": 184,
+   "dst": 96,
+   "join": 0.972,
+   "context": 0.768
+  },
+  {
+   "src": 184,
+   "dst": 88,
+   "join": 0.996,
+   "context": 0.972
+  },
+  {
+   "src": 184,
+   "dst": 64,
+   "join": 0.972,
+   "context": 0.821
+  },
+  {
+   "src": 184,
+   "dst": 56,
+   "join": 0.995,
+   "context": 0.98
+  },
+  {
+   "src": 184,
+   "dst": 32,
+   "join": 0.971,
+   "context": 0.803
+  },
+  {
+   "src": 184,
+   "dst": 24,
+   "join": 0.995,
+   "context": 0.958
+  },
+  {
+   "src": 185,
+   "dst": 161,
+   "join": 0.979,
+   "context": 0.807
+  },
+  {
+   "src": 185,
+   "dst": 153,
+   "join": 0.996,
+   "context": 0.989
+  },
+  {
+   "src": 185,
+   "dst": 129,
+   "join": 0.979,
+   "context": 0.801
+  },
+  {
+   "src": 185,
+   "dst": 121,
+   "join": 0.996,
+   "context": 0.979
+  },
+  {
+   "src": 185,
+   "dst": 97,
+   "join": 0.979,
+   "context": 0.761
+  },
+  {
+   "src": 185,
+   "dst": 89,
+   "join": 0.997,
+   "context": 0.971
+  },
+  {
+   "src": 185,
+   "dst": 65,
+   "join": 0.978,
+   "context": 0.816
+  },
+  {
+   "src": 185,
+   "dst": 57,
+   "join": 0.995,
+   "context": 0.978
+  },
+  {
+   "src": 185,
+   "dst": 33,
+   "join": 0.979,
+   "context": 0.793
+  },
+  {
+   "src": 185,
+   "dst": 25,
+   "join": 0.996,
+   "context": 0.956
+  }
+ ],
+ "stereo_correlation": 1.0,
+ "long_track": true
+}

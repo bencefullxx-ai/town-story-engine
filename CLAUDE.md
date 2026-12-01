@@ -68,8 +68,9 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
 - **Narrator voice:** the Fish Audio voice "roblox rant" on every video (see below). Automatic.
-- **Signature soundtrack:** every video has the user's background track `assets/music/DanBloxStory_background.wav`
-  (see below). Automatic, never ask about music; commercial rights not yet confirmed (see "Rights" below).
+- **Signature soundtrack:** every video has the user's background track **v2**
+  `assets/music/DanBloxStory_background_v2.mp3` (see below), every genre. Automatic, never ask about music; its
+  commercial rights must be confirmed by the user before publishing (see "Rights" below).
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## DanBloxStory production standard (every episode, permanent; Episode 001 brief, 2026-11-30)
@@ -262,25 +263,32 @@ Code `audio_tools/fish_tts.py`; settings `"narrator"` in `settings.py` / `settin
 
 ## Signature soundtrack (every video, automatic: a permanent requirement)
 
-The user's signature background track **`assets/music/DanBloxStory_background.wav`** (2026-11-30) is the music of
-EVERY video. Do not ask about music, do not generate mood music for new episodes, do not swap it for another track
-unless the user asks. Code: `audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` /
-`settings.json` (`db_under_voice` 18, `duck_db` 4, `fade_out` 3.0).
+The user's official signature background track is **v2: `assets/music/DanBloxStory_background_v2.mp3`** (user,
+2026-12-01: "a longer and improved version"; the original MP3 kept byte for byte: 74.4 s, 44.1 kHz stereo, 320 kbps,
+150 bpm, sha256 30c7ef37e0be2af9...). It is the music of EVERY video, every genre, permanently. Do not ask about
+music, do not generate mood music for new episodes, do not swap it for another track unless the user asks. Never
+change its speed or pitch (it is only resampled to 48 kHz, which changes neither). Code:
+`audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` / `settings.json` (`file` v2,
+`db_under_voice` **15**, `duck_db` 4, `fade_out` 3.0). The old 10 s track (`DanBloxStory_background.wav`, v1) stays
+in the assets only for re-timing older episodes.
 
-- **Rights (Episode 004 brief, 2026-12-01):** "use our permanent signature soundtrack only if commercial usage rights
-  are confirmed". The project has no licence record for it (only "supplied by the user, 2026-11-30"). Until the user
-  confirms the rights (write the confirmation here), the main delivery uses original music generated in code
-  (owned, cleared) and a second copy with the signature track is made by swapping the sound only (no render).
-
-- **How it plays:** the track is 10 s of music, then a closing hit and silence. Only the music part is used: from
-  its start, then looped seamlessly by jumping back by whole bars at beat-aligned points where the music matches
-  (found once, cached in `assets/music/DanBloxStory_background.loop.json`), each jump crossfaded with the track's own
-  continuation, from the first frame to the final frame, ending in a natural 3 s fade on the last frame.
-- **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** 18 dB under the
-  voice, dipped only 4 dB more whenever anyone speaks (the user wants to hear the music under the
-  dialogue too) (starts just before the words, holds through the gaps between
-  words, comes back up gently), dialogue, narration, sound effects and ambience untouched, same master
-  (-14 LUFS, true peak under -1 dB).
+- **Rights (user, 2026-12-01: "verify that the soundtrack is suitable for commercial use before publishing"):** the
+  file's own tags say nothing about rights (only that FFmpeg converted it from an MP4). Only the user can confirm the
+  licence (made by them, bought, a royalty-free licence, or a music generator whose plan allows commercial use).
+  Production uses v2 automatically; every episode report says whether the rights are confirmed, and nothing is
+  published before they are. When the user confirms, write it here (who / where from / licence).
+- **How it plays:** v2 has 0.85 s of digital silence before the music (skipped: the bed starts on the first note)
+  and stops without an ending (the 3 s fade covers that). A long track (over 30 s) plays straight through from the
+  first note; near its end it jumps back ONCE by whole bars to the earliest point where the music matches
+  (v2: at 73.1 s back to 10.1 s, a cleaner join than the track's own sample steps) and plays on; a 90-137 s episode
+  has one jump, 3:00 has two. Short tracks (v1) keep the old frequent bar jumps. Analysis cached in
+  `assets/music/DanBloxStory_background_v2.loop.json`; each jump crossfaded with the track's own continuation, from
+  the first frame to the final frame, ending in a natural 3 s fade on the last frame.
+- **The mix (`mix.py`, automatic in `final` / `post` / `produce` / `restyle` / voice export):** **15 dB under the
+  voice** (3 dB louder than before: user, 2026-12-01, "more noticeable without overpowering the narrator"), dipped
+  4 dB more whenever anyone speaks (starts just before the words, holds through the gaps between words, comes back
+  up gently); narration (speed, pitch), dialogue, sound effects and ambience untouched; same master (-14 LUFS, true
+  peak under -1 dB, no clipping). Measured on Episode 004: music bed -35.6 dB (was -38.6), voice -16.6 dB.
 - **Older episodes** (`death_clock`, `death_clock_v2`) were made before it: their plans say
   `"soundtrack": "generated"` and keep their own music. Only if the user asks for different music on one video:
   plan `"soundtrack": "assets/music/<file>"` (looped the same way).
