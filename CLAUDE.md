@@ -57,8 +57,8 @@ python make_video.py pod status|gpu|setup|check|test|render|watch|fetch   Runpod
 
 Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The main ones:
 
-- **Length and ending:** at least 61 s (65-90 s target) of real story, and always a complete standalone ending:
-  never "to be continued". `story_check.py` / `qc.py` enforce it.
+- **Length and ending:** **90-120 s by default** (ideal ~110 s; user, 2026-12-01) of real story, never under 61 s,
+  and always a complete standalone ending: never "to be continued". `story_check.py` / `qc.py` enforce it.
 - **Dialogue:** characters talk to each other in their own voices (`NAME [emotion]: line` scripts); narration only
   where it helps.
 - **Hook:** the rule is visible and something big moves in the first second.
@@ -69,7 +69,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - If the user gives their own script, use it word for word unless they ask for changes.
 - **Narrator voice:** the Fish Audio voice "roblox rant" on every video (see below). Automatic.
 - **Signature soundtrack:** every video has the user's background track `assets/music/DanBloxStory_background.wav`
-  (see below). Automatic, never ask about music.
+  (see below). Automatic, never ask about music; commercial rights not yet confirmed (see "Rights" below).
 - You cannot hear the audio. Say so, and ask the user to listen to the voice and music.
 
 ## DanBloxStory production standard (every episode, permanent; Episode 001 brief, 2026-11-30)
@@ -78,9 +78,11 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   calm narration (~3 words/s), dense detailed town, story told through signs / screens / props, strong day / night
   looks, the monster shown in pieces before the full reveal. Match it; never copy its story.
 - **Format:** 1080x1920, 9:16, **30 fps** (plan `"fps": 30`; older episodes stay at 24), H.264 + AAC, no
-  watermark, no intro / outro card. **At most 3:00** (YouTube Shorts and Instagram Reels limit) and more than
-  90 s; target 120-150 s. If an approved script runs longer at the approved voice pace, tell the user the exact
-  length and offer: keep it (TikTok only), a faster voice, or a few trims (Episode 001: 5 sentences cut, 2:58.5).
+  watermark, no intro / outro card. **Default length 90-120 s** (ideal ~110 s; user 2026-12-01, replaces the old
+  120-150 s target), at most 3:00 (YouTube Shorts and Instagram Reels limit). Generate the narration first and time
+  the scenes from the real audio; never rush the narrator or pad with dead pauses. If an approved script runs
+  outside the range at the approved voice pace, tell the user the exact length and offer: keep it, a faster voice,
+  or a few trims (Episode 001: 5 sentences cut, 2:58.5).
 - **Captions:** plan `"captions": "reference"`: one lowercase word, Montserrat Black, #E2FD07, thick black
   outline + shadow, at ~75 % height, pop-in, key words (`"highlight"`) bigger. Word-exact from the narration.
 - **Order of work:** reference analysis -> Fish narration (one NARRATOR line per sentence, suspense pauses,
@@ -142,6 +144,24 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   first clean frame), then encode the delivery file from that.
 - Episode 002 files: `examples/ep002_every_step/` (script.txt, voice.json, make_plan.py); working folder
   `bounce/clips/ep002_every_step/`; deliverables `Episode_002/`.
+
+## Every episode (permanent, user 2026-12-01, Episode 004 brief)
+
+- **Length:** 90-120 s by default (ideal ~110 s), timed from the real narration.
+- **Wide framing and detailed, populated places** first (see "Camera framing"): whole characters, streets,
+  buildings, vehicles, trees, extras; never an empty stage.
+- **HPC on every episode** (see below): checked on the script and again on the storyboard.
+- **Rotate genres** so the channel never repeats itself: 001 creepy mystery (ice cream), 002 money comedy, 003 night
+  horror (moon), 004 superhero comedy-action (potato). Next: pick a genre that is not one of the last two.
+- **Identity stays:** the Fish "roblox rant" narrator and the yellow one-word caption style on every episode.
+- **Original stories, characters and environments** only (a reference video is a benchmark, never a source).
+- **Real character animation:** people walk, run, fly, react and use things in every scene; never static figures
+  carried by camera moves alone.
+- **Save progress for context compaction:** keep `examples/<episode>/PRODUCTION_STATE.md` (stage, done, to do,
+  script, characters, scene timings, render settings, GPU, spend, creative decisions), update it after every stage
+  and commit it; after a compaction read it first and continue without redoing finished work.
+- **Verify every finished video before delivery:** `qc` (incl. `flash`), a look at every shot, the framing report;
+  never call it done on a successful render alone.
 
 ## Camera framing (permanent, user 2026-12-01: "Episode 002 was too zoomed in")
 
@@ -222,6 +242,11 @@ The user's signature background track **`assets/music/DanBloxStory_background.wa
 EVERY video. Do not ask about music, do not generate mood music for new episodes, do not swap it for another track
 unless the user asks. Code: `audio_tools/signature_music.py`; settings `"signature_music"` in `settings.py` /
 `settings.json` (`db_under_voice` 18, `duck_db` 4, `fade_out` 3.0).
+
+- **Rights (Episode 004 brief, 2026-12-01):** "use our permanent signature soundtrack only if commercial usage rights
+  are confirmed". The project has no licence record for it (only "supplied by the user, 2026-11-30"). Until the user
+  confirms the rights (write the confirmation here), the main delivery uses original music generated in code
+  (owned, cleared) and a second copy with the signature track is made by swapping the sound only (no render).
 
 - **How it plays:** the track is 10 s of music, then a closing hit and silence. Only the music part is used: from
   its start, then looped seamlessly by jumping back by whole bars at beat-aligned points where the music matches
