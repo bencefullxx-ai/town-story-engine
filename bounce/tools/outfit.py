@@ -662,6 +662,27 @@ def firefighter(P, skin, coat="#c9a227", band="#e5e7eb", pants="#3b3b3b"):
     P.fill(P.where(T, "T"), coat)
 
 
+def coverall(P, skin, suit="#1f3a5f", band="#ff7a1a", stripe="#ffd23f", name="DANIEL"):
+    """Episode 005: Daniel's maintenance coveralls: navy, orange hi-vis bands, MAINTENANCE on the back."""
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    P.fill(P.where(T), suit)
+    P.fill(P.where(arms), suit)
+    _hands(P, skin, -0.7)
+    P.fill(P.where(arms, "FBRL", y=(-0.74, -0.62)), "#2b2b2b", edge=0.0)          # work gloves' cuffs
+    for yb in (-0.55,):
+        P.fill(P.where(T, "FBRL", y=(yb - 0.09, yb + 0.09)), band, edge=0.0)
+        P.fill(P.where(T, "FBRL", y=(yb - 0.03, yb + 0.03)), stripe, edge=0.0)
+    P.fill(P.where(arms, "FBRL", y=(-0.42, -0.28)), band, edge=0.0)
+    P.fill(P.where(T, "F", s=(-0.035, 0.035)), "#14263f", edge=0.0)              # the zip
+    P.fill(P.where(legs), suit)
+    P.fill(P.where(legs, "FBRL", y=(-0.42, -0.28)), band, edge=0.0)
+    P.fill(P.where(legs, "FBRL", y=(-0.38, -0.32)), stripe, edge=0.0)
+    _shoes(P)
+    P.text(T, "B", "MAINTENANCE", (0, 0.35), 0.24, "#ffffff", outline="#0b1626", max_w=1.7)
+    P.text(T, "F", name, (0.45, 0.45), 0.16, "#ffffff", outline="#0b1626", max_w=0.7)
+    P.fill(P.where(T, "T"), suit)
+
+
 def _ep4(suit, trim, emb, **kw):
     return lambda P, skin: hero_suit(P, skin, suit, trim, emb, **kw)
 
@@ -719,6 +740,9 @@ OUTFITS = {
                   role="a firefighter"),
     "fire2": dict(base="gary", paint=firefighter, add=[("dad_rain", "Rain Protection Hat", "#c1121f")],
                   role="a firefighter"),
+    # Episode 005: Everyone Had 10 Minutes of Oxygen Left
+    "daniel": dict(base="dad", paint=coverall, add=[("dad_rain", "Rain Protection Hat", "#f2b705")],
+                   role="Daniel, the maintenance worker: navy coveralls, orange hi-vis bands, a yellow work hat"),
 }
 
 

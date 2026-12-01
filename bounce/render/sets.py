@@ -136,6 +136,57 @@ LOOKS["fog_dawn"] = dict(      # grey morning fog (Emma walks back): pale low su
     ambient=dict(color="#aab4c4", strength=0.78),
     sky=[(0.0, "#e3d9d2"), (0.3, "#c9ccd3"), (1.0, "#9aa6b8")],
     clouds=[(0.5, "#c3c8d0"), (0.8, "#dfe1e6")])
+# ---- Episode 005 (Everyone Had 10 Minutes of Oxygen Left): a night city, its blackout, the underground
+LOOKS["city_night"] = dict(    # a futuristic city at night: deep blue sky, warm windows, neon, long blue haze
+    exposure=0.1, sat=1.18, contrast=0.1, lift=(0.0, 0.004, 0.02),
+    bloom=0.9, bloom_threshold=0.72, bloom_size=0.66,
+    haze=dict(color="#0b1638", start=50.0, scale=190.0, max=0.82),
+    dof=((18.0, 1.0), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=1.3, elev=40.0, az=32.0, color="#9db4ff", angle=3.0),
+    ambient=dict(color="#3a4fb0", strength=0.46),
+    sky=[(0.0, "#3b4f9c"), (0.3, "#26357a"), (0.7, "#141f52"), (1.0, "#090f30")],
+    clouds=[(0.5, "#1f2c66"), (0.8, "#2c3b7c")], night=True, lights=1.0)
+LOOKS["city_dark"] = dict(     # the blackout: the city's lights out, cold moonlight, red emergency glow bleeding
+    exposure=0.05, sat=1.05, contrast=0.16, lift=(0.012, 0.0, 0.01),
+    bloom=1.0, bloom_threshold=0.62, bloom_size=0.7,
+    haze=dict(color="#120c1c", start=40.0, scale=160.0, max=0.86),
+    dof=((18.0, 1.0), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=1.0, elev=36.0, az=30.0, color="#8fa6ff", angle=3.0),
+    ambient=dict(color="#2a2f6e", strength=0.34),
+    sky=[(0.0, "#2a2140"), (0.3, "#1a1633"), (0.7, "#0e0c22"), (1.0, "#060512")],
+    clouds=[(0.5, "#1b1530"), (0.8, "#2a2040")], night=True, lights=1.0)
+LOOKS["tunnel"] = dict(        # underground in the dark: his flashlight, cold blue-green fill, thick close fog
+    exposure=0.15, sat=0.95, contrast=0.16, lift=(0.0, 0.006, 0.01),
+    bloom=0.9, bloom_threshold=0.68, bloom_size=0.62,
+    haze=dict(color="#0a1619", start=10.0, scale=55.0, max=0.9),
+    dof=((16.0, 1.5), (10.0, 5.5), (5.5, 9.0)),
+    sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
+    ambient=dict(color="#24404a", strength=0.3),
+    sky=[(0.0, "#05080a"), (1.0, "#020304")], night=True, lights=1.0)
+LOOKS["tunnel_red"] = dict(    # the emergency lights on: red light, red fog, hard shadows
+    exposure=0.15, sat=1.1, contrast=0.16, lift=(0.012, 0.0, 0.0),
+    bloom=1.0, bloom_threshold=0.62, bloom_size=0.66,
+    haze=dict(color="#260608", start=12.0, scale=60.0, max=0.88),
+    dof=((16.0, 1.5), (10.0, 5.5), (5.5, 9.0)),
+    sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
+    ambient=dict(color="#5a1a1e", strength=0.34),
+    sky=[(0.0, "#0a0303"), (1.0, "#030101")], night=True, lights=1.0)
+LOOKS["chamber"] = dict(       # the main chamber: red emergency light against the engine's dead teal, deep fog
+    exposure=0.15, sat=1.12, contrast=0.18, lift=(0.01, 0.0, 0.008),
+    bloom=1.05, bloom_threshold=0.6, bloom_size=0.7,
+    haze=dict(color="#1a0a10", start=22.0, scale=110.0, max=0.88),
+    dof=((18.0, 1.2), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
+    ambient=dict(color="#4a2236", strength=0.3),
+    sky=[(0.0, "#080306"), (1.0, "#020102")], night=True, lights=1.0)
+LOOKS["chamber_on"] = dict(    # the machine restarted: bright cyan power, the fog lit up
+    exposure=0.2, sat=1.12, contrast=0.14, lift=(0.0, 0.008, 0.014),
+    bloom=1.0, bloom_threshold=0.66, bloom_size=0.7,
+    haze=dict(color="#0b2830", start=22.0, scale=110.0, max=0.86),
+    dof=((18.0, 1.2), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
+    ambient=dict(color="#2a6a80", strength=0.42),
+    sky=[(0.0, "#02080a"), (1.0, "#010304")], night=True, lights=1.0)
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -750,6 +801,7 @@ def apply_haze(lk):
         n5.inputs[1].default_value = -hz["max"]
         n5.inputs[2].default_value = hz["max"]
         em = nt.nodes.new("ShaderNodeEmission")
+        em.label = "haze"                    # not a lamp: switchable lamps look for their own emission node
         em.inputs["Color"].default_value = hexcol(hz["color"])
         mix = nt.nodes.new("ShaderNodeMixShader")
         nt.links.new(n5.outputs[0], mix.inputs[0])
@@ -1523,7 +1575,7 @@ def _emission_node(o):
     for ms in o.material_slots:
         if ms.material and ms.material.node_tree:
             for n in ms.material.node_tree.nodes:
-                if n.type == "EMISSION":
+                if n.type == "EMISSION" and n.label != "haze":
                     return n
     return None
 
@@ -1534,12 +1586,19 @@ def _switchables():
         lamps, flashes = [], []
         for o in bpy.data.objects:
             if o.get("switch_lamp"):
+                inv = bool(o.get("lamp_invert", 0))            # emergency lights: on while the power is off
+                grp = str(o.get("lamp_group", ""))             # "lights" events with a group switch only that group
                 if o.get("lamp_kind") == "light":
-                    lamps.append((o.data, "light", float(o["lamp_x"]), float(o["lamp_on"])))
+                    lamps.append((o.data, "light", float(o["lamp_x"]), float(o["lamp_on"]), inv, grp))
                 else:
                     n = _emission_node(o)
                     if n is not None:
-                        lamps.append((n, "emit", float(o["lamp_x"]), float(o["lamp_on"])))
+                        lamps.append((n, "emit", float(o["lamp_x"]), float(o["lamp_on"]), inv, grp))
+                    else:                                      # a picture (Principled emission): billboards
+                        pn = next((nd for ms in o.material_slots if ms.material and ms.material.node_tree
+                                   for nd in ms.material.node_tree.nodes if nd.type == "BSDF_PRINCIPLED"), None)
+                        if pn is not None:
+                            lamps.append((pn, "pemit", float(o["lamp_x"]), float(o["lamp_on"]), inv, grp))
             if "police_flash" in o.keys():
                 n = _emission_node(o)
                 if n is not None:
@@ -1589,11 +1648,19 @@ def update_effects(frame, data, fr):
     t = (frame - 1) / data["fps"]
     if sw["lamps"]:
         ev = [e for e in data.get("effects", []) if e["kind"] in ("lights", "lights_init")]
-        xs = sorted(set(x for _, _, x, _ in sw["lamps"]))
-        for target, kind, x, on in sw["lamps"]:
-            lvl = lamp_level(ev, x, xs, t) if ev else 1.0
+        xs_g = {}
+        for _, _, x, _, _, g in sw["lamps"]:
+            xs_g.setdefault(g, set()).add(x)
+        xs_g = {g: sorted(v) for g, v in xs_g.items()}
+        for target, kind, x, on, inv, g in sw["lamps"]:
+            evg = [e for e in ev if not e.get("group") or e["group"] == g]
+            lvl = lamp_level(evg, x, xs_g[g], t) if evg else 1.0
+            if inv:
+                lvl = 1.0 - lvl
             if kind == "light":
                 target.energy = on * lvl
+            elif kind == "pemit":
+                target.inputs["Emission Strength"].default_value = on * lvl
             else:
                 target.inputs["Strength"].default_value = on * lvl
     for node, i, o in sw["flashes"]:                  # red / blue alternate ~3 times a second

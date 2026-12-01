@@ -123,6 +123,16 @@ class Plan:
         return [("b%02d" % i, b["_t0"], b["_t1"], b.get("set", "baseplate"), None) for i, b in enumerate(self.p["beats"])]
 
 
+def _shot_extras(c, sh, at, t):
+    """shot "shake": [ref0, ref1, amp] (an impact / quake shake, amp = max % of the frame width, default 2.4) and
+    "handheld": true (a calm handheld float for tense, quiet shots)."""
+    if sh.get("shake"):
+        sk = sh["shake"]
+        C.shake(c, at(sk[0]), at(sk[1]), float(sk[2]) / 100.0 if len(sk) > 2 else None)
+    if sh.get("handheld"):
+        C.handheld(c, t)
+
+
 def frames_of(t0, t1):
     return int(round(t0 * FPS)), int(round(t1 * FPS))
 
@@ -719,10 +729,16 @@ def build_beat(plan, i):
             SI.sit(actors[name], -1.6, seat=st_, scene=S)
     if b.get("lamps") == "off":                          # "lamps": "off": street lamps start this beat dark
         S.effect(0.0, "lights_init", state="off")
+    elif isinstance(b.get("lamps"), list):               # "lamps": ["street"]: only those lamp groups start dark
+        for g in b["lamps"]:
+            S.effect(0.0, "lights_init", state="off", group=g)
     for li in b.get("lights", []):                       # "lights": [["w3", "off", 0.15, "ends"], ["w9", "on"]]:
-        S.effect(at(li[0]), "lights", state=li[1],       # street lamps flicker off / on one by one (stagger s,
-                 stagger=li[2] if len(li) > 2 else 0.12,  # order ends | left | right | all)
-                 order=li[3] if len(li) > 3 else "ends")
+        kw = dict(state=li[1],                           # street lamps flicker off / on one by one (stagger s,
+                  stagger=li[2] if len(li) > 2 else 0.12,  # order ends | left | right | all)
+                  order=li[3] if len(li) > 3 else "ends")
+        if len(li) > 4 and li[4]:                        # 5th: a lamp group ("windows", "street", ...) only
+            kw["group"] = li[4]
+        S.effect(at(li[0]), "lights", **kw)
     for fx in b.get("fx", []):                           # "fx": [["w3", "sparkle", {"pos": [x,y,z], "n": 8,
         S.effect(at(fx[0]), fx[1], **dict(fx[2] if len(fx) > 2 else {}))   # "area": 1.5, "color": "#ffd23f"}]]
     for fl in b.get("flashes", []):                      # "flashes": [["w5", 0.5, "#fff7d6"]]: soft screen flash
@@ -1179,6 +1195,7 @@ def build_beat(plan, i):
                             move=sh.get("move", "hold"), amount=sh.get("amount"), roll=sh.get("roll", 0.0))
                 if "punch" in sh:
                     C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
+                _shot_extras(c, sh, at, t)
                 continue
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
@@ -1236,6 +1253,7 @@ def build_beat(plan, i):
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
+            _shot_extras(c, sh, at, at(sh.get("at", 0.0)))
     elif not _dialogue_shots(S, i, b, T0, actors, falls, walkers, dur):
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
     return S

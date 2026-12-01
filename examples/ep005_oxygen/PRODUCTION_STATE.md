@@ -16,8 +16,18 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Full narration: ElevenLabs "Roblox" 0.95, 309/309 words timed, **110.1 s** (gap 0.2 / 0.26 / scene 0.5,
       countdown pauses). ~1,760 credits (cached in bounce/clips/ep005_oxygen/audio/lines)
 - [x] Music: signature v2 at **12 dB under the voice** (brief: ~3 dB louder than Episode 004's 15 dB)
-- [ ] Sets / props / creature / screens / sounds
-- [ ] Plan (make_plan.py), check 0, framing 60/30/10, CPU stills
+- [x] Sets (render/setlib): oxy_city (night city + plaza, render/oxy_kit.py), oxy_roof, oxy_gate, oxy_tunnel,
+      oxy_pipes, oxy_core; looks city_night / city_dark / tunnel / tunnel_red / chamber / chamber_on (sets.py)
+- [x] Lights: switchable lamps now have groups ("street", "windows") and inverted emergency lamps (ON in the
+      blackout); plan "lamps": ["street"] / "lights": [..., group]; haze no longer hijacks a lamp's emission
+- [x] Props (render/proplib_ep005.py): oxy_tower (fans "fans" speed), city_screen (images, pole, glow, blink),
+      city_car (crash), grate_shadow (slide, bang), restart_console (open, press, alarm, screen), power_lever,
+      creature (open, look, glow_eye, shake, stir; eye over the engine), steam, tower_beam, phone_hand
+- [x] Pictures bounce/tools/make_ep005_papers.py (20 ox_*), sounds audio_tools/ep005_sounds.py (14)
+- [x] Daniel: outfit.py "daniel" (navy coveralls, orange hi-vis, MAINTENANCE, yellow work hat)
+- [x] Plan shots: "shake": [ref0, ref1, amp %] and "handheld": true (plan_story._shot_extras)
+- [x] Plan (make_plan.py, 49 beats), check **0 problems** (3 waivers: walls x2, "pipes ran")
+- [ ] CPU stills review (scratchpad stills2.py CLIPNAME=ep005_oxygen), framing 60/30/10
 - [ ] GPU final (job <= $0.80 automatic), pods stopped
 - [ ] QC (incl. flash), every shot reviewed, deliverables `Episode_005/`, report, commit
 
@@ -91,4 +101,4 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-Sets / props / creature / screens / sounds (examples/ep005_oxygen/, render/proplib_ep005.py, setlib).
+CPU stills review -> fixes -> GPU final (cut to black at 109.95 s: ffmpeg drawbox in the delivery encode) -> QC.

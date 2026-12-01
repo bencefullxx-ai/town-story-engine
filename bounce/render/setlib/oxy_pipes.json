@@ -1,0 +1,10 @@
+{
+ "use": "Episode 005 pipe hall: a vast shaft lined with hundreds of pipes, a catwalk across, the way to the main chamber",
+ "look": "tunnel_red",
+ "surface": "concrete",
+ "ambience": ["amb_night", 34],
+ "stage": [-2.4, -42, 2.4, 42],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

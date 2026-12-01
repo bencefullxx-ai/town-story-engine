@@ -1,0 +1,10 @@
+{
+ "use": "Episode 005 abandoned maintenance tunnel under the city: pipes, emergency lights, grates, darkness",
+ "look": "tunnel",
+ "surface": "concrete",
+ "ambience": ["amb_night", 34],
+ "stage": [-6, -160, 6, 20],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

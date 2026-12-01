@@ -80,6 +80,17 @@ PROPS = {
     "cash_register": dict(size=(2.0, 1.6, 2.2)),
     "sneaker": dict(size=(0.7, 1.5, 0.7)),
     "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),
+    # Episode 005 story props (render/proplib_ep005.py)
+    "oxy_tower": dict(size=(28.0, 28.0, 102.0)),
+    "city_screen": dict(size=(25.2, 1.0, 14.7)),
+    "city_car": dict(size=(15.0, 7.0, 5.4)),
+    "phone_hand": dict(size=(0.5, 0.08, 0.95), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),
+    "grate_shadow": dict(size=(9.0, 3.0, 7.0)),
+    "restart_console": dict(size=(9.0, 3.4, 11.8)),
+    "power_lever": dict(size=(3.4, 1.2, 7.6)),
+    "creature": dict(size=(96.0, 40.0, 68.0)),
+    "steam": dict(size=(0.2, 0.2, 0.2)),               # drifting steam: never blocks a shot
+    "tower_beam": dict(size=(0.2, 0.2, 0.2)),
     # Episode 004 story props (render/proplib_ep004.py)
     "potato": dict(size=(4.0, 2.8, 2.4)),
     "potato_small": dict(size=(0.8, 0.56, 0.48), hand=True, grip=(0.0, 0.1, -2.2), hold_rot=(-90.0, 0.0, 0.0)),

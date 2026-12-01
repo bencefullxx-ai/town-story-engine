@@ -1,0 +1,10 @@
+{
+ "use": "Episode 005 futuristic night city: avenue, streets, plaza, the oxygen tower, crowds, cars, screens, blackout",
+ "look": "city_night",
+ "surface": "concrete",
+ "ambience": ["amb_street", 30],
+ "stage": [-30, -14, 30, 14],
+ "regions": [],
+ "lanes": [[-120, 12.5, 120, 12.5], [-120, -12.5, 120, -12.5]],
+ "spots": [[-22, 12.0, 160], [24, 12.5, 200], [-40, -12.5, 20], [46, -12.0, -20], [-16, -24, 10], [18, -25, -15]]
+}

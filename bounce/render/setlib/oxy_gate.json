@@ -1,0 +1,10 @@
+{
+ "use": "Episode 005 old oxygen facility entrance: blast doors already open, fence, warning sign, the way down",
+ "look": "city_dark",
+ "surface": "concrete",
+ "ambience": ["amb_night", 30],
+ "stage": [-20, -24, 20, 20],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

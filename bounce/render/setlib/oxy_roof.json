@@ -1,0 +1,10 @@
+{
+ "use": "Episode 005 rooftop over the city at night: Daniel on his shift, the city below, his phone",
+ "look": "city_night",
+ "surface": "concrete",
+ "ambience": ["amb_night", 30],
+ "stage": [-20, -16, 20, 16],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}
