@@ -99,6 +99,15 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - Captions: house style ("reference" yellow, ~75 %) unless the framing needs reference3.
 - GPU: no episode budget in the brief -> CLAUDE.md: automatic only if the whole job <= $0.80.
 
+## GPU log
+
+- 16:07-16:45: all three pods "not enough free GPUs" on their machines (nothing started, $0); the driver died with a
+  session restart at 16:45 (pods checked: all EXITED). 18:52: driver restarted (scratchpad gpu_ep005.py, retries
+  every ~2 min, up to 30 rounds). A NEW pod on another machine needs the user's network approval (CLAUDE.md).
+- Done meanwhile: thumbnail Episode_005/DanBloxStory_EP005_THUMBNAIL.png (CPU frame of beat 13, "10 MINUTES / OF AIR
+  LEFT"), script / captions .srt / narration .wav / titles in Episode_005/, report generator scratchpad
+  ep005_report.py (needs ep5/report_extra.json + ep005_spend.json + qc.json).
+
 ## Spend
 
 - ElevenLabs: ~1,760 characters (credits). GPU: $0.00 so far.
