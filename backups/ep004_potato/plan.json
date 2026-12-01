@@ -1,0 +1,7285 @@
+{
+ "fps": 30,
+ "captions": "reference",
+ "grade": "vivid",
+ "ambience": true,
+ "tail": 1.5,
+ "soundtrack": "generated",
+ "music_db": 20,
+ "cast": {
+  "max": "max",
+  "maxh": "max_hero",
+  "titan": "titan",
+  "gran": "grandma",
+  "mom": "mom",
+  "dad": "dad",
+  "bro": "ben",
+  "nova": "nova",
+  "blink": "blink",
+  "bolt": "bolt",
+  "tick": "tick",
+  "kid": "milo",
+  "w1": "gary",
+  "w2": "nora",
+  "w3": "skye",
+  "cook": "lunchlady",
+  "c1": "mia",
+  "c2": "jax",
+  "c3": "rosa",
+  "c4": "dex",
+  "c5": "ivy",
+  "c6": "remy",
+  "mayor": "mayor",
+  "j1": "mayor",
+  "j2": "principal",
+  "j3": "teacher",
+  "fire1": "fire1",
+  "fire2": "fire2",
+  "p1": "tess",
+  "p2": "red",
+  "p3": "pip",
+  "e1": "tess",
+  "e2": "red",
+  "e3": "pip",
+  "maxf": "max_fry"
+ },
+ "highlight": [
+  "superpower",
+  "potato",
+  "useless",
+  "lasers",
+  "titan",
+  "meteor",
+  "gigantic",
+  "fries",
+  "legendary",
+  "rejected",
+  "together"
+ ],
+ "beats": [
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "nova": [
+     -34.0,
+     4.0,
+     -90
+    ],
+    "bolt": [
+     40.0,
+     -3.0,
+     90
+    ],
+    "blink": [
+     6.0,
+     12.4,
+     20
+    ]
+   },
+   "flying": {
+    "nova": 11.0
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": "superman",
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "glide",
+     "to": [
+      30.0,
+      -6.0
+     ],
+     "at": 0.0,
+     "dur": 4.0
+    },
+    {
+     "who": "bolt",
+     "do": "glide",
+     "to": [
+      -36.0,
+      -3.0
+     ],
+     "at": "w4",
+     "dur": 0.9,
+     "legs": true,
+     "period": 0.16
+    },
+    {
+     "who": "bolt",
+     "do": "face",
+     "face": "grin",
+     "at": "w4"
+    },
+    {
+     "who": "blink",
+     "do": "vanish",
+     "at": "w8"
+    }
+   ],
+   "props": [
+    {
+     "prop": "streak",
+     "pos": [
+      44.0,
+      -3.0,
+      2.6
+     ],
+     "yaw": -90,
+     "name": "trail",
+     "path": [
+      [
+       "w4",
+       44.0,
+       -3.0,
+       -90,
+       2.6
+      ],
+      [
+       "w4+0.9",
+       -36.0,
+       -3.0,
+       -90,
+       2.6
+      ]
+     ],
+     "show": "w4",
+     "hide": "w4+1.0"
+    },
+    {
+     "prop": "tp_ring",
+     "pos": [
+      6.0,
+      12.4,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "ring",
+     "anim": {
+      "pop": [
+       "w8"
+      ]
+     }
+    }
+   ],
+   "fx": [
+    [
+     "w8",
+     "sparkle",
+     {
+      "pos": [
+       6.0,
+       12.4,
+       3.0
+      ],
+      "n": 8,
+      "area": 1.6,
+      "color": "#22d3ee"
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -18.0,
+      12.0,
+      8.0
+     ],
+     "target": [
+      -24.0,
+      1.0,
+      11.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -4.0,
+      14.0,
+      3.0
+     ],
+     "target": [
+      6.0,
+      -3.0,
+      3.4
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -2.0,
+      26.0,
+      6.0
+     ],
+     "target": [
+      6.0,
+      8.0,
+      3.4
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     0.2,
+     "WHOOSH!",
+     1.0
+    ],
+    [
+     "w5",
+     "ZOOM!",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "fly_by",
+     0.0,
+     0.7
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.6
+    ],
+    [
+     "teleport",
+     "w8",
+     0.6
+    ]
+   ],
+   "text": "In this town, everyone receives a random superpower on their eighteenth birthday."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nova": [
+     -8.0,
+     -12.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": "superman",
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "fly",
+     "h": 16.0,
+     "at": 0.1,
+     "dur": 0.9
+    },
+    {
+     "who": "nova",
+     "do": "glide",
+     "to": [
+      6.0,
+      -14.0
+     ],
+     "at": 0.2,
+     "dur": 1.0
+    }
+   ],
+   "fx": [
+    [
+     0.1,
+     "dust",
+     {
+      "pos": [
+       -8.0,
+       -12.0,
+       0.0
+      ],
+      "n": 8,
+      "size": 1.0,
+      "spread": 3.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      14.0,
+      2.0
+     ],
+     "target": [
+      -4.0,
+      -14.0,
+      9.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "fly_by",
+     0.0,
+     0.8
+    ],
+    [
+     "wind",
+     0.0,
+     0.25,
+     1.2
+    ]
+   ],
+   "text": "Some people can fly."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "blink": [
+     -14.0,
+     -11.0,
+     20
+    ],
+    "kid": [
+     -6.0,
+     -12.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "blink",
+     "do": "vanish",
+     "at": "w1"
+    },
+    {
+     "who": "blink",
+     "do": "show",
+     "at": "w1+0.3"
+    },
+    {
+     "who": "kid",
+     "do": "shock",
+     "at": "w1+0.2"
+    },
+    {
+     "who": "blink",
+     "do": "glide",
+     "to": [
+      12.0,
+      4.0
+     ],
+     "dur": 0.05,
+     "at": "w1+0.2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "tp_ring",
+     "pos": [
+      -14.0,
+      -11.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "ring",
+     "anim": {
+      "pop": [
+       "w1"
+      ]
+     }
+    },
+    {
+     "prop": "tp_ring",
+     "pos": [
+      12.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "ring2",
+     "anim": {
+      "pop": [
+       "w1+0.3"
+      ]
+     }
+    }
+   ],
+   "fx": [
+    [
+     "w1",
+     "sparkle",
+     {
+      "pos": [
+       -14.0,
+       -11.0,
+       3.0
+      ],
+      "n": 8,
+      "area": 1.5,
+      "color": "#22d3ee"
+     }
+    ],
+    [
+     "w1+0.3",
+     "sparkle",
+     {
+      "pos": [
+       12.0,
+       4.0,
+       3.0
+      ],
+      "n": 8,
+      "area": 1.5,
+      "color": "#22d3ee"
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      15.0,
+      4.6
+     ],
+     "target": [
+      -1.0,
+      -4.0,
+      3.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "teleport",
+     "w1",
+     0.7
+    ]
+   ],
+   "text": "Others can teleport."
+  },
+  {
+   "set": "pine_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "tick": [
+     -2.0,
+     -11.0,
+     0
+    ],
+    "w1": [
+     8.0,
+     -4.0,
+     90
+    ],
+    "w2": [
+     -12.0,
+     2.0,
+     -90
+    ],
+    "w3": [
+     14.0,
+     4.0,
+     120
+    ]
+   },
+   "props": [
+    {
+     "prop": "homework_desk",
+     "pos": [
+      0.0,
+      -13.4,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "homework"
+    }
+   ],
+   "do": [
+    {
+     "who": "tick",
+     "do": "draw",
+     "at": "w11",
+     "until": "w15+0.3"
+    },
+    {
+     "who": "tick",
+     "do": "face",
+     "face": "grin",
+     "at": "w11"
+    },
+    {
+     "who": "w1",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 40,
+      "larm.swing": -30,
+      "lleg.swing": 25,
+      "rleg.swing": -25
+     },
+     "at": 0.0
+    },
+    {
+     "who": "w2",
+     "do": "pose",
+     "pose": "wave",
+     "at": 0.0
+    },
+    {
+     "who": "w3",
+     "do": "pose",
+     "pose": "point",
+     "at": 0.0
+    }
+   ],
+   "texts": [
+    [
+     "w4",
+     "TIME STOPPED",
+     1.3
+    ]
+   ],
+   "flashes": [
+    [
+     "w4",
+     0.35,
+     "#bfe3ff"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      22.0,
+      8.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      3.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "cam": [
+      1.8035643556662948,
+      -2.8432299166701505,
+      5.2
+     ],
+     "target": [
+      -2.0,
+      -11.0,
+      4.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "time_stop",
+     "w3",
+     0.7
+    ],
+    [
+     "paper_rustle",
+     "w11",
+     0.5
+    ],
+    [
+     "clock_tick",
+     "w12",
+     0.3
+    ]
+   ],
+   "text": "One guy could even stop time, but he only used it to finish his homework."
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     -2.6,
+     -3.0,
+     0
+    ],
+    "dad": [
+     1.2,
+     -3.0,
+     0
+    ],
+    "gran": [
+     -6.0,
+     -1.6,
+     30
+    ],
+    "bro": [
+     13.0,
+     -2.4,
+     60
+    ],
+    "max": [
+     13.0,
+     3.0,
+     90
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "party_table",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "table"
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      6.4,
+      1.4
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      2.4,
+      -2.8
+     ],
+     "at": "w9"
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      8.8,
+      -2.2
+     ],
+     "at": "w9"
+    },
+    {
+     "who": "gran",
+     "do": "walk",
+     "to": [
+      0.8,
+      3.6
+     ],
+     "at": "w9"
+    },
+    {
+     "who": "bro",
+     "do": "walk",
+     "to": [
+      10.4,
+      3.8
+     ],
+     "at": "w9"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w13"
+    },
+    {
+     "who": "bro",
+     "do": "wave",
+     "at": "w13"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      22.0,
+      7.0
+     ],
+     "target": [
+      2.0,
+      -3.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w4",
+     "on": "max",
+     "size": "medium",
+     "height": "chest",
+     "az": -30,
+     "follow": true
+    },
+    {
+     "at": "w9",
+     "cam": [
+      -4.0,
+      18.0,
+      6.0
+     ],
+     "target": [
+      5.0,
+      -1.0,
+      3.6
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "HAPPY 18TH!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "party_horn",
+     "w5",
+     0.5
+    ],
+    [
+     "cheer",
+     "w13",
+     0.4
+    ]
+   ],
+   "text": "When a boy named Max finally turned eighteen, his entire family gathered around him.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     2.4,
+     -2.8,
+     -30
+    ],
+    "dad": [
+     8.8,
+     -2.2,
+     20
+    ],
+    "gran": [
+     0.8,
+     3.6,
+     -60
+    ],
+    "bro": [
+     10.4,
+     3.8,
+     60
+    ],
+    "max": [
+     6.4,
+     1.4,
+     65
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "party_table",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "table"
+    },
+    {
+     "prop": "aura",
+     "pos": [
+      5.0,
+      0.4,
+      2.9
+     ],
+     "yaw": 0,
+     "name": "golden light",
+     "opts": {
+      "r": 0.6
+     },
+     "show": "w1"
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "power",
+     "face": "shock",
+     "at": "w0"
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "bro",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "w1",
+     "sparkle",
+     {
+      "pos": [
+       5.0,
+       0.4,
+       2.9
+      ],
+      "n": 10,
+      "area": 1.4,
+      "color": "#ffd23f"
+     }
+    ],
+    [
+     "w4",
+     "sparkle",
+     {
+      "pos": [
+       5.0,
+       0.4,
+       2.9
+      ],
+      "n": 8,
+      "area": 2.0,
+      "color": "#ffd23f"
+     }
+    ]
+   ],
+   "flashes": [
+    [
+     "w1",
+     0.45,
+     "#ffe9a8"
+    ]
+   ],
+   "not_shown": {
+    "hands": "his hands are raised in front of him inside the golden light (aura prop)"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.7431457505076207,
+      7.05685424949238,
+      5.2
+     ],
+     "target": [
+      6.4,
+      1.4,
+      4.4
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      0.9000000000000012,
+      10.926279441628827,
+      6.0
+     ],
+     "target": [
+      6.4,
+      1.4,
+      4.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "power_up",
+     "w1",
+     0.8
+    ]
+   ],
+   "text": "A golden light appeared around his hands.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     2.4,
+     -2.8,
+     -30
+    ],
+    "dad": [
+     8.8,
+     -2.2,
+     20
+    ],
+    "gran": [
+     0.8,
+     3.6,
+     -60
+    ],
+    "bro": [
+     10.4,
+     3.8,
+     60
+    ],
+    "max": [
+     6.4,
+     1.4,
+     60
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "party_table",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "table"
+    },
+    {
+     "prop": "aura",
+     "pos": [
+      5.0,
+      0.4,
+      2.9
+     ],
+     "yaw": 0,
+     "name": "golden light",
+     "opts": {
+      "r": 0.7
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "power",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "grin",
+     "at": "w2"
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "joy",
+     "at": "w3"
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "fx": [
+    [
+     "w5",
+     "sparkle",
+     {
+      "pos": [
+       5.0,
+       0.4,
+       2.9
+      ],
+      "n": 10,
+      "area": 2.0,
+      "color": "#ffd23f"
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.5246002910161085,
+      8.36279237645643,
+      5.4
+     ],
+     "target": [
+      6.4,
+      1.4,
+      4.2
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "texts": [
+    [
+     "w6",
+     "LEGENDARY?!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     "w1",
+     0.45
+    ],
+    [
+     "swell",
+     "w4",
+     0.4
+    ]
+   ],
+   "text": "Everyone thought he was getting a legendary superpower.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     2.4,
+     -2.8,
+     -30
+    ],
+    "dad": [
+     8.8,
+     -2.2,
+     20
+    ],
+    "gran": [
+     0.8,
+     3.6,
+     -60
+    ],
+    "bro": [
+     10.4,
+     3.8,
+     60
+    ],
+    "max": [
+     6.0,
+     1.2,
+     90
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "party_table",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "table",
+     "hide": "w11"
+    },
+    {
+     "prop": "aura",
+     "pos": [
+      5.0,
+      0.4,
+      2.9
+     ],
+     "yaw": 0,
+     "name": "golden light",
+     "opts": {
+      "r": 0.7
+     },
+     "hide": "w11"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "giant potato",
+     "show": "w11",
+     "path": [
+      [
+       "w11",
+       0.0,
+       -0.4,
+       20,
+       0.0,
+       0,
+       0.4
+      ],
+      [
+       "w11+0.18",
+       0.0,
+       -0.4,
+       20,
+       0.0,
+       0,
+       1.7920000000000003
+      ],
+      [
+       "w11+0.32",
+       0.0,
+       -0.4,
+       20,
+       0.0,
+       0,
+       1.6
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "reach",
+     "face": "joy",
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "shock",
+     "at": "w12"
+    },
+    {
+     "who": "mom",
+     "do": "shock",
+     "at": "w11+0.1"
+    },
+    {
+     "who": "dad",
+     "do": "shock",
+     "at": "w11+0.15"
+    },
+    {
+     "who": "gran",
+     "do": "shock",
+     "at": "w11+0.2"
+    },
+    {
+     "who": "bro",
+     "do": "shock",
+     "at": "w11+0.1"
+    }
+   ],
+   "fx": [
+    [
+     "w11",
+     "sparkle",
+     {
+      "pos": [
+       0.0,
+       -0.4,
+       2.5
+      ],
+      "n": 7,
+      "area": 1.8,
+      "color": "#ffd23f",
+      "size": 0.9
+     }
+    ],
+    [
+     "w11",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -0.4,
+       1.0
+      ],
+      "n": 8,
+      "size": 1.1,
+      "spread": 3.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -0.894399988070802,
+      6.985088487178855,
+      5.8
+     ],
+     "target": [
+      6.0,
+      1.2,
+      3.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w11",
+     "cam": [
+      15.0,
+      12.0,
+      7.0
+     ],
+     "target": [
+      2.0,
+      -1.0,
+      3.0
+     ],
+     "fov": 55,
+     "move": "hold",
+     "punch": "w11+0.05"
+    }
+   ],
+   "texts": [
+    [
+     "w11",
+     "POOF!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "potato_poof",
+     "w11",
+     0.9
+    ],
+    [
+     "ui_scratch",
+     "w11-0.15",
+     0.4
+    ]
+   ],
+   "text": "But when Max touched the table, it turned into a giant potato.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     2.4,
+     -2.8,
+     -30
+    ],
+    "dad": [
+     9.4,
+     -2.6,
+     20
+    ],
+    "gran": [
+     2.4,
+     4.4,
+     -60
+    ],
+    "bro": [
+     10.4,
+     3.8,
+     60
+    ],
+    "max": [
+     6.2,
+     1.6,
+     60
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 20,
+     "name": "giant potato",
+     "scale": 1.6
+    }
+   ],
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.28
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 0.56
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.8400000000000001
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 1.12
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.1
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.38
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 0.66
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.9400000000000001
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 1.2200000000000002
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.05
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.33
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 0.6100000000000001
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.8900000000000001
+    },
+    {
+     "who": "gran",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 1.1700000000000002
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.15
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.43000000000000005
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 0.7100000000000001
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.9900000000000001
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 1.27
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sad",
+     "at": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      18.0,
+      5.0
+     ],
+     "target": [
+      3.0,
+      -0.5,
+      3.2
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w2",
+     "HA HA HA!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "laugh_family",
+     0.0,
+     0.8
+    ]
+   ],
+   "text": "Everyone started laughing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "mom": [
+     2.4,
+     -2.8,
+     -30
+    ],
+    "dad": [
+     8.8,
+     -2.2,
+     20
+    ],
+    "gran": [
+     0.8,
+     3.6,
+     -60
+    ],
+    "bro": [
+     10.4,
+     3.8,
+     60
+    ],
+    "max": [
+     6.0,
+     1.2,
+     30
+    ]
+   },
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      0.0,
+      -12.4,
+      5.8
+     ],
+     "yaw": 0,
+     "name": "birthday banner",
+     "opts": {
+      "image": "birthday_banner",
+      "w": 12.0,
+      "h": 2.8
+     }
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      -9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "balloons",
+     "pos": [
+      9.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "balloons"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -0.4,
+      0.0
+     ],
+     "yaw": 20,
+     "name": "giant potato",
+     "scale": 1.6
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sad",
+     "at": "w6"
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": 0.28
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "pose": "laugh",
+     "at": 0.56
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.289899283371657,
+      5.898463103929543,
+      5.4
+     ],
+     "target": [
+      6.0,
+      1.2,
+      5.0
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "USELESS!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "sad_trombone",
+     "w4",
+     0.6
+    ]
+   ],
+   "text": "Max had received the world\u2019s most useless superpower.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "max": [
+     -6.0,
+     -11.5,
+     -60
+    ]
+   },
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      2.0,
+      -6.5,
+      0.0
+     ],
+     "yaw": 90,
+     "name": "car",
+     "opts": {
+      "night": false
+     },
+     "hide": "w5"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      2.0,
+      -6.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "potato",
+     "show": "w5",
+     "path": [
+      [
+       "w5",
+       2.0,
+       -6.5,
+       0,
+       0.0,
+       0,
+       0.55
+      ],
+      [
+       "w5+0.18",
+       2.0,
+       -6.5,
+       0,
+       0.0,
+       0,
+       2.4640000000000004
+      ],
+      [
+       "w5+0.32",
+       2.0,
+       -6.5,
+       0,
+       0.0,
+       0,
+       2.2
+      ]
+     ],
+     "scale": 2.2
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      -3.4,
+      -10.4
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "reach",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "fx": [
+    [
+     "w5",
+     "sparkle",
+     {
+      "pos": [
+       2.0,
+       -6.5,
+       2.5
+      ],
+      "n": 12,
+      "area": 5.0,
+      "color": "#ffd23f",
+      "size": 1.6
+     }
+    ],
+    [
+     "w5",
+     "dust",
+     {
+      "pos": [
+       2.0,
+       -6.5,
+       1.0
+      ],
+      "n": 12,
+      "size": 2.6,
+      "spread": 8.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -16.0,
+      16.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      3.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      14.0,
+      14.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      3.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "POOF!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "potato_poof_big",
+     "w5",
+     0.8
+    ]
+   ],
+   "text": "He could turn anything he touched into a potato."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "max": [
+     -2.0,
+     -26.5,
+     0
+    ]
+   },
+   "props": [
+    {
+     "pos": [
+      0.0,
+      -31.2,
+      12.6
+     ],
+     "size": [
+      31.0,
+      0.3,
+      5.0
+     ],
+     "color": "#1d4ed8"
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      0.0,
+      -30.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "academy",
+     "opts": {
+      "image": "academy_1",
+      "w": 16.0,
+      "h": 4.98,
+      "top": 17.8
+     },
+     "hide": "w2"
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      0.0,
+      -30.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "academy2",
+     "opts": {
+      "image": "academy_2",
+      "w": 16.0,
+      "h": 4.98,
+      "top": 17.8
+     },
+     "show": "w2",
+     "hide": "w3+0.3"
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      0.0,
+      -30.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "academy3",
+     "opts": {
+      "image": "academy_3",
+      "w": 16.0,
+      "h": 4.98,
+      "top": 17.8
+     },
+     "show": "w3+0.3"
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "letter",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -4.0,
+      7.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      9.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    },
+    {
+     "at": "w2",
+     "cam": [
+      3.0,
+      -18.0,
+      4.8
+     ],
+     "target": [
+      -2.0,
+      -26.5,
+      4.2
+     ],
+     "fov": 48,
+     "move": "hold"
+    },
+    {
+     "at": "w3+0.3",
+     "cam": [
+      -9.0,
+      -10.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      10.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w1",
+     "REJECTED",
+     0.7
+    ],
+    [
+     "w2+0.1",
+     "REJECTED",
+     0.7
+    ],
+    [
+     "w3+0.4",
+     "REJECTED",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "stamp",
+     "w1",
+     0.8
+    ],
+    [
+     "stamp",
+     "w2+0.1",
+     0.8
+    ],
+    [
+     "stamp",
+     "w3+0.4",
+     0.8
+    ]
+   ],
+   "text": "Every superhero academy rejected him."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "gran": [
+     26.0,
+     -12.0,
+     -30
+    ],
+    "max": [
+     22.0,
+     -9.6,
+     -120
+    ]
+   },
+   "props": [
+    {
+     "prop": "can_fence",
+     "pos": [
+      38.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "cans"
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "turn",
+     "yaw": -90,
+     "at": "w5"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "face": "laser_eyes",
+     "at": "w5"
+    },
+    {
+     "who": "gran",
+     "do": "morph",
+     "glow": 1.0,
+     "at": "w5",
+     "dur": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.5,
+      -2.0,
+      5.4
+     ],
+     "target": [
+      24.5,
+      -11.0,
+      4.4
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "power_up",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "Even his grandma had a better superpower."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "gran": [
+     26.0,
+     -12.0,
+     -90
+    ],
+    "max": [
+     22.0,
+     -9.6,
+     -120
+    ]
+   },
+   "props": [
+    {
+     "prop": "can_fence",
+     "pos": [
+      38.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "cans",
+     "anim": {
+      "zap": [
+       [
+        "w3",
+        0
+       ],
+       [
+        "w4",
+        1
+       ],
+       [
+        "w5",
+        2
+       ],
+       [
+        "w6",
+        3
+       ],
+       [
+        "w6+0.2",
+        4
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "laser_beams",
+     "pos": [
+      27.0,
+      -12.0,
+      5.05
+     ],
+     "yaw": -94,
+     "name": "lasers",
+     "opts": {
+      "L": 12.5
+     },
+     "show": "w2",
+     "hide": "w6+0.5",
+     "path": [
+      [
+       "w2",
+       27.0,
+       -12.0,
+       -94,
+       5.05,
+       -8
+      ],
+      [
+       "w6+0.4",
+       27.0,
+       -12.0,
+       -84,
+       5.05,
+       -8
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "gran",
+     "do": "face",
+     "face": "laser_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "morph",
+     "glow": 1.0,
+     "at": 0.0,
+     "dur": 0.1
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": "w5"
+    }
+   ],
+   "fx": [
+    [
+     "w3",
+     "sparkle",
+     {
+      "pos": [
+       34.8,
+       -12.6,
+       3.3
+      ],
+      "n": 3,
+      "area": 0.6,
+      "color": "#ff3b30"
+     }
+    ],
+    [
+     "w5",
+     "sparkle",
+     {
+      "pos": [
+       38.0,
+       -12.6,
+       3.3
+      ],
+      "n": 3,
+      "area": 0.6,
+      "color": "#ff3b30"
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      47.0,
+      -3.0,
+      6.0
+     ],
+     "target": [
+      30.0,
+      -11.5,
+      4.2
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "ZAP!",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     "w2",
+     0.6
+    ],
+    [
+     "metal",
+     "w3",
+     0.4
+    ],
+    [
+     "metal",
+     "w5",
+     0.4
+    ]
+   ],
+   "text": "She could shoot lasers from her eyes."
+  },
+  {
+   "set": "fry_shop",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "cook": [
+     3.0,
+     -6.2,
+     0
+    ],
+    "c1": [
+     -11.4,
+     4.2,
+     -60
+    ],
+    "c2": [
+     -6.6,
+     4.2,
+     60
+    ],
+    "c3": [
+     2.4,
+     6.2,
+     60
+    ],
+    "c4": [
+     11.4,
+     4.2,
+     60
+    ],
+    "maxf": [
+     -4.0,
+     -6.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "maxf",
+     "do": "hold",
+     "item": "fries_box",
+     "at": 0.0
+    },
+    {
+     "who": "maxf",
+     "do": "face",
+     "face": "sad",
+     "at": "w2"
+    },
+    {
+     "who": "c1",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.2
+    },
+    {
+     "who": "c3",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.4
+    },
+    {
+     "who": "cook",
+     "do": "wave",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      22.0,
+      7.0
+     ],
+     "target": [
+      0.0,
+      -5.0,
+      4.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -1.0,
+      4.0,
+      5.0
+     ],
+     "target": [
+      -4.0,
+      -6.2,
+      4.6
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "sizzle",
+     0.0,
+     0.35,
+     3.0
+    ],
+    [
+     "cash_register",
+     "w6",
+     0.4
+    ]
+   ],
+   "text": "Eventually, Max started working at a french fry restaurant.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "fry_shop",
+   "look": "room",
+   "grade": "vivid",
+   "place": {
+    "cook": [
+     3.0,
+     -6.2,
+     -60
+    ],
+    "c1": [
+     -11.4,
+     4.2,
+     -150
+    ],
+    "c2": [
+     -6.6,
+     4.2,
+     -150
+    ],
+    "c3": [
+     2.4,
+     6.2,
+     -160
+    ],
+    "c4": [
+     11.4,
+     4.2,
+     170
+    ],
+    "maxf": [
+     -4.0,
+     -6.2,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "maxf",
+     "do": "turn",
+     "yaw": -150,
+     "at": "w4"
+    },
+    {
+     "who": "maxf",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "c2",
+     "do": "point",
+     "xy": [
+      8.0,
+      -10.7
+     ],
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.0,
+      1.5,
+      6.6
+     ],
+     "target": [
+      8.0,
+      -10.7,
+      6.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      4.2,
+      -8.8,
+      5.6
+     ],
+     "target": [
+      -4.0,
+      -6.2,
+      4.8
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w0",
+     "BREAKING NEWS",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "ui_confirm",
+     0.0,
+     0.5
+    ],
+    [
+     "crowd_murmur",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "But one morning, the government announced a superhero competition.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "mayor": [
+     2.8,
+     -6.6,
+     -10
+    ],
+    "c1": [
+     -6.0,
+     3.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     4.0,
+     170
+    ],
+    "c3": [
+     3.0,
+     3.4,
+     190
+    ],
+    "c4": [
+     7.0,
+     4.6,
+     200
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "podium"
+    },
+    {
+     "prop": "banner2",
+     "pos": [
+      0.0,
+      -11.5,
+      2.4
+     ],
+     "yaw": 0,
+     "name": "competition banner",
+     "opts": {
+      "image": "comp_banner",
+      "w": 12.0,
+      "h": 2.8,
+      "top": 9.0
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "grin",
+     "at": "w3"
+    },
+    {
+     "who": "c2",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w5"
+    },
+    {
+     "who": "c4",
+     "do": "wave",
+     "at": "w6"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      22.0,
+      9.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      5.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      4.6,
+      1.0,
+      5.4
+     ],
+     "target": [
+      2.8,
+      -6.6,
+      4.8
+     ],
+     "fov": 45,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     "w3",
+     0.45
+    ],
+    [
+     "mic_feedback",
+     0.0,
+     0.25
+    ]
+   ],
+   "text": "The winner would become the city\u2019s official protector."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "j3": [
+     12.0,
+     -0.6,
+     0
+    ],
+    "maxf": [
+     26.0,
+     9.0,
+     120
+    ]
+   },
+   "props": [
+    {
+     "prop": "signup_desk",
+     "pos": [
+      12.0,
+      1.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "sign up desk"
+    }
+   ],
+   "do": [
+    {
+     "who": "maxf",
+     "do": "run",
+     "to": [
+      16.6,
+      1.6
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "maxf",
+     "do": "turn",
+     "yaw": 90,
+     "at": "w2"
+    },
+    {
+     "who": "maxf",
+     "do": "draw",
+     "at": "w2+0.1",
+     "until": "w3+0.3"
+    },
+    {
+     "who": "maxf",
+     "do": "face",
+     "face": "grin",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      22.0,
+      6.0
+     ],
+     "target": [
+      16.0,
+      2.0,
+      3.2
+     ],
+     "fov": 55,
+     "move": "hold"
+    },
+    {
+     "at": "w2",
+     "cam": [
+      9.0,
+      12.0,
+      4.2
+     ],
+     "target": [
+      14.0,
+      1.2,
+      3.2
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w2+0.2",
+     "SIGNED!",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "paper_rustle",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "Max immediately signed up."
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "nova": [
+     -12.0,
+     4.0,
+     20
+    ],
+    "bolt": [
+     -8.0,
+     9.0,
+     10
+    ],
+    "blink": [
+     12.0,
+     6.0,
+     -20
+    ],
+    "titan": [
+     0.0,
+     -6.0,
+     0
+    ],
+    "max": [
+     8.0,
+     10.0,
+     150
+    ],
+    "j1": [
+     22.0,
+     -27.8,
+     -20
+    ],
+    "j2": [
+     25.8,
+     -29.2,
+     -20
+    ],
+    "j3": [
+     29.6,
+     -30.6,
+     -20
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1"
+      ]
+     }
+    },
+    {
+     "prop": "judges_table",
+     "pos": [
+      26.0,
+      -26.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "judges"
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "drop",
+     "height": 40.0,
+     "time": 0.9,
+     "at": "w4",
+     "face": "smug"
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "flex_r",
+     "face": "smug",
+     "at": "w6"
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w4+0.1"
+    },
+    {
+     "who": "nova",
+     "do": "shock",
+     "at": "w4+0.2"
+    }
+   ],
+   "fx": [
+    [
+     "w4",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -6.0,
+       0.0
+      ],
+      "n": 12,
+      "size": 2.0,
+      "spread": 7.0,
+      "dur": 0.8
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      34.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      -10.0,
+      9.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      4.0,
+      24.0,
+      12.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "hold",
+     "punch": "w4+0.05"
+    },
+    {
+     "at": "w6+0.2",
+     "cam": [
+      1.5,
+      -1.0,
+      7.4
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      7.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w4",
+     "BOOM!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "boom",
+     "w4",
+     0.9
+    ],
+    [
+     "cheer",
+     "w4+0.4",
+     0.5
+    ]
+   ],
+   "text": "His biggest rival was Titan, the strongest superhero in the country.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     0.0,
+     -2.0,
+     30
+    ],
+    "max": [
+     5.0,
+     3.4,
+     120
+    ],
+    "nova": [
+     -12.0,
+     4.0,
+     20
+    ],
+    "bolt": [
+     -8.0,
+     9.0,
+     10
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "point",
+     "xy": [
+      40.0,
+      30.0
+     ],
+     "at": "w3",
+     "face": "smug"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sad",
+     "at": "w4"
+    },
+    {
+     "who": "bolt",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": "w6+0.00"
+    },
+    {
+     "who": "bolt",
+     "do": "pose",
+     "pose": "laugh2",
+     "at": "w6+0.28"
+    },
+    {
+     "who": "bolt",
+     "do": "pose",
+     "pose": "laugh",
+     "at": "w6+0.56"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -9.5,
+      12.5,
+      6.0
+     ],
+     "target": [
+      2.5,
+      0.7,
+      5.4
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -6.717514421272201,
+      4.7175144212722016,
+      7.2
+     ],
+     "target": [
+      0.0,
+      -2.0,
+      6.4
+     ],
+     "fov": 48,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w6",
+     "GO MAKE FRIES!",
+     1.2
+    ]
+   ],
+   "sfx": [
+    [
+     "laugh_crowd",
+     "w7",
+     0.4
+    ]
+   ],
+   "text": "Titan told Max to go back to making french fries.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     0.0,
+     -2.0,
+     30
+    ],
+    "max": [
+     5.0,
+     3.4,
+     120
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "angry",
+     "at": "w1"
+    },
+    {
+     "who": "titan",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.2,
+      2.6,
+      5.3
+     ],
+     "target": [
+      5.0,
+      3.4,
+      5.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w2",
+     "NO.",
+     0.8
+    ]
+   ],
+   "sfx": [
+    [
+     "stinger",
+     "w1",
+     0.3
+    ]
+   ],
+   "text": "But Max refused.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     -28.5,
+     -10.0,
+     -70
+    ],
+    "nova": [
+     -12.5,
+     -10.0,
+     -70
+    ],
+    "bolt": [
+     3.5,
+     -10.0,
+     -70
+    ],
+    "max": [
+     19.5,
+     -10.0,
+     -70
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1"
+      ]
+     }
+    },
+    {
+     "prop": "concrete_wall",
+     "pos": [
+      -24.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "concrete wall",
+     "anim": {
+      "smash": [
+       "w7"
+      ]
+     }
+    },
+    {
+     "prop": "concrete_wall",
+     "pos": [
+      -8.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "concrete wall",
+     "anim": {
+      "smash": [
+       "w7+0.3"
+      ]
+     }
+    },
+    {
+     "prop": "concrete_wall",
+     "pos": [
+      8.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "concrete wall",
+     "anim": {
+      "smash": [
+       "w8+0.2"
+      ]
+     }
+    },
+    {
+     "prop": "concrete_wall",
+     "pos": [
+      24.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "concrete wall",
+     "anim": {}
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w7-0.1"
+    },
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w7+0.2"
+    },
+    {
+     "who": "bolt",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "fx": [
+    [
+     "w7",
+     "dust",
+     {
+      "pos": [
+       -24.0,
+       -12.0,
+       1.0
+      ],
+      "n": 10,
+      "size": 1.8,
+      "spread": 6.0
+     }
+    ],
+    [
+     "w7+0.3",
+     "dust",
+     {
+      "pos": [
+       -8.0,
+       -12.0,
+       1.0
+      ],
+      "n": 10,
+      "size": 1.8,
+      "spread": 6.0
+     }
+    ],
+    [
+     "w8+0.2",
+     "dust",
+     {
+      "pos": [
+       8.0,
+       -12.0,
+       1.0
+      ],
+      "n": 10,
+      "size": 1.8,
+      "spread": 6.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      26.0,
+      12.0
+     ],
+     "target": [
+      0.0,
+      -12.0,
+      3.0
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w7-0.2",
+     "cam": [
+      -23.0,
+      -2.0,
+      4.6
+     ],
+     "target": [
+      -26.0,
+      -11.0,
+      3.8
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w7",
+     "CRASH!",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "wall": "four concrete_wall props (the check only knows maze walls)"
+   },
+   "sfx": [
+    [
+     "punch",
+     "w7",
+     0.9
+    ],
+    [
+     "rubble_crash",
+     "w7",
+     0.8
+    ],
+    [
+     "rubble_crash",
+     "w7+0.3",
+     0.6
+    ],
+    [
+     "rubble_crash",
+     "w8+0.2",
+     0.6
+    ],
+    [
+     "cheer",
+     "w8+0.4",
+     0.4
+    ]
+   ],
+   "text": "In the first challenge, contestants had to destroy a concrete wall.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     19.5,
+     -10.0,
+     -70
+    ],
+    "j1": [
+     22.0,
+     -27.8,
+     -20
+    ],
+    "j2": [
+     25.8,
+     -29.2,
+     -20
+    ],
+    "j3": [
+     29.6,
+     -30.6,
+     -20
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1"
+      ]
+     }
+    },
+    {
+     "prop": "judges_table",
+     "pos": [
+      26.0,
+      -26.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "judges",
+     "anim": {
+      "cards": [
+       [
+        "w5+0.4",
+        "score_1",
+        "score_10",
+        "score_0"
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "concrete_wall",
+     "pos": [
+      24.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "wall",
+     "hide": "w5"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      24.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "potato",
+     "show": "w5",
+     "path": [
+      [
+       "w5",
+       24.0,
+       -12.0,
+       0,
+       0.0,
+       0,
+       0.375
+      ],
+      [
+       "w5+0.18",
+       24.0,
+       -12.0,
+       0,
+       0.0,
+       0,
+       1.6800000000000002
+      ],
+      [
+       "w5+0.32",
+       24.0,
+       -12.0,
+       0,
+       0.0,
+       0,
+       1.5
+      ]
+     ],
+     "scale": 1.5
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "reach",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "grin",
+     "at": "w6"
+    },
+    {
+     "who": "j2",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w6"
+    }
+   ],
+   "fx": [
+    [
+     "w5",
+     "sparkle",
+     {
+      "pos": [
+       24.0,
+       -12.0,
+       2.5
+      ],
+      "n": 7,
+      "area": 1.8,
+      "color": "#ffd23f",
+      "size": 0.9
+     }
+    ],
+    [
+     "w5",
+     "dust",
+     {
+      "pos": [
+       24.0,
+       -12.0,
+       1.0
+      ],
+      "n": 8,
+      "size": 1.1,
+      "spread": 3.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      21.5,
+      -3.5,
+      4.8
+     ],
+     "target": [
+      20.5,
+      -10.0,
+      4.0
+     ],
+     "fov": 48,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      34.0,
+      6.0,
+      6.0
+     ],
+     "target": [
+      24.0,
+      -18.0,
+      3.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "POOF!",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "wall": "his concrete_wall prop turns into the potato"
+   },
+   "sfx": [
+    [
+     "potato_poof",
+     "w5",
+     0.9
+    ],
+    [
+     "laugh_crowd",
+     "w5+0.5",
+     0.5
+    ]
+   ],
+   "text": "Max turned his wall into a potato.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "p1": [
+     -4.0,
+     -21.0,
+     0
+    ],
+    "p2": [
+     0.0,
+     -23.4,
+     0
+    ],
+    "p3": [
+     4.0,
+     -21.0,
+     0
+    ],
+    "fire1": [
+     -14.0,
+     -4.0,
+     -40
+    ],
+    "fire2": [
+     -10.0,
+     -2.0,
+     -30
+    ],
+    "max": [
+     10.0,
+     4.0,
+     -150
+    ],
+    "titan": [
+     -4.0,
+     4.0,
+     160
+    ]
+   },
+   "raised": {
+    "p1": 12.6,
+    "p2": 12.6,
+    "p3": 12.6
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch1",
+       "screen_ch2"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        "w1",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "burning_building",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "burning building"
+    }
+   ],
+   "do": [
+    {
+     "who": "p1",
+     "do": "wave",
+     "at": 0.0
+    },
+    {
+     "who": "p2",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "scared",
+     "at": 0.2
+    },
+    {
+     "who": "p3",
+     "do": "wave",
+     "at": 0.4
+    },
+    {
+     "who": "fire1",
+     "do": "run",
+     "to": [
+      -9.0,
+      -8.0
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "titan",
+     "do": "run",
+     "to": [
+      -4.0,
+      -6.0
+     ],
+     "at": "w7"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      10.0,
+      34.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -16.0,
+      9.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.08
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -12.0,
+      10.0,
+      2.5
+     ],
+     "target": [
+      0.0,
+      -21.0,
+      12.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w9",
+     "HELP!",
+     0.9
+    ]
+   ],
+   "sfx": [
+    [
+     "fire_crackle",
+     0.0,
+     0.5,
+     3.7
+    ],
+    [
+     "siren",
+     "w2",
+     0.35,
+     3.0
+    ],
+    [
+     "gasp_crowd",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "In the second challenge, contestants had to rescue people from a burning building.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     8.6,
+     -15.0,
+     120
+    ],
+    "e1": [
+     4.4,
+     -20.6,
+     0
+    ],
+    "e2": [
+     4.6,
+     -21.0,
+     0
+    ],
+    "e3": [
+     4.2,
+     -21.2,
+     0
+    ],
+    "fire1": [
+     -9.0,
+     -8.0,
+     -30
+    ],
+    "fire2": [
+     -14.5,
+     -4.5,
+     -20
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch2"
+      ]
+     }
+    },
+    {
+     "prop": "burning_building",
+     "pos": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "burning building",
+     "anim": {
+      "clear": [
+       "w8"
+      ]
+     }
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      4.5,
+      -18.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "potato",
+     "show": "w8",
+     "scale": 0.7,
+     "path": [
+      [
+       "w8",
+       4.5,
+       -18.6,
+       0,
+       0.0,
+       0,
+       0.175
+      ],
+      [
+       "w8+0.18",
+       4.5,
+       -18.6,
+       0,
+       0.0,
+       0,
+       0.784
+      ],
+      [
+       "w8+0.32",
+       4.5,
+       -18.6,
+       0,
+       0.0,
+       0,
+       0.7
+      ],
+      [
+       "w9+0.2",
+       4.5,
+       -18.6,
+       0,
+       0.0,
+       0,
+       0.7
+      ],
+      [
+       "w11",
+       12.0,
+       -14.0,
+       0,
+       0.0,
+       -360,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "reach",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "e1",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "e2",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "e3",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "e1",
+     "do": "show",
+     "at": "w9"
+    },
+    {
+     "who": "e1",
+     "do": "run",
+     "to": [
+      0.0,
+      10.0
+     ],
+     "at": "w9"
+    },
+    {
+     "who": "e2",
+     "do": "show",
+     "at": "w10"
+    },
+    {
+     "who": "e2",
+     "do": "run",
+     "to": [
+      6.0,
+      12.0
+     ],
+     "at": "w10"
+    },
+    {
+     "who": "e3",
+     "do": "show",
+     "at": "w11"
+    },
+    {
+     "who": "e3",
+     "do": "run",
+     "to": [
+      -6.0,
+      12.0
+     ],
+     "at": "w11"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w12"
+    },
+    {
+     "who": "fire1",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w12"
+    }
+   ],
+   "fx": [
+    [
+     "w8",
+     "sparkle",
+     {
+      "pos": [
+       4.5,
+       -18.6,
+       2.5
+      ],
+      "n": 7,
+      "area": 1.8,
+      "color": "#ffd23f",
+      "size": 0.9
+     }
+    ],
+    [
+     "w8",
+     "dust",
+     {
+      "pos": [
+       4.5,
+       -18.6,
+       1.0
+      ],
+      "n": 8,
+      "size": 1.1,
+      "spread": 3.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "max",
+     "size": "medium",
+     "height": "chest",
+     "az": -60
+    },
+    {
+     "at": "w8",
+     "cam": [
+      4.0,
+      18.0,
+      5.0
+     ],
+     "target": [
+      4.0,
+      -16.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "pull",
+     "amount": 0.12
+    }
+   ],
+   "texts": [
+    [
+     "w8",
+     "POOF!",
+     0.9
+    ]
+   ],
+   "sfx": [
+    [
+     "fire_crackle",
+     0.0,
+     0.4,
+     4.6
+    ],
+    [
+     "potato_poof",
+     "w8",
+     0.9
+    ],
+    [
+     "door_open",
+     "w8+0.2",
+     0.5
+    ],
+    [
+     "cheer",
+     "w12",
+     0.6
+    ]
+   ],
+   "text": "Max turned the blocked emergency exit into a potato, allowing everyone to escape.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     -16.0,
+     14.0,
+     -120
+    ],
+    "titan": [
+     0.0,
+     -14.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_ch2",
+       "screen_final"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        "w0",
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      -3.0,
+      6.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "worried",
+     "at": "w2"
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "flex_l",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      14.0,
+      32.0,
+      14.0
+     ],
+     "target": [
+      -4.0,
+      -4.0,
+      4.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.45
+    ],
+    [
+     "drone",
+     "w2",
+     0.25
+    ]
+   ],
+   "text": "Somehow, he reached the final.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     0.0,
+     8.0,
+     180
+    ],
+    "titan": [
+     0.0,
+     -16.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_final"
+      ]
+     }
+    },
+    {
+     "prop": "streak",
+     "pos": [
+      0.0,
+      -16.0,
+      2.6
+     ],
+     "yaw": 0,
+     "name": "trail",
+     "path": [
+      [
+       "w1",
+       0.0,
+       -16.0,
+       0,
+       2.6
+      ],
+      [
+       "w6",
+       0.0,
+       -1.5,
+       0,
+       2.6
+      ]
+     ],
+     "show": "w1"
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "run",
+     "to": [
+      0.0,
+      -1.5
+     ],
+     "at": "w1",
+     "face": "angry"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "power",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "w2",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -12.0,
+       0.0
+      ],
+      "n": 6,
+      "size": 1.2,
+      "spread": 3.0
+     }
+    ],
+    [
+     "w4",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -7.0,
+       0.0
+      ],
+      "n": 6,
+      "size": 1.2,
+      "spread": 3.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      16.0,
+      4.0,
+      2.2
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "on": "max",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w1",
+     0.6
+    ],
+    [
+     "step_concrete",
+     "w2",
+     0.4
+    ],
+    [
+     "roar",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "Titan charged toward Max at full speed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     0.0,
+     8.0,
+     180
+    ],
+    "titan": [
+     0.0,
+     -1.5,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_final"
+      ]
+     }
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "giant potato",
+     "show": "w11",
+     "path": [
+      [
+       "w11",
+       0.0,
+       -2.0,
+       0,
+       0.0,
+       0,
+       0.6
+      ],
+      [
+       "w11+0.18",
+       0.0,
+       -2.0,
+       0,
+       0.0,
+       0,
+       2.688
+      ],
+      [
+       "w11+0.32",
+       0.0,
+       -2.0,
+       0,
+       0.0,
+       0,
+       2.4
+      ]
+     ],
+     "scale": 2.4
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "touch_down",
+     "face": "worried",
+     "at": "w2"
+    },
+    {
+     "who": "titan",
+     "do": "fly",
+     "h": 5.6,
+     "dur": 0.25,
+     "at": "w11"
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       160,
+       150
+      ],
+      "arms.raise": [
+       -30,
+       -20
+      ],
+      "torso.pitch": -14,
+      "head.nod": -20
+     },
+     "face": "shock",
+     "at": "w11+0.1"
+    }
+   ],
+   "fx": [
+    [
+     "w11",
+     "sparkle",
+     {
+      "pos": [
+       0.0,
+       -2.0,
+       2.5
+      ],
+      "n": 12,
+      "area": 5.0,
+      "color": "#ffd23f",
+      "size": 1.6
+     }
+    ],
+    [
+     "w11",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -2.0,
+       1.0
+      ],
+      "n": 12,
+      "size": 2.6,
+      "spread": 8.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      14.0,
+      2.6
+     ],
+     "target": [
+      0.0,
+      1.0,
+      3.0
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w10",
+     "cam": [
+      16.0,
+      22.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -1.0,
+      4.5
+     ],
+     "fov": 55,
+     "move": "hold",
+     "punch": "w11+0.05"
+    },
+    {
+     "at": "w12+0.45",
+     "cam": [
+      1.5,
+      4.5,
+      12.8
+     ],
+     "target": [
+      0.0,
+      -1.5,
+      12.4
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w11",
+     "POOF!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "potato_poof_big",
+     "w11",
+     0.9
+    ]
+   ],
+   "text": "But Max touched the ground beneath Titan, turning it into a giant potato.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     0.0,
+     8.0,
+     180
+    ],
+    "titan": [
+     0.0,
+     -2.0,
+     0
+    ]
+   },
+   "flying": {
+    "titan": 5.6
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_final"
+      ]
+     }
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "giant potato",
+     "scale": 2.4
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       160,
+       150
+      ],
+      "arms.raise": [
+       -30,
+       -20
+      ],
+      "torso.pitch": -14,
+      "head.nod": -20
+     },
+     "face": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "fly",
+     "h": 60.0,
+     "dur": 1.6,
+     "at": "w3"
+    },
+    {
+     "who": "titan",
+     "do": "glide",
+     "to": [
+      10.0,
+      -150.0
+     ],
+     "dur": 1.6,
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "fx": [
+    [
+     "w8",
+     "sparkle",
+     {
+      "pos": [
+       10.0,
+       -150.0,
+       60.0
+      ],
+      "n": 1,
+      "size": 4.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "titan",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "cam": [
+      0.0,
+      40.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      22.0
+     ],
+     "fov": 62,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w1",
+     "WHOA!",
+     0.8
+    ],
+    [
+     "w4",
+     "WHEEE!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "slide_whistle",
+     "w1",
+     0.35
+    ],
+    [
+     "fly_by",
+     "w3",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w8",
+     0.4
+    ]
+   ],
+   "text": "Titan slipped and flew straight out of the arena.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     0.0,
+     6.0,
+     0
+    ],
+    "nova": [
+     -8.0,
+     9.0,
+     20
+    ],
+    "bolt": [
+     8.0,
+     10.0,
+     -20
+    ],
+    "blink": [
+     -14.0,
+     4.0,
+     30
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_winner"
+      ]
+     }
+    },
+    {
+     "prop": "confetti",
+     "pos": [
+      0.0,
+      2.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "confetti",
+     "opts": {
+      "w": 60,
+      "d": 40,
+      "h": 24,
+      "n": 320
+     },
+     "anim": {
+      "fall": [
+       [
+        0.0,
+        1.6
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.2
+    },
+    {
+     "who": "bolt",
+     "do": "wave",
+     "at": 0.3
+    }
+   ],
+   "not_shown": {
+    "crowd": "the arena's stands are packed with cheering, bouncing fans (part of the set)"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      50.0,
+      40.0
+     ],
+     "target": [
+      0.0,
+      0.0,
+      2.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": 0.9,
+     "on": "max",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.8
+    ],
+    [
+     "fireworks",
+     0.1,
+     0.4
+    ],
+    [
+     "party_horn",
+     0.2,
+     0.4
+    ]
+   ],
+   "text": "The entire crowd went crazy.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     0.0,
+     6.0,
+     160
+    ],
+    "nova": [
+     -8.0,
+     9.0,
+     170
+    ],
+    "bolt": [
+     8.0,
+     10.0,
+     200
+    ],
+    "blink": [
+     -14.0,
+     4.0,
+     170
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_winner",
+       "screen_meteor"
+      ]
+     },
+     "anim": {
+      "screen": [
+       [
+        "w2",
+        1
+       ]
+      ]
+     }
+    },
+    {
+     "prop": "meteor",
+     "pos": [
+      -150.0,
+      -340.0,
+      190.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0,
+     "path": [
+      [
+       0.0,
+       -150.0,
+       -340.0,
+       0,
+       190.0
+      ],
+      [
+       3.2,
+       -50.0,
+       -175.0,
+       0,
+       100.0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 168,
+      "rarm.raise": -6,
+      "head.nod": -18
+     },
+     "face": "scared",
+     "at": "w4"
+    },
+    {
+     "who": "bolt",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "scared",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      20.0,
+      30.0,
+      3.0
+     ],
+     "target": [
+      -35.0,
+      -170.0,
+      80.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -1.2,
+      2.5,
+      4.6
+     ],
+     "target": [
+      0.0,
+      6.0,
+      4.8
+     ],
+     "fov": 40,
+     "move": "hold"
+    },
+    {
+     "at": "w5+0.2",
+     "cam": [
+      0.0,
+      -12.0,
+      3.0
+     ],
+     "target": [
+      -2.0,
+      6.0,
+      4.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w4",
+     "METEOR!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "meteor_roar",
+     0.0,
+     0.6,
+     5.0
+    ],
+    [
+     "gasp_crowd",
+     "w2",
+     0.5
+    ],
+    [
+     "town_siren_far",
+     "w5",
+     0.35
+    ]
+   ],
+   "text": "But suddenly, an enormous meteor appeared above the city.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "nova": [
+     -20.0,
+     -80.0,
+     180
+    ],
+    "blink": [
+     -30.0,
+     -150.0,
+     180
+    ]
+   },
+   "flying": {
+    "nova": 40.0,
+    "blink": 95.0
+   },
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      -70.0,
+      -250.0,
+      120.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0,
+     "path": [
+      [
+       0.0,
+       -70.0,
+       -250.0,
+       0,
+       120.0
+      ],
+      [
+       2.0,
+       -60.0,
+       -235.0,
+       0,
+       110.0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "nova",
+     "do": "pose",
+     "pose": "superman",
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "fly",
+     "h": 90.0,
+     "dur": 1.2,
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "glide",
+     "to": [
+      -45.0,
+      -200.0
+     ],
+     "dur": 1.2,
+     "at": 0.0
+    },
+    {
+     "who": "nova",
+     "do": "glide",
+     "to": [
+      -20.0,
+      -150.0
+     ],
+     "dur": 0.5,
+     "at": "w3+0.2"
+    },
+    {
+     "who": "blink",
+     "do": "pose",
+     "pose": "punch",
+     "at": "w2"
+    }
+   ],
+   "fx": [
+    [
+     "w3",
+     "sparkle",
+     {
+      "pos": [
+       -48.0,
+       -215.0,
+       100.0
+      ],
+      "n": 6,
+      "area": 6.0,
+      "size": 3.0
+     }
+    ],
+    [
+     "w3",
+     "dust",
+     {
+      "pos": [
+       -48.0,
+       -215.0,
+       100.0
+      ],
+      "n": 8,
+      "size": 3.0,
+      "spread": 8.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      30.0,
+      -40.0,
+      60.0
+     ],
+     "target": [
+      -50.0,
+      -210.0,
+      105.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "BONK!",
+     0.9
+    ]
+   ],
+   "sfx": [
+    [
+     "meteor_roar",
+     0.0,
+     0.5,
+     2.0
+    ],
+    [
+     "fly_by",
+     0.0,
+     0.6
+    ],
+    [
+     "metal_heavy",
+     "w3",
+     0.7
+    ]
+   ],
+   "text": "Every superhero tried to destroy it.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     -48.0,
+     -195.0,
+     180
+    ]
+   },
+   "flying": {
+    "titan": 96.0
+   },
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      -60.0,
+      -235.0,
+      110.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0,
+     "path": [
+      [
+       0.0,
+       -60.0,
+       -235.0,
+       0,
+       110.0
+      ],
+      [
+       1.6,
+       -55.0,
+       -228.0,
+       0,
+       106.0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "strain",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "glide",
+     "to": [
+      -44.0,
+      -186.0
+     ],
+     "dur": 1.4,
+     "at": "w1"
+    },
+    {
+     "who": "titan",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "fx": [
+    [
+     0.1,
+     "sparkle",
+     {
+      "pos": [
+       -49.0,
+       -205.0,
+       98.0
+      ],
+      "n": 6,
+      "area": 3.0,
+      "size": 2.0,
+      "color": "#ff9a3c"
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -20.0,
+      -150.0,
+      92.0
+     ],
+     "target": [
+      -52.0,
+      -210.0,
+      100.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "meteor_roar",
+     0.0,
+     0.6,
+     1.8
+    ],
+    [
+     "stretch_creak",
+     "w1",
+     0.4
+    ]
+   ],
+   "text": "Even Titan wasn\u2019t strong enough.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     2.0,
+     6.0,
+     30
+    ],
+    "titan": [
+     -4.0,
+     3.0,
+     -40
+    ]
+   },
+   "props": [
+    {
+     "prop": "jumbotron",
+     "pos": [
+      -30.0,
+      -33.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "screen",
+     "scale": 0.8,
+     "opts": {
+      "images": [
+       "screen_meteor"
+      ]
+     }
+    },
+    {
+     "prop": "meteor",
+     "pos": [
+      -55.0,
+      -228.0,
+      106.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "land",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 168,
+      "rarm.raise": -6,
+      "head.nod": -18
+     },
+     "face": "angry",
+     "at": "w1"
+    },
+    {
+     "who": "titan",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "titan",
+     "do": "nod",
+     "at": "w6"
+    }
+   ],
+   "flying": {
+    "titan": 6.0
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.0,
+      20.0,
+      6.0
+     ],
+     "target": [
+      -1.0,
+      4.5,
+      5.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -8.0,
+      16.0,
+      2.5
+     ],
+     "target": [
+      -55.0,
+      -228.0,
+      106.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.3,
+     0.5
+    ],
+    [
+     "meteor_roar",
+     0.0,
+     0.3,
+     2.4
+    ]
+   ],
+   "text": "Max asked Titan to fly him toward the meteor.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "max": [
+     2.0,
+     6.0,
+     0
+    ],
+    "titan": [
+     0.6,
+     4.6,
+     0
+    ]
+   },
+   "contacts": [
+    [
+     "titan",
+     "max",
+     0.0,
+     2.1
+    ]
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      -55.0,
+      -228.0,
+      106.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "superman",
+     "face": "grin",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "superman",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "fly",
+     "h": 26.0,
+     "dur": 1.8,
+     "at": "w1"
+    },
+    {
+     "who": "max",
+     "do": "fly",
+     "h": 27.0,
+     "dur": 1.8,
+     "at": "w1"
+    },
+    {
+     "who": "titan",
+     "do": "glide",
+     "to": [
+      -6.0,
+      -24.0
+     ],
+     "dur": 1.6,
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "glide",
+     "to": [
+      -4.6,
+      -22.6
+     ],
+     "dur": 1.6,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      16.0,
+      26.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      14.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "TEAM UP!",
+     0.9
+    ]
+   ],
+   "sfx": [
+    [
+     "fly_by",
+     "w1",
+     0.8
+    ],
+    [
+     "wind",
+     "w1",
+     0.4,
+     1.8
+    ]
+   ],
+   "text": "For the first time, they worked together.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     -44.0,
+     -190.0,
+     180
+    ],
+    "max": [
+     -42.6,
+     -192.0,
+     180
+    ]
+   },
+   "flying": {
+    "titan": 100.0,
+    "max": 101.5
+   },
+   "contacts": [
+    [
+     "titan",
+     "max",
+     0.0,
+     2.6
+    ]
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      -55.0,
+      -228.0,
+      106.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0,
+     "path": [
+      [
+       0.0,
+       -55.0,
+       -228.0,
+       0,
+       106.0
+      ],
+      [
+       2.5,
+       -52.0,
+       -222.0,
+       0,
+       104.0
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "superman",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "reach",
+     "face": "angry",
+     "at": "w5"
+    },
+    {
+     "who": "max",
+     "do": "glide",
+     "to": [
+      -45.0,
+      -196.0
+     ],
+     "dur": 0.6,
+     "at": "w5"
+    },
+    {
+     "who": "titan",
+     "do": "glide",
+     "to": [
+      -46.4,
+      -194.0
+     ],
+     "dur": 0.6,
+     "at": "w5"
+    }
+   ],
+   "fx": [
+    [
+     "w6",
+     "sparkle",
+     {
+      "pos": [
+       -48.0,
+       -205.0,
+       101.0
+      ],
+      "n": 6,
+      "area": 2.0,
+      "color": "#ffd23f",
+      "size": 1.4
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      15.0,
+      -135.0,
+      108.0
+     ],
+     "target": [
+      -46.0,
+      -205.0,
+      103.0
+     ],
+     "fov": 62,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -18.0,
+      -176.0,
+      114.0
+     ],
+     "target": [
+      -47.0,
+      -204.0,
+      103.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w0",
+     "3",
+     0.5
+    ],
+    [
+     "w2",
+     "2",
+     0.5
+    ],
+    [
+     "w4",
+     "1",
+     0.5
+    ]
+   ],
+   "sfx": [
+    [
+     "countdown_beep",
+     "w0",
+     0.3
+    ],
+    [
+     "countdown_beep",
+     "w2",
+     0.3
+    ],
+    [
+     "countdown_beep",
+     "w4",
+     0.3
+    ],
+    [
+     "riser",
+     "w0-0.4",
+     0.5
+    ],
+    [
+     "meteor_roar",
+     0.0,
+     0.6,
+     2.4
+    ]
+   ],
+   "text": "Just seconds before impact, Max touched the meteor.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "arena",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     -30.0,
+     -175.0,
+     160
+    ],
+    "max": [
+     -28.6,
+     -177.0,
+     160
+    ]
+   },
+   "flying": {
+    "titan": 102.0,
+    "max": 103.5
+   },
+   "contacts": [
+    [
+     "titan",
+     "max",
+     0.0,
+     2.3
+    ]
+   ],
+   "props": [
+    {
+     "prop": "meteor",
+     "pos": [
+      -52.0,
+      -222.0,
+      104.0
+     ],
+     "yaw": 0,
+     "name": "meteor",
+     "scale": 24.0,
+     "hide": "w0+0.15"
+    },
+    {
+     "prop": "potato",
+     "pos": [
+      -52.0,
+      -222.0,
+      104.0
+     ],
+     "yaw": 0,
+     "name": "gigantic potato",
+     "show": "w0+0.15",
+     "scale": 10.5,
+     "path": [
+      [
+       "w0+0.15",
+       -52.0,
+       -222.0,
+       0,
+       90.0,
+       0,
+       3.0
+      ],
+      [
+       "w0+0.4",
+       -52.0,
+       -222.0,
+       0,
+       90.0,
+       0,
+       12.0
+      ],
+      [
+       "w0+0.6",
+       -52.0,
+       -222.0,
+       0,
+       90.0,
+       0,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "w0+0.15",
+     "sparkle",
+     {
+      "pos": [
+       -52.0,
+       -222.0,
+       97.5
+      ],
+      "n": 12,
+      "area": 5.0,
+      "color": "#ffd23f",
+      "size": 1.6
+     }
+    ],
+    [
+     "w0+0.15",
+     "dust",
+     {
+      "pos": [
+       -52.0,
+       -222.0,
+       96.0
+      ],
+      "n": 12,
+      "size": 2.6,
+      "spread": 8.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "flashes": [
+    [
+     "w0+0.15",
+     0.6,
+     "#fff3c4"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      10.0,
+      -120.0,
+      110.0
+     ],
+     "target": [
+      -48.0,
+      -215.0,
+      96.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "cam": [
+      8.0,
+      24.0,
+      2.0
+     ],
+     "target": [
+      -40.0,
+      -200.0,
+      80.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w0+0.15",
+     "POOF!",
+     1.1
+    ]
+   ],
+   "sfx": [
+    [
+     "potato_poof_big",
+     "w0+0.15",
+     1.0
+    ],
+    [
+     "cheer",
+     "w3",
+     0.5
+    ]
+   ],
+   "text": "It transformed into a gigantic potato.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "field",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "titan": [
+     -34.0,
+     -118.0,
+     30
+    ]
+   },
+   "flying": {
+    "titan": 62.0
+   },
+   "props": [
+    {
+     "prop": "potato",
+     "pos": [
+      -40.0,
+      -126.0,
+      50.0
+     ],
+     "yaw": 0,
+     "name": "gigantic potato",
+     "scale": 10.5,
+     "path": [
+      [
+       0.0,
+       -40.0,
+       -126.0,
+       0,
+       50.0,
+       0,
+       10.5
+      ],
+      [
+       "w6",
+       0.0,
+       -40.0,
+       0,
+       0.0,
+       30,
+       10.5
+      ],
+      [
+       "w6+0.2",
+       0.0,
+       -40.0,
+       0,
+       0.0,
+       30,
+       10.5
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "strain",
+     "face": "angry",
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "glide",
+     "to": [
+      6.0,
+      -30.0
+     ],
+     "dur": 1.8,
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "fly",
+     "h": 14.0,
+     "dur": 1.8,
+     "at": 0.0
+    }
+   ],
+   "fx": [
+    [
+     "w6",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -40.0,
+       0.0
+      ],
+      "n": 16,
+      "size": 5.0,
+      "spread": 22.0,
+      "dur": 1.0
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      40.0,
+      60.0,
+      30.0
+     ],
+     "target": [
+      -10.0,
+      -50.0,
+      10.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w6",
+     "THUD!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "fly_by",
+     0.0,
+     0.6
+    ],
+    [
+     "boom",
+     "w6",
+     1.0
+    ],
+    [
+     "rubble_crash",
+     "w6+0.1",
+     0.5
+    ]
+   ],
+   "text": "Titan pushed it safely into an empty field.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    3,
+    3
+   ],
+   "place": {
+    "c1": [
+     -9.0,
+     4.0,
+     190
+    ],
+    "c2": [
+     -4.0,
+     6.0,
+     175
+    ],
+    "c3": [
+     3.0,
+     5.0,
+     185
+    ],
+    "c4": [
+     8.0,
+     4.0,
+     160
+    ],
+    "c5": [
+     -12.0,
+     9.0,
+     200
+    ],
+    "c6": [
+     12.0,
+     9.0,
+     160
+    ],
+    "maxh": [
+     -2.0,
+     -9.0,
+     0
+    ],
+    "titan": [
+     3.0,
+     -9.0,
+     -10
+    ]
+   },
+   "props": [
+    {
+     "prop": "confetti",
+     "pos": [
+      0.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "confetti",
+     "opts": {
+      "w": 36,
+      "d": 24,
+      "h": 18,
+      "n": 260
+     },
+     "anim": {
+      "fall": [
+       [
+        0.0,
+        1.7
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "maxh",
+     "do": "wave",
+     "at": 0.0
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.2
+    },
+    {
+     "who": "c1",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.1
+    },
+    {
+     "who": "c3",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": 0.3
+    },
+    {
+     "who": "c5",
+     "do": "wave",
+     "at": 0.2
+    },
+    {
+     "who": "c6",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": 0.4
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      16.0,
+      30.0,
+      14.0
+     ],
+     "target": [
+      0.0,
+      -4.0,
+      4.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": 1.0,
+     "cam": [
+      -0.5,
+      4.0,
+      7.0
+     ],
+     "target": [
+      0.5,
+      -9.0,
+      6.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.8
+    ],
+    [
+     "fireworks",
+     0.2,
+     0.5
+    ],
+    [
+     "party_horn",
+     0.4,
+     0.4
+    ]
+   ],
+   "text": "The entire city celebrated."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    3,
+    3
+   ],
+   "place": {
+    "c1": [
+     -9.0,
+     4.0,
+     190
+    ],
+    "c2": [
+     -4.0,
+     6.0,
+     175
+    ],
+    "c3": [
+     3.0,
+     5.0,
+     185
+    ],
+    "c4": [
+     8.0,
+     4.0,
+     160
+    ],
+    "c5": [
+     -12.0,
+     9.0,
+     200
+    ],
+    "c6": [
+     12.0,
+     9.0,
+     160
+    ],
+    "maxh": [
+     0.0,
+     -9.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "banner2",
+     "pos": [
+      0.0,
+      -11.8,
+      2.4
+     ],
+     "yaw": 0,
+     "name": "famous superhero billboard",
+     "opts": {
+      "image": "billboard_max",
+      "w": 9.0,
+      "h": 5.5,
+      "top": 10.4
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "maxh",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "c2",
+     "do": "pose",
+     "pose": "point",
+     "at": "w2"
+    },
+    {
+     "who": "c4",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "w3",
+     "sparkle",
+     {
+      "pos": [
+       -6.0,
+       2.0,
+       6.0
+      ],
+      "n": 2,
+      "size": 1.2
+     }
+    ],
+    [
+     "w5",
+     "sparkle",
+     {
+      "pos": [
+       7.0,
+       3.0,
+       6.0
+      ],
+      "n": 2,
+      "size": 1.2
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      22.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      6.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      4.0,
+      2.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      -9.0,
+      5.2
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "HERO!",
+     0.9
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "Max became the world\u2019s most famous superhero."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "gran": [
+     6.0,
+     6.0,
+     10
+    ],
+    "c3": [
+     2.0,
+     7.0,
+     170
+    ]
+   },
+   "do": [
+    {
+     "who": "gran",
+     "do": "look",
+     "turn": 20,
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "face": "laser_eyes",
+     "at": "w2"
+    },
+    {
+     "who": "gran",
+     "do": "morph",
+     "glow": 1.0,
+     "at": "w2",
+     "dur": 0.2
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.4,
+      9.6,
+      5.3
+     ],
+     "target": [
+      6.0,
+      6.0,
+      5.0
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     "w2",
+     0.35
+    ]
+   ],
+   "text": "And his grandma?"
+  },
+  {
+   "set": "field",
+   "look": "day",
+   "grade": "vivid",
+   "place": {
+    "gran": [
+     11.0,
+     -24.0,
+     90
+    ],
+    "maxh": [
+     16.5,
+     -20.0,
+     90
+    ],
+    "titan": [
+     17.0,
+     -28.0,
+     90
+    ]
+   },
+   "props": [
+    {
+     "prop": "potato",
+     "pos": [
+      0.0,
+      -24.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "giant potato",
+     "scale": 4.0,
+     "hide": "w9"
+    },
+    {
+     "prop": "fries_pile",
+     "pos": [
+      0.0,
+      -24.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "french fries",
+     "show": "w9",
+     "path": [
+      [
+       "w9",
+       0.0,
+       -24.0,
+       0,
+       0.0,
+       0,
+       0.325
+      ],
+      [
+       "w9+0.18",
+       0.0,
+       -24.0,
+       0,
+       0.0,
+       0,
+       1.4560000000000002
+      ],
+      [
+       "w9+0.32",
+       0.0,
+       -24.0,
+       0,
+       0.0,
+       0,
+       1.3
+      ]
+     ],
+     "scale": 1.3
+    },
+    {
+     "prop": "laser_beams",
+     "pos": [
+      10.3,
+      -24.0,
+      5.05
+     ],
+     "yaw": 90,
+     "name": "lasers",
+     "opts": {
+      "L": 9.0
+     },
+     "show": "w3",
+     "hide": "w9",
+     "path": [
+      [
+       "w3",
+       10.3,
+       -24.0,
+       90,
+       5.05,
+       -10
+      ],
+      [
+       "w9",
+       10.3,
+       -24.0,
+       96,
+       5.05,
+       -10
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "gran",
+     "do": "face",
+     "face": "laser_eyes",
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "morph",
+     "glow": 1.0,
+     "at": 0.0,
+     "dur": 0.1
+    },
+    {
+     "who": "maxh",
+     "do": "shock",
+     "at": "w9+0.1"
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w9+0.2"
+    }
+   ],
+   "fx": [
+    [
+     "w6",
+     "dust",
+     {
+      "pos": [
+       3.0,
+       -24.0,
+       4.0
+      ],
+      "n": 6,
+      "size": 1.6,
+      "spread": 4.0,
+      "color": "#9ca3af"
+     }
+    ],
+    [
+     "w9",
+     "sparkle",
+     {
+      "pos": [
+       0.0,
+       -24.0,
+       3.5
+      ],
+      "n": 12,
+      "area": 5.0,
+      "color": "#ffd23f",
+      "size": 1.6
+     }
+    ],
+    [
+     "w9",
+     "dust",
+     {
+      "pos": [
+       0.0,
+       -24.0,
+       2.0
+      ],
+      "n": 12,
+      "size": 2.6,
+      "spread": 8.0,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      6.0,
+      6.5
+     ],
+     "target": [
+      7.0,
+      -24.0,
+      4.6
+     ],
+     "fov": 60,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "cam": [
+      20.0,
+      2.0,
+      9.0
+     ],
+     "target": [
+      6.0,
+      -22.0,
+      4.0
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w9",
+     "SIZZLE!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "laser",
+     "w3",
+     0.6
+    ],
+    [
+     "laser",
+     "w3+1.1",
+     0.5
+    ],
+    [
+     "sizzle",
+     "w6",
+     0.6,
+     1.4
+    ],
+    [
+     "potato_poof_big",
+     "w9",
+     0.8
+    ]
+   ],
+   "text": "She used her laser eyes to cook the giant potato.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "field",
+   "look": "day",
+   "grade": "vivid",
+   "life": [
+    4,
+    3
+   ],
+   "place": {
+    "maxh": [
+     -6.0,
+     -10.0,
+     30
+    ],
+    "titan": [
+     6.0,
+     -10.0,
+     -30
+    ],
+    "gran": [
+     -2.0,
+     -8.0,
+     10
+    ],
+    "c1": [
+     -12.0,
+     -14.0,
+     60
+    ],
+    "c2": [
+     11.0,
+     -15.0,
+     -60
+    ],
+    "c3": [
+     -14.0,
+     -6.0,
+     40
+    ],
+    "c4": [
+     14.0,
+     -6.0,
+     -40
+    ],
+    "c5": [
+     2.0,
+     -6.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "fries_pile",
+     "pos": [
+      0.0,
+      -24.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "french fries",
+     "scale": 1.3
+    },
+    {
+     "prop": "banner2",
+     "pos": [
+      0.0,
+      -40.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "free fries banner",
+     "opts": {
+      "image": "free_fries",
+      "w": 16.0,
+      "h": 3.7,
+      "top": 16.0
+     }
+    },
+    {
+     "prop": "confetti",
+     "pos": [
+      0.0,
+      -12.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "confetti",
+     "opts": {
+      "w": 40,
+      "d": 24,
+      "h": 20,
+      "n": 240
+     },
+     "anim": {
+      "fall": [
+       [
+        "w2",
+        4.2
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "maxh",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.2
+    },
+    {
+     "who": "c1",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.30000000000000004
+    },
+    {
+     "who": "c2",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.4
+    },
+    {
+     "who": "c3",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.5
+    },
+    {
+     "who": "c4",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.6000000000000001
+    },
+    {
+     "who": "c5",
+     "do": "eat",
+     "item": "fries_box",
+     "at": 0.7000000000000001
+    },
+    {
+     "who": "titan",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": [
+      "maxh",
+      "gran"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "cam": [
+      30.0,
+      50.0,
+      30.0
+     ],
+     "target": [
+      0.0,
+      -18.0,
+      4.0
+     ],
+     "fov": 60,
+     "move": "pull",
+     "amount": 0.2
+    }
+   ],
+   "texts": [
+    [
+     "w4",
+     "FREE FRIES!",
+     1.2
+    ]
+   ],
+   "sfx": [
+    [
+     "cheer",
+     0.0,
+     0.6
+    ],
+    [
+     "party_horn",
+     "w2",
+     0.4
+    ],
+    [
+     "fireworks",
+     "w7",
+     0.4
+    ]
+   ],
+   "text": "The entire town enjoyed free french fries for the next six months."
+  }
+ ]
+}

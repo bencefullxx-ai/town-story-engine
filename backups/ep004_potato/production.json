@@ -1,0 +1,22 @@
+{
+ "video": "ep004_potato",
+ "events": [
+  {
+   "kind": "render",
+   "at": "2026-12-01 08:23:41",
+   "job_seconds": 479,
+   "engine": "eevee",
+   "quality": "preview",
+   "frames_seconds": 276
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-01 08:24:42",
+   "passed": false
+  }
+ ],
+ "gpu_total": {
+  "seconds": 0,
+  "usd": 0
+ }
+}

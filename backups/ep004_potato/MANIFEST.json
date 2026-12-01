@@ -1,0 +1,53 @@
+{
+  "video": "ep004_potato",
+  "made": "2026-12-01 08:24:42",
+  "pod": "2p917p7x4z5bdk",
+  "files": {
+    "plan.json": {
+      "bytes": 92370,
+      "sha256": "0d9480a6f91371d746838e2d01997f3a1b7d4a1fd6be85ed7504de1a946538e5"
+    },
+    "production.json": {
+      "bytes": 325,
+      "sha256": "505c299c77ac9257aac63056ae515bf1d9b440ff9473acbdf91fd3090279de4f"
+    },
+    "qc.json": {
+      "bytes": 1819,
+      "sha256": "c28a49d73adf9342272864e3e18544912a5982ef3aa2bc7f5c6d9794d1061590"
+    },
+    "script.txt": {
+      "bytes": 2743,
+      "sha256": "9652a2c854b52174bd3a5d0c829efe07e396d9ad726bb60e2dbe29ff9050f5ce"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 23816,
+      "sha256": "17af961cfdd65e81c6f0a7b64d6eb2df62e1444cc6e8acb501131d1980b874ea"
+    },
+    "voice.json": {
+      "bytes": 77,
+      "sha256": "2688e2337515221e2c167a349fea10f69a42d2bacfef5c8f119943b2fc4b0cbf"
+    },
+    "audio/music.wav": {
+      "bytes": 22179884,
+      "sha256": "c1ca6e8b8a3d0b32061a5dcb13228b205edfbb3a0e6de87c447c8fbd50ebadd4"
+    },
+    "audio/vo.wav": {
+      "bytes": 10946140,
+      "sha256": "79c38238b73916d40360a85426581e18dbb9ae627a8c8433ed398614269413fe"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 226712,
+      "sha256": "1eaa181a5bd6eef6e90e8808fc7cf84f99e525dd0b3c04c6de7f3570b4d527f1"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep004_potato/out.mp4",
+    "bytes": 33188835,
+    "sha256": "ffb1808a0d3b49235cdff073c8e87726c4a30ed164378e4156706a26db55d4ea",
+    "check": "h264 540x960 + aac audio, 115.5 s, decodes cleanly"
+  }
+}
