@@ -27,3 +27,6 @@ tse_known_hosts
 # Episode deliverables: the video and thumbnail are delivered to the user, not published in this public repository
 Episode_*/*.mp4
 Episode_*/Thumbnail.png
+
+# sample videos (big files, kept on this computer only)
+Samples/*.mp4
