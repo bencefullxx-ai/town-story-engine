@@ -1,0 +1,22 @@
+{
+ "video": "ep003_moon",
+ "events": [
+  {
+   "kind": "render",
+   "at": "2026-12-01 01:19:35",
+   "job_seconds": 524,
+   "engine": "eevee",
+   "quality": "preview",
+   "frames_seconds": 274
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-01 01:21:12",
+   "passed": false
+  }
+ ],
+ "gpu_total": {
+  "seconds": 0,
+  "usd": 0
+ }
+}

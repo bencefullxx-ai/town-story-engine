@@ -1,0 +1,49 @@
+{
+  "video": "ep003_moon",
+  "made": "2026-12-01 01:21:12",
+  "pod": "2p917p7x4z5bdk",
+  "files": {
+    "plan.json": {
+      "bytes": 55480,
+      "sha256": "e5f5011cf83d576d1de69f1560e854e80a8d30e69d9a4299653d6c2921862056"
+    },
+    "production.json": {
+      "bytes": 323,
+      "sha256": "d2021aa5b3416c729d5bb18a6f80564a0493e209e438b1afb2c17558914a0ff8"
+    },
+    "qc.json": {
+      "bytes": 1732,
+      "sha256": "0354fd0788efaeb7a59ae57f3fe1bb75160eb3d4c47f214141f3f62f796a26f9"
+    },
+    "script.txt": {
+      "bytes": 3050,
+      "sha256": "3e4354015defd4bbd4def994cecf94b2884f20015a6db17cb21284e4f3a203bb"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 26253,
+      "sha256": "30a02c9ced947ed37aa3424fdc428b764adcd16366d755b5aa78dafcda2087b8"
+    },
+    "voice.json": {
+      "bytes": 77,
+      "sha256": "14b9c683b6f4d9607ccbabc7dd2861e21a12a38c9973090b4ee719683d2b855f"
+    },
+    "audio/vo.wav": {
+      "bytes": 11588440,
+      "sha256": "6b688e673e0e85c604909358af0992c24c94a67b418635659e53c80b1706a11b"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 146038,
+      "sha256": "2b07043c8fccccebd0455a40f8e47e91f46053193766b8302455bd09fa40fe56"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep003_moon/out.mp4",
+    "bytes": 134219645,
+    "sha256": "8575f6eac723857558c3091aa0532b7739a9ad4117660912f6fd5bb10582f483",
+    "check": "h264 540x960 + aac audio, 122.4 s, decodes cleanly"
+  }
+}

@@ -1,0 +1,4384 @@
+{
+ "fps": 30,
+ "captions": "reference3",
+ "grade": "cinematic",
+ "ambience": true,
+ "tail": 1.7,
+ "highlight": [
+  "moon",
+  "midnight",
+  "11:55",
+  "1986",
+  "Emily",
+  "blinking",
+  "gone",
+  "teddy",
+  "vanished",
+  "Jake",
+  "eyes",
+  "sky",
+  "disappeared",
+  "egg",
+  "crack",
+  "run",
+  "your"
+ ],
+ "cast": {
+  "kid": "theo",
+  "gran": "grandma",
+  "nb": "gary",
+  "emily": "emma",
+  "mom": "mom",
+  "dad": "dad",
+  "o1": "officer",
+  "o2": "officer2",
+  "o3": "officer3",
+  "v1": "fogg",
+  "v2": "doctor",
+  "mayor": "mayor",
+  "worker": "pizza_guy",
+  "w2": "lunchlady",
+  "jake": "remy",
+  "grandpa": "teacher",
+  "c1": "nora",
+  "c2": "red",
+  "c3": "ivy",
+  "c4": "dad_rain",
+  "c5": "ben",
+  "c6": "tess",
+  "r1": "jax",
+  "r2": "mia",
+  "r3": "dex",
+  "r4": "rosa",
+  "r5": "kai"
+ },
+ "beats": [
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    4,
+    1
+   ],
+   "place": {
+    "kid": [
+     14.0,
+     5.6,
+     90
+    ],
+    "gran": [
+     16.0,
+     1.6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "run",
+     "to": [
+      -6.0,
+      5.6
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "gran",
+     "do": "run",
+     "to": [
+      -4.0,
+      1.6
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "kid",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "at": "w7"
+    },
+    {
+     "who": "gran",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    }
+   ],
+   "moon": {
+    "eyes": [
+     [
+      "w9",
+      0.0
+     ],
+     [
+      "w9+0.15",
+      0.35
+     ],
+     [
+      "w9+0.6",
+      0.0
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": [
+      "kid",
+      "gran"
+     ],
+     "size": "wide",
+     "height": "ground",
+     "az": 35,
+     "follow": true,
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      0.0,
+      6.0,
+      3.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 14,
+     "move": "push",
+     "amount": 0.08
+    }
+   ],
+   "texts": [],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.45
+    ],
+    [
+     "wind",
+     0.0,
+     0.3,
+     3.6
+    ],
+    [
+     "moon_blink",
+     "w9",
+     0.5
+    ]
+   ],
+   "text": "In this town, nobody is allowed to look at the moon after midnight."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    3,
+    1
+   ],
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      -24.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "clock",
+     "opts": {
+      "image": "clock_1155",
+      "w": 3.6,
+      "h": 1.66,
+      "top": 8.6
+     }
+    },
+    {
+     "prop": "siren_pole",
+     "pos": [
+      10.0,
+      -13.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "alarm",
+     "anim": {
+      "alarm": [
+       [
+        "w6",
+        99.0
+       ]
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      10.0,
+      4.5
+     ],
+     "target": [
+      -4.0,
+      -18.0,
+      7.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -24.0,
+      -3.0,
+      7.6
+     ],
+     "target": [
+      -24.0,
+      -12.6,
+      7.8
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w6",
+     "cam": [
+      14.0,
+      -3.5,
+      1.4
+     ],
+     "target": [
+      10.0,
+      -13.0,
+      11.5
+     ],
+     "fov": 58,
+     "move": "hold"
+    },
+    {
+     "at": "w9",
+     "cam": [
+      70.0,
+      90.0,
+      75.0
+     ],
+     "target": [
+      0.0,
+      -20.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.06
+    }
+   ],
+   "texts": [
+    [
+     "w7",
+     "WEEE-OOO",
+     1.4
+    ]
+   ],
+   "sfx": [
+    [
+     "clock_tick",
+     "w4",
+     0.4
+    ],
+    [
+     "town_siren",
+     "w6",
+     0.55,
+     4.0
+    ]
+   ],
+   "text": "Every night, at exactly 11:55, an alarm goes off across the entire town."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "nb": [
+     37.0,
+     -27.0,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "curtains",
+     "pos": [
+      28.0,
+      -35.4,
+      3.6
+     ],
+     "yaw": 0,
+     "name": "curtains",
+     "anim": {
+      "close": [
+       [
+        "w1",
+        "w2+0.5"
+       ]
+      ],
+      "dark": [
+       "w9+0.00"
+      ]
+     }
+    },
+    {
+     "prop": "curtains",
+     "pos": [
+      44.0,
+      -35.4,
+      3.6
+     ],
+     "yaw": 0,
+     "name": "curtains",
+     "anim": {
+      "close": [
+       [
+        "w2",
+        "w3+0.5"
+       ]
+      ],
+      "dark": [
+       "w9+0.12"
+      ]
+     }
+    },
+    {
+     "prop": "curtains",
+     "pos": [
+      28.0,
+      -35.4,
+      12.9
+     ],
+     "yaw": 0,
+     "name": "curtains",
+     "anim": {
+      "close": [
+       [
+        "w1",
+        "w2+0.5"
+       ]
+      ],
+      "dark": [
+       "w9+0.24"
+      ]
+     }
+    },
+    {
+     "prop": "curtains",
+     "pos": [
+      36.0,
+      -35.4,
+      12.9
+     ],
+     "yaw": 0,
+     "name": "curtains",
+     "anim": {
+      "close": [
+       [
+        "w2",
+        "w3+0.5"
+       ]
+      ],
+      "dark": [
+       "w9+0.36"
+      ]
+     }
+    },
+    {
+     "prop": "curtains",
+     "pos": [
+      44.0,
+      -35.4,
+      12.9
+     ],
+     "yaw": 0,
+     "name": "curtains",
+     "anim": {
+      "close": [
+       [
+        "w1",
+        "w2+0.5"
+       ]
+      ],
+      "dark": [
+       "w9+0.48"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "nb",
+     "do": "walk",
+     "to": [
+      37.0,
+      -33.4
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "nb",
+     "do": "hide",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      36.0,
+      6.0,
+      8.0
+     ],
+     "target": [
+      36.0,
+      -36.0,
+      9.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "cam": [
+      72.0,
+      7.0,
+      5.0
+     ],
+     "target": [
+      30.0,
+      -30.0,
+      9.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "curtain_swish",
+     "w1",
+     0.45
+    ],
+    [
+     "curtain_swish",
+     "w2+0.2",
+     0.35
+    ],
+    [
+     "door_slam",
+     "w5",
+     0.45
+    ],
+    [
+     "lock_click",
+     "w6",
+     0.5
+    ],
+    [
+     "lamp_off",
+     "w9",
+     0.35
+    ]
+   ],
+   "text": "Everyone closes their curtains, locks their doors and turns off their lights."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      -6.0,
+      13.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "rule",
+     "opts": {
+      "image": "sign_moon_rule_old",
+      "w": 3.6,
+      "h": 2.57,
+      "top": 7.0
+     }
+    }
+   ],
+   "not_shown": {
+    "exist": "an old rule sign: the rule is old"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      1.0,
+      4.4
+     ],
+     "target": [
+      -6.0,
+      13.4,
+      5.6
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh_deep",
+     "w5",
+     0.6
+    ]
+   ],
+   "text": "But this rule didn\u2019t always exist.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    0,
+    1
+   ],
+   "grade": "flashback_bw",
+   "place": {
+    "emily": [
+     -39.0,
+     4.0,
+     -60
+    ]
+   },
+   "props": [
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      -35.0,
+      4.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "ball",
+     "path": [
+      [
+       0.0,
+       -37.0,
+       4.8,
+       0,
+       0.0,
+       0
+      ],
+      [
+       1.0,
+       -33.0,
+       5.5,
+       0,
+       0.0,
+       300
+      ],
+      [
+       2.2,
+       -36.5,
+       3.4,
+       0,
+       0.0,
+       600
+      ],
+      [
+       3.4,
+       -34.0,
+       6.0,
+       0,
+       0.0,
+       900
+      ],
+      [
+       4.4,
+       -35.5,
+       5.0,
+       0,
+       0.0,
+       1000
+      ]
+     ]
+    }
+   ],
+   "do": [
+    {
+     "who": "emily",
+     "do": "hop",
+     "at": 0.4
+    },
+    {
+     "who": "emily",
+     "do": "hop",
+     "at": 1.3
+    },
+    {
+     "who": "emily",
+     "do": "walk",
+     "to": [
+      -36.0,
+      4.6
+     ],
+     "at": 1.9
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "emily",
+     "do": "turn",
+     "yaw": 175,
+     "at": "w12"
+    },
+    {
+     "who": "emily",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "worried",
+     "at": "w13"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      34.0,
+      24.0
+     ],
+     "target": [
+      -36.0,
+      -8.0,
+      2.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.08
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -26.0,
+      16.0,
+      3.4
+     ],
+     "target": [
+      -36.0,
+      4.0,
+      2.4
+     ],
+     "fov": 46,
+     "move": "hold"
+    },
+    {
+     "at": "w12",
+     "cam": [
+      -36.0,
+      -7.0,
+      1.0
+     ],
+     "target": [
+      -36.0,
+      4.4,
+      4.4
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.25,
+     5.7
+    ],
+    [
+     "hit_soft_light",
+     1.0,
+     0.3
+    ],
+    [
+     "hit_soft_light",
+     3.4,
+     0.3
+    ]
+   ],
+   "text": "Back in 1986, a little girl named Emily was playing outside when she noticed something strange."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback_bw",
+   "moon": {
+    "flicker": [
+     "w2",
+     "w3+0.05"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -36.0,
+      4.0,
+      3.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 13,
+     "move": "push",
+     "amount": 0.08
+    }
+   ],
+   "sfx": [
+    [
+     "moon_blink",
+     "w2",
+     0.6
+    ],
+    [
+     "moon_blink",
+     "w3+0.05",
+     0.5
+    ]
+   ],
+   "text": "The moon was blinking.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback_bw",
+   "place": {
+    "emily": [
+     -36.0,
+     4.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "run",
+     "to": [
+      -36.0,
+      -16.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "shock",
+     "at": 0.0
+    }
+   ],
+   "not_shown": {
+    "home": "she runs up to her house's porch"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -31.0,
+      -27.0,
+      3.4
+     ],
+     "target": [
+      -36.0,
+      -6.0,
+      2.6
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.35
+    ]
+   ],
+   "text": "She ran home and told her parents.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "grade": "flashback_bw",
+   "place": {
+    "mom": [
+     -3.0,
+     -9.2,
+     0
+    ],
+    "dad": [
+     3.0,
+     -9.2,
+     0
+    ],
+    "emily": [
+     0.6,
+     -4.6,
+     165
+    ]
+   },
+   "seated": {
+    "mom": "sofa1",
+    "dad": "sofa3"
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "emily",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 168,
+      "rarm.raise": -6,
+      "head.nod": -18
+     },
+     "face": "worried",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      8.0,
+      5.2
+     ],
+     "target": [
+      0.0,
+      -7.6,
+      2.8
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "crowd_murmur",
+     0.0,
+     0.1,
+     0.9
+    ]
+   ],
+   "text": "They didn\u2019t believe her.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "oliver_bedroom",
+   "look": "room_warm",
+   "grade": "flashback_bw",
+   "place": {
+    "mom": [
+     5.0,
+     3.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "not_shown": {
+    "gone": "the empty bed: she is gone"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      13.0,
+      6.2
+     ],
+     "target": [
+      -4.0,
+      -4.0,
+      2.8
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "gasp",
+     "w4",
+     0.5
+    ],
+    [
+     "stinger",
+     "w5",
+     0.3
+    ]
+   ],
+   "text": "But the next morning, Emily was gone.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "grade": "flashback_bw",
+   "place": {
+    "o1": [
+     -24.0,
+     6.0,
+     90
+    ],
+    "o2": [
+     -6.0,
+     -5.0,
+     -60
+    ],
+    "o3": [
+     8.0,
+     6.5,
+     120
+    ]
+   },
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -14.0,
+      -3.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "police",
+     "opts": {
+      "night": false
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      16.0,
+      4.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "police2",
+     "opts": {
+      "night": false
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "o1",
+     "do": "walk",
+     "to": [
+      -34.0,
+      6.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "o2",
+     "do": "walk",
+     "to": [
+      -2.0,
+      -12.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "o3",
+     "do": "pose",
+     "pose": "point",
+     "at": 0.3
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      34.0,
+      20.0
+     ],
+     "target": [
+      -8.0,
+      -4.0,
+      2.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "siren_far",
+     0.0,
+     0.3,
+     1.4
+    ],
+    [
+     "radio",
+     0.2,
+     0.25
+    ]
+   ],
+   "text": "The police searched everywhere."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    1,
+    1
+   ],
+   "grade": "flashback_bw",
+   "place": {
+    "o1": [
+     -22.0,
+     -3.5,
+     120
+    ]
+   },
+   "props": [
+    {
+     "prop": "teddy_bear",
+     "pos": [
+      -30.0,
+      0.8,
+      0.0
+     ],
+     "yaw": 25,
+     "name": "teddy"
+    }
+   ],
+   "do": [
+    {
+     "who": "o1",
+     "do": "walk",
+     "to": [
+      -28.2,
+      -0.8
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "o1",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 40,
+      "head.nod": 24,
+      "rarm.swing": 70
+     },
+     "face": "worried",
+     "at": "w7"
+    }
+   ],
+   "not_shown": {
+    "street": "the bear lies on the road of Maple Street"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -30.0,
+      17.0,
+      4.0
+     ],
+     "target": [
+      -28.0,
+      -1.0,
+      1.6
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -30.6,
+      4.6,
+      0.9
+     ],
+     "target": [
+      -30.0,
+      0.6,
+      1.1
+     ],
+     "fov": 42,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.2,
+     2.7
+    ],
+    [
+     "sad",
+     "w5",
+     0.2
+    ]
+   ],
+   "text": "All they found was her teddy bear lying in the middle of the street."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback_bw",
+   "place": {
+    "o1": [
+     12.0,
+     3.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "hold",
+     "item": "flashlight",
+     "at": 0.0
+    },
+    {
+     "who": "o1",
+     "do": "walk",
+     "to": [
+      -6.0,
+      2.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "o1",
+     "do": "turn",
+     "yaw": 176,
+     "at": "w9"
+    },
+    {
+     "who": "o1",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "shock",
+     "at": "w10"
+    }
+   ],
+   "moon": {
+    "move": [
+     [
+      "w11",
+      -110,
+      -500,
+      250
+     ],
+     [
+      "end",
+      -70,
+      -330,
+      190
+     ]
+    ],
+    "glow": [
+     [
+      "w11",
+      1.0
+     ],
+     [
+      "end",
+      1.3
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "o1",
+     "size": "wide",
+     "height": "chest",
+     "az": 35,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "o1",
+     "size": "wide",
+     "height": "ground",
+     "az": -40,
+     "follow": true
+    },
+    {
+     "at": "w9",
+     "cam": [
+      -6.0,
+      -8.5,
+      1.2
+     ],
+     "target": [
+      -6.0,
+      2.5,
+      4.2
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w11",
+     "cam": [
+      -6.5,
+      5.0,
+      3.2
+     ],
+     "target": [
+      -80.0,
+      -400.0,
+      215.0
+     ],
+     "fov": 22,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.3,
+     5.6
+    ],
+    [
+     "heartbeat",
+     "w9",
+     0.45
+    ],
+    [
+     "moon_rumble",
+     "w11",
+     0.5,
+     2.6
+    ]
+   ],
+   "text": "Three days later, a police officer investigating her disappearance noticed the moon moving toward him.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "grade": "flashback_bw",
+   "place": {
+    "o1": [
+     -6.0,
+     2.5,
+     176
+    ]
+   },
+   "props": [
+    {
+     "prop": "flashlight",
+     "pos": [
+      -6.4,
+      2.0,
+      0.15
+     ],
+     "yaw": 70,
+     "name": "flashlight",
+     "show": "w1"
+    }
+   ],
+   "do": [
+    {
+     "who": "o1",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "o1",
+     "do": "hide",
+     "at": "w1"
+    }
+   ],
+   "moon": {
+    "move": [
+     [
+      0.0,
+      -70,
+      -330,
+      190
+     ]
+    ]
+   },
+   "flashes": [
+    [
+     "w1",
+     0.95,
+     "#ffffff"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      -10.5,
+      3.0
+     ],
+     "target": [
+      -6.0,
+      2.5,
+      2.8
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     "w1",
+     0.55
+    ],
+    [
+     "whoosh_deep",
+     "w1",
+     0.4
+    ]
+   ],
+   "text": "He disappeared too.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "grade": "flashback_bw",
+   "place": {
+    "v1": [
+     17.6,
+     -9.8,
+     195
+    ],
+    "v2": [
+     22.4,
+     -9.6,
+     160
+    ]
+   },
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      20.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "missing",
+     "opts": {
+      "image": "missing_wall",
+      "w": 5.8,
+      "h": 3.99,
+      "top": 6.6
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "v1",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    },
+    {
+     "who": "v2",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "not_shown": {
+    "vanished": "the wall of twelve MISSING posters"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      20.0,
+      3.2,
+      4.4
+     ],
+     "target": [
+      20.0,
+      -12.6,
+      4.7
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     0.0,
+     0.3
+    ],
+    [
+     "stinger",
+     "w3",
+     0.3
+    ]
+   ],
+   "text": "Within a week, twelve people had vanished."
+  },
+  {
+   "set": "town_hall",
+   "look": "day",
+   "grade": "flashback_bw",
+   "place": {
+    "mayor": [
+     0.0,
+     -7.4,
+     0
+    ],
+    "c1": [
+     -6.0,
+     4.0,
+     180
+    ],
+    "c2": [
+     -2.0,
+     5.0,
+     180
+    ],
+    "c3": [
+     3.0,
+     4.5,
+     180
+    ],
+    "c4": [
+     7.0,
+     5.0,
+     180
+    ],
+    "c5": [
+     -4.0,
+     8.0,
+     180
+    ],
+    "c6": [
+     1.0,
+     8.5,
+     180
+    ]
+   },
+   "props": [
+    {
+     "prop": "podium",
+     "pos": [
+      0.0,
+      -5.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "podium"
+    },
+    {
+     "prop": "banner2",
+     "pos": [
+      0.0,
+      -12.0,
+      2.4
+     ],
+     "yaw": 0,
+     "name": "banner",
+     "opts": {
+      "image": "banner_moon_rule"
+     },
+     "anim": {
+      "unroll": [
+       [
+        "w1",
+        "w4"
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": "point",
+     "face": "angry",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      22.0,
+      9.5
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      6.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "mic_feedback",
+     0.0,
+     0.2
+    ],
+    [
+     "crowd_murmur",
+     0.3,
+     0.25,
+     1.9
+    ]
+   ],
+   "text": "The mayor introduced an emergency rule.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "grade": "flashback_bw",
+   "place": {
+    "worker": [
+     -9.6,
+     11.8,
+     230
+    ],
+    "w2": [
+     -2.6,
+     10.6,
+     150
+    ]
+   },
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      -6.0,
+      13.4,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "rule",
+     "opts": {
+      "image": "sign_moon_rule",
+      "w": 3.6,
+      "h": 2.57,
+      "top": 7.0
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "worker",
+     "do": "hold",
+     "item": "hammer",
+     "at": 0.0
+    },
+    {
+     "who": "worker",
+     "do": "loop",
+     "kind": "swat",
+     "at": 0.2,
+     "until": "w4"
+    },
+    {
+     "who": "w2",
+     "do": "pose",
+     "pose": "point",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.0,
+      1.4,
+      4.4
+     ],
+     "target": [
+      -6.0,
+      13.4,
+      5.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "hammer",
+     0.3,
+     0.4
+    ],
+    [
+     "hammer",
+     0.8,
+     0.4
+    ],
+    [
+     "hammer",
+     1.3,
+     0.35
+    ]
+   ],
+   "text": "Nobody could look at the moon after midnight."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    7,
+    3
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -70.0,
+      80.0,
+      64.0
+     ],
+     "target": [
+      0.0,
+      -16.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.06
+    }
+   ],
+   "sfx": [
+    [
+     "bird",
+     0.2,
+     0.25
+    ],
+    [
+     "bird",
+     1.1,
+     0.2
+    ]
+   ],
+   "text": "For forty years, the town was peaceful."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -40.0,
+      70.0,
+      50.0
+     ],
+     "target": [
+      -40.0,
+      -160.0,
+      70.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.08
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     "w1",
+     0.45
+    ],
+    [
+     "wind",
+     0.0,
+     0.3,
+     0.9
+    ]
+   ],
+   "text": "Until last night."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     3.0,
+     -3.4,
+     -18
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      14.0,
+      6.0
+     ],
+     "target": [
+      0.5,
+      -4.0,
+      3.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      1.2,
+      4.6,
+      4.6
+     ],
+     "target": [
+      3.0,
+      -3.4,
+      4.2
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "legend": "the legend (the rule everyone obeys)",
+    "fake": "his smug face"
+   },
+   "sfx": [
+    [
+     "ui_pop",
+     "w9",
+     0.25
+    ]
+   ],
+   "text": "A teenager named Jake decided to prove that the legend was fake.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     0.0,
+     -47.0,
+     166
+    ]
+   },
+   "raised": {
+    "jake": 27.35
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 118,
+      "rarm.raise": -8,
+      "head.nod": -6
+     },
+     "face": "smug",
+     "at": "w8"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      -80.0,
+      33.0
+     ],
+     "target": [
+      0.0,
+      -47.0,
+      28.0
+     ],
+     "fov": 50,
+     "move": "hold"
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -3.0,
+      -57.0,
+      31.0
+     ],
+     "target": [
+      0.0,
+      -47.0,
+      29.6
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w9",
+     "REC",
+     1.6
+    ]
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.35,
+     2.8
+    ],
+    [
+     "ui_toggle",
+     "w9",
+     0.4
+    ]
+   ],
+   "text": "He climbed onto his roof with his phone and started recording.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     0.0,
+     -47.0,
+     166
+    ]
+   },
+   "raised": {
+    "jake": 27.35
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 118,
+      "rarm.raise": -8,
+      "head.nod": -6
+     },
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      -33.0,
+      33.5
+     ],
+     "target": [
+      -30.0,
+      -180.0,
+      90.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.4,
+     1.4
+    ]
+   ],
+   "text": "At first, nothing happened.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     0.0,
+     -47.0,
+     166
+    ]
+   },
+   "raised": {
+    "jake": 27.35
+   },
+   "moon": {
+    "turn": [
+     [
+      0.0,
+      -80.0
+     ],
+     [
+      "end",
+      0.0
+     ]
+    ],
+    "eyes": [
+     [
+      0.0,
+      0.04
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -44.0,
+      30.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 14,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "moon_rumble",
+     0.0,
+     0.4,
+     2.3
+    ],
+    [
+     "heartbeat",
+     "w4",
+     0.35
+    ]
+   ],
+   "text": "Then the moon slowly turned toward him.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     0.0,
+     -47.0,
+     166
+    ]
+   },
+   "raised": {
+    "jake": 27.35
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": "w4"
+    }
+   ],
+   "moon": {
+    "eyes": [
+     [
+      0.0,
+      0.04
+     ],
+     [
+      "w1",
+      0.04
+     ],
+     [
+      "w3",
+      1.0
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -44.0,
+      30.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 11,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -2.2,
+      -53.5,
+      30.4
+     ],
+     "target": [
+      0.0,
+      -47.0,
+      29.9
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "eyes_open",
+     "w1",
+     0.6
+    ],
+    [
+     "heartbeat",
+     "w2",
+     0.5
+    ],
+    [
+     "horror_hit",
+     "w3",
+     0.35
+    ]
+   ],
+   "text": "Two enormous eyes opened on its surface.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -0.5,
+     -6.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "run",
+     "to": [
+      7.6,
+      5.4
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "turn",
+     "yaw": 200,
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -5.0,
+      15.0,
+      6.2
+     ],
+     "target": [
+      2.0,
+      0.0,
+      3.2
+     ],
+     "fov": 58,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w5",
+     "CLICK!",
+     1.0
+    ]
+   ],
+   "sfx": [
+    [
+     "door_slam",
+     "w4",
+     0.55
+    ],
+    [
+     "lock_click",
+     "w5",
+     0.6
+    ],
+    [
+     "heartbeat",
+     0.0,
+     0.4
+    ]
+   ],
+   "text": "Jake ran inside and locked every door.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -2.0,
+     -90
+    ]
+   },
+   "seated": {
+    "jake": "bed"
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.6,
+      8.0,
+      4.8
+     ],
+     "target": [
+      -7.6,
+      -2.0,
+      3.2
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "BZZZ BZZZ",
+     1.3
+    ]
+   ],
+   "sfx": [
+    [
+     "phone_buzz",
+     "w2",
+     0.6
+    ]
+   ],
+   "text": "But his phone started vibrating.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      12.0,
+      -1.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "phone",
+     "opts": {
+      "image": "phone_photo"
+     }
+    }
+   ],
+   "not_shown": {
+    "number": "the phone screen says Unknown number",
+    "picture": "the photo on the phone screen"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      7.4,
+      2.9
+     ],
+     "target": [
+      12.0,
+      -1.0,
+      2.9
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w1",
+     0.4
+    ],
+    [
+     "heartbeat",
+     0.4,
+     0.3
+    ]
+   ],
+   "text": "He received a picture from an unknown number.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "street_night",
+   "place": {
+    "jake": [
+     -7.9,
+     -2.0,
+     -90
+    ]
+   },
+   "seated": {
+    "jake": "bed"
+   },
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      12.0,
+      -1.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "phone",
+     "opts": {
+      "image": "phone_photo"
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      5.2,
+      3.4
+     ],
+     "target": [
+      12.0,
+      -1.0,
+      3.4
+     ],
+     "fov": 36,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -5.4,
+      1.8,
+      4.4
+     ],
+     "target": [
+      -7.9,
+      -2.0,
+      4.3
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "not_shown": {
+    "photograph": "the photo on the phone screen",
+    "roof": "the photo shows him on the roof"
+   },
+   "sfx": [
+    [
+     "stinger",
+     "w5",
+     0.35
+    ]
+   ],
+   "text": "It was a photograph of himself standing on the roof.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.4,
+      -46.6,
+      118.0
+     ],
+     "target": [
+      0.0,
+      -47.0,
+      27.0
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "whisper",
+     0.0,
+     0.35
+    ],
+    [
+     "drone",
+     0.0,
+     0.3,
+     1.0
+    ]
+   ],
+   "text": "Taken from the sky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "lights": [
+    [
+     "w1",
+     "off",
+     0.16,
+     "right"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      44.0,
+      6.5,
+      4.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      5.0
+     ],
+     "fov": 55,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "lamp_off",
+     "w1",
+     0.4
+    ],
+    [
+     "lamp_off",
+     "w2",
+     0.35
+    ],
+    [
+     "lamp_off",
+     "w3",
+     0.35
+    ]
+   ],
+   "text": "Suddenly, every streetlight went out."
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "jake": [
+     11.0,
+     -1.0,
+     90
+    ],
+    "grandpa": [
+     -2.6,
+     -12.0,
+     125
+    ]
+   },
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       "w7",
+       "w8+0.2",
+       "w10"
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "run",
+     "to": [
+      3.0,
+      -5.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "grandpa",
+     "do": "hold",
+     "item": "hammer",
+     "at": 0.0
+    },
+    {
+     "who": "grandpa",
+     "do": "loop",
+     "kind": "swat",
+     "at": 0.0
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      10.0,
+      6.2
+     ],
+     "target": [
+      1.0,
+      -7.0,
+      4.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      3.0,
+      -3.2,
+      5.6
+     ],
+     "target": [
+      -4.4,
+      -12.8,
+      5.4
+     ],
+     "fov": 48,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "hammer",
+     "w7",
+     0.5
+    ],
+    [
+     "hammer",
+     "w8+0.2",
+     0.5
+    ],
+    [
+     "hammer",
+     "w10",
+     0.5
+    ]
+   ],
+   "text": "Jake ran downstairs and found his grandfather boarding up the windows.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "jake": [
+     2.4,
+     -7.6,
+     60
+    ],
+    "grandpa": [
+     -2.0,
+     -9.4,
+     -50
+    ]
+   },
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "grandpa",
+     "do": "hold",
+     "item": "newspaper",
+     "at": "w2"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      7.0,
+      4.6
+     ],
+     "target": [
+      0.0,
+      -8.8,
+      3.6
+     ],
+     "fov": 52,
+     "move": "hold"
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -0.4,
+      -3.0,
+      4.4
+     ],
+     "target": [
+      -2.0,
+      -9.4,
+      3.8
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     "w2",
+     0.5
+    ]
+   ],
+   "text": "His grandfather pulled out an old newspaper from 1986.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "prop": "poster",
+     "pos": [
+      9.0,
+      -13.6,
+      3.0
+     ],
+     "yaw": 0,
+     "name": "newspaper",
+     "opts": {
+      "image": "newspaper_1986",
+      "w": 1.9,
+      "h": 2.53
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -9.6,
+      4.3
+     ],
+     "target": [
+      9.0,
+      -13.6,
+      4.27
+     ],
+     "fov": 36,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     0.0,
+     0.3
+    ]
+   ],
+   "text": "The headline read:",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "prop": "poster",
+     "pos": [
+      9.0,
+      -13.6,
+      3.0
+     ],
+     "yaw": 0,
+     "name": "newspaper",
+     "opts": {
+      "image": "newspaper_1986",
+      "w": 1.9,
+      "h": 2.53
+     }
+    }
+   ],
+   "not_shown": {
+    "disappeared": "the headline says it",
+    "scientists": "the headline says it"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -11.3,
+      5.0
+     ],
+     "target": [
+      9.0,
+      -13.6,
+      5.0
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     0.0,
+     0.35
+    ],
+    [
+     "drone",
+     0.2,
+     0.25,
+     2.2
+    ]
+   ],
+   "text": "\u201cScientists confirm the moon has disappeared.\u201d",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "jake": [
+     2.4,
+     -7.6,
+     60
+    ],
+    "grandpa": [
+     -2.0,
+     -9.4,
+     -50
+    ]
+   },
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": "headscrub",
+     "face": "sus",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.2,
+      -4.6,
+      4.4
+     ],
+     "target": [
+      2.4,
+      -7.6,
+      4.3
+     ],
+     "fov": 42,
+     "move": "hold"
+    }
+   ],
+   "text": "Jake was confused.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "jake": [
+     -1.0,
+     -8.6,
+     165
+    ],
+    "grandpa": [
+     -4.6,
+     -9.0,
+     200
+    ]
+   },
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "not_shown": {
+    "looking": "they stare at the boarded window, then the moon"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.6,
+      3.6,
+      5.2
+     ],
+     "target": [
+      -5.2,
+      -13.0,
+      6.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    },
+    {
+     "at": "w7",
+     "cam": [
+      0.0,
+      6.0,
+      3.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 12,
+     "move": "push",
+     "amount": 0.14
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.3,
+     3.7
+    ],
+    [
+     "wind",
+     0.0,
+     0.2,
+     3.7
+    ]
+   ],
+   "text": "If the moon disappeared forty years ago, what had everyone been looking at?",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "jake": [
+     0.0,
+     -6.0,
+     -70
+    ],
+    "grandpa": [
+     -3.4,
+     -7.4,
+     -60
+    ]
+   },
+   "props": [
+    {
+     "prop": "planks",
+     "pos": [
+      -6.0,
+      -13.5,
+      4.0
+     ],
+     "yaw": 0,
+     "name": "windows",
+     "anim": {
+      "nail": [
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "face": "terror",
+     "at": "w2+0.1"
+    }
+   ],
+   "not_shown": {
+    "front": "the door on the right wall",
+    "door": "the knock on the door on the right wall"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      10.5,
+      6.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -7.0,
+      3.8
+     ],
+     "fov": 54,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "KNOCK KNOCK",
+     1.3
+    ]
+   ],
+   "sfx": [
+    [
+     "knock3",
+     "w3",
+     0.7
+    ]
+   ],
+   "text": "Then someone knocked on the front door.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "emily": [
+     0.5,
+     -29.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -35.0,
+      3.4
+     ],
+     "target": [
+      0.5,
+      -27.0,
+      3.0
+     ],
+     "fov": 64,
+     "move": "push",
+     "amount": 0.06
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.35,
+     2.3
+    ],
+    [
+     "creak",
+     0.2,
+     0.25
+    ]
+   ],
+   "text": "A little girl stood outside, holding a teddy bear.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "emily": [
+     0.5,
+     -29.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.4,
+      -32.6,
+      3.5
+     ],
+     "target": [
+      0.5,
+      -29.4,
+      3.6
+     ],
+     "fov": 40,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     0.0,
+     0.35
+    ]
+   ],
+   "text": "It was Emily.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "jake": [
+     -2.0,
+     -31.6,
+     -50
+    ],
+    "emily": [
+     2.0,
+     -29.6,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "hold",
+     "item": "missing_poster",
+     "at": 0.0
+    },
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "jake",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "not_shown": {
+    "aged": "the 1986 MISSING poster next to her: the same face"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.4,
+      -21.0,
+      3.8
+     ],
+     "target": [
+      0.0,
+      -31.0,
+      3.4
+     ],
+     "fov": 48,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     0.0,
+     0.3
+    ]
+   ],
+   "text": "She hadn\u2019t aged a single day.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "jake": [
+     -2.0,
+     -31.6,
+     -50
+    ],
+    "emily": [
+     2.0,
+     -29.6,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      -22.0,
+      4.4
+     ],
+     "target": [
+      0.0,
+      -30.8,
+      3.4
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "text": "Jake asked her where she had been.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "emily": [
+     0.5,
+     -29.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "emily",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 168,
+      "rarm.raise": -6,
+      "head.nod": -18
+     },
+     "face": "neutral",
+     "at": "w1"
+    }
+   ],
+   "moon": {
+    "move": [
+     [
+      0.0,
+      60.0,
+      480.0,
+      210.0
+     ]
+    ]
+   },
+   "not_shown": {
+    "pointed": "she points straight up at the sky"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.2,
+      -34.6,
+      1.4
+     ],
+     "target": [
+      0.5,
+      -26.0,
+      6.4
+     ],
+     "fov": 62,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.3,
+     1.3
+    ]
+   ],
+   "text": "She pointed toward the sky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "emily": [
+     0.5,
+     -29.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.3,
+      -31.8,
+      3.5
+     ],
+     "target": [
+      0.5,
+      -29.4,
+      3.6
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "whisper",
+     0.0,
+     0.5
+    ]
+   ],
+   "text": "Then she whispered:",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "emily": [
+     0.5,
+     -29.4,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    },
+    {
+     "who": "emily",
+     "do": "face",
+     "face": "creepy_smile1",
+     "at": "w4"
+    }
+   ],
+   "not_shown": {
+    "egg": "the moon cracks open next (the reveal)"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.4,
+      -31.2,
+      3.55
+     ],
+     "target": [
+      0.5,
+      -29.4,
+      3.6
+     ],
+     "fov": 34,
+     "move": "push",
+     "amount": 0.18
+    }
+   ],
+   "sfx": [
+    [
+     "whisper",
+     0.0,
+     0.6
+    ],
+    [
+     "heartbeat",
+     "w3",
+     0.5
+    ]
+   ],
+   "text": "\u201cIt\u2019s not a moon. It\u2019s an egg.\u201d",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "jake": [
+     -2.2,
+     -27.0,
+     170
+    ],
+    "emily": [
+     2.2,
+     -26.4,
+     175
+    ]
+   },
+   "do": [
+    {
+     "who": "jake",
+     "do": "pose",
+     "pose": {
+      "head.nod": -34,
+      "torso.pitch": -6
+     },
+     "face": "terror",
+     "at": "w4"
+    },
+    {
+     "who": "emily",
+     "do": "hold",
+     "item": "teddy",
+     "at": 0.0,
+     "arm": "down"
+    }
+   ],
+   "moon": {
+    "crack": [
+     [
+      "w1",
+      0.0
+     ],
+     [
+      "w4+0.4",
+      1.0
+     ]
+    ],
+    "shake": [
+     [
+      "w1",
+      "w5",
+      2.5
+     ]
+    ],
+    "glow": [
+     [
+      "w1",
+      1.0
+     ],
+     [
+      "end",
+      1.3
+     ]
+    ]
+   },
+   "flashes": [
+    [
+     "w1",
+     0.6,
+     "#fff1c9"
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      4.0,
+      3.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 14,
+     "move": "push",
+     "amount": 0.1
+    },
+    {
+     "at": "w5",
+     "cam": [
+      12.0,
+      2.0,
+      1.4
+     ],
+     "target": [
+      -34.0,
+      -150.0,
+      66.0
+     ],
+     "fov": 62,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "moon_crack",
+     "w1",
+     0.85
+    ],
+    [
+     "boom",
+     "w1",
+     0.45
+    ]
+   ],
+   "text": "Suddenly, a massive crack appeared across the moon.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "moon": {
+    "crack": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "widen": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      "end",
+      2.8
+     ]
+    ],
+    "shake": [
+     [
+      0.0,
+      "end",
+      3.5
+     ]
+    ],
+    "glow": [
+     [
+      0.0,
+      1.3
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      4.0,
+      3.0
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 9,
+     "move": "push",
+     "amount": 0.12
+    }
+   ],
+   "sfx": [
+    [
+     "moon_rumble",
+     0.0,
+     0.7,
+     1.8
+    ]
+   ],
+   "text": "Something inside began moving.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "siren_pole",
+     "pos": [
+      10.0,
+      -13.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "alarm",
+     "anim": {
+      "alarm": [
+       [
+        0.0,
+        99.0
+       ]
+      ]
+     }
+    }
+   ],
+   "moon": {
+    "crack": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "widen": [
+     [
+      0.0,
+      2.8
+     ]
+    ],
+    "glow": [
+     [
+      0.0,
+      1.3
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      15.0,
+      2.0,
+      1.3
+     ],
+     "target": [
+      6.0,
+      -16.0,
+      12.5
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "texts": [
+    [
+     "w2",
+     "WEEE-OOO",
+     1.4
+    ]
+   ],
+   "sfx": [
+    [
+     "town_siren",
+     0.0,
+     0.6,
+     4.4
+    ]
+   ],
+   "text": "The town\u2019s emergency alarm went off."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "r1": [
+     44.0,
+     -27.0,
+     180
+    ],
+    "r2": [
+     28.0,
+     -27.5,
+     180
+    ],
+    "r3": [
+     72.0,
+     -28.0,
+     180
+    ],
+    "r4": [
+     56.0,
+     26.0,
+     0
+    ],
+    "r5": [
+     20.0,
+     27.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "siren_pole",
+     "pos": [
+      10.0,
+      -13.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "alarm",
+     "anim": {
+      "alarm": [
+       [
+        0.0,
+        99.0
+       ]
+      ]
+     }
+    }
+   ],
+   "do": [
+    {
+     "who": "r1",
+     "do": "run",
+     "to": [
+      26.0,
+      -3.2399999999999998
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "r2",
+     "do": "run",
+     "to": [
+      10.0,
+      -3.3
+     ],
+     "at": 0.1
+    },
+    {
+     "who": "r3",
+     "do": "run",
+     "to": [
+      54.0,
+      -3.36
+     ],
+     "at": 0.2
+    },
+    {
+     "who": "r4",
+     "do": "run",
+     "to": [
+      38.0,
+      3.12
+     ],
+     "at": 0.30000000000000004
+    },
+    {
+     "who": "r5",
+     "do": "run",
+     "to": [
+      2.0,
+      3.2399999999999998
+     ],
+     "at": 0.4
+    },
+    {
+     "who": "r1",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "r2",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "r3",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "r4",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "r5",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "moon": {
+    "crack": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "widen": [
+     [
+      0.0,
+      2.8
+     ]
+    ],
+    "glow": [
+     [
+      0.0,
+      1.3
+     ]
+    ]
+   },
+   "not_shown": {
+    "curtains": "this time they run out of their houses"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      80.0,
+      6.0,
+      6.0
+     ],
+     "target": [
+      36.0,
+      -12.0,
+      5.0
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "town_siren_far",
+     0.0,
+     0.4,
+     2.5
+    ],
+    [
+     "door_slam",
+     0.2,
+     0.3
+    ],
+    [
+     "scream_far",
+     0.6,
+     0.3
+    ]
+   ],
+   "text": "But this time, it wasn\u2019t telling people to close their curtains.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "lamps": "off",
+   "place": {
+    "r1": [
+     40.0,
+     0.0,
+     90
+    ]
+   },
+   "followers": [
+    {
+     "leader": "r1",
+     "n": 12,
+     "cols": 3,
+     "gap": 4.4,
+     "back": 4.0,
+     "row": 5.0,
+     "gait": "run"
+    }
+   ],
+   "do": [
+    {
+     "who": "r1",
+     "do": "run",
+     "to": [
+      -4.0,
+      0.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "r1",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "moon": {
+    "crack": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "widen": [
+     [
+      0.0,
+      2.8
+     ]
+    ],
+    "glow": [
+     [
+      0.0,
+      1.3
+     ]
+    ]
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      40.0,
+      34.0,
+      30.0
+     ],
+     "target": [
+      16.0,
+      0.0,
+      2.0
+     ],
+     "fov": 58,
+     "move": "hold"
+    }
+   ],
+   "sfx": [
+    [
+     "scream_far",
+     0.0,
+     0.5
+    ],
+    [
+     "town_siren_far",
+     0.0,
+     0.35,
+     1.4
+    ]
+   ],
+   "text": "It was telling them to run.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "pine_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      5.0,
+      2.2
+     ],
+     "target": [
+      -40.0,
+      -6.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.35,
+     1.0
+    ]
+   ],
+   "text": "And the strangest part?"
+  },
+  {
+   "set": "pine_street",
+   "look": "street_night",
+   "life": [
+    0,
+    0
+   ],
+   "moon": {
+    "crack": [
+     [
+      0.0,
+      1.0
+     ]
+    ],
+    "widen": [
+     [
+      0.0,
+      2.2
+     ]
+    ],
+    "glow": [
+     [
+      0.0,
+      1.25
+     ]
+    ],
+    "eyes": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      "w9",
+      0.0
+     ],
+     [
+      "w9+0.25",
+      1.0
+     ]
+    ]
+   },
+   "not_shown": {
+    "your": "the last shot turns to the viewer: the moon over another town opens its eye"
+   },
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.0,
+      8.0,
+      2.4
+     ],
+     "target": [
+      -40.0,
+      -150.0,
+      70.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w7",
+     "cam": [
+      8.0,
+      8.0,
+      2.4
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 13,
+     "move": "push",
+     "amount": 0.12
+    },
+    {
+     "at": "w9+0.6",
+     "cam": [
+      8.0,
+      8.0,
+      2.4
+     ],
+     "target": [
+      -110.0,
+      -500.0,
+      250.0
+     ],
+     "fov": 8,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.0,
+     0.4
+    ],
+    [
+     "moon_rumble",
+     "w3",
+     0.4,
+     2.0
+    ],
+    [
+     "eyes_open",
+     "w9",
+     0.6
+    ],
+    [
+     "horror_hit",
+     "w9+0.25",
+     0.6
+    ]
+   ],
+   "text": "Tonight, the same crack appeared on the moon above your town."
+  }
+ ]
+}
