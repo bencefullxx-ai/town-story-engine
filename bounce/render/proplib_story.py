@@ -187,6 +187,10 @@ def animate(root, anim, fps):
     props' own (proplib_ep001.animate: unroll, spin, flip)."""
     P = _parts(root)
     f = lambda t: int(round(t * fps)) + 1                                # noqa: E731
+    import proplib_ep006
+    if any(k.startswith("pup_") for k in P) or "puddle" in P:          # Episode 006 dogs / the black drip: their
+        proplib_ep006.animate(root, anim, fps, P)                       # keys (look, jump, sit...) are their own
+        return
     import proplib_ep001
     proplib_ep001.animate(root, anim, fps, P)
     import proplib_ep003
@@ -195,7 +199,6 @@ def animate(root, anim, fps):
     proplib_ep004.animate(root, anim, fps, P)
     import proplib_ep005
     proplib_ep005.animate(root, anim, fps, P)
-    import proplib_ep006
     proplib_ep006.animate(root, anim, fps, P)
     for t, part, on in anim.get("show", []):
         for o in P.get(part, []):
