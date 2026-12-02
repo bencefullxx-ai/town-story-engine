@@ -36,7 +36,16 @@ Read this first after a context compaction or a restart, then continue from "Nex
       louder than Episode 005's 12), local audio-only mix OK (164.87 s, -14.4 LUFS, peak -4 dB, 414 sound events)
 - [x] Text deliverables in Episode_006/: SCRIPT, CAPTIONS.srt (sentences), CAPTIONS_ONSCREEN.srt (phrases), NARRATION
       wav, YouTube / TikTok / Instagram texts
-- [ ] GPU final (scratchpad gpu_ep006.py <log> final; pods 86q, xrf, ukd, sm5, 2p9; guard $0.78)
+- [x] GPU final: all five pods busy -> new pod `zkc11kucowsh1r` (user: "U can create a new pod just do the video";
+      host approved), 1080x1920 30 fps, 4946 frames, $0.51; QC 15/15
+- [x] Review of every half-second: 7 shots repaired (police car through the lens at 1 s / 76 s, Lucky under the
+      captions at 33 s / 49 s, caption over the letter at 73 s, chase camera through a parked car at 135.5 s, Max
+      barely in the town-edge shot at 142 s) -> CPU stills -> remote_gpu/fix_segments.py (SPENT guard on the episode
+      total) $0.12 -> splice_segments.py -> QC 15/15 again; GPU total **$0.63**; all pods EXITED, none deleted
+- [x] Delivery: Episode_006/DanBloxStory_EP006_FINAL.mp4 (87.8 MB, two-pass, no cut to black, ends on the dawn
+      scene) + MASTER (162 MB) + THUMBNAIL + REPORT + script / captions / narration / titles
+
+**DONE** (2026-12-02).
 - [ ] GPU final (<= $0.80; fall back to new pods if the usual are busy), QC, review every shot, deliver
 
 ## Line timings
@@ -108,7 +117,7 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Spend
 
-- ElevenLabs ~2,450 characters. GPU $0.00.
+- ElevenLabs ~2,450 characters. GPU $0.63 (final $0.51 + 7-shot repair $0.12, pod zkc11kucowsh1r at $0.57/h).
 
 ## Lessons (this episode)
 
@@ -119,7 +128,4 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-GPU final running/finished? Check pods (status fields only). If a render was cut off: `make_video.py pod finish
-ep006_pets` (settings runpod.pod_id must name that pod), then put pod_id back to ukdjbax8mkfe71 and remove the
-temporary RUNPOD_JUPYTER_TOKEN from keys.env. Then QC, review every shot (fix_segments + splice if needed), delivery
-encode just under 90 MB (NO cut to black), thumbnail, report, CLAUDE.md Episode 006 toolkit, commit, push.
+Nothing: Episode 006 is delivered. Not published (the user publishes); the soundtrack rights are still to be confirmed.

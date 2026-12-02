@@ -1,0 +1,126 @@
+DanBloxStory - Episode 006: In This Town, You're Not Allowed to Have Pets
+Production report (2026-12-02)
+================================================================
+
+FINAL VIDEO
+  file:        Episode_006/DanBloxStory_EP006_FINAL.mp4 (87.8 MB, the phone copy: just under 90 MB)
+  master:      Episode_006/DanBloxStory_EP006_MASTER.mp4 (162.0 MB, full quality, with the 7 repaired shots)
+  duration:    164.87 s (2:44.87) - your brief: about 2:45-3:00 without stretching the story
+  picture:     1080x1920 native (rendered at 1080x1920, no upscale), 30 fps, 4946 frames, H.264 High, yuv420p, 9:16
+  sound:       aac, 48000 Hz, 2 channels
+  ending:      NO cut to black, no end card, no 'to be continued': the last scene (Max beside Lucky, hundreds
+               of dogs pouring into town at dawn, the creatures running away) plays to the last frame with the
+               narration and the music (music fades over the last 3 s on the picture).
+
+STORY
+  Your plot and reveals, in order: the no-pets law and a pet taken away (hook, first second: a police officer
+  carrying a crying kid's puppy to a police car past the NO PETS ALLOWED sign) -> Max finds Lucky in the rain
+  -> bonding -> the clue (Lucky barks at the door at 2 AM, never at Mom, hides when Dad walks past) -> the mayor
+  staring at the house -> the letter -> the police raid -> Lucky bites Dad's hand: black liquid -> Dad's face
+  changes -> the creature -> the street full of creatures, every house without a pet -> the mayor's
+  explanation ("Because animals can see what we really are.") -> the chase -> the dogs at the edge of town.
+  + Added for heart and clarity (your plot unchanged): Lucky follows Max everywhere and sleeps at the end of his bed;
+  + the planted clue (Lucky never barks at Mom, hides and shakes when Dad walks past) pays off at the bite;
+  + red and blue police lights through every window; neighbours, teachers and even the police chasing them;
+  + the closing line "And now, the dogs were taking their town back." over the dogs pouring into town.
+
+SCENES AND CAMERA
+  62 scenes (one per narration line), 91 camera shots, 5 places: maple_street, dining_room, jake_bedroom, living_room, town_edge.
+  Framing of the shots with people: wide 65 %, medium 29 %, close 7 % (house rule 60 / 30 / 10), plus 17
+  shots of Lucky alone, signs and the letter. Looks: sunny town, rainy dusk (rain + thunder), warm bedroom,
+  dark blue night, red / blue police lights through the windows, the creature reveal, dawn gold at the town edge.
+
+CHARACTERS
+  Max (orange hoodie), Lucky (the same golden puppy in every scene; blue collar from the moment he is named;
+  walks, runs, tilts his head, barks, growls, jumps, shivers, sleeps, protects Max), the Mayor (top hat, purple
+  suit; white glowing eyes and fangs at the reveal), Mom, Dad -> the imposter creature (grey skin, glowing white
+  eyes, long arms, claws), the same creature design for the neighbours, the teacher, the police and the lunch
+  lady; police officers; the crying kid in the hook.
+
+NARRATOR AND VOICES
+  Your cloned ElevenLabs voice "Roblox" (eleven_multilingual_v2, speed 0.95, your settings), word-exact timings.
+  ElevenLabs worked, so no fallback was used. The Mayor and Max: free Microsoft voices, levelled to the narrator.
+  ~2,450 ElevenLabs characters (credits) for the voice test + the full narration (every line cached).
+
+MUSIC AND SOUND
+  Signature soundtrack v2 (assets/music/DanBloxStory_background_v2.mp3) at 10.5 dB under the voice
+  (Episode 005: 12 dB) = a little louder, as asked; it still dips 4 dB under every spoken word. Seamless loop
+  (2 jumps on a bar line), 3 s fade on the last frames. Its commercial rights are NOT confirmed yet: please
+  confirm them before publishing.
+  Layers kept separate: narration | soundtrack | sound effects (mixed with FFmpeg, nothing over the narrator).
+  Synced effects: rain, thunder, barks, whimper, growl, knocks, footsteps, sirens, the drip, the transformation,
+  bone cracks, the creature's scream, the creatures shrieking, the chase heartbeat, the pack of dogs, riser /
+  swell for the final build (11 new sounds synthesised in code: audio_tools/ep006_sounds.py).
+  audio_mix: 164.87 s, -14.4 LUFS, true peak -3.8 dBTP, no clipping; voice -15.6 dB RMS, music bed -29.7 dB, 414 synced sound events
+
+CAPTIONS
+  Yellow with a thick black outline, lower-middle (~70 % height), readable on a phone, in short phrases (122
+  on-screen phrases, never one word at a time except Max's single-word line "Why?"), timed from the voice.
+  Files: Episode_006/DanBloxStory_EP006_CAPTIONS.srt (one cue per sentence, for upload) and
+  Episode_006/DanBloxStory_EP006_CAPTIONS_ONSCREEN.srt (exactly the phrases burned into the video).
+
+GPU / RENDER TIME / COST
+  2026-12-02 10:35  final          pod zkc11kucowsh1r    ~$0.511
+  2026-12-02 10:57  fix (7 beats)  pod zkc11kucowsh1r  NVIDIA RTX PRO 4000 Blackwell  ~$0.122
+  gpu_note: the five existing pods were all busy (their machines' GPUs rented by others); with your OK a new pod zkc11kucowsh1r (same RTX PRO 4000 Blackwell, EU-RO-1, $0.57/h) was created and its address approved
+  TOTAL GPU cost: about $0.63 (pod uptime x $0.57/h), within the automatic limit of $0.80 (guard $0.78).
+  No GPU preview: every shot was reviewed on CPU stills (6 rounds) instead. Pods stopped afterwards, none deleted.
+  No other paid services, purchases or subscriptions.
+
+QUALITY CONTROL (the finished MP4)
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 164.87 s (minimum 61 s; the timeline says 164.87 s)
+  [OK ] frames: 4946 frames (164.87 s at 30 fps); the timeline needs 4946
+  [OK ] decode: clean
+  [OK ] black: none
+  [OK ] static: none
+  [OK ] flash: none
+  [OK ] story: complete story (62 lines, 453 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 10.4 s after the last word
+  [OK ] hook: first word at 0.04 s
+  [OK ] audio: -14.4 LUFS, true peak -3.8 dBTP, no long silences
+  [OK ] captions: 453/453 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 5 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg, qc_sheet_04.jpg, qc_sheet_05.jpg
+  result: PASSED (15 checks)
+  [OK ] staging check: make_video.py check 0 problems (2 picture waivers: the line 'Dogs, cats, birds, even fish'
+        shows the NO PETS sign with the crossed-out animals; 'He had always wanted a dog' is a wish)
+  [OK ] framing: see SCENES AND CAMERA above (after the repairs)
+  [OK ] every half-second of the first render reviewed; 7 shots repaired (below), the repaired moments checked again
+  [OK ] delivery file: H.264 High 1080x1920 30 fps, 4946 frames, AAC 48 kHz stereo, -14.4 LUFS, black-frame scan 0
+
+PROBLEMS AND HOW THEY WERE SOLVED
+  1. All 5 existing GPU pods busy -> new pod on a free machine (your permission), render 26 min of frames + finishing, $0.51.
+  2. First-render review found 7 short problems: the police car driving through the lens (1 s and 76 s), Lucky hidden under the captions (33 s, 49 s), the caption on top of the letter's text (73 s), the chase camera passing through a parked car (135.5 s), Max barely in the town-edge shot (142 s). Fixed by moving those cameras, checked on CPU stills, redrawn on the GPU (7 shots, 589 frames, $0.12) and spliced frame-exact (remote_gpu/fix_segments.py + bounce/tools/splice_segments.py).
+  3. Night raid was too dark to read on the first CPU stills -> brighter raid_night look + red/blue police light inside the rooms.
+  4. Characters faced away from each other in the living room, the carried puppy stood upright, creatures stood outside the narrow 9:16 frame -> facings, a level carry and creatures placed in depth.
+  5. A rubble pit appeared under running feet -> the renderer only digs a pit below -0.25 studs now.
+  6. Captions flashed single words ("Dogs" / "cats") -> lists and lead-in words merge; at most two caption lines.
+
+REMAINING ISSUES / NOTES
+  - The signature soundtrack's commercial rights are still NOT confirmed: please confirm before publishing.
+  - Two picture waivers (not real problems): 'Dogs, cats, birds, even fish' shows the NO PETS sign's crossed-out animals; 'He had always wanted a dog' is a wish.
+  - The under-the-bed shot (53-54 s) is dark on purpose (Lucky hiding); the dad's walk-in is brief.
+  - I cannot hear audio: please listen to the narrator, the Mayor's and Max's voices, the music level and the sounds.
+
+FILES (Episode_006/)
+  DanBloxStory_EP006_CAPTIONS.srt                     0.0 MB
+  DanBloxStory_EP006_CAPTIONS_ONSCREEN.srt            0.0 MB
+  DanBloxStory_EP006_FINAL.mp4                       87.8 MB
+  DanBloxStory_EP006_MASTER.mp4                     162.0 MB
+  DanBloxStory_EP006_NARRATION.wav                   14.9 MB
+  DanBloxStory_EP006_REPORT.txt                       0.0 MB
+  DanBloxStory_EP006_SCRIPT.txt                       0.0 MB
+  DanBloxStory_EP006_THUMBNAIL.png                    1.4 MB
+  Instagram_Caption.txt                               0.0 MB
+  TikTok_Caption.txt                                  0.0 MB
+  YouTube_Title_Description.txt                       0.0 MB
+  Project / source: examples/ep006_pets/ (script.txt, voice.json, make_plan.py, PRODUCTION_STATE.md),
+  render/proplib_ep006.py, render/setlib/town_edge.*, bounce/tools/make_ep006_papers.py, audio_tools/ep006_sounds.py;
+  working folder with the stems and the plan: bounce/clips/ep006_pets/ (audio/vo.wav, music_signature.wav, ...).
+
+GIT: everything committed and pushed to branch claude/wizardly-davinci-kmi77o (commit "EP006: delivered"); the
+  videos, wavs and the thumbnail are git-ignored on purpose (this repository is public), so they stay in Episode_006/.
+
+NOT DONE ON PURPOSE: nothing was published, uploaded or scheduled anywhere.
