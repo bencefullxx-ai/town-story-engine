@@ -250,15 +250,26 @@ def build_caps(plan, tm, clip=None):
             cur.append(k)
         if cur:
             clauses.append(cur)
+        merged = []                               # a list ("Dogs, cats, birds") reads as one phrase, not word flashes
+        for cl in clauses:
+            if (merged and (len(merged[-1]) <= 2 and len(merged[-1]) + len(cl) <= 5 or       # a lone lead-in word
+                            len(merged[-1]) == 1 and len(cl) <= 9) and cl[0] not in starts  # ("Suddenly,") too
+                    and not _re.search(r"[.!?]$", words[merged[-1][-1]])
+                    and times[cl[0]][0] - times[merged[-1][-1]][1] < 0.5):
+                merged[-1] = merged[-1] + cl
+            else:
+                merged.append(cl)
+        clauses = merged
         weak = {"a", "an", "the", "to", "of", "in", "at", "on", "his", "her", "your", "my", "and", "but", "or", "was",
                 "were", "is", "for", "with", "every", "it", "that", "their", "our", "as", "had", "have"}
         chunks = []
-        for cl in clauses:                        # a clause of up to 5 words stays whole; longer ones in balanced
-            n = len(cl)                           # parts of 3-4 words that never end on a little word
-            if n <= 5:
+        for cl in clauses:                        # a clause of up to 6 words stays whole; longer ones in balanced
+            n = len(cl)                           # parts of 3-5 words that never end on a little word
+            chars = sum(len(words[k]) + 1 for k in cl)
+            if n <= 6 and chars <= 32:                # two caption lines at most (~16 letters a line)
                 chunks.append(cl)
                 continue
-            parts = -(-n // 4)
+            parts = max(2, -(-n // 5), -(-chars // 30))
             cuts, prev = [], 0
             for j in range(1, parts):
                 ideal = round(n * j / parts)
@@ -278,7 +289,8 @@ def build_caps(plan, tm, clip=None):
             end = times[ch[-1]][1] + 0.25
             nxt = times[chunks[i + 1][0]][0] if i + 1 < len(chunks) else tm["duration"]
             t1 = nxt if nxt - times[ch[-1]][1] < 0.6 else min(nxt, end)
-            text = " ".join(words[k].strip('".,;:\u201c\u201d').replace("\u2019", "'") for k in ch)
+            text = " ".join((words[k].strip('"\u201c\u201d') if k != ch[-1] else words[k].strip('".,;:\u201c\u201d'))
+                            .replace("\u2019", "'") for k in ch)            # commas kept inside a merged list
             low = {words[k].strip('".,!?;:').lower() for k in ch}
             caps.append([t0, t1, text, "phrase_hl" if low & hl else "phrase"])
     else:
