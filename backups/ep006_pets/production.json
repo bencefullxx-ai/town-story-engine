@@ -1,0 +1,22 @@
+{
+ "video": "ep006_pets",
+ "events": [
+  {
+   "kind": "render",
+   "at": "2026-12-02 10:32:02",
+   "job_seconds": 2862,
+   "engine": "eevee",
+   "quality": "final",
+   "frames_seconds": 1505
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-02 10:34:49",
+   "passed": true
+  }
+ ],
+ "gpu_total": {
+  "seconds": 0,
+  "usd": 0
+ }
+}

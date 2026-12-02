@@ -1,0 +1,7263 @@
+{
+ "fps": 30,
+ "captions": "phrases",
+ "tail": 10.0,
+ "music_db": 10.5,
+ "structure": {
+  "hook": [
+   0,
+   4
+  ],
+  "conflict": [
+   5,
+   27
+  ],
+  "revelation": [
+   28,
+   42
+  ],
+  "twist": [
+   43,
+   55
+  ],
+  "resolution": [
+   56,
+   61
+  ]
+ },
+ "cast": {
+  "max": "max",
+  "max2": "max",
+  "mom": "mom",
+  "dad": "dad",
+  "impdad": "imp_dad",
+  "mayor": "mayor",
+  "cop1": "officer",
+  "cop2": "officer2",
+  "kid": "theo",
+  "c1": "imp_neighbor",
+  "c2": "imp_neighbor2",
+  "c3": "imp_teacher",
+  "c4": "imp_officer",
+  "c5": "imp_officer2",
+  "c6": "imp_lady"
+ },
+ "beats": [
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "cop1": [
+     -18.0,
+     -12.0,
+     90
+    ],
+    "kid": [
+     -26.0,
+     -12.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "cop1",
+     "do": "walk",
+     "to": [
+      -4.0,
+      -12.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "cop1",
+     "do": "hold",
+     "item": "pet_held",
+     "at": 0.0
+    },
+    {
+     "who": "cop1",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "kid",
+     "do": "run",
+     "to": [
+      -12.0,
+      -12.0
+     ],
+     "at": 0.2
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -8
+     },
+     "face": "cry",
+     "at": "w6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      6.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "sign",
+     "opts": {
+      "image": "pet_sign",
+      "w": 3.0,
+      "h": 3.75,
+      "top": 6.4
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      10.0,
+      -4.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "police car",
+     "opts": {
+      "night": false
+     },
+     "path": [
+      [
+       0.0,
+       -50.0,
+       -4.5,
+       0,
+       0.0
+      ],
+      [
+       "w5",
+       10.0,
+       -4.5,
+       0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "siren",
+     0.0,
+     0.5
+    ],
+    [
+     "whimper",
+     "w3",
+     0.6
+    ],
+    [
+     "cry_muffled",
+     "w7",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      -3.0,
+      3.0
+     ],
+     "target": [
+      -8.0,
+      -11.0,
+      3.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w6",
+     "cam": [
+      6.0,
+      -8.3,
+      4.6
+     ],
+     "target": [
+      6.0,
+      -12.6,
+      4.6
+     ],
+     "fov": 66,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "In this town, nobody was allowed to own a pet."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "not_shown": {
+    "dogs": "the NO PETS sign and the town notice show the crossed-out dog, cat, bird and fish"
+   },
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      6.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "sign",
+     "opts": {
+      "image": "pet_sign",
+      "w": 3.0,
+      "h": 3.75,
+      "top": 6.4
+     }
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      -14.0,
+      -12.4,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "poster",
+     "opts": {
+      "image": "pet_poster",
+      "w": 2.6,
+      "h": 3.75,
+      "top": 6.4
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "paper_rustle",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      -6.0,
+      4.8
+     ],
+     "target": [
+      6.0,
+      -12.6,
+      4.8
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.35
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -11.0,
+      -4.0,
+      4.8
+     ],
+     "target": [
+      -14.0,
+      -12.4,
+      4.6
+     ],
+     "fov": 45,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Dogs, cats, birds, even fish were illegal."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "cop1": [
+     -4.0,
+     -12.0,
+     -90
+    ],
+    "cop2": [
+     1.0,
+     -4.5,
+     120
+    ],
+    "kid": [
+     -12.0,
+     -12.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "cop1",
+     "do": "hold",
+     "item": "pet_held",
+     "at": 0.0
+    },
+    {
+     "who": "cop1",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "cop1",
+     "do": "walk",
+     "to": [
+      7.5,
+      -9.8
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "cop2",
+     "do": "point",
+     "xy": [
+      -12.0,
+      -12.0
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -8
+     },
+     "face": "cry",
+     "at": 0.0
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "sob",
+     "at": "w9"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      12.0,
+      -4.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "patrol car",
+     "opts": {
+      "night": false
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "car_door",
+     "w12",
+     0.6
+    ],
+    [
+     "whimper",
+     "w6",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      24.0,
+      -11.0,
+      4.5
+     ],
+     "target": [
+      2.0,
+      -10.5,
+      3.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w9",
+     "cam": [
+      -5.65584549074345,
+      -14.958327832184896,
+      5.0
+     ],
+     "target": [
+      -12.0,
+      -12.0,
+      4.6
+     ],
+     "fov": 48,
+     "move": "hold"
+    }
+   ],
+   "text": "If the police found an animal in your house, they took it away immediately."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "mayor": [
+     -40.0,
+     -13.0,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "head.nod": 6
+     },
+     "face": "smug",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -30.0,
+      2.0,
+      4.5
+     ],
+     "target": [
+      -40.0,
+      -13.0,
+      4.6
+     ],
+     "fov": 38,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "But nobody knew why."
+  },
+  {
+   "set": "maple_street",
+   "look": "rain_dusk",
+   "place": {
+    "max": [
+     -10.0,
+     -12.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      1.5,
+      -12.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "rain",
+     "pos": [
+      3,
+      -24,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rain",
+     "opts": {
+      "w": 40,
+      "d": 26,
+      "h": 26,
+      "n": 752
+     }
+    },
+    {
+     "prop": "cardboard_box",
+     "pos": [
+      4.0,
+      -13.6,
+      0.0
+     ],
+     "yaw": 15,
+     "name": "dog"
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      4.0,
+      -13.6,
+      0.35
+     ],
+     "yaw": 20,
+     "name": "puppy",
+     "opts": {
+      "collar": false
+     },
+     "scale": 0.8,
+     "anim": {
+      "tilt": [
+       [
+        "w6",
+        22
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "rain",
+     0.0,
+     0.8
+    ],
+    [
+     "whimper",
+     "w5",
+     0.7
+    ],
+    [
+     "thunder",
+     0.2,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -2.0,
+      6.0
+     ],
+     "target": [
+      2.0,
+      -13.0,
+      1.5
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w6",
+     "cam": [
+      5.5,
+      -9.5,
+      1.6
+     ],
+     "target": [
+      4.0,
+      -13.6,
+      1.3
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Until one boy found a tiny dog abandoned outside his house.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "max": [
+     -4.0,
+     -12.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "wave",
+     "at": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "bird_1",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.14110472164033183,
+      3.454813220625093,
+      5.5
+     ],
+     "target": [
+      -4.0,
+      -12.0,
+      5.1
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "His name was Max."
+  },
+  {
+   "set": "dining_room",
+   "look": "room",
+   "not_shown": {
+    "dog": "a wish: Max begs his parents for one (the dog arrives two lines later)"
+   },
+   "place": {
+    "max": [
+     0.0,
+     -1.5,
+     180
+    ],
+    "dad": [
+     -4.0,
+     -10.0,
+     0
+    ],
+    "mom": [
+     4.0,
+     -10.0,
+     0
+    ]
+   },
+   "seated": {
+    "dad": "chair2",
+    "mom": "chair4"
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -8
+     },
+     "face": "sad",
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "turn": -20,
+     "at": "w7"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "arms_crossed",
+     "face": "neutral",
+     "at": "w8"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sad",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "plate_1",
+     0.2,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      6.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -5.0,
+      3.5
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -0.5,
+      3.5,
+      6.5
+     ],
+     "target": [
+      -4.0,
+      -10.0,
+      4.2
+     ],
+     "fov": 52,
+     "move": "hold"
+    },
+    {
+     "at": "w13",
+     "cam": [
+      1.0,
+      -12.5,
+      7.6
+     ],
+     "target": [
+      0.0,
+      -1.5,
+      4.5
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "text": "He had always wanted a dog, but his parents refused because of the town's strict rules.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "rain_dusk",
+   "place": {
+    "max": [
+     -12.0,
+     -12.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      1.0,
+      -12.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": -60,
+     "at": "w4"
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 30,
+      "head.nod": 18,
+      "arms.swing": [
+       40,
+       40
+      ]
+     },
+     "face": "shock",
+     "at": "w9"
+    }
+   ],
+   "props": [
+    {
+     "prop": "rain",
+     "pos": [
+      0,
+      -24,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rain",
+     "opts": {
+      "w": 60,
+      "d": 26,
+      "h": 26,
+      "n": 1128
+     }
+    },
+    {
+     "prop": "cardboard_box",
+     "pos": [
+      4.0,
+      -13.6,
+      0.0
+     ],
+     "yaw": 15,
+     "name": "cardboard box"
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      4.0,
+      -13.6,
+      0.35
+     ],
+     "yaw": 20,
+     "name": "puppy",
+     "opts": {
+      "collar": false
+     },
+     "scale": 0.8,
+     "anim": {
+      "tilt": [
+       [
+        "w10",
+        20
+       ]
+      ],
+      "look": [
+       [
+        "w8",
+        -30
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "rain",
+     0.0,
+     0.8
+    ],
+    [
+     "whimper",
+     "w9",
+     0.7
+    ],
+    [
+     "thunder",
+     "w1",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -20.0,
+      4.0,
+      7.0
+     ],
+     "target": [
+      -6.0,
+      -12.0,
+      3.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w6",
+     "cam": [
+      -6.0,
+      -3.0,
+      6.0
+     ],
+     "target": [
+      3.0,
+      -13.0,
+      1.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w11",
+     "cam": [
+      5.6,
+      -10.0,
+      1.4
+     ],
+     "target": [
+      4.0,
+      -13.6,
+      1.2
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "One rainy evening, Max found a little golden puppy hiding inside a cardboard box.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "rain_dusk",
+   "place": {
+    "max": [
+     1.0,
+     -12.2,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 30,
+      "head.nod": 18,
+      "arms.swing": [
+       40,
+       40
+      ]
+     },
+     "face": "sad",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "rain",
+     "pos": [
+      3,
+      -24,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rain",
+     "opts": {
+      "w": 40,
+      "d": 26,
+      "h": 26,
+      "n": 752
+     }
+    },
+    {
+     "prop": "cardboard_box",
+     "pos": [
+      4.0,
+      -13.6,
+      0.0
+     ],
+     "yaw": 15,
+     "name": "box"
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      4.0,
+      -13.6,
+      0.35
+     ],
+     "yaw": 20,
+     "name": "puppy",
+     "opts": {
+      "collar": false
+     },
+     "scale": 0.8,
+     "anim": {
+      "shiver": [
+       [
+        0.0,
+        1.6
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "rain",
+     0.0,
+     0.8
+    ],
+    [
+     "whimper",
+     0.2,
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.6,
+      -9.2,
+      2.2
+     ],
+     "target": [
+      4.0,
+      -13.6,
+      1.2
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "It was freezing and hungry.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "rain_dusk",
+   "place": {
+    "max": [
+     3.0,
+     -13.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "look",
+     "turn": -35,
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      1.0,
+      -28.0
+     ],
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "rain",
+     "pos": [
+      -12,
+      -22,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rain",
+     "opts": {
+      "w": 34,
+      "d": 30,
+      "h": 26,
+      "n": 737
+     }
+    },
+    {
+     "prop": "cardboard_box",
+     "pos": [
+      4.0,
+      -13.6,
+      0.0
+     ],
+     "yaw": 15,
+     "name": "box"
+    }
+   ],
+   "sfx": [
+    [
+     "rain",
+     0.0,
+     0.8
+    ],
+    [
+     "door_open_1",
+     "w5",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -26.0,
+      4.5
+     ],
+     "target": [
+      2.0,
+      -17.0,
+      3.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "So Max secretly brought it home.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "max": [
+     -6.0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      -3.6,
+      2.6,
+      0.0
+     ],
+     "yaw": -60,
+     "name": "puppy",
+     "opts": {
+      "collar": false
+     },
+     "scale": 1.0,
+     "anim": {
+      "tilt": [
+       [
+        "w3",
+        24
+       ]
+      ]
+     },
+     "hide": "w3"
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      -3.6,
+      2.6,
+      0.0
+     ],
+     "yaw": -60,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "tilt": [
+       [
+        "w3",
+        24
+       ],
+       [
+        "w4+0.3",
+        0
+       ]
+      ]
+     },
+     "show": "w3"
+    }
+   ],
+   "fx": [
+    [
+     "w3",
+     "sparkle",
+     {
+      "pos": [
+       -3.6,
+       2.6,
+       1.8
+      ],
+      "n": 6,
+      "area": 1.0,
+      "color": "#ffd23f",
+      "size": 0.5
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "bark_0",
+     "w4",
+     0.6
+    ],
+    [
+     "idea",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.5,
+      10.0,
+      5.0
+     ],
+     "target": [
+      -4.6,
+      2.5,
+      2.6
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "He named the puppy Lucky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "max": [
+     6.0,
+     4.0,
+     90
+    ],
+    "max2": [
+     -7.9,
+     -4.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      -3.0,
+      4.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "hide",
+     "at": "w5"
+    },
+    {
+     "who": "max2",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "max2",
+     "do": "show",
+     "at": "w5"
+    },
+    {
+     "who": "max2",
+     "do": "sleep",
+     "x": -7.9,
+     "y": -4.6,
+     "z": 3.1,
+     "yaw": 0.0,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      9.0,
+      4.5,
+      0.0
+     ],
+     "yaw": 90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "trot": [
+       [
+        0.0,
+        "w4"
+       ]
+      ]
+     },
+     "path": [
+      [
+       0.0,
+       9.0,
+       4.5,
+       90
+      ],
+      [
+       "w4",
+       -1.0,
+       4.8,
+       90
+      ]
+     ],
+     "hide": "w5"
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      -7.0,
+      0.1,
+      3.1
+     ],
+     "yaw": -90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "sleep": [
+       [
+        "w5",
+        "w13+1.0"
+       ]
+      ]
+     },
+     "show": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood_1",
+     0.1,
+     0.4
+    ],
+    [
+     "bark_0",
+     "w2",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      10.0,
+      5.0
+     ],
+     "target": [
+      3.0,
+      4.5,
+      2.2
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -7.9,
+      4.5,
+      10.0
+     ],
+     "target": [
+      -7.9,
+      -3.0,
+      3.2
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Lucky followed him everywhere, and slept at the end of his bed every night.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_warm",
+   "place": {
+    "max": [
+     -1.0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "laugh2",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      1.5,
+      3.5,
+      0.0
+     ],
+     "yaw": -40,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "jump": [
+       [
+        "w1",
+        1.3,
+        0.55
+       ]
+      ],
+      "bark": [
+       "w4"
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "bark_0",
+     "w1",
+     0.6
+    ],
+    [
+     "laugh_family",
+     0.2,
+     0.25
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.5,
+      10.0,
+      7.5
+     ],
+     "target": [
+      0.0,
+      3.0,
+      2.0
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Max had never been so happy.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "max": [
+     -14.0,
+     -11.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "run",
+     "to": [
+      8.0,
+      -11.5
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      -11.0,
+      -11.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "run": [
+       [
+        0.0,
+        "w8"
+       ]
+      ]
+     },
+     "path": [
+      [
+       0.0,
+       -11.0,
+       -11.0,
+       -90
+      ],
+      [
+       "w8",
+       11.0,
+       -11.0,
+       -90
+      ]
+     ]
+    },
+    {
+     "prop": "soccer_ball",
+     "pos": [
+      -9.0,
+      -10.5,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "ball",
+     "path": [
+      [
+       0.0,
+       -9.0,
+       -10.5,
+       0
+      ],
+      [
+       "w8",
+       13.0,
+       -10.5,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "bark_0",
+     "w2",
+     0.5
+    ],
+    [
+     "bark_1",
+     "w6",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      2.0,
+      3.5
+     ],
+     "target": [
+      -6.0,
+      -11.0,
+      2.5
+     ],
+     "fov": 55,
+     "move": "pull",
+     "amount": 0.15
+    },
+    {
+     "at": "w5",
+     "on": "max",
+     "size": "wide",
+     "height": "chest",
+     "az": 40,
+     "follow": true
+    }
+   ],
+   "text": "For the first few days, everything was perfect."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_night",
+   "place": {
+    "max": [
+     -3.0,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": -35,
+     "at": "w3"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      0.5,
+      3.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "look": [
+       [
+        "w2",
+        70
+       ]
+      ],
+      "growl": [
+       [
+        "w3",
+        "w4+0.6"
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "dog_growl",
+     "w3",
+     0.6
+    ],
+    [
+     "drone",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.0,
+      9.0,
+      1.4
+     ],
+     "target": [
+      0.5,
+      3.0,
+      1.2
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.35
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -0.4348489250574845,
+      10.047694655894313,
+      5.8
+     ],
+     "target": [
+      -3.0,
+      3.0,
+      5.3999999999999995
+     ],
+     "fov": 60,
+     "move": "hold"
+    }
+   ],
+   "text": "Until Lucky started acting strangely.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {},
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      12.5,
+      1.5,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "bark": [
+       "w8",
+       "w8+0.6",
+       "w9+0.3",
+       "w10+0.2",
+       "w11"
+      ]
+     }
+    }
+   ],
+   "texts": [
+    [
+     "w3",
+     "2:00 AM",
+     1.6
+    ]
+   ],
+   "sfx": [
+    [
+     "clock_tick_0",
+     0.0,
+     0.5
+    ],
+    [
+     "bark_1",
+     "w8",
+     0.7
+    ],
+    [
+     "bark_1",
+     "w9+0.3",
+     0.7
+    ],
+    [
+     "bark_2",
+     "w11",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      8.0,
+      7.0
+     ],
+     "target": [
+      11.0,
+      0.0,
+      3.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      15.2,
+      5.2,
+      1.8
+     ],
+     "target": [
+      13.2,
+      1.5,
+      1.3
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Every night, at exactly two in the morning, Lucky barked at the front door.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room_night",
+   "place": {
+    "max": [
+     4.0,
+     4.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      9.5,
+      3.8
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sleep",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      12.5,
+      1.5,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "bark": [
+       "w1",
+       "w6"
+      ],
+      "look": [
+       [
+        "w3",
+        -60
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "bark_1",
+     "w1",
+     0.5
+    ],
+    [
+     "step_wood_2",
+     0.1,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      15.0,
+      7.5,
+      5.5
+     ],
+     "target": [
+      7.0,
+      3.0,
+      3.5
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "At first, Max thought it was just a normal dog.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "room",
+   "place": {
+    "mom": [
+     -6.0,
+     2.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      2.0,
+      2.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "happy",
+     "at": 0.2
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      4.0,
+      0.5,
+      0.0
+     ],
+     "yaw": 100,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "tilt": [
+       [
+        "w3",
+        20
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood_1",
+     0.1,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      10.0,
+      8.5,
+      7.0
+     ],
+     "target": [
+      1.0,
+      1.0,
+      2.6
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "But Lucky never barked at his mom.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_night",
+   "place": {
+    "dad": [
+     9.0,
+     4.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      2.0,
+      1.0
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      4.5,
+      -1.0,
+      0.0
+     ],
+     "yaw": -60,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "run": [
+       [
+        "w5",
+        "w7"
+       ]
+      ],
+      "shiver": [
+       [
+        "w9",
+        "w11+0.6"
+       ]
+      ]
+     },
+     "path": [
+      [
+       "w5",
+       4.5,
+       -1.0,
+       100
+      ],
+      [
+       "w7+0.2",
+       -7.6,
+       -1.5,
+       -60
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood_3",
+     "w3",
+     0.5
+    ],
+    [
+     "whimper",
+     "w9",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      9.0,
+      5.5
+     ],
+     "target": [
+      5.0,
+      1.5,
+      2.5
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      -5.0,
+      3.0,
+      0.9
+     ],
+     "target": [
+      -7.6,
+      -1.5,
+      0.7
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "And whenever his dad walked past, Lucky hid under the bed and shook.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_night",
+   "place": {
+    "max": [
+     -2.0,
+     4.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      0.0,
+      -4.6
+     ],
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood_1",
+     0.1,
+     0.4
+    ],
+    [
+     "clock_tick_1",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      7.5,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.5
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "But one night, he looked through the window.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_night",
+   "place": {
+    "max": [
+     0.0,
+     -4.6,
+     180
+    ],
+    "mayor": [
+     -2.0,
+     -30.0,
+     0
+    ]
+   },
+   "raised": {
+    "mayor": -10.7
+   },
+   "sfx": [
+    [
+     "drone",
+     0.0,
+     0.5
+    ],
+    [
+     "wind",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.6,
+      -3.0,
+      5.4
+     ],
+     "target": [
+      -2.0,
+      -30.0,
+      -5.5
+     ],
+     "fov": 30,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "There was a man standing outside.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     2.0,
+     -14.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "head.nod": -30,
+      "torso.pitch": -5
+     },
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.2,
+      -6.0,
+      2.4
+     ],
+     "target": [
+      2.0,
+      -14.0,
+      5.0
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "It was the mayor.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     2.0,
+     -14.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "head.nod": -30,
+      "torso.pitch": -5
+     },
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      16.0,
+      4.0,
+      4.0
+     ],
+     "target": [
+      2.0,
+      -16.0,
+      5.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "text": "He wasn't moving.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     2.0,
+     -14.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "head.nod": -30,
+      "torso.pitch": -5
+     },
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat_0",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.5,
+      -6.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      16.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "He was just staring directly at the house.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room_night",
+   "place": {
+    "max": [
+     0.0,
+     -4.6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": 130,
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      2.6,
+      -2.0,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "growl": [
+       [
+        "w1",
+        "w3+0.6"
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "dog_growl",
+     "w1",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.6,
+      -6.6,
+      1.6
+     ],
+     "target": [
+      2.9,
+      -3.0,
+      1.3
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Then Lucky started growling.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     2.0,
+     -14.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "turn",
+     "yaw": 0,
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "creepy_smile2",
+     "at": "w2"
+    },
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      -30.0,
+      -13.0
+     ],
+     "at": "w4+0.2"
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     "w2",
+     0.5
+    ],
+    [
+     "step_concrete_2",
+     "w4+0.3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      -9.5,
+      5.2
+     ],
+     "target": [
+      2.0,
+      -14.0,
+      4.8
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w4",
+     "cam": [
+      10.0,
+      4.0,
+      4.0
+     ],
+     "target": [
+      -6.0,
+      -13.0,
+      3.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "text": "The mayor slowly smiled, and walked away.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "max": [
+     4.0,
+     -12.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "walk",
+     "to": [
+      6.0,
+      -14.2
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "letter_pet",
+     "at": "w8"
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": 10,
+     "at": "w8"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "worried",
+     "at": "w8+0.3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "puppy",
+     "pos": [
+      2.0,
+      -11.0,
+      0.0
+     ],
+     "yaw": -150,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "tilt": [
+       [
+        "w6",
+        -18
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "door_close_1",
+     0.0,
+     0.3
+    ],
+    [
+     "paper_rustle",
+     "w8",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      19.0,
+      -12.0,
+      5.0
+     ],
+     "target": [
+      5.0,
+      -13.5,
+      3.2
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8",
+     "cam": [
+      7.5,
+      -5.5,
+      5.0
+     ],
+     "target": [
+      6.0,
+      -14.0,
+      4.3
+     ],
+     "fov": 50,
+     "move": "hold"
+    }
+   ],
+   "text": "The next morning, Max found a letter in the mailbox."
+  },
+  {
+   "set": "maple_street",
+   "look": "day",
+   "life": [
+    2,
+    0
+   ],
+   "place": {
+    "max": [
+     6.0,
+     -14.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "poster",
+     "pos": [
+      6.0,
+      -12.7,
+      2.05
+     ],
+     "yaw": 0,
+     "name": "animal letter",
+     "opts": {
+      "image": "pet_letter",
+      "w": 1.7,
+      "h": 2.25
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.4,
+      -7.6,
+      4.3
+     ],
+     "target": [
+      6.0,
+      -12.7,
+      3.9
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "We know you have an animal."
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       -56.0,
+       -3.0,
+       -20,
+       0.0
+      ],
+      [
+       "w5+0.0",
+       -16.0,
+       -3.0,
+       -20,
+       0.0
+      ]
+     ]
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       54.0,
+       3.5,
+       200,
+       0.0
+      ],
+      [
+       "w5+0.3",
+       14.0,
+       3.5,
+       200,
+       0.0
+      ]
+     ]
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     },
+     "path": [
+      [
+       0.0,
+       70.0,
+       -3.0,
+       190,
+       0.0
+      ],
+      [
+       "w5+0.6",
+       30.0,
+       -3.0,
+       190,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "siren",
+     0.0,
+     0.8
+    ],
+    [
+     "tyre_screech",
+     "w5",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      -6.5,
+      2.5
+     ],
+     "target": [
+      -40.0,
+      -1.0,
+      3.0
+     ],
+     "fov": 45,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      0.0,
+      30.0,
+      26.0
+     ],
+     "target": [
+      0.0,
+      -18.0,
+      2.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "text": "That night, police cars surrounded Max's house.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "raid_night",
+   "place": {
+    "max": [
+     0.0,
+     -4.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      0.0,
+      -12.0,
+      2.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      0.0,
+      -6.0,
+      7.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "siren_far",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.070552360820166,
+      3.127406610312547,
+      6.2
+     ],
+     "target": [
+      0.0,
+      -4.6,
+      5.8
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Red and blue lights flashed through every window.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "max": [
+     4.0,
+     1.0,
+     80
+    ],
+    "mom": [
+     -0.3,
+     -1.3,
+     -55
+    ],
+    "dad": [
+     -4.0,
+     -3.2,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "mom",
+     "do": "point",
+     "xy": [
+      9.0,
+      6.0
+     ],
+     "face": "terror",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       30,
+       30
+      ],
+      "head.nod": -8
+     },
+     "face": "worried",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "siren_far",
+     0.0,
+     0.6
+    ],
+    [
+     "knock3",
+     "w3",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      8.5,
+      9.0
+     ],
+     "target": [
+      0.0,
+      -1.0,
+      2.8
+     ],
+     "fov": 66,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "His parents told him to hide Lucky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "max": [
+     6.0,
+     3.0,
+     80
+    ],
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      11.0,
+      3.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "run": [
+       [
+        0.0,
+        "w5"
+       ]
+      ],
+      "bark": [
+       "w7",
+       "w8",
+       "w9+0.2",
+       "w10+0.3"
+      ]
+     },
+     "path": [
+      [
+       0.0,
+       11.0,
+       3.0,
+       -90
+      ],
+      [
+       "w5",
+       -2.0,
+       -0.5,
+       -110
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "bark_2",
+     "w7",
+     0.8
+    ],
+    [
+     "bark_1",
+     "w9+0.2",
+     0.8
+    ],
+    [
+     "bark_2",
+     "w10+0.3",
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      8.5,
+      8.0
+     ],
+     "target": [
+      3.0,
+      0.0,
+      2.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -1.0,
+      4.0,
+      1.6
+     ],
+     "target": [
+      -4.0,
+      -0.8,
+      2.6
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "But Lucky suddenly ran downstairs and started barking at Max's father.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "max": [
+     6.0,
+     3.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "sus",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "headscrub",
+     "at": 0.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.8784620240976642,
+      1.6108145786645576,
+      5.4
+     ],
+     "target": [
+      6.0,
+      3.0,
+      5.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Max was confused.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ],
+    "max": [
+     6.0,
+     3.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 70,
+      "rarm.twist": 10
+     },
+     "at": 0.0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "pain",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      -2.0,
+      -0.5,
+      0.0
+     ],
+     "yaw": -110,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "jump": [
+       [
+        "w1",
+        1.6,
+        0.5
+       ]
+      ]
+     },
+     "path": [
+      [
+       "w1",
+       -2.0,
+       -0.5,
+       -100
+      ],
+      [
+       "w2+0.2",
+       -3.4,
+       -0.8,
+       -95
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "bark_2",
+     "w1",
+     0.8
+    ],
+    [
+     "punch_light_1",
+     "w3",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      8.5,
+      6.5
+     ],
+     "target": [
+      -4.0,
+      -0.8,
+      2.6
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.3,
+     "punch": "w3"
+    }
+   ],
+   "text": "Then Lucky bit his father's hand.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 70,
+      "rarm.twist": 10
+     },
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat_1",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -0.6,
+      5.0,
+      4.2
+     ],
+     "target": [
+      -4.6,
+      -0.9,
+      3.0
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "His father didn't bleed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ],
+    "max": [
+     6.0,
+     3.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 70,
+      "rarm.twist": 10
+     },
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "black_drip",
+     "pos": [
+      -3.9,
+      -0.9,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "liquid",
+     "opts": {
+      "h": 3.0
+     },
+     "anim": {
+      "drip": [
+       "w2"
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "drip",
+     "w2",
+     0.9
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      4.2,
+      2.8
+     ],
+     "target": [
+      -3.9,
+      -0.9,
+      1.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Instead, a strange black liquid dripped out.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "max": [
+     6.0,
+     3.0,
+     80
+    ],
+    "dad": [
+     -5.5,
+     -1.0,
+     100
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "backwards",
+     "dist": 3.0,
+     "dur": 1.0,
+     "at": "w1"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "black_drip",
+     "pos": [
+      -3.9,
+      -0.9,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "puddle",
+     "opts": {
+      "h": 3.0
+     },
+     "anim": {
+      "drip": [
+       -2.0
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -8.0,
+      8.5,
+      7.5
+     ],
+     "target": [
+      6.0,
+      2.0,
+      3.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Max stepped backwards.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     100
+    ],
+    "max": [
+     8.5,
+     4.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "turn",
+     "yaw": -80,
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "stretch_creak",
+     "w2",
+     0.4
+    ],
+    [
+     "drone",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      8.0,
+      5.0
+     ],
+     "target": [
+      -5.5,
+      -1.0,
+      4.2
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.35,
+     "handheld": true
+    }
+   ],
+   "text": "His father slowly turned around.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "white_eyes",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "morph",
+     "glow": 1.0,
+     "arms": 1.4,
+     "dur": 1.0,
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "transform",
+     "w1",
+     0.8
+    ],
+    [
+     "bone_crack",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -0.9698843361438438,
+      -0.20121838273212012,
+      5.4
+     ],
+     "target": [
+      -5.5,
+      -1.0,
+      5.0
+     ],
+     "fov": 42,
+     "move": "push",
+     "amount": 0.35,
+     "shake": [
+      "w2",
+      "w3+0.4",
+      1.0
+     ]
+    }
+   ],
+   "text": "His face started changing.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "dad": [
+     -5.5,
+     -1.0,
+     -80
+    ],
+    "impdad": [
+     -5.5,
+     -1.0,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "hide",
+     "at": "w1"
+    },
+    {
+     "who": "impdad",
+     "do": "hide",
+     "at": 0.0
+    },
+    {
+     "who": "impdad",
+     "do": "show",
+     "at": "w1"
+    },
+    {
+     "who": "impdad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "fx": [
+    [
+     "w1",
+     "dust",
+     {
+      "pos": [
+       -5.5,
+       -1.0,
+       2.5
+      ],
+      "n": 6,
+      "size": 0.7,
+      "spread": 2.2,
+      "dur": 0.7
+     }
+    ]
+   ],
+   "flashes": [
+    [
+     "w1",
+     0.6,
+     "#ffffff"
+    ]
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     "w1",
+     0.9
+    ],
+    [
+     "growl",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.0,
+      5.0,
+      2.2
+     ],
+     "target": [
+      -5.5,
+      -1.0,
+      4.6
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "It wasn't his father.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "impdad": [
+     -5.5,
+     -1.0,
+     -80
+    ],
+    "max": [
+     8.5,
+     4.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "impdad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "impdad",
+     "do": "walk",
+     "to": [
+      -2.5,
+      0.0
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "scream",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.2,
+     0.7
+    ],
+    [
+     "heartbeat_0",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      6.5,
+      4.6
+     ],
+     "target": [
+      -4.5,
+      -0.5,
+      6.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w4",
+     "cam": [
+      4.66977778440511,
+      7.213938048432697,
+      5.0
+     ],
+     "target": [
+      8.5,
+      4.0,
+      4.6
+     ],
+     "fov": 46,
+     "move": "hold"
+    }
+   ],
+   "text": "It was something pretending to be him.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "impdad": [
+     -2.5,
+     0.0,
+     -80
+    ],
+    "max": [
+     8.5,
+     4.0,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "impdad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      4.0,
+      2.0,
+      0.0
+     ],
+     "yaw": -110,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "jump": [
+       [
+        "w1",
+        2.6,
+        0.6
+       ]
+      ],
+      "bark": [
+       "w1"
+      ]
+     },
+     "path": [
+      [
+       "w1",
+       4.0,
+       2.0,
+       -110
+      ],
+      [
+       "w2+0.3",
+       -1.4,
+       0.3,
+       -100
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "bark_2",
+     "w1",
+     0.9
+    ],
+    [
+     "whoosh_1",
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.0,
+      8.5,
+      7.0
+     ],
+     "target": [
+      -1.0,
+      0.0,
+      2.5
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Suddenly, Lucky jumped at the creature.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "living_room",
+   "look": "raid_night",
+   "place": {
+    "impdad": [
+     -2.5,
+     0.0,
+     -80
+    ]
+   },
+   "do": [
+    {
+     "who": "impdad",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w1"
+    },
+    {
+     "who": "impdad",
+     "do": "backwards",
+     "dist": 2.5,
+     "dur": 0.6,
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_glow",
+     "pos": [
+      -6.0,
+      -17.0,
+      6.0
+     ],
+     "yaw": 0,
+     "name": "lights",
+     "opts": {
+      "energy": 9000
+     }
+    },
+    {
+     "prop": "police_glow",
+     "pos": [
+      -4.0,
+      -11.0,
+      8.0
+     ],
+     "yaw": 0,
+     "name": "glow",
+     "opts": {
+      "energy": 4000
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      -1.4,
+      0.3,
+      0.0
+     ],
+     "yaw": -100,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "growl": [
+       [
+        0.0,
+        1.4
+       ]
+      ],
+      "bark": [
+       "w1+0.4"
+      ]
+     }
+    }
+   ],
+   "flashes": [
+    [
+     "w1",
+     0.4,
+     "#ffffff"
+    ]
+   ],
+   "sfx": [
+    [
+     "creature_scream",
+     "w1",
+     1.0
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.5,
+      8.0,
+      2.6
+     ],
+     "target": [
+      -2.5,
+      -0.5,
+      4.2
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.3,
+     "shake": [
+      "w1",
+      "w1+1.0",
+      2.2
+     ]
+    }
+   ],
+   "text": "And it screamed.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     0.0,
+     -22.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "run",
+     "to": [
+      0.0,
+      -8.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "door_slam",
+     0.0,
+     0.6
+    ],
+    [
+     "step_concrete_3",
+     0.2,
+     0.5
+    ],
+    [
+     "siren_far",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      2.0,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -14.0,
+      3.5
+     ],
+     "fov": 52,
+     "move": "pull",
+     "amount": 0.2
+    }
+   ],
+   "text": "Max ran outside with Lucky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ],
+    "c1": [
+     -5.0,
+     1.0,
+     150
+    ],
+    "c2": [
+     5.0,
+     3.0,
+     -160
+    ],
+    "c3": [
+     -8.0,
+     9.0,
+     120
+    ],
+    "c4": [
+     3.0,
+     10.0,
+     200
+    ],
+    "c5": [
+     8.0,
+     15.0,
+     -120
+    ],
+    "c6": [
+     -3.0,
+     17.0,
+     170
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "c1",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c2",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.1
+    },
+    {
+     "who": "c3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.2
+    },
+    {
+     "who": "c4",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.30000000000000004
+    },
+    {
+     "who": "c5",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.4
+    },
+    {
+     "who": "c6",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.5
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     "w3",
+     0.5
+    ],
+    [
+     "drone",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      -26.0,
+      15.0
+     ],
+     "target": [
+      0.0,
+      6.0,
+      2.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The entire street was filled with strange creatures.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "c1": [
+     -5.0,
+     1.0,
+     150
+    ],
+    "c2": [
+     5.0,
+     3.0,
+     -160
+    ],
+    "c3": [
+     -8.0,
+     9.0,
+     120
+    ],
+    "c4": [
+     3.0,
+     10.0,
+     200
+    ],
+    "c5": [
+     8.0,
+     15.0,
+     -120
+    ],
+    "c6": [
+     -3.0,
+     17.0,
+     170
+    ]
+   },
+   "do": [
+    {
+     "who": "c1",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c2",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c4",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c5",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c6",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -60.0,
+      30.0,
+      45.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w3",
+     "cam": [
+      -30.0,
+      -3.0,
+      6.0
+     ],
+     "target": [
+      10.0,
+      -22.0,
+      6.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "And every single house had one thing in common.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      -18.0,
+      -12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "sign",
+     "opts": {
+      "image": "pet_sign",
+      "w": 3.0,
+      "h": 3.75,
+      "top": 6.4
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -18.0,
+      -6.5,
+      4.8
+     ],
+     "target": [
+      -18.0,
+      -12.6,
+      4.8
+     ],
+     "fov": 40,
+     "move": "push",
+     "amount": 0.4
+    }
+   ],
+   "text": "No pets.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     0.0,
+     4.0,
+     180
+    ],
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "neutral",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "horror_hit",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -6.0,
+      -22.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      3.0,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w8",
+     "cam": [
+      3.0,
+      -3.0,
+      2.0
+     ],
+     "target": [
+      0.0,
+      4.0,
+      5.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Then Max saw the mayor, standing in the middle of the road.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     0.0,
+     -2.0,
+     180
+    ],
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "walk",
+     "to": [
+      0.0,
+      -4.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "pose": {
+      "head.nod": 22
+     },
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      -12.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -4.5,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The mayor looked at Lucky, and whispered.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     0.0,
+     -4.0,
+     180
+    ],
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.958327832184895,
+      -10.344154509256551,
+      5.4
+     ],
+     "target": [
+      0.0,
+      -4.0,
+      5.0
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "That's why we banned them.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     0.0,
+     -4.0,
+     180
+    ],
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "worried",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.5048886306329425,
+      -3.865352468542002,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -8.0,
+      4.6
+     ],
+     "fov": 44,
+     "move": "hold"
+    }
+   ],
+   "text": "Why?",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "mayor": [
+     0.0,
+     -4.0,
+     180
+    ],
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "face": "white_eyes",
+     "at": "w5"
+    },
+    {
+     "who": "mayor",
+     "do": "morph",
+     "glow": 1.0,
+     "dur": 0.8,
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "eyes_open",
+     "w5",
+     0.7
+    ],
+    [
+     "drone",
+     0.0,
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.0,
+      -6.0,
+      4.6
+     ],
+     "target": [
+      0.0,
+      -6.0,
+      4.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -1.7101007166283444,
+      -8.69846310392954,
+      5.4
+     ],
+     "target": [
+      0.0,
+      -4.0,
+      5.0
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "Because animals can see what we really are.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ],
+    "c1": [
+     -5.0,
+     1.0,
+     180
+    ],
+    "c2": [
+     5.0,
+     3.0,
+     180
+    ],
+    "c3": [
+     -8.0,
+     9.0,
+     180
+    ],
+    "c4": [
+     3.0,
+     10.0,
+     180
+    ],
+    "c5": [
+     8.0,
+     15.0,
+     180
+    ],
+    "c6": [
+     -3.0,
+     17.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "c1",
+     "do": "turn",
+     "yaw": 209.05460409907715,
+     "at": "w3+0.0"
+    },
+    {
+     "who": "c2",
+     "do": "turn",
+     "yaw": 155.55604521958347,
+     "at": "w3+0.1"
+    },
+    {
+     "who": "c3",
+     "do": "turn",
+     "yaw": 205.20112364547506,
+     "at": "w3+0.2"
+    },
+    {
+     "who": "c4",
+     "do": "turn",
+     "yaw": 170.53767779197437,
+     "at": "w3+0.4"
+    },
+    {
+     "who": "c5",
+     "do": "turn",
+     "yaw": 160.8209919741893,
+     "at": "w3+0.5"
+    },
+    {
+     "who": "c6",
+     "do": "turn",
+     "yaw": 186.84277341263095,
+     "at": "w3+0.6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "shriek_crowd",
+     "w4",
+     0.5
+    ],
+    [
+     "whoosh_deep",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -20.0,
+      12.0
+     ],
+     "target": [
+      0.0,
+      2.0,
+      3.0
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Suddenly, every creature in the street turned towards Lucky.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     0.0,
+     -8.0,
+     0
+    ],
+    "c1": [
+     -5.0,
+     1.0,
+     209.05460409907715
+    ],
+    "c2": [
+     5.0,
+     3.0,
+     155.55604521958347
+    ],
+    "c3": [
+     -8.0,
+     9.0,
+     205.20112364547506
+    ],
+    "c4": [
+     3.0,
+     10.0,
+     170.53767779197437
+    ],
+    "c5": [
+     8.0,
+     15.0,
+     160.8209919741893
+    ],
+    "c6": [
+     -3.0,
+     17.0,
+     186.84277341263095
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "face",
+     "face": "terror",
+     "at": 0.0
+    },
+    {
+     "who": "c1",
+     "do": "run",
+     "to": [
+      -8.5,
+      -8.0
+     ],
+     "at": "w5+0.0"
+    },
+    {
+     "who": "c2",
+     "do": "run",
+     "to": [
+      7.05,
+      -3.25
+     ],
+     "at": "w5+0.1"
+    },
+    {
+     "who": "c3",
+     "do": "run",
+     "to": [
+      -7.05,
+      -3.25
+     ],
+     "at": "w5+0.2"
+    },
+    {
+     "who": "c4",
+     "do": "run",
+     "to": [
+      -3.46,
+      -0.23
+     ],
+     "at": "w5+0.3"
+    },
+    {
+     "who": "c5",
+     "do": "run",
+     "to": [
+      2.63,
+      0.08
+     ],
+     "at": "w5+0.4"
+    },
+    {
+     "who": "c6",
+     "do": "run",
+     "to": [
+      8.49,
+      -7.7
+     ],
+     "at": "w5+0.5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "police_car",
+     "pos": [
+      -16.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "police cars",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      14.0,
+      3.5,
+      0.0
+     ],
+     "yaw": 200,
+     "name": "car1",
+     "opts": {
+      "night": true
+     }
+    },
+    {
+     "prop": "police_car",
+     "pos": [
+      30.0,
+      -3.0,
+      0.0
+     ],
+     "yaw": 190,
+     "name": "car2",
+     "opts": {
+      "night": true
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "shriek_crowd",
+     "w5",
+     0.7
+    ],
+    [
+     "step_concrete_4",
+     "w6",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      -21.0,
+      7.0
+     ],
+     "target": [
+      0.0,
+      2.0,
+      3.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w6",
+      "w8+0.4",
+      0.8
+     ]
+    }
+   ],
+   "text": "And for the first time, they all started running.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     90.0,
+     -2.0,
+     90
+    ],
+    "c1": [
+     104.0,
+     -1.0,
+     90
+    ],
+    "c4": [
+     108.0,
+     2.0,
+     90
+    ],
+    "c2": [
+     112.0,
+     -4.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "run",
+     "to": [
+      30.0,
+      -2.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "c1",
+     "do": "run",
+     "to": [
+      40.0,
+      -4.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "c4",
+     "do": "run",
+     "to": [
+      46.0,
+      -2.0
+     ],
+     "at": 0.3
+    },
+    {
+     "who": "c2",
+     "do": "run",
+     "to": [
+      52.0,
+      0.5
+     ],
+     "at": 0.6
+    },
+    {
+     "who": "c1",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c4",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c2",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat_1",
+     0.0,
+     0.7
+    ],
+    [
+     "step_concrete_1",
+     0.2,
+     0.5
+    ],
+    [
+     "growl",
+     "w8",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "max",
+     "size": 0.36,
+     "height": "chest",
+     "az": 35,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "cam": [
+      26.0,
+      6.0,
+      4.0
+     ],
+     "target": [
+      50.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "text": "Max picked up Lucky and ran through the town, as the creatures chased them.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "maple_street",
+   "look": "street_night",
+   "place": {
+    "max": [
+     -40.0,
+     -2.0,
+     -90
+    ],
+    "c3": [
+     -24.0,
+     0.0,
+     -90
+    ],
+    "c5": [
+     -20.0,
+     -4.0,
+     -90
+    ],
+    "c6": [
+     -16.0,
+     2.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "run",
+     "to": [
+      -100.0,
+      -2.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "c3",
+     "do": "run",
+     "to": [
+      -84.0,
+      -4.5
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "c5",
+     "do": "run",
+     "to": [
+      -79.0,
+      -2.0
+     ],
+     "at": 0.2
+    },
+    {
+     "who": "c6",
+     "do": "run",
+     "to": [
+      -74.0,
+      0.5
+     ],
+     "at": 0.4
+    },
+    {
+     "who": "c3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c5",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c6",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "shriek_crowd",
+     "w3",
+     0.5
+    ],
+    [
+     "heartbeat_0",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -50.0,
+      12.0,
+      6.0
+     ],
+     "target": [
+      -30.0,
+      -2.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w7",
+     "on": "c3",
+     "size": 0.38,
+     "height": "chest",
+     "az": 40,
+     "follow": true
+    }
+   ],
+   "text": "His neighbours, his teachers, even the police were all chasing them.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -34.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "run",
+     "to": [
+      0.0,
+      -4.0
+     ],
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass_2",
+     0.1,
+     0.5
+    ],
+    [
+     "swell",
+     0.0,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      -14.0,
+      5.0
+     ],
+     "target": [
+      2.0,
+      -30.0,
+      4.0
+     ],
+     "fov": 55,
+     "move": "pull",
+     "amount": 0.15
+    }
+   ],
+   "text": "They finally reached the edge of town.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -4.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "hold",
+     "item": "puppy_held",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "hold_forward",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": 180,
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "dog_pack",
+     "pos": [
+      0.0,
+      18.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "dogs",
+     "opts": {
+      "n": 150,
+      "w": 60,
+      "d": 34
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "pack_barks",
+     "w2",
+     0.6
+    ],
+    [
+     "riser",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      6.0,
+      -16.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      10.0,
+      3.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -30.0,
+      -20.0,
+      32.0
+     ],
+     "target": [
+      0.0,
+      14.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "There, hundreds of other dogs were waiting.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "face",
+     "face": "shock",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "think",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dog_pack",
+     "pos": [
+      0.0,
+      18.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "dogs",
+     "opts": {
+      "n": 150,
+      "w": 60,
+      "d": 34
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      2.2,
+      -2.5,
+      0.0
+     ],
+     "yaw": 20,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "tilt": [
+       [
+        "w1",
+        22
+       ]
+      ]
+     }
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.5651510749425155,
+      3.047694655894313,
+      5.0
+     ],
+     "target": [
+      0.0,
+      -4.0,
+      4.6
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Max realized the truth.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -4.0,
+     0
+    ]
+   },
+   "props": [
+    {
+     "prop": "dog_pack",
+     "pos": [
+      0.0,
+      18.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "dogs",
+     "opts": {
+      "n": 150,
+      "w": 60,
+      "d": 34
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      2.2,
+      -2.5,
+      0.0
+     ],
+     "yaw": 20,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "sit": [
+       [
+        0.0,
+        2.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "pack_barks",
+     0.2,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      3.0,
+      0.5,
+      1.6
+     ],
+     "target": [
+      0.0,
+      16.0,
+      1.8
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The pets were never dangerous.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -4.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": {
+      "torso.pitch": 30,
+      "head.nod": 18,
+      "arms.swing": [
+       40,
+       40
+      ]
+     },
+     "face": "happy",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "dog_pack",
+     "pos": [
+      0.0,
+      18.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "dogs",
+     "opts": {
+      "n": 150,
+      "w": 60,
+      "d": 34
+     }
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      1.4,
+      -1.6,
+      0.0
+     ],
+     "yaw": 160,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "jump": [
+       [
+        0.2,
+        0.9,
+        0.45
+       ]
+      ],
+      "tilt": [
+       [
+        "w4",
+        18
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "whimper",
+     0.3,
+     0.3
+    ],
+    [
+     "bark_0",
+     "w4",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -9.0,
+      8.0,
+      4.0
+     ],
+     "target": [
+      0.5,
+      -3.0,
+      2.5
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "They had been protecting humans all along.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "town_edge",
+   "look": "dawn_gold",
+   "place": {
+    "max": [
+     0.0,
+     -4.0,
+     180
+    ],
+    "c1": [
+     -6.0,
+     -40.0,
+     0
+    ],
+    "c3": [
+     4.0,
+     -44.0,
+     0
+    ],
+    "c4": [
+     10.0,
+     -38.0,
+     0
+    ],
+    "c6": [
+     -12.0,
+     -46.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "max",
+     "do": "pose",
+     "pose": "rest",
+     "face": "happy",
+     "at": 0.0
+    },
+    {
+     "who": "max",
+     "do": "turn",
+     "yaw": 180,
+     "at": 0.0
+    },
+    {
+     "who": "c1",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c3",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c4",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c6",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       6,
+       6
+      ],
+      "torso.pitch": 10,
+      "head.nod": 8
+     },
+     "at": 0.0
+    },
+    {
+     "who": "c1",
+     "do": "shock",
+     "at": "w5+0.0"
+    },
+    {
+     "who": "c3",
+     "do": "shock",
+     "at": "w5+0.2"
+    },
+    {
+     "who": "c4",
+     "do": "shock",
+     "at": "w5+0.4"
+    },
+    {
+     "who": "c6",
+     "do": "shock",
+     "at": "w5+0.6"
+    },
+    {
+     "who": "c1",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w7+0.0"
+    },
+    {
+     "who": "c3",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w7+0.1"
+    },
+    {
+     "who": "c4",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w7+0.3"
+    },
+    {
+     "who": "c6",
+     "do": "turn",
+     "yaw": 180,
+     "at": "w7+0.4"
+    },
+    {
+     "who": "c1",
+     "do": "run",
+     "to": [
+      -7.199999999999999,
+      -110.0
+     ],
+     "at": "w8+0.0"
+    },
+    {
+     "who": "c3",
+     "do": "run",
+     "to": [
+      4.8,
+      -110.0
+     ],
+     "at": "w8+0.2"
+    },
+    {
+     "who": "c4",
+     "do": "run",
+     "to": [
+      12.0,
+      -110.0
+     ],
+     "at": "w8+0.4"
+    },
+    {
+     "who": "c6",
+     "do": "run",
+     "to": [
+      -14.399999999999999,
+      -110.0
+     ],
+     "at": "w8+0.6"
+    }
+   ],
+   "props": [
+    {
+     "prop": "dog_pack",
+     "pos": [
+      0.0,
+      18.0,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "dogs",
+     "opts": {
+      "n": 150,
+      "w": 60,
+      "d": 34
+     },
+     "path": [
+      [
+       "w2",
+       0.0,
+       18.0,
+       180
+      ],
+      [
+       "w8+6.0",
+       0.0,
+       -60.0,
+       180
+      ]
+     ]
+    },
+    {
+     "prop": "puppy",
+     "pos": [
+      2.2,
+      -2.5,
+      0.0
+     ],
+     "yaw": 180,
+     "name": "puppy",
+     "opts": {
+      "collar": true
+     },
+     "scale": 1.0,
+     "anim": {
+      "bark": [
+       "w3",
+       "w8+1.2"
+      ],
+      "trot": [
+       [
+        "w4",
+        "w8+1.0"
+       ]
+      ]
+     },
+     "path": [
+      [
+       "w4",
+       2.2,
+       -2.5,
+       180
+      ],
+      [
+       "w8+1.0",
+       2.6,
+       -12.0,
+       180
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "pack_barks",
+     "w2",
+     0.8
+    ],
+    [
+     "pack_barks",
+     "w8+1.0",
+     0.7
+    ],
+    [
+     "shriek_crowd",
+     "w7",
+     0.6
+    ],
+    [
+     "swell",
+     "w5",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      10.0,
+      3.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      4.0
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w6",
+     "cam": [
+      14.0,
+      26.0,
+      18.0
+     ],
+     "target": [
+      0.0,
+      -40.0,
+      2.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w8+0.6",
+     "cam": [
+      -3.0,
+      6.0,
+      2.2
+     ],
+     "target": [
+      0.0,
+      -60.0,
+      6.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8+3.2",
+     "cam": [
+      8.0,
+      -8.0,
+      4.0
+     ],
+     "target": [
+      0.0,
+      -4.0,
+      3.5
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w8+5.6",
+     "cam": [
+      -20.0,
+      30.0,
+      40.0
+     ],
+     "target": [
+      0.0,
+      -60.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.3
+    },
+    {
+     "at": "w8+8.4",
+     "cam": [
+      6.0,
+      10.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      -30.0,
+      5.0
+     ],
+     "fov": 52,
+     "move": "pull",
+     "amount": 0.3
+    }
+   ],
+   "text": "And now, the dogs were taking their town back.",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
