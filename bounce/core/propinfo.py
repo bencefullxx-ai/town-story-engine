@@ -84,7 +84,7 @@ PROPS = {
     "puppy": dict(size=(1.0, 2.6, 1.9)),
     "puppy_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),
     "pet_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),
-    "letter_pet": dict(size=(1.22, 0.05, 1.62), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),
+    "letter_pet": dict(size=(1.22, 0.05, 1.62), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(90.0, 0.0, 180.0)),
     "dog_pack": dict(size=(50.0, 30.0, 0.25)),           # a crowd of dogs moving through: never blocks a shot
     "rain": dict(size=(30.0, 30.0, 0.2)),
     "police_glow": dict(size=(10.0, 10.0, 0.2)),
