@@ -261,7 +261,8 @@ Every script and every storyboard is checked against it before staging.
   (GPU, only those segments) + `bounce/tools/splice_segments.py` (same grade + captions, frame-exact splice).
 - Pods: when the usual pods have no free GPU, the user allows a new pod on a free machine (2026-12-01: "U can choose
   another one"); created `86qlucscgjz9ba` and `xrfzt5riqh8izi` (RTX PRO 4000 Blackwell, EU-RO-1, $0.57/h, hosts allowed
-  in the environment). They are stopped between jobs, never deleted. Live stock:
+  in the environment); 2026-12-02 (all five busy, user: "U can create a new pod just do the video"): `zkc11kucowsh1r`
+  (same GPU, place and price; host allowed). They are stopped between jobs, never deleted. Live stock:
   `api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD&count=1&cloud=SECURE`.
 - Episode 005 files: `examples/ep005_oxygen/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working folder
   `bounce/clips/ep005_oxygen/`; deliverables `Episode_005/`.
