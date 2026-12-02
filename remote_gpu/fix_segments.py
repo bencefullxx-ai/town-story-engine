@@ -9,11 +9,11 @@ sys.path.insert(0, ROOT)
 from remote_gpu import runpod_pod as R  # noqa: E402
 NAME, POD, HERE, SEGS = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]), [int(x) for x in sys.argv[4:]]
 os.makedirs(HERE, exist_ok=True)
-GUARD = 0.78                       # stop if this job alone reaches it (CLAUDE.md: up to $0.80 without asking)
+GUARD = 0.78                       # stop when the episode reaches it (SPENT + this job; CLAUDE.md: <= $0.80 w/o asking)
 st = json.load(open(os.path.join(ROOT, "settings.json")))
 st.setdefault("runpod", {})["pod_id"] = POD
 json.dump(st, open(os.path.join(ROOT, "settings.json"), "w"), indent=2)
-before = 0.0
+before = float(os.environ.get("SPENT", "0"))   # what the episode already spent: the guard is on the episode total
 c = R.cfg()
 t_start = time.time()
 last = 0.0
