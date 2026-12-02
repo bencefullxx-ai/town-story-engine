@@ -28,7 +28,15 @@ Read this first after a context compaction or a restart, then continue from "Nex
 - [x] Stills round 1 (beats 0-24): fixed car covering the sign, back-of-head shots (kid, Lucky growling), empty run
       shot, Lucky facing away from the front door (door = living_room right wall x 16, y 1.5), sleeping Max + Lucky
       on the bed (puppy anim "sleep"), mayor through the window (telephoto 30), rain kept off the lens
-- [ ] Stills round 2 (all beats) -> fixes -> GPU final
+- [x] Stills rounds 2-6 (all beats, then every changed beat): living room raid brightened (raid_night + police_glow
+      inside), Max / Dad / creature facing each other, carried puppy level (hold_rot -90 + hold_forward), creatures
+      placed in depth (9:16), police car moved off the road, pit threshold 0.25 (no rubble at running feet),
+      sleeping shot from the foot of the bed, hook / dining / mailbox / bedroom cameras
+- [x] Plan final: check **0** (2 waivers), framing **63 / 29 / 8 %**, music 10.5 dB under the voice (brief: a little
+      louder than Episode 005's 12), local audio-only mix OK (164.87 s, -14.4 LUFS, peak -4 dB, 414 sound events)
+- [x] Text deliverables in Episode_006/: SCRIPT, CAPTIONS.srt (sentences), CAPTIONS_ONSCREEN.srt (phrases), NARRATION
+      wav, YouTube / TikTok / Instagram texts
+- [ ] GPU final (scratchpad gpu_ep006.py <log> final; pods 86q, xrf, ukd, sm5, 2p9; guard $0.78)
 - [ ] GPU final (<= $0.80; fall back to new pods if the usual are busy), QC, review every shot, deliver
 
 ## Line timings
@@ -111,5 +119,7 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-Stills round 2: scratchpad stills2.py CLIPNAME=ep006_pets -> ep6/st2, review every cut, fix, re-check. Then the GPU
-final (driver like gpu_ep005.py, CLIPN ep006_pets, ~4,950 frames, estimate $0.60-0.70, guard $0.78).
+GPU final running/finished? Check pods (status fields only). If a render was cut off: `make_video.py pod finish
+ep006_pets` (settings runpod.pod_id must name that pod), then put pod_id back to ukdjbax8mkfe71 and remove the
+temporary RUNPOD_JUPYTER_TOKEN from keys.env. Then QC, review every shot (fix_segments + splice if needed), delivery
+encode just under 90 MB (NO cut to black), thumbnail, report, CLAUDE.md Episode 006 toolkit, commit, push.
