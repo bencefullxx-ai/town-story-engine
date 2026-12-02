@@ -153,7 +153,8 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   buildings, vehicles, trees, extras; never an empty stage.
 - **HPC on every episode** (see below): checked on the script and again on the storyboard.
 - **Rotate genres** so the channel never repeats itself: 001 creepy mystery (ice cream), 002 money comedy, 003 night
-  horror (moon), 004 superhero comedy-action (potato), 005 sci-fi survival thriller (oxygen). Next: pick a genre that is
+  horror (moon), 004 superhero comedy-action (potato), 005 sci-fi survival thriller (oxygen), 006 mystery-horror with heart
+  (pets). Next: pick a genre that is
   not one of the last two.
 - **Identity stays:** the narrator (the cloned ElevenLabs voice "Roblox" since 2026-12-01) and the yellow one-word
   caption style on every episode.
@@ -264,6 +265,32 @@ Every script and every storyboard is checked against it before staging.
   `api.runpod.io/v2/catalog/gpus?include=AVAILABILITY&product=POD&count=1&cloud=SECURE`.
 - Episode 005 files: `examples/ep005_oxygen/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working folder
   `bounce/clips/ep005_oxygen/`; deliverables `Episode_005/`.
+
+## Episode 006 toolkit (mystery-horror with a dog; reusable)
+
+- **Captions `"phrases"`** (user: "avoid showing only one word at a time"): `post.build_caps` splits at punctuation,
+  line starts and pauses; lists and lone lead-in words merge ("Dogs, cats, birds", "Suddenly, Lucky jumped"); a
+  phrase stays whole up to 6 words / 32 letters (two caption lines), longer ones split in balanced parts that never
+  end on a little word. Style `phrase` / `phrase_hl` (Fredoka yellow, thick outline, ~70 % height).
+- **Lucky** (`render/proplib_ep006.py`): prop `puppy` (opts `collar`, `coat`) with anims `trot` / `run` [[t0, t1]],
+  `tilt` / `look` [[t, deg]], `bark` [t], `growl` / `shiver` / `sit` / `sleep` [[t0, t1]] (sleep: lies down, eyes shut),
+  `jump` [[t, height, dur]]; carried: hand item `puppy_held` (+ pose `hold_forward`), the hook's grey dog `pet_held`.
+  Also `dog_pack` (n dogs, bouncing; give it a `path`), `rain` (keep every camera OUTSIDE its w x d box), `police_glow`
+  (red / blue flashing lights: one outside the window + one inside the room), `cardboard_box`, `black_drip` (anim
+  `drip` [t]), hand item `letter_pet`. Dog / drip props animate only in proplib_ep006 (their key names clash).
+- Imposter creatures: `outfit.py` `imp_dad`, `imp_neighbor`, `imp_neighbor2`, `imp_teacher`, `imp_officer`,
+  `imp_officer2`, `imp_lady` (grey skin, `white_eyes`, long arms, claws). A transformation = the real person `hide`s
+  and the imposter `show`s on the same word (+ flash, small dust, `morph` glow on the face first).
+- Set `town_edge` (meadow, road into town, fence, YOU ARE NOW LEAVING sign; look `dawn_gold`); looks `rain_dusk`,
+  `raid_night` (dark home lit by police lights). Pictures `bounce/tools/make_ep006_papers.py`, sounds
+  `audio_tools/ep006_sounds.py` (rain, thunder, bark_0-2, whimper, dog_growl, drip, creature_scream, pack_barks,
+  shriek_crowd). Plan `"music_db"` sets this episode's music level (Episode 006: 10.5 dB, "a little louder").
+- Lessons (2026-12-02): `police_car` yaw 0 = nose to +x (not +y); place a crowd **in depth** in front of the lens (the
+  9:16 frame is narrow: people 12+ studs to the side are out of shot); in a room, two people talking must face each
+  other (yaw 80 / -80 with the camera at +y); the renderer's floor pit only opens below -0.25 (a run's bob is -0.2);
+  re-check every changed camera on CPU stills (6 rounds here) before the GPU.
+- Episode 006 files: `examples/ep006_pets/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working folder
+  `bounce/clips/ep006_pets/`; deliverables `Episode_006/`.
 
 ## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
 
