@@ -80,6 +80,13 @@ PROPS = {
     "cash_register": dict(size=(2.0, 1.6, 2.2)),
     "sneaker": dict(size=(0.7, 1.5, 0.7)),
     "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),
+    # Episode 006 story props (render/proplib_ep006.py)
+    "puppy": dict(size=(1.0, 2.6, 1.9)),
+    "puppy_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(0.0, 0.0, 0.0)),
+    "dog_pack": dict(size=(0.2, 0.2, 0.2)),           # a crowd of dogs moving through: never blocks a shot
+    "rain": dict(size=(0.2, 0.2, 0.2)),
+    "police_glow": dict(size=(0.2, 0.2, 0.2)),
+    "cardboard_box": dict(size=(2.8, 1.7, 1.6)),
     # Episode 005 story props (render/proplib_ep005.py)
     "oxy_tower": dict(size=(28.0, 28.0, 102.0)),
     "city_screen": dict(size=(25.2, 1.0, 14.7)),

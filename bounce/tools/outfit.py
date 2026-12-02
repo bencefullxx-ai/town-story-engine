@@ -740,6 +740,22 @@ OUTFITS = {
                   role="a firefighter"),
     "fire2": dict(base="gary", paint=firefighter, add=[("dad_rain", "Rain Protection Hat", "#c1121f")],
                   role="a firefighter"),
+    # Episode 006: In This Town, You're Not Allowed to Have Pets. The imposters: one consistent creature look
+    # (grey-green skin, white glowing eyes + huge smile, long clawed arms) wearing the clothes of who they pretend to be
+    "imp_dad": dict(base="dad", skin="#8a9a86", face="white_eyes", arms=1.55, claws=True, height=1.1, scale=1.08,
+                    role="the fake father revealed (Episode 006): Dad's own clothes, grey-green skin, white eyes"),
+    "imp_neighbor": dict(base="gary", skin="#8a9a86", face="white_eyes", arms=1.55, claws=True, height=1.1, scale=1.08,
+                         role="an imposter neighbour (Episode 006)"),
+    "imp_neighbor2": dict(base="mom", skin="#8a9a86", face="white_eyes", arms=1.5, claws=True, height=1.1, scale=1.06,
+                          role="an imposter neighbour (Episode 006)"),
+    "imp_teacher": dict(base="teacher", skin="#8a9a86", face="white_eyes", arms=1.5, claws=True, height=1.1,
+                        scale=1.06, role="an imposter teacher (Episode 006)"),
+    "imp_officer": dict(base="officer", skin="#8a9a86", face="white_eyes", arms=1.55, claws=True, height=1.1,
+                        scale=1.08, role="an imposter police officer (Episode 006)"),
+    "imp_officer2": dict(base="officer2", skin="#8a9a86", face="white_eyes", arms=1.55, claws=True, height=1.1,
+                         scale=1.08, role="an imposter police officer (Episode 006)"),
+    "imp_lady": dict(base="lunchlady", skin="#8a9a86", face="white_eyes", arms=1.5, claws=True, height=1.1, scale=1.06,
+                     role="an imposter neighbour (Episode 006)"),
     # Episode 005: Everyone Had 10 Minutes of Oxygen Left
     "daniel": dict(base="dad", paint=coverall, add=[("dad_rain", "Rain Protection Hat", "#f2b705")],
                    role="Daniel, the maintenance worker: navy coveralls, orange hi-vis bands, a yellow work hat"),

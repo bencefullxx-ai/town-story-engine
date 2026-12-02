@@ -1,0 +1,10 @@
+{
+ "use": "Episode 006 the edge of town: a meadow at the town limit, a road into town, fence, houses behind, the dogs waiting",
+ "look": "dawn_gold",
+ "surface": "grass",
+ "ambience": ["amb_park", 32],
+ "stage": [-30, -22, 30, 30],
+ "regions": [],
+ "lanes": [],
+ "spots": []
+}

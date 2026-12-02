@@ -187,6 +187,27 @@ LOOKS["chamber_on"] = dict(    # the machine restarted: bright cyan power, the f
     sun=dict(energy=0.0, elev=60.0, az=0.0, color="#ffffff", angle=3.0),
     ambient=dict(color="#2a6a80", strength=0.42),
     sky=[(0.0, "#02080a"), (1.0, "#010304")], night=True, lights=1.0)
+# ---- Episode 006 (In This Town, You're Not Allowed to Have Pets)
+LOOKS["rain_dusk"] = dict(     # a rainy evening: low grey-blue light, wet and cold, close mist, lit windows warm
+    exposure=0.1, sat=0.85, contrast=0.08, lift=(0.0, 0.008, 0.02),
+    bloom=0.8, bloom_threshold=0.72, bloom_size=0.62,
+    haze=dict(color="#5d6b80", start=14.0, scale=70.0, max=0.85),
+    dof=((18.0, 1.0), (10.0, 5.0), (5.5, 8.5)),
+    sun=dict(energy=0.9, elev=22.0, az=-50.0, color="#aebcd6", angle=8.0),
+    ambient=dict(color="#7d8aa3", strength=0.62),
+    sky=[(0.0, "#8b95a8"), (0.3, "#6d7890"), (0.7, "#4e586d"), (1.0, "#384054")],
+    clouds=[(0.5, "#6b7486"), (0.8, "#8a93a4")], night=True, lights=1.0)
+LOOKS["dawn_gold"] = dict(     # the ending: the first sun over the fields, golden and hopeful, soft morning mist
+    exposure=0.15, sat=1.12, contrast=0.06, lift=(0.02, 0.012, 0.0),
+    bloom=0.6, bloom_threshold=0.8, bloom_size=0.6,
+    haze=dict(color="#f2c79a", start=40.0, scale=170.0, max=0.72),
+    dof=((18.0, 0.8), (10.0, 4.0), (5.5, 7.0)),
+    sun=dict(energy=2.6, elev=10.0, az=-70.0, color="#ffc98a", angle=4.0),
+    ambient=dict(color="#c9a6d8", strength=0.6),
+    sky=[(0.0, "#ffd39a"), (0.25, "#f7a88a"), (0.6, "#a98cc8"), (1.0, "#5c6fb0")],
+    clouds=[(0.5, "#f7b89a"), (0.8, "#ffd7b0")])
+LOOKS["raid_night"] = dict(LOOKS["room_night"], exposure=-0.25, lights=0.25, bloom=0.9, bloom_threshold=0.7,
+                           ambient=dict(color="#28305a", strength=0.35))   # the police raid: lamps low, sirens light
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
