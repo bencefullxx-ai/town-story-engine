@@ -203,7 +203,8 @@
     "set:bedroom",
     "set:maze_deadend",
     "set:maze_exit",
-    "prop:door_leaf"
+    "prop:door_leaf",
+    "set:living_room"
    ]
   },
   {
@@ -411,7 +412,10 @@
    ],
    "need": [
     "set:school_front",
-    "set:driveway"
+    "set:driveway",
+    "set:maple_street",
+    "set:pine_street",
+    "set:town_edge"
    ]
   },
   {
@@ -423,7 +427,10 @@
    "need": [
     "set:driveway",
     "set:bedroom",
-    "set:dining_room"
+    "set:dining_room",
+    "set:maple_street",
+    "set:pine_street",
+    "set:living_room"
    ]
   },
   {

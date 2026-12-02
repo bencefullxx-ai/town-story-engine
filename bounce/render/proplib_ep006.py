@@ -97,6 +97,9 @@ def _puppy_parts(k, coat=GOLD, coat_d=GOLD_D, collar=False, held=False):
             (sx * 0.52, -0.02, 0.12))                                                             # floppy ears
         _to(k.box((0.2, 0.06, 0.06), (0, 0, 0), coat_d, rot=(0, sx * 12, 0), bevel=0.02), head,
             (sx * 0.22, 0.45, 0.31))                                                              # brows
+        lid = _to(k.box((0.36, 0.08, 0.36), (0, 0, 0), coat, bevel=0.06), head, (sx * 0.23, 0.47, 0.12))
+        lid["part"] = "pup_lid"                                                                   # closed eyes (sleep)
+        lid.hide_render = True
     jaw = _empty(k, "pup_jaw", (0, 0, 0), parent=head, part="pup_jaw")
     jaw.location = (0, 0.42, -0.33)
     _to(k.box((0.44, 0.4, 0.12), (0, 0, 0), CREAM, bevel=0.05), jaw, (0, 0.15, 0))
@@ -127,10 +130,21 @@ def puppy(k, collar=False, coat=GOLD):
     _puppy_parts(k, coat=coat, collar=collar)
 
 
-def puppy_held(k, collar=True):
-    body, head, jaw, tail, legs = _puppy_parts(k, collar=collar, held=True)
+def puppy_held(k, collar=True, coat=GOLD, coat_d=GOLD_D):
+    body, head, jaw, tail, legs = _puppy_parts(k, coat=coat, coat_d=coat_d, collar=collar, held=True)
     body.location = (0, 0, 0.0)
     tail.rotation_euler = (math.radians(-20), 0, 0)
+
+
+def pet_held(k):
+    """the hook's confiscated pet: a grey puppy (never mistaken for Lucky), carried by the officer."""
+    puppy_held(k, collar=False, coat="#9c948c", coat_d="#5f5852")
+
+
+def letter_pet(k):
+    """the mailbox letter in Max's hand (WE KNOW YOU HAVE AN ANIMAL.)."""
+    import proplib_ep004
+    proplib_ep004.letter(k, image="pet_letter")
 
 
 # ------------------------------------------------------------------ the dogs at the edge of town
@@ -237,6 +251,23 @@ def cardboard_box(k):
     k.box((1.4, 0.5, 0.06), (0, 0.79, 0.75), "#c9b18a", bevel=0.0)                            # a wet label
 
 
+def black_drip(k, h=3.0):
+    """the fake father's 'blood': thick black drops falling from hand height into a spreading glossy puddle."""
+    m = S.mat("ep6_ink", "#050505", 0.08, spec=1.0)
+    for i in range(5):
+        d = k.sphere(0.16, (0, 0, 0), "#050505", scale=(1, 1, 1.6), rough=0.08)
+        d.data.materials.clear()
+        d.data.materials.append(m)
+        d.location = (0.1 * (i % 2), 0.05 * i, h)
+        d["part"] = "drop_%d" % i
+        d.hide_render = True
+    pd = k.cyl(0.9, 0.04, (0, 0.2, 0.03), "#050505", sides=24, rough=0.08)
+    pd.data.materials.clear()
+    pd.data.materials.append(m)
+    pd.scale = (0.01, 0.01, 1.0)
+    pd["part"] = "puddle"
+
+
 # ------------------------------------------------------------------ animation
 def _key(ob, path, f, value, index=None):
     setattr(ob, path, value)
@@ -254,6 +285,19 @@ def animate(root, anim, fps, parts):
     jaw = (parts.get("pup_jaw") or [None])[0]
     tail = (parts.get("pup_tail") or [None])[0]
     legs = {nm: (parts.get("pup_leg_" + nm) or [None])[0] for nm in ("fl", "fr", "bl", "br")}
+    for t in anim.get("drip", []):                                      # black drops fall, the puddle spreads
+        for i in range(5):
+            for o in parts.get("drop_%d" % i, []):
+                t0 = t + 0.32 * i
+                z0_ = o.location.z
+                _key(o, "hide_render", max(1, f(t0) - 1), True)
+                _key(o, "hide_render", f(t0), False)
+                _key(o, "location", f(t0), (o.location.x, o.location.y, z0_), 2)
+                _key(o, "location", f(t0 + 0.42), (o.location.x, o.location.y, 0.05), 2)
+                _key(o, "hide_render", f(t0 + 0.45), True)
+        for o in parts.get("puddle", []):
+            _key(o, "scale", f(t + 0.42), (0.05, 0.05, 1.0))
+            _key(o, "scale", f(t + 2.2), (1.0, 0.8, 1.0))
     if body is None:
         return
     z0 = body.location.z
@@ -331,6 +375,22 @@ def animate(root, anim, fps, parts):
             _key(head, "rotation_euler", a + 4, (R(18), head.rotation_euler.y, head.rotation_euler.z), 0)
             _key(head, "rotation_euler", b, (R(18), head.rotation_euler.y, head.rotation_euler.z), 0)
             _key(head, "rotation_euler", b + 6, (0, head.rotation_euler.y, head.rotation_euler.z), 0)
+    for t0, t1 in anim.get("sleep", []):                                # lies down, chin on the paws, eyes shut
+        a, b = f(t0), f(t1)
+        for fr, px, dz, hx in ((a, 0, 0, 0), (a + 8, 0, -0.5, 16), (b, 0, -0.5, 16), (b + 8, 0, 0, 0)):
+            _key(body, "location", fr, (0, 0, z0 + dz), 2)
+            if head is not None:
+                _key(head, "rotation_euler", fr, (R(hx), head.rotation_euler.y, head.rotation_euler.z), 0)
+        for nm, leg in legs.items():
+            if leg is not None:
+                rx = 80 if nm[0] == "f" else -80                       # front paws forward, back legs tucked
+                for fr, v in ((a, 0), (a + 8, rx), (b, rx), (b + 8, 0)):
+                    _key(leg, "rotation_euler", fr, (R(v), 0, 0), 0)
+        for o in parts.get("pup_lid", []):
+            if a + 5 > 1:
+                _key(o, "hide_render", a + 5, True)
+            _key(o, "hide_render", max(1, a + 6), False)
+            _key(o, "hide_render", b + 6, True)
     for t0, t1 in anim.get("sit", []):
         a, b = f(t0), f(t1)
         for fr, px, dz in ((a, 0, 0), (a + 6, 28, -0.25), (b, 28, -0.25), (b + 6, 0, 0)):
@@ -342,5 +402,6 @@ def animate(root, anim, fps, parts):
                     _key(legs[nm], "rotation_euler", fr, (R(rx), 0, 0), 0)
 
 
-PL.BUILDERS.update(puppy=puppy, puppy_held=puppy_held, dog_pack=dog_pack, rain=rain, police_glow=police_glow,
-                   cardboard_box=cardboard_box)
+PL.BUILDERS.update(puppy=puppy, puppy_held=puppy_held, pet_held=pet_held, letter_pet=letter_pet,
+                   dog_pack=dog_pack, rain=rain, police_glow=police_glow,
+                   cardboard_box=cardboard_box, black_drip=black_drip)

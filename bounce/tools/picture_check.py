@@ -16,6 +16,7 @@ import sys  # noqa: E402
 sys.path.insert(0, os.path.join(HERE, "..", "core"))
 import propinfo  # noqa: E402
 RENDERABLE_HELD = set(propinfo.HAND)            # hand items the renderer builds (proplib + phone/camera)
+DOGS = ("puppy", "puppy_held", "pet_held", "dog_pack")   # Episode 006 dog props / hand items
 
 
 def _evidence(b):
@@ -32,12 +33,25 @@ def _evidence(b):
             ev.add("prop:homework")
         if p.get("prop") == "icecream_truck" and (p.get("anim") or {}).get("door"):   # the driver's door opens
             ev.add("prop:door")
+        if p.get("prop") in DOGS:                        # Episode 006: Lucky, the pack, the confiscated pet
+            ev.add("creature:dog")
+            an = p.get("anim") or {}
+            if an.get("run") or p.get("prop") == "dog_pack" and p.get("path"):
+                ev.add("verb:run")
+            if an.get("trot"):
+                ev.add("verb:walk")
+            if an.get("jump"):
+                ev.add("verb:jump")
+            if an.get("sleep"):
+                ev.update({"verb:lie", "verb:sleep"})
     for d in b.get("do", []):
         v = d.get("do")
         ev.add("verb:" + str(v))
         if v == "hold":
             ev.add("held:" + d.get("item", "phone"))
             ev.add("held:*")
+            if d.get("item") in DOGS:
+                ev.add("creature:dog")
         if v == "selfie":
             ev.add("held:phone")
             if d.get("sink", 0.3):
