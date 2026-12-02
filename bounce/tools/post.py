@@ -15,7 +15,9 @@ fade with a half-life of `half` 30-fps frames (slap f278: 170 -> 157 -> 147 -> 1
 import glob
 import math
 import os
+import json
 import subprocess
+import sys
 
 import cv2
 import numpy as np
@@ -67,6 +69,12 @@ STYLES["ref2_word_hl"] = dict(STYLES["ref2_word"], cap=76.0 / 540)
 # (plan "highlight") only a touch bigger (subtle emphasis)
 STYLES["ref3_word"] = dict(STYLES["ref2_word"], cap=56.0 / 540, base=0.705, stroke=8.0 / 540)
 STYLES["ref3_word_hl"] = dict(STYLES["ref3_word"], cap=62.0 / 540)
+# "phrase": Episode 006 (user: "avoid showing only one word at a time"): short phrases of up to 4 words in the ref2
+# look (Fredoka Bold, golden yellow, thick black outline + soft shadow) at the lower middle (~70 %), wrapping to a
+# second line when needed, a bouncy pop as each phrase appears
+STYLES["phrase"] = dict(fonts=WORD_FONTS, cap=42.0 / 540, base=0.695, pitch=50 / 960, stroke=7.0 / 540, track=0.0,
+                        wrap=0.84, color=(255, 236, 67), pop="bounce")
+STYLES["phrase_hl"] = dict(STYLES["phrase"], cap=46.0 / 540)
 # "comic": the Episode 003 reference's sound-effect words ("CLAP!", "toc toc"): big white Fredoka with a thick red
 # stroke, in the upper third, a bouncy pop (plan beat "texts": [["w3", "KNOCK KNOCK", 1.2], ...])
 STYLES["comic"] = dict(fonts=WORD_FONTS, cap=50.0 / 540, base=0.26, pitch=60 / 960, stroke=8.0 / 540, track=0.02,
@@ -215,6 +223,87 @@ def _flash_alpha(effects, t):
             a, c = v, e.get("color", "#ffffff").lstrip("#")
             col = tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
     return (a if a >= 0.02 else 0.0), col
+
+
+def build_caps(plan, tm, clip=None):
+    """the caption list [[t0, t1, text, style]] for a clip: one word at a time (plan "captions": "reference",
+    "reference2", "reference3", default "word") or short phrases ("phrases"), plus the comic sound words (plan beat
+    "texts"). Shared by story_render and splice_segments so a repaired shot gets exactly the same captions."""
+    import re as _re
+    words, times = tm["words"], tm["times"]
+    cp = os.path.join(clip, "captions.json") if clip else None
+    if cp and os.path.exists(cp):                 # a dub: show the spoken language
+        c = json.load(open(cp, encoding="utf8"))
+        words, times = c["words"], c["times"]
+    hl = {h.lower() for h in plan.get("highlight", [])}
+    caps = []
+    if plan.get("captions") == "phrases":
+        starts = {ln["w0"] for ln in tm.get("lines") or []}
+        clauses, cur = [], []                     # clauses: split at punctuation, a new line or a pause
+        for k, w in enumerate(words):
+            if not w.strip('".,!?;:\u201c\u201d'):
+                continue
+            if cur and (k in starts or _re.search(r"[.,!?;:]$", words[cur[-1]]) or
+                        times[k][0] - times[cur[-1]][1] > 0.35):
+                clauses.append(cur)
+                cur = []
+            cur.append(k)
+        if cur:
+            clauses.append(cur)
+        weak = {"a", "an", "the", "to", "of", "in", "at", "on", "his", "her", "your", "my", "and", "but", "or", "was",
+                "were", "is", "for", "with", "every", "it", "that", "their", "our", "as", "had", "have"}
+        chunks = []
+        for cl in clauses:                        # a clause of up to 5 words stays whole; longer ones in balanced
+            n = len(cl)                           # parts of 3-4 words that never end on a little word
+            if n <= 5:
+                chunks.append(cl)
+                continue
+            parts = -(-n // 4)
+            cuts, prev = [], 0
+            for j in range(1, parts):
+                ideal = round(n * j / parts)
+                best = ideal
+                for d in (0, -1, 1, -2, 2):
+                    c = ideal + d
+                    if prev + 2 <= c <= n - 2 and words[cl[c - 1]].strip('".,!?;:').lower() not in weak:
+                        best = c
+                        break
+                cuts.append(best)
+                prev = best
+            for a_, b_ in zip([0] + cuts, cuts + [n]):
+                if b_ > a_:
+                    chunks.append(cl[a_:b_])
+        for i, ch in enumerate(chunks):
+            t0 = times[ch[0]][0]
+            end = times[ch[-1]][1] + 0.25
+            nxt = times[chunks[i + 1][0]][0] if i + 1 < len(chunks) else tm["duration"]
+            t1 = nxt if nxt - times[ch[-1]][1] < 0.6 else min(nxt, end)
+            text = " ".join(words[k].strip('".,;:\u201c\u201d').replace("\u2019", "'") for k in ch)
+            low = {words[k].strip('".,!?;:').lower() for k in ch}
+            caps.append([t0, t1, text, "phrase_hl" if low & hl else "phrase"])
+    else:
+        st = {"reference": "ref_word", "reference2": "ref2_word", "reference3": "ref3_word"}.get(plan.get("captions"),
+                                                                                                "word")
+        for k, w in enumerate(words):
+            t0 = times[k][0]
+            t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
+            raw = w.strip('".,!?;:\u00bf\u00a1\u201c\u201d')
+            text = raw.lower()
+            if text:
+                shown = raw.replace("\u2019", "'") if st in ("ref2_word", "ref3_word") else text
+                caps.append([t0, t1, shown, st + "_hl" if text in hl or text.strip("'") in hl else st])
+    if clip:
+        try:                                      # comic sound-effect words: plan beat "texts": [["w3", "KNOCK", 1.2]]
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import plan_story as _ps
+            _pl = _ps.Plan(clip)
+            for _b in _pl.p["beats"]:
+                for _tx in _b.get("texts", []):
+                    _t0 = _b["_t0"] + _ps._at(_b, _tx[0], _b["_t0"])
+                    caps.append([_t0, _t0 + float(_tx[2] if len(_tx) > 2 else 1.2), _tx[1], "comic"])
+        except Exception as _e:                   # never lose the captions over a comic word
+            print("comic texts skipped:", _e)
+    return caps
 
 
 def captions(fdir, data):

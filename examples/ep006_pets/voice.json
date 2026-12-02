@@ -1,0 +1,18 @@
+{
+  "voices": {
+    "mayor": {
+      "voice": "en-GB-RyanNeural",
+      "pitch": "-8Hz",
+      "rate": "-12%",
+      "gain_db": 1
+    },
+    "max": {
+      "voice": "en-US-BrianNeural",
+      "pitch": "+14Hz",
+      "rate": "+2%"
+    }
+  },
+  "gap": 0.24,
+  "gap_change": 0.3,
+  "gap_scene": 0.9
+}

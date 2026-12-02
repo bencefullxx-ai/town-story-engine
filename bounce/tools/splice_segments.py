@@ -18,23 +18,7 @@ SRC, DST, HERE, SEGS = sys.argv[2], sys.argv[3], os.path.abspath(sys.argv[4]), [
 FPS, SEGMENTS, frames_of, _ = plan_story.load(CLIP)
 PLAN = json.load(open(CLIP + "/plan.json"))
 tm = json.load(open(CLIP + "/timings.json"))
-words, times = tm["words"], tm["times"]
-caps = []
-for k, w in enumerate(words):                                     # = story_render step 3
-    t0 = times[k][0]
-    t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    raw = w.strip('".,!?;:¿¡“”')
-    text = raw.lower()
-    hl = {h.lower() for h in PLAN.get("highlight", [])}
-    if text:
-        st = {"reference": "ref_word", "reference2": "ref2_word", "reference3": "ref3_word"}.get(PLAN.get("captions"), "word")
-        shown = raw.replace("’", "'") if st in ("ref2_word", "ref3_word") else text
-        caps.append([t0, t1, shown, st + "_hl" if text in hl or text.strip("'") in hl else st])
-_pl = plan_story.Plan(CLIP)
-for _b in _pl.p["beats"]:
-    for _tx in _b.get("texts", []):
-        _t0 = _b["_t0"] + plan_story._at(_b, _tx[0], _b["_t0"])
-        caps.append([_t0, _t0 + float(_tx[2] if len(_tx) > 2 else 1.2), _tx[1], "comic"])
+caps = post.build_caps(PLAN, tm, CLIP)                          # = story_render step 3
 data = dict(fps=FPS, captions=caps, effects=[])
 work = os.path.join(HERE, "splice_frames")
 shutil.rmtree(work, ignore_errors=True)

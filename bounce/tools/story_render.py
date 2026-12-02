@@ -156,32 +156,7 @@ json.dump(amb, open(os.path.join(clip, "amb.json"), "w"))
 
 # ------------------------------------------------------------------ 3. word captions (one word at a time, lowercase)
 tm = json.load(open(os.path.join(clip, "timings.json")))
-words, times = tm["words"], tm["times"]
-cp = os.path.join(clip, "captions.json")       # a dub (tools/dub.py): staging keeps the source words, captions
-if os.path.exists(cp):                         # show the spoken language
-    c = json.load(open(cp, encoding="utf8"))
-    words, times = c["words"], c["times"]
-caps = []
-for k, w in enumerate(words):
-    t0 = times[k][0]
-    t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]
-    raw = w.strip('".,!?;:¿¡\u201c\u201d')
-    text = raw.lower()
-    hl = {h.lower() for h in PLAN.get("highlight", [])}      # plan "highlight": key words in yellow
-    if text:
-        st = {"reference": "ref_word", "reference2": "ref2_word", "reference3": "ref3_word"}.get(PLAN.get("captions"), "word")
-        shown = raw.replace("\u2019", "'") if st in ("ref2_word", "ref3_word") else text    # own case (ep 002+)
-        caps.append([t0, t1, shown, st + "_hl" if text in hl or text.strip("'") in hl else st])
-try:                                           # comic sound-effect words: plan beat "texts": [["w3", "KNOCK", 1.2]]
-    sys.path.insert(0, os.path.join(ROOT, "bounce", "tools"))
-    import plan_story as _ps
-    _pl = _ps.Plan(clip)
-    for _b in _pl.p["beats"]:
-        for _tx in _b.get("texts", []):
-            _t0 = _b["_t0"] + _ps._at(_b, _tx[0], _b["_t0"])
-            caps.append([_t0, _t0 + float(_tx[2] if len(_tx) > 2 else 1.2), _tx[1], "comic"])
-except Exception as _e:                        # never lose the captions over a comic word
-    print("comic texts skipped:", _e)
+caps = post.build_caps(PLAN, tm, clip)    # one word at a time, or short phrases (plan "captions")
 data = dict(fps=FPS, captions=caps, effects=[])
 if not args.audio_only:
     post.captions(fdir, data)
