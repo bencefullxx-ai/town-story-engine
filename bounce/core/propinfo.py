@@ -82,8 +82,8 @@ PROPS = {
     "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),
     # Episode 006 story props (render/proplib_ep006.py)
     "puppy": dict(size=(1.0, 2.6, 1.9)),
-    "puppy_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(0.0, 0.0, 0.0)),
-    "pet_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(0.0, 0.0, 0.0)),
+    "puppy_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),
+    "pet_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),
     "letter_pet": dict(size=(1.22, 0.05, 1.62), hand=True, grip=(0.0, 0.3, -2.2), hold_rot=(-90.0, 0.0, 180.0)),
     "dog_pack": dict(size=(50.0, 30.0, 0.25)),           # a crowd of dogs moving through: never blocks a shot
     "rain": dict(size=(30.0, 30.0, 0.2)),

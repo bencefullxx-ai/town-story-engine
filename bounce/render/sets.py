@@ -206,8 +206,8 @@ LOOKS["dawn_gold"] = dict(     # the ending: the first sun over the fields, gold
     ambient=dict(color="#c9a6d8", strength=0.6),
     sky=[(0.0, "#ffd39a"), (0.25, "#f7a88a"), (0.6, "#a98cc8"), (1.0, "#5c6fb0")],
     clouds=[(0.5, "#f7b89a"), (0.8, "#ffd7b0")])
-LOOKS["raid_night"] = dict(LOOKS["room_night"], exposure=-0.25, lights=0.25, bloom=0.9, bloom_threshold=0.7,
-                           ambient=dict(color="#28305a", strength=0.35))   # the police raid: lamps low, sirens light
+LOOKS["raid_night"] = dict(LOOKS["room_night"], exposure=0.0, lights=0.55, bloom=0.9, bloom_threshold=0.7,
+                           ambient=dict(color="#3a4478", strength=0.75))   # the police raid: lamps low, sirens light
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

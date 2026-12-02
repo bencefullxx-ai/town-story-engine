@@ -394,6 +394,7 @@ def _bug_update(name, st, vis, t_now):
 
 # holes: anyone below the floor stands in a visible pit (dark hole + cracked rim chunks) that follows them
 HOLES = {}
+HOLE_MIN = 0.25      # deeper than a run's bob or a crouch's dip (-0.2): only real sinking digs a pit (Episode 006)
 
 
 def _make_hole(aname):
@@ -434,7 +435,7 @@ def _make_hole(aname):
 
 
 for aname in rigs:
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -HOLE_MIN for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -709,7 +710,7 @@ def _apply_frame(scn, *_):
         if name in HOLES:
             root, objs = HOLES[name]
             depth = -st["loc"][2]
-            show = vis and depth > 0.08
+            show = vis and depth > HOLE_MIN
             for o in objs:
                 o.hide_render = not show
             if show:

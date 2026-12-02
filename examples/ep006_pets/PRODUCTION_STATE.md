@@ -19,9 +19,16 @@ Read this first after a context compaction or a restart, then continue from "Nex
       town back."; 62 lines, 453 words; MAYOR (en-GB-RyanNeural -8Hz -12%) and MAX (en-US-BrianNeural +14Hz)
 - [x] Voice test + full narration: 439/439 narrator words timed, **154.9 s** (+ tail 10 s = ~165 s), ~2,450 credits
 - [x] Phrase captions (post.build_caps, shared by story_render and splice_segments)
-- [ ] Assets: Lucky puppy prop (anims), imposter creatures + father transformation, rain + rainy look, dog pack,
-      letter / NO PETS signs, sounds (rain, thunder, bark, whimper, growl)
-- [ ] Plan, check 0, framing, CPU stills (re-check stills after EVERY camera change: lesson from Episode 005)
+- [x] Assets: render/proplib_ep006.py (puppy + anims trot/run/tilt/look/bark/growl/jump/shiver/sit/sleep, puppy_held,
+      pet_held (grey hook dog), letter_pet, dog_pack, rain, police_glow, cardboard_box, black_drip), imposters
+      outfit.py imp_* (white_eyes, long arms, claws), set town_edge (dawn_gold), looks rain_dusk / dawn_gold /
+      raid_night, pictures make_ep006_papers.py, sounds audio_tools/ep006_sounds.py
+- [x] Plan (make_plan.py, 62 beats): check **0 problems** (2 picture waivers: "dogs" on the sign line, "dog" = a wish);
+      framing **62 / 31 / 7 %** (+18 object shots: signs, Lucky alone, the letter)
+- [x] Stills round 1 (beats 0-24): fixed car covering the sign, back-of-head shots (kid, Lucky growling), empty run
+      shot, Lucky facing away from the front door (door = living_room right wall x 16, y 1.5), sleeping Max + Lucky
+      on the bed (puppy anim "sleep"), mayor through the window (telephoto 30), rain kept off the lens
+- [ ] Stills round 2 (all beats) -> fixes -> GPU final
 - [ ] GPU final (<= $0.80; fall back to new pods if the usual are busy), QC, review every shot, deliver
 
 ## Line timings
@@ -95,6 +102,14 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 - ElevenLabs ~2,450 characters. GPU $0.00.
 
+## Lessons (this episode)
+
+- police_car prop: yaw 0 = nose toward +x (length along x), NOT +y like the other props.
+- A prop "anim" key name can clash between libraries (Episode 005's eye "look" took the puppy's "look"):
+  proplib_story now sends dog / drip props only to proplib_ep006.animate.
+- Rain: keep every camera of a beat outside the rain box (rain(x, y, w, d)): a drop at the lens is a white streak.
+
 ## Next
 
-Assets (render/proplib_ep006.py, setlib, outfit.py, audio_tools/ep006_sounds.py, make_ep006_papers.py).
+Stills round 2: scratchpad stills2.py CLIPNAME=ep006_pets -> ep6/st2, review every cut, fix, re-check. Then the GPU
+final (driver like gpu_ep005.py, CLIPN ep006_pets, ~4,950 frames, estimate $0.60-0.70, guard $0.78).

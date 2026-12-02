@@ -85,10 +85,10 @@ def sign(pos, yaw=0, image="pet_sign", w=3.0, h=3.75, top=6.4, name="sign"):
 
 def cops(n=3, arrive=None):
     """police cars around Max's house (lights flashing); arrive = ref: they drive in."""
-    spots = [(-16.0, -3.0, -20), (14.0, 3.5, 200), (2.0, 5.0, 186)][:n]   # police_car yaw 0 = nose to +x; noses in
+    spots = [(-16.0, -3.0, -20), (14.0, 3.5, 200), (30.0, -3.0, 190)][:n]   # police_car yaw 0 = nose to +x
     out = []
     for i, (x, y, yaw) in enumerate(spots):
-        p = prop("police_car", [x, y, 0.0], yaw, name="police cars" if i == 2 else "car%d" % i, opts={"night": True})
+        p = prop("police_car", [x, y, 0.0], yaw, name="police cars" if i == 0 else "car%d" % i, opts={"night": True})
         if arrive:
             sx = x - 40 if x < 0 else x + 40
             p["path"] = [[0.0, sx, y, yaw, 0.0], [arrive + "+%.1f" % (0.3 * i), x, y, yaw, 0.0]]
@@ -96,6 +96,8 @@ def cops(n=3, arrive=None):
     return out
 
 
+RAID_GLOW = [prop("police_glow", [-6.0, -17.0, 6.0], name="lights", opts={"energy": 9000}),       # through the window
+             prop("police_glow", [-4.0, -11.0, 8.0], name="glow", opts={"energy": 4000})]        # and inside the room
 GASP = {"arms.swing": (118, 118), "arms.twist": (38, 38), "head.nod": -16, "torso.pitch": 8}
 LOOKUP = {"head.nod": -30, "torso.pitch": -5}
 CROUCH = {"torso.pitch": 30, "head.nod": 18, "arms.swing": (40, 40)}
@@ -112,13 +114,14 @@ beat(LINES[0], set="maple_street", look="day", life=[0, 2],
      place={"cop1": [-18.0, -12.0, 90], "kid": [-26.0, -12.0, 90]},
      do=[{"who": "cop1", "do": "walk", "to": [-4.0, -12.0], "at": 0.0},
          {"who": "cop1", "do": "hold", "item": "pet_held", "at": 0.0},
+         {"who": "cop1", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "kid", "do": "run", "to": [-12.0, -12.0], "at": 0.2},
          {"who": "kid", "do": "pose", "pose": PLEAD, "face": "cry", "at": "w6"}],
      props=[sign([6.0, -12.6, 0.0], 0), prop("police_car", [10.0, -4.5, 0.0], 0, name="police car", opts={"night": False},
                                               path=[[0.0, -50.0, -4.5, 0, 0.0], ["w5", 10.0, -4.5, 0, 0.0]])],
      sfx=[["siren", 0.0, 0.5], ["whimper", "w3", 0.6], ["cry_muffled", "w7", 0.5]],
      shots=[cam(0.0, [4.0, -3.0, 3.0], [-8.0, -11.0, 3.0], 52, "push", 0.3),
-            cam("w6", [6.0, -8.2, 5.0], [6.0, -12.6, 4.8], 46, "push", 0.25)])
+            cam("w6", [6.0, -8.3, 4.6], [6.0, -12.6, 4.6], 66, "push", 0.2)])
 beat(LINES[1], set="maple_street", look="day", life=[2, 1],
      not_shown={"dogs": "the NO PETS sign and the town notice show the crossed-out dog, cat, bird and fish"},
      props=[sign([6.0, -12.6, 0.0], 0), sign([-14.0, -12.4, 0.0], 0, image="pet_poster", w=2.6, h=3.75,
@@ -129,13 +132,14 @@ beat(LINES[1], set="maple_street", look="day", life=[2, 1],
 beat(LINES[2], set="maple_street", look="day", life=[2, 1],
      place={"cop1": [-4.0, -12.0, -90], "cop2": [1.0, -4.5, 120], "kid": [-12.0, -12.0, -90]},
      do=[{"who": "cop1", "do": "hold", "item": "pet_held", "at": 0.0},
-         {"who": "cop1", "do": "walk", "to": [8.0, -6.5], "at": 0.0},
+         {"who": "cop1", "do": "pose", "pose": "hold_forward", "at": 0.0},
+         {"who": "cop1", "do": "walk", "to": [7.5, -9.8], "at": 0.0},
          {"who": "cop2", "do": "point", "xy": [-12.0, -12.0], "at": "w4"},
          {"who": "kid", "do": "pose", "pose": PLEAD, "face": "cry", "at": 0.0},
-         {"who": "kid", "do": "walk", "to": [-6.0, -11.0], "at": "w9"}],
+         {"who": "kid", "do": "pose", "pose": "hands_on_face", "face": "sob", "at": "w9"}],
      props=[prop("police_car", [12.0, -4.5, 0.0], 0, name="police", opts={"night": False})],
      sfx=[["car_door", "w12", 0.6], ["whimper", "w6", 0.5]],
-     shots=[cam(0.0, [-2.0, 14.0, 5.0], [8.5, -7.0, 3.0], 55, "push", 0.2),
+     shots=[cam(0.0, [-6.0, -17.0, 5.5], [5.0, -8.0, 3.0], 55, "push", 0.2),
             front("w9", [-12.0, -12.0], -90, 7.0, 5.0, ang=-25, fov=48)])
 beat(LINES[3], set="maple_street", look="day", life=[0, 2],
      place={"mayor": [-40.0, -13.0, 30]},
@@ -159,15 +163,16 @@ beat(LINES[5], set="maple_street", look="day", life=[3, 1],
      shots=[front(0.0, [-4.0, -12.0], 0, 16.0, 5.5, ang=-15, fov=50, move="push", amount=0.2)])
 beat(LINES[6], set="dining_room", look="room",
      not_shown={"dog": "a wish: Max begs his parents for one (the dog arrives two lines later)"},
-     place={"max": [0.0, -1.5, 180], "dad": [-4.0, -8.5, 0], "mom": [4.0, -8.5, 0]},
+     place={"max": [0.0, -1.5, 180], "dad": [-4.0, -10.0, 0], "mom": [4.0, -10.0, 0]},
+     seated={"dad": "chair2", "mom": "chair4"},
      do=[{"who": "max", "do": "pose", "pose": PLEAD, "face": "sad", "at": "w3"},
          {"who": "dad", "do": "look", "turn": -20, "at": "w7"},
          {"who": "dad", "do": "pose", "pose": "arms_crossed", "face": "neutral", "at": "w8"},
          {"who": "mom", "do": "pose", "pose": "shrug", "face": "sad", "at": "w9"}],
      sfx=[["plate_1", 0.2, 0.3]],
      shots=[cam(0.0, [9.0, 6.0, 6.0], [0.0, -5.0, 3.5], 55, "push", 0.2),
-            cam("w8", [-12.0, 4.0, 6.0], [0.0, -5.0, 3.0], 55),
-            front("w13", [0.0, -1.5], 180, 9.5, 5.4, ang=-25, fov=50)])
+            cam("w8", [-1.5, 1.5, 6.0], [-4.0, -10.0, 4.2], 50),
+            cam("w13", [7.5, -12.0, 7.0], [0.0, -1.5, 4.5], 50)])
 beat(LINES[7], set="maple_street", look="rain_dusk",
      place={"max": [-12.0, -12.0, -90]},
      do=[{"who": "max", "do": "walk", "to": [1.0, -12.2], "at": 0.0},
@@ -189,6 +194,7 @@ beat(LINES[8], set="maple_street", look="rain_dusk",
 beat(LINES[9], set="maple_street", look="rain_dusk",
      place={"max": [3.0, -13.0, 180]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "look", "turn": -35, "at": "w2"},
          {"who": "max", "do": "walk", "to": [1.0, -28.0], "at": "w3"}],
      props=[rain(-12, -22, 34, 30), prop("cardboard_box", [4.0, -13.6, 0.0], 15, name="box")],
@@ -203,13 +209,13 @@ beat(LINES[10], set="jake_bedroom", look="room_warm",
      sfx=[["bark_0", "w4", 0.6], ["idea", "w3", 0.4]],
      shots=[cam(0.0, [2.5, 10.0, 5.0], [-4.6, 2.5, 2.6], 55, "push", 0.25)])
 beat(LINES[11], set="jake_bedroom", look="room_warm",
-     place={"max": [6.0, 4.0, 90], "max2": [-7.9, -3.6, 0]},
+     place={"max": [6.0, 4.0, 90], "max2": [-7.9, -4.6, 0]},
      do=[{"who": "max", "do": "walk", "to": [-3.0, 4.5], "at": 0.0}, {"who": "max", "do": "hide", "at": "w5"},
          {"who": "max2", "do": "hide", "at": 0.0}, {"who": "max2", "do": "show", "at": "w5"},
-         {"who": "max2", "do": "sleep", "x": -7.9, "y": -3.6, "z": 3.1, "yaw": 0.0, "at": 0.0}],
+         {"who": "max2", "do": "sleep", "x": -7.9, "y": -4.6, "z": 3.1, "yaw": 0.0, "at": 0.0}],
      props=[lucky([9.0, 4.5, 0.0], 90, anim={"trot": [[0.0, "w4"]]}, path=[[0.0, 9.0, 4.5, 90], ["w4", -1.0, 4.8, 90]],
                   hide="w5"),
-            lucky([-7.9, 0.0, 3.1], 180, anim={"sleep": [["w5", "w13+1.0"]]}, show="w5")],
+            lucky([-7.0, 0.1, 3.1], -90, anim={"sleep": [["w5", "w13+1.0"]]}, show="w5")],
      sfx=[["step_wood_1", 0.1, 0.4], ["bark_0", "w2", 0.4]],
      shots=[cam(0.0, [-6.0, 10.0, 5.0], [3.0, 4.5, 2.2], 55, "push", 0.2),
             cam("w5", [-1.0, -3.0, 9.0], [-8.0, -2.0, 3.0], 55, "push", 0.25)])
@@ -231,7 +237,7 @@ beat(LINES[13], set="maple_street", look="day", life=[3, 1],
             on("w5", "max", size="wide", height="chest", az=40, follow=True)])
 beat(LINES[14], set="jake_bedroom", look="room_night",
      place={"max": [-3.0, 3.0, 0]},
-     do=[{"who": "max", "do": "look", "turn": 40, "at": "w3"}, {"who": "max", "do": "face", "face": "sus", "at": "w3"}],
+     do=[{"who": "max", "do": "turn", "yaw": -35, "at": "w3"}, {"who": "max", "do": "face", "face": "sus", "at": "w3"}],
      props=[lucky([0.5, 3.0, 0.0], 0, anim={"look": [["w2", 70]], "growl": [["w3", "w4+0.6"]]})],
      sfx=[["dog_growl", "w3", 0.6], ["drone", 0.0, 0.4]],
      shots=[cam(0.0, [1.0, 9.0, 1.4], [0.5, 3.0, 1.2], 44, "push", 0.35),
@@ -244,14 +250,14 @@ beat(LINES[15], set="living_room", look="room_night",
      texts=[["w3", "2:00 AM", 1.6]],
      sfx=[["clock_tick_0", 0.0, 0.5], ["bark_1", "w8", 0.7], ["bark_1", "w9+0.3", 0.7], ["bark_2", "w11", 0.7]],
      shots=[cam(0.0, [-6.0, 8.0, 7.0], [11.0, 0.0, 3.0], 55, "push", 0.2),
-            cam("w8", [15.0, 4.6, 1.8], [12.0, 1.5, 1.3], 46, "push", 0.3)])
+            cam("w8", [15.2, 5.2, 1.8], [13.2, 1.5, 1.3], 46, "push", 0.3)])
 beat(LINES[16], set="living_room", look="room_night",
      place={"max": [4.0, 4.0, 90]},
      do=[{"who": "max", "do": "walk", "to": [9.5, 3.8], "at": 0.0}, {"who": "max", "do": "pose", "pose": "shrug",
                                                                         "face": "sleep", "at": "w4"}],
      props=[lucky([12.5, 1.5, 0.0], -90, anim={"bark": ["w1", "w6"], "look": [["w3", -60]]})],
      sfx=[["bark_1", "w1", 0.5], ["step_wood_2", 0.1, 0.4]],
-     shots=[cam(0.0, [-4.0, 8.5, 6.5], [10.0, 2.0, 2.8], 56, "push", 0.2)])
+     shots=[cam(0.0, [15.0, 7.5, 5.5], [7.0, 3.0, 3.5], 56, "push", 0.2)])
 beat(LINES[17], set="living_room", look="room",
      place={"mom": [-6.0, 2.0, -90]},
      do=[{"who": "mom", "do": "walk", "to": [2.0, 2.5], "at": 0.0}, {"who": "mom", "do": "face", "face": "happy", "at": 0.2}],
@@ -264,7 +270,7 @@ beat(LINES[18], set="jake_bedroom", look="room_night",
      props=[lucky([-3.0, 3.0, 0.0], 160, anim={"run": [["w5", "w7"]], "shiver": [["w9", "w11+0.6"]]},
                   path=[["w5", -3.0, 3.0, 160], ["w7+0.2", -7.6, -1.5, -60]])],
      sfx=[["step_wood_3", "w3", 0.5], ["whimper", "w9", 0.6]],
-     shots=[cam(0.0, [-2.0, 10.0, 7.0], [1.0, -1.0, 2.5], 60, "push", 0.2),
+     shots=[cam(0.0, [-6.0, 10.0, 6.5], [3.0, 2.0, 2.5], 60, "push", 0.2),
             cam("w8", [-5.0, 3.0, 0.9], [-7.6, -1.5, 0.7], 50, "push", 0.25)])
 beat(LINES[19], set="jake_bedroom", look="room_night",
      place={"max": [-2.0, 4.0, 180]},
@@ -294,9 +300,9 @@ beat(LINES[23], set="maple_street", look="street_night",
 beat(LINES[24], set="jake_bedroom", look="room_night",
      place={"max": [0.0, -4.6, 180]},
      do=[{"who": "max", "do": "turn", "yaw": 130, "at": "w2"}],
-     props=[lucky([2.6, -4.6, 0.0], 200, anim={"growl": [["w1", "w3+0.6"]]})],
+     props=[lucky([2.6, -2.0, 0.0], 200, anim={"growl": [["w1", "w3+0.6"]]})],
      sfx=[["dog_growl", "w1", 0.8]],
-     shots=[cam(0.0, [1.4, -7.2, 1.6], [2.6, -4.6, 1.1], 50, "push", 0.35)])
+     shots=[cam(0.0, [3.6, -6.6, 1.6], [2.9, -3.0, 1.3], 50, "push", 0.35)])
 beat(LINES[25], set="maple_street", look="street_night",
      place={"mayor": [2.0, -14.0, 180]},
      do=[{"who": "mayor", "do": "turn", "yaw": 0, "at": 0.0},
@@ -311,8 +317,8 @@ beat(LINES[26], set="maple_street", look="day", life=[3, 1],
          {"who": "max", "do": "hold", "item": "letter_pet", "at": "w8"}],
      props=[lucky([2.0, -11.0, 0.0], -150, anim={"tilt": [["w6", -18]]})],
      sfx=[["door_close_1", 0.0, 0.3], ["paper_rustle", "w8", 0.6]],
-     shots=[cam(0.0, [12.0, -2.0, 5.0], [5.0, -14.0, 3.0], 52, "push", 0.2),
-            front("w8", [6.0, -14.2], 180, 8.5, 5.2, ang=150, fov=50)])
+     shots=[cam(0.0, [16.0, -12.0, 4.5], [5.0, -13.5, 3.2], 52, "push", 0.2),
+            cam("w8", [3.5, -20.0, 5.2], [6.2, -14.5, 3.8], 50)])
 beat(LINES[27], set="maple_street", look="day", life=[2, 0],
      place={"max": [6.0, -14.4, 0]},
      do=[{"who": "max", "do": "pose", "pose": "hold_forward", "face": "terror", "at": 0.0}],
@@ -329,21 +335,23 @@ beat(LINES[28], set="maple_street", look="street_night",
 beat(LINES[29], set="jake_bedroom", look="raid_night",
      place={"max": [0.0, -4.6, 0]},
      do=[{"who": "max", "do": "face", "face": "terror", "at": 0.0}],
-     props=[prop("police_glow", [0.0, -12.0, 2.0], name="lights", opts={"energy": 9000})],
+     props=[prop("police_glow", [0.0, -12.0, 2.0], name="lights", opts={"energy": 9000}),
+            prop("police_glow", [0.0, -6.0, 7.0], name="glow", opts={"energy": 4000})],
      sfx=[["siren_far", 0.0, 0.6]],
      shots=[front(0.0, [0.0, -4.6], 0, 8.0, 6.2, ang=-15, fov=62, move="push", amount=0.3)])
 beat(LINES[30], set="living_room", look="raid_night",
      place={"max": [3.0, 1.0, -90], "mom": [-3.0, 1.5, 90], "dad": [-5.5, -1.0, 60]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "mom", "do": "point", "xy": [8.0, -6.0], "face": "terror", "at": "w2"},
          {"who": "dad", "do": "pose", "pose": PLEAD, "face": "worried", "at": "w4"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      sfx=[["siren_far", 0.0, 0.6], ["knock3", "w3", 0.7]],
      shots=[cam(0.0, [12.0, 8.5, 9.0], [-2.0, 0.0, 2.5], 60, "push", 0.2)])
 beat(LINES[31], set="living_room", look="raid_night",
      place={"max": [6.0, 3.0, -90], "dad": [-5.5, -1.0, 90]},
      do=[{"who": "max", "do": "shock", "at": "w2"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             lucky([11.0, 3.0, 0.0], -90, anim={"run": [[0.0, "w5"]], "bark": ["w7", "w8", "w9+0.2", "w10+0.3"]},
                   path=[[0.0, 11.0, 3.0, -90], ["w5", -2.0, -0.5, -110]])],
      sfx=[["bark_2", "w7", 0.8], ["bark_1", "w9+0.2", 0.8], ["bark_2", "w10+0.3", 0.8]],
@@ -352,13 +360,13 @@ beat(LINES[31], set="living_room", look="raid_night",
 beat(LINES[32], set="living_room", look="raid_night",
      place={"max": [6.0, 3.0, -100]},
      do=[{"who": "max", "do": "face", "face": "sus", "at": 0.0}, {"who": "max", "do": "pose", "pose": "headscrub", "at": 0.1}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      shots=[front(0.0, [6.0, 3.0], -100, 8.0, 5.4, ang=20, fov=50, move="push", amount=0.3)])
 beat(LINES[33], set="living_room", look="raid_night",
      place={"dad": [-5.5, -1.0, 90], "max": [6.0, 3.0, -100]},
      do=[{"who": "dad", "do": "pose", "pose": HAND_OUT, "at": 0.0},
          {"who": "dad", "do": "face", "face": "pain", "at": "w3"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             lucky([-2.0, -0.5, 0.0], -110, anim={"jump": [["w1", 1.6, 0.5]]},
                   path=[["w1", -2.0, -0.5, -100], ["w2+0.2", -3.4, -0.8, -95]])],
      sfx=[["bark_2", "w1", 0.8], ["punch_light_1", "w3", 0.6]],
@@ -366,13 +374,13 @@ beat(LINES[33], set="living_room", look="raid_night",
 beat(LINES[34], set="living_room", look="raid_night",
      place={"dad": [-5.5, -1.0, 90]},
      do=[{"who": "dad", "do": "pose", "pose": HAND_OUT, "at": 0.0}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      sfx=[["heartbeat_1", 0.0, 0.6]],
      shots=[cam(0.0, [-0.6, 5.0, 4.2], [-4.6, -0.9, 3.0], 48, "push", 0.4)])
 beat(LINES[35], set="living_room", look="raid_night",
      place={"dad": [-5.5, -1.0, 90], "max": [6.0, 3.0, -100]},
      do=[{"who": "dad", "do": "pose", "pose": HAND_OUT, "at": 0.0}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             prop("black_drip", [-3.9, -0.9, 0.0], name="liquid", opts={"h": 3.0}, anim={"drip": ["w2"]})],
      sfx=[["drip", "w2", 0.9]],
      shots=[cam(0.0, [0.0, 4.2, 2.8], [-3.9, -0.9, 1.4], 50, "push", 0.3)])
@@ -380,20 +388,20 @@ beat(LINES[36], set="living_room", look="raid_night",
      place={"max": [6.0, 3.0, -100], "dad": [-5.5, -1.0, 90]},
      do=[{"who": "max", "do": "backwards", "dist": 3.0, "dur": 1.0, "at": "w1"},
          {"who": "max", "do": "face", "face": "terror", "at": 0.0}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             prop("black_drip", [-3.9, -0.9, 0.0], name="puddle", opts={"h": 3.0}, anim={"drip": [-2.0]})],
      shots=[cam(0.0, [-8.0, 8.5, 7.5], [6.0, 2.0, 3.0], 56, "push", 0.2)])
 beat(LINES[37], set="living_room", look="raid_night",
      place={"dad": [-5.5, -1.0, -90], "max": [8.5, 4.0, -100]},
      do=[{"who": "dad", "do": "turn", "yaw": 90, "at": "w2"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      sfx=[["stretch_creak", "w2", 0.4], ["drone", 0.0, 0.6]],
      shots=[cam(0.0, [2.0, 6.0, 4.2], [-5.5, -1.0, 4.4], 48, "push", 0.35, handheld=True)])
 beat(LINES[38], set="living_room", look="raid_night",
      place={"dad": [-5.5, -1.0, 90]},
      do=[{"who": "dad", "do": "face", "face": "white_eyes", "at": "w1"},
          {"who": "dad", "do": "morph", "glow": 1.0, "arms": 1.4, "dur": 1.0, "at": "w1"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      sfx=[["transform", "w1", 0.8], ["bone_crack", "w2", 0.6]],
      shots=[front(0.0, [-5.5, -1.0], 90, 4.6, 5.4, fov=42, move="push", amount=0.35, shake=["w2", "w3+0.4", 1.0])])
 beat(LINES[39], set="living_room", look="raid_night",
@@ -401,24 +409,24 @@ beat(LINES[39], set="living_room", look="raid_night",
      do=[{"who": "dad", "do": "hide", "at": "w1"}, {"who": "impdad", "do": "hide", "at": 0.0},
          {"who": "impdad", "do": "show", "at": "w1"},
          {"who": "impdad", "do": "pose", "pose": CREEP, "at": "w1"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
-     fx=[["w1", "dust", {"pos": [-5.5, -1.0, 2.5], "n": 12, "size": 1.6, "spread": 5.0, "dur": 0.7}]],
+     props=[*RAID_GLOW],
+     fx=[["w1", "dust", {"pos": [-5.5, -1.0, 2.5], "n": 10, "size": 1.2, "spread": 3.0, "dur": 0.7}]],
      flashes=[["w1", 0.6, "#ffffff"]],
      sfx=[["horror_hit", "w1", 0.9], ["growl", "w2", 0.6]],
-     shots=[cam(0.0, [-1.0, 3.0, 1.0], [-5.5, -1.0, 6.0], 58, "push", 0.25)])
+     shots=[cam(0.0, [1.0, 5.0, 1.5], [-5.5, -1.0, 6.0], 58, "push", 0.25)])
 beat(LINES[40], set="living_room", look="raid_night",
      place={"impdad": [-5.5, -1.0, 90], "max": [8.5, 4.0, -100]},
      do=[{"who": "impdad", "do": "pose", "pose": CREEP, "at": 0.0},
          {"who": "impdad", "do": "walk", "to": [-2.5, 0.0], "at": "w2"},
          {"who": "max", "do": "face", "face": "scream", "at": "w3"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000})],
+     props=[*RAID_GLOW],
      sfx=[["growl", 0.2, 0.7], ["heartbeat_0", 0.0, 0.6]],
      shots=[cam(0.0, [9.0, 6.5, 4.6], [-4.5, -0.5, 6.0], 52, "push", 0.25),
             front("w4", [8.5, 4.0], -100, 5.0, 5.0, ang=-30, fov=46)])
 beat(LINES[41], set="living_room", look="raid_night",
      place={"impdad": [-2.5, 0.0, 90], "max": [8.5, 4.0, -100]},
      do=[{"who": "impdad", "do": "pose", "pose": CREEP, "at": 0.0}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             lucky([4.0, 2.0, 0.0], -110, anim={"jump": [["w1", 2.6, 0.6]], "bark": ["w1"]},
                   path=[["w1", 4.0, 2.0, -110], ["w2+0.3", -1.4, 0.3, -100]])],
      sfx=[["bark_2", "w1", 0.9], ["whoosh_1", "w1", 0.5]],
@@ -427,15 +435,15 @@ beat(LINES[42], set="living_room", look="raid_night",
      place={"impdad": [-2.5, 0.0, 90]},
      do=[{"who": "impdad", "do": "pose", "pose": "both_arms_up", "at": "w1"},
          {"who": "impdad", "do": "backwards", "dist": 2.5, "dur": 0.6, "at": "w1"}],
-     props=[prop("police_glow", [0.0, -16.0, 6.0], name="lights", opts={"energy": 9000}),
+     props=[*RAID_GLOW,
             lucky([-1.4, 0.3, 0.0], -100, anim={"growl": [[0.0, 1.4]], "bark": ["w1+0.4"]})],
      flashes=[["w1", 0.4, "#ffffff"]],
      sfx=[["creature_scream", "w1", 1.0]],
      shots=[cam(0.0, [3.5, 7.0, 2.0], [-2.5, -0.5, 5.0], 58, "push", 0.3, shake=["w1", "w1+1.0", 2.2])])
 
 # ================================================================ THE STREET (104.5 - 136.5 s)
-STREET_C = {"c1": [-14.0, -2.0, 0], "c2": [12.0, -4.0, 0], "c3": [-22.0, 4.0, 20], "c4": [-12.0, 6.0, 30],
-            "c5": [16.0, 5.0, -30], "c6": [24.0, -6.0, -20]}
+STREET_C = {"c1": [-5.0, 1.0, 150], "c2": [5.0, 3.0, -160], "c3": [-8.0, 9.0, 120], "c4": [3.0, 10.0, 200],
+            "c5": [8.0, 15.0, -120], "c6": [-3.0, 17.0, 170]}      # in depth in front of Max: the 9:16 frame is narrow
 NIGHT_PROPS = cops(3)
 RING = {"c1": 180, "c3": 146, "c4": 114, "c5": 72, "c2": 34, "c6": 2}       # where each creature stops round Max
 
@@ -446,13 +454,15 @@ def closer(c, r=8.5, mx=0.0, my=-8.0):
 beat(LINES[43], set="maple_street", look="street_night",
      place={"max": [0.0, -22.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "run", "to": [0.0, -8.0], "at": 0.0}],
      props=NIGHT_PROPS,
      sfx=[["door_slam", 0.0, 0.6], ["step_concrete_3", 0.2, 0.5], ["siren_far", 0.0, 0.5]],
-     shots=[cam(0.0, [-3.0, 4.0, 4.2], [0.0, -14.0, 3.5], 52, "pull", 0.2)])
+     shots=[cam(0.0, [-5.0, -1.5, 4.2], [0.0, -14.0, 3.5], 52, "pull", 0.2)])
 beat(LINES[44], set="maple_street", look="street_night",
      place=dict({"max": [0.0, -8.0, 0]}, **STREET_C),
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "shock", "at": "w3"}]
         + [{"who": c, "do": "pose", "pose": CREEP, "at": 0.1 * i} for i, c in enumerate(STREET_C)],
      props=NIGHT_PROPS,
@@ -472,6 +482,7 @@ beat(LINES[46], set="maple_street", look="street_night",
 beat(LINES[47], set="maple_street", look="street_night",
      place={"mayor": [0.0, 4.0, 180], "max": [0.0, -8.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "mayor", "do": "face", "face": "neutral", "at": 0.0}],
      props=NIGHT_PROPS,
      sfx=[["horror_hit", "w3", 0.5]],
@@ -480,24 +491,28 @@ beat(LINES[47], set="maple_street", look="street_night",
 beat(LINES[48], set="maple_street", look="street_night",
      place={"mayor": [0.0, -2.0, 180], "max": [0.0, -8.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "mayor", "do": "walk", "to": [0.0, -4.0], "at": 0.0},
          {"who": "mayor", "do": "pose", "pose": {"head.nod": 22}, "at": "w3"}],
      props=NIGHT_PROPS,
      shots=[cam(0.0, [7.0, -12.0, 6.0], [0.0, -4.5, 4.0], 52, "push", 0.25)])
 beat(LINES[49], set="maple_street", look="street_night",
      place={"mayor": [0.0, -4.0, 180], "max": [0.0, -8.0, 0]},
-     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0}],
+     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0}],
      props=NIGHT_PROPS,
      shots=[front(0.0, [0.0, -4.0], 180, 7.0, 5.4, ang=25, fov=46, move="push", amount=0.25)])
 beat(LINES[50], set="maple_street", look="street_night",
      place={"mayor": [0.0, -4.0, 180], "max": [0.0, -8.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "face", "face": "worried", "at": 0.0}],
      props=NIGHT_PROPS,
      shots=[front(0.0, [0.0, -8.0], 0, 4.4, 5.0, ang=-20, fov=44)])
 beat(LINES[51], set="maple_street", look="street_night",
      place={"mayor": [0.0, -4.0, 180], "max": [0.0, -8.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "mayor", "do": "face", "face": "white_eyes", "at": "w5"},
          {"who": "mayor", "do": "morph", "glow": 1.0, "dur": 0.8, "at": "w5"}],
      props=NIGHT_PROPS,
@@ -506,7 +521,8 @@ beat(LINES[51], set="maple_street", look="street_night",
             front("w4", [0.0, -4.0], 180, 5.0, 5.4, ang=-20, fov=44, move="push", amount=0.35)])
 beat(LINES[52], set="maple_street", look="street_night",
      place=dict({"max": [0.0, -8.0, 0]}, **{c: [p[0], p[1], 180 if p[1] > -8 else 0] for c, p in STREET_C.items()}),
-     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0}]
+     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0}]
         + [{"who": c, "do": "turn", "yaw": math.degrees(math.atan2(-(0.0 - p[0]), (-8.0 - p[1]))) % 360,
             "at": "w3+%.1f" % (0.12 * i)} for i, (c, p) in enumerate(STREET_C.items())],
      props=NIGHT_PROPS,
@@ -515,7 +531,8 @@ beat(LINES[52], set="maple_street", look="street_night",
 beat(LINES[53], set="maple_street", look="street_night",
      place=dict({"max": [0.0, -8.0, 0]}, **{c: [p[0], p[1], math.degrees(math.atan2(-(0.0 - p[0]), (-8.0 - p[1]))) % 360]
                                              for c, p in STREET_C.items()}),
-     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0}, {"who": "max", "do": "face", "face": "terror", "at": 0.0}]
+     do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0}, {"who": "max", "do": "face", "face": "terror", "at": 0.0}]
         + [{"who": c, "do": "run", "to": closer(c), "at": "w5+%.1f" % (0.1 * i)}
            for i, (c, p) in enumerate(STREET_C.items())],
      props=NIGHT_PROPS,
@@ -524,6 +541,7 @@ beat(LINES[53], set="maple_street", look="street_night",
 beat(LINES[54], set="maple_street", look="street_night",
      place={"max": [90.0, -2.0, 90], "c1": [104.0, -1.0, 90], "c4": [108.0, 2.0, 90], "c2": [112.0, -4.0, 90]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "run", "to": [30.0, -2.0], "at": 0.0}]
         + [{"who": c, "do": "run", "to": [40.0 + 6 * i, -2.0 + (i - 1) * 2.5], "at": 0.3 * i} for i, c in
            enumerate(("c1", "c4", "c2"))]
@@ -534,6 +552,7 @@ beat(LINES[54], set="maple_street", look="street_night",
 beat(LINES[55], set="maple_street", look="street_night",
      place={"max": [-40.0, -2.0, -90], "c3": [-24.0, 0.0, -90], "c5": [-20.0, -4.0, -90], "c6": [-16.0, 2.0, -90]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "run", "to": [-100.0, -2.0], "at": 0.0}]
         + [{"who": c, "do": "run", "to": [-84.0 + 5 * i, -2.0 + (i - 1) * 2.5], "at": 0.2 * i}
            for i, c in enumerate(("c3", "c5", "c6"))]
@@ -547,12 +566,14 @@ EDGE_C = {"c1": [-6.0, -40.0, 0], "c3": [4.0, -44.0, 0], "c4": [10.0, -38.0, 0],
 beat(LINES[56], set="town_edge", look="dawn_gold",
      place={"max": [0.0, -34.0, 0]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "run", "to": [0.0, -4.0], "at": 0.0}],
      sfx=[["step_grass_2", 0.1, 0.5], ["swell", 0.0, 0.4]],
      shots=[cam(0.0, [12.0, -14.0, 5.0], [2.0, -30.0, 4.0], 55, "pull", 0.15)])
 beat(LINES[57], set="town_edge", look="dawn_gold",
      place={"max": [0.0, -4.0, 180]},
      do=[{"who": "max", "do": "hold", "item": "puppy_held", "at": 0.0},
+         {"who": "max", "do": "pose", "pose": "hold_forward", "at": 0.0},
          {"who": "max", "do": "turn", "yaw": 180, "at": 0.0}],
      props=[prop("dog_pack", [0.0, 18.0, 0.0], 180, name="dogs", opts={"n": 150, "w": 60, "d": 34})],
      sfx=[["pack_barks", "w2", 0.6], ["riser", 0.0, 0.3]],
