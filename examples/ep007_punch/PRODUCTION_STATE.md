@@ -51,8 +51,11 @@ Read this first after a context compaction or a restart, then continue from "Nex
       yaw 70 (no back); b14 Brad filmed level; b16 Alex opened to yaw -115 + camera (5.5, -5.4) for the offer, then
       Brad's shocked reaction from HIS RIGHT side (front ang -40: his bangs hide his face from the left), Alex's counter
       hidden in b16 (his coin covered Brad's "$6,000"); b17 "Deal!" camera from (-5, 5.5). Framing 68 / 23 / 10 %.
-- [ ] Repair: fixjob.py SEGS=13,14,16,17,20 (fix_segments on pod zkc11kucowsh1r) -> splice_segments into final_v1
-      -> QC -> review 32-56 s -> deliver.sh (MASTER + FINAL just under 90 MB) -> report -> commit, send
+- [x] Repairs on pod zkc11kucowsh1r (fix_segments, pod stopped after each): beats 13,14,16,17,20 ($0.11); then 17
+      (Alex's counter hidden: it overlapped Brad's) + 20 (coins burst from just behind Alex's head) ($0.064); then 10
+      ('Another $1,000!' coin fountain behind his head) ($0.043). Spliced into final_v1 -> scratchpad ep7/final_v3.mp4:
+      3399 frames, QC 15/15; repaired stretches checked at 5 fps; sound rebuilt from the final plan = identical.
+- [x] Thumbnail rebuilt from the final montage frame 92 (scratchpad ep7/thumb.py). Delivery: deliver.sh final_v3.
 
 ## Line timings
 
@@ -114,6 +117,5 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-The repair line above. After fix_segments: settings.json runpod.pod_id back to ukdjbax8mkfe71, the pod EXITED
-(status field only), the temporary JupyterLab key out of keys.env. Spend ledger: scratchpad ep007_spend.json
-(preview 0.23 + final 0.36 = 0.59 before the repair).
+Done except sending: report Episode_007/DanBloxStory_EP007_REPORT.txt. GPU total $0.81 (preview 0.23 + final 0.36
++ repairs 0.22), ledger scratchpad ep007_spend.json; pod EXITED, settings pod_id ukdjbax8mkfe71.

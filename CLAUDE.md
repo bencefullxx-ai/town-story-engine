@@ -314,7 +314,12 @@ Every script and every storyboard is checked against it before staging.
   give pops only to the first punch (`punch(..., pops=(i == 0))`): ten "+/-$1,000" pops pile over the counters; the
   counters ticking are enough. Landing fists are intended contact: beat `"contacts": [["brad", "alex", t0, "end"]]`.
   A tracking camera on the palm side of `rich_street` passes behind trunks: track from the road side. Hero cars need
-  a free lane: no parked car on their `path`. Brad's (dex) bangs hide his eyes from above: film him level (z ~5.3).
+  a free lane: no parked car on their `path`. Brad's (dex) bangs hide his eyes from above: film him level (z ~5.3)
+  and from HIS RIGHT side (the bangs cover the left of his face). Coin `burst` / `spray` from a person flies through
+  their face toward the camera: for a reaction, burst from a `pos` just BEHIND the head (away from the camera, e.g.
+  y + 3.1, z 4.4, `spread` 2.5) so the face and the counter stay in front. In a two-shot, the near person's counter
+  and coin can sit on top of the far person's counter: `hide` the near one for that beat. Repairs above $0.78:
+  `FIX_GUARD=<cap> remote_gpu/fix_segments.py ...` only when the user approved the spend.
 - Episode 007 files: `examples/ep007_punch/`; working folder `bounce/clips/ep007_punch/`; deliverables `Episode_007/`.
 
 ## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
