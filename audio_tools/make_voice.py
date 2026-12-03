@@ -16,6 +16,7 @@ import argparse
 import asyncio
 import json
 import os
+import shutil
 import sys
 import urllib.request
 
@@ -24,7 +25,7 @@ sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
 DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ",
-                 "fish": "5355e61fa47849b4bac5a3417837eb58"}
+                 "fish": "5355e61fa47849b4bac5a3417837eb58", "narrator_el": "Roblox", "narrator_qwen": "default"}
 SOME_VOICES = {
     "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
@@ -126,7 +127,21 @@ def fish(text, voice, speed, out_dir):
     return path
 
 
-PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs, fish=fish, narrator_el=narrator_el)
+def narrator_qwen(text, voice, speed, out_dir):
+    """the narrator voice, self-hosted (Qwen3-TTS clone of the ElevenLabs narrator, settings.json "narrator"): one
+    line per sentence, each checked by speech recognition, joined with even gaps -> vo_raw.wav (narration only)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import qwen_narrator as qwen_tts
+    work = os.path.join(out_dir, "narration_qwen")
+    qwen_tts.narrate(text, work)
+    path = os.path.join(out_dir, "vo_raw.wav")
+    shutil.copy(os.path.join(work, "narration.wav"), path)
+    open(os.path.join(out_dir, "voice_source.txt"), "w").write("narrator\n")    # vo_prep: keep its pace
+    return path
+
+
+PROVIDERS = dict(edge=edge, kokoro=kokoro, elevenlabs=elevenlabs, fish=fish, narrator_el=narrator_el,
+                 narrator_qwen=narrator_qwen)
 
 
 def make(clip, provider=None, voice=None, speed=None):
@@ -146,6 +161,8 @@ def make(clip, provider=None, voice=None, speed=None):
         provider = "fish"                             # the narrator of every video (settings.json "narrator")
     if not provider and nar.get("provider") == "elevenlabs" and not os.path.exists(clip_cfg):
         provider = "narrator_el"                      # the user's cloned ElevenLabs narrator (2026-12-01)
+    if not provider and nar.get("provider") == "qwen3tts" and not os.path.exists(clip_cfg):
+        provider = "narrator_qwen"                    # the same narrator, self-hosted with Qwen3-TTS (2026-12-03)
     provider = provider or cfg.get("provider", "edge")
     speed = float(speed or cfg.get("speed", 1.1))
     text = open(os.path.join(clip, "script.txt"), encoding="utf8").read().strip()
@@ -154,7 +171,7 @@ def make(clip, provider=None, voice=None, speed=None):
     for old in ("vo_raw.mp3", "vo_raw.wav", "voice_source.txt"):
         if os.path.exists(os.path.join(out_dir, old)):
             os.remove(os.path.join(out_dir, old))
-    order = [provider] + ([] if provider in ("fish", "narrator_el") else      # the narrator: never a silent
+    order = [provider] + ([] if provider in ("fish", "narrator_el", "narrator_qwen") else      # the narrator: never a silent
                           [p for p in ("edge", "kokoro") if p != provider])      # fallback to another voice
     for i, p in enumerate(order):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")

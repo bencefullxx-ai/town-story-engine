@@ -39,7 +39,11 @@ def config():
     sys.path.insert(0, ROOT)
     import settings
     c = dict(DEFAULT)
-    c.update(settings.load().get("narrator") or {})
+    st = settings.load()
+    n = st.get("narrator") or {}
+    if n.get("provider") != "elevenlabs":            # another narrator is active: ElevenLabs keeps its own block
+        n = st.get("narrator_elevenlabs") or {}
+    c.update(n)
     return c
 
 

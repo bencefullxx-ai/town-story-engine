@@ -32,3 +32,16 @@ Episode_*/Thumbnail.png
 Samples/*.mp4
 Episode_*/*.wav
 Episode_*/*_THUMBNAIL.png
+
+# Qwen3-TTS (self-hosted narrator): the isolated Python environment and the downloaded model weights stay local
+.venv_qwen_tts/
+models/
+# the narrator's voice recording, its transcript and the computed voice prompt are PRIVATE: never in this public repo
+assets/voices/*
+!assets/voices/README.md
+# pip's build leftovers of the vendored Qwen3-TTS source
+third_party/*/build/
+third_party/*/*.egg-info/
+# the voice test files (a cloned voice: kept on this computer and sent to the user, never published)
+Voice_Test/*.wav
+Voice_Test/*.mp3

@@ -18,11 +18,19 @@ DEFAULTS = {
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
-    # the narrator of every video (user, 2026-12-01): the user's own cloned ElevenLabs voice "Roblox", its own pitch
-    # and style, ElevenLabs speed 0.95, model eleven_multilingual_v2, exact word times from /with-timestamps. Key:
+    # the narrator of every video from 2026-12-03 on: the SAME channel narrator, self-hosted and free with Qwen3-TTS
+    # (audio_tools/qwen_narrator.py): a voice clone of the ElevenLabs "Roblox" narrator from its own clean narration
+    # (assets/voices/danbloxstory_narrator, private). The user stopped the ElevenLabs subscription (pay-as-you-go has
+    # no instant voice cloning). Runs on this computer (CPU, or an NVIDIA GPU when there is one); no key, no cost.
+    "narrator": {"provider": "qwen3tts", "voice_name": "DanBloxStory narrator (Qwen3-TTS clone of the ElevenLabs "
+                 "'Roblox' voice)", "voice_dir": "assets/voices/danbloxstory_narrator", "style": "default",
+                 "model": "Qwen3-TTS-12Hz-1.7B-Base", "language": "English", "temperature": 0.9, "seed": 1},
+    # the user's cloned ElevenLabs voice "Roblox" (2026-12-01 to 2026-12-03, Episodes 005-006): its own pitch and
+    # style, ElevenLabs speed 0.95, model eleven_multilingual_v2, exact word times from /with-timestamps. Key:
     # ELEVENLABS_API_KEY in keys.env / .env (never in files) or the cloud network secret (api.elevenlabs.io,
-    # xi-api-key). audio_tools/elevenlabs_tts.py; never on the GPU server.
-    "narrator": {"provider": "elevenlabs", "voice_name": "Roblox", "voice_id": "YI8fMPPBcN5KuatqXMzv",
+    # xi-api-key). audio_tools/elevenlabs_tts.py; never on the GPU server. Active again with "narrator":
+    # {"provider": "elevenlabs", ...} (needs a plan with instant voice cloning).
+    "narrator_elevenlabs": {"provider": "elevenlabs", "voice_name": "Roblox", "voice_id": "YI8fMPPBcN5KuatqXMzv",
                  "model": "eleven_multilingual_v2", "speed": 0.95, "stability": 0.45, "similarity_boost": 0.85,
                  "style": 0.0, "use_speaker_boost": True},
     # the narrator of Episodes 001-004 (Fish Audio "roblox rant"): kept for re-making their voices only

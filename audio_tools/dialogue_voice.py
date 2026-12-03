@@ -152,10 +152,11 @@ def make(clip):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     import fish_tts as FT
     import elevenlabs_tts as ET
+    import qwen_narrator as QT
     import settings as _ST
     prov = os.environ.get("TSE_NARRATOR") or (_ST.load().get("narrator") or {}).get("provider")   # env: one run only
-    nar = ET.config() if prov == "elevenlabs" else FT.config()
-    fish_on = prov in ("fish", "elevenlabs")         # a narrator voice is set (Fish or ElevenLabs)
+    nar = ET.config() if prov == "elevenlabs" else QT.config() if prov == "qwen3tts" else FT.config()
+    fish_on = prov in ("fish", "elevenlabs", "qwen3tts")   # a narrator voice is set (Fish, ElevenLabs or Qwen3-TTS)
     narr_roles = set(cfg.get("narrator_roles") or
                      {it["speaker"] for it in items if "speaker" in it and "voiceover" in (it.get("note") or "")})
     narr_roles.add("narrator")
@@ -168,6 +169,10 @@ def make(clip):
     ldir = os.path.join(adir, "lines")
     os.makedirs(ldir, exist_ok=True)
     proxy = _edge_setup()
+    if prov == "qwen3tts":     # the self-hosted narrator: every missing line made in one batch, checked, cached
+        QT.say_lines(list(dict.fromkeys(
+            (it["text"], os.path.join(ldir, QT.line_key(it["text"], nar) + ".wav"))
+            for it in items if it.get("speaker") in narr_roles)), nar)
     gap, gap_change, gap_scene = cfg.get("gap", 0.30), cfg.get("gap_change", 0.42), cfg.get("gap_scene", 0.75)
     pieces, words, times, lines, fish_lines, line_idx = [], [], [], [], [], []
     t, prev, pend = 0.0, None, 0.0
@@ -194,6 +199,17 @@ def make(clip):
             audio = _trim(_decode(wav))
             lt = json.load(open(mj))["times"]
             fish_lines.append(json.load(open(mj)))
+        elif it["speaker"] in narr_roles and prov == "qwen3tts":   # self-hosted clone: word times by alignment
+            wav = os.path.join(ldir, QT.line_key(it["text"], nar) + ".wav")
+            mj = wav[:-4] + ".qwen.json"
+            audio = _trim(_decode(wav))
+            meta = json.load(open(mj))
+            if "times" not in meta:
+                lt, found = QT.word_times(audio, it["text"])
+                meta.update(times=lt, found=found, words=len(lw), chars=len(it["text"]))
+                json.dump(meta, open(mj, "w"), indent=1)
+            lt = meta["times"]
+            fish_lines.append(meta)
         elif it["speaker"] in narr_roles:              # Fish Audio narrator: its own style, word times by alignment
             key = hashlib.sha1(json.dumps([it["text"], "fish", nar["reference_id"], nar.get("model"),
                                            nar.get("speed"), nar.get("pace")]).encode()).hexdigest()[:16]
@@ -243,7 +259,8 @@ def make(clip):
     print("dialogue voice: %d lines, %d words, %.1f s -> %s%s" % (
         len(lines), len(words), dur, os.path.join(adir, "vo.wav"),
         "  (narrator: %s '%s', %d lines, %d/%d words timed)" % (
-            "ElevenLabs" if prov == "elevenlabs" else "Fish Audio", nar.get("voice_name"), len(fish_lines),
+            {"elevenlabs": "ElevenLabs", "qwen3tts": "Qwen3-TTS"}.get(prov, "Fish Audio"), nar.get("voice_name"),
+            len(fish_lines),
             sum(x["found"] for x in fish_lines), fw) if fish_lines else ""))
     return dur
 
