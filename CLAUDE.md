@@ -35,8 +35,8 @@ python setup_check.py [--fix]                        is everything installed? (-
 python make_video.py demo                            the built-in test video
 python make_video.py cast                            who can be in a video (picture: assets/cast_lineup.jpg)
 python make_video.py new <name> --text "script..."   start a video
-python make_video.py voice <name> --target <sec>     voices: the narrator (Qwen3-TTS clone of the channel narrator, free) + the characters' voices + word timings
-python audio_tools/qwen_narrator.py check|setup|narrate|say|test|build-voice   the self-hosted narrator (see "Narrator voice")
+python make_video.py voice <name> --target <sec>     voices: the narrator (the ElevenLabs clone "Roblox") + the characters' voices + word timings
+python audio_tools/qwen_narrator.py check|setup|narrate|say|test|build-voice   the free self-hosted copy of the narrator (standby, see below)
 python make_video.py check <name>                    finds staging problems: fix every one
 python make_video.py preview <name>                  quick low-res render + contact sheets to look at
 python make_video.py final <name>                    full 1080x1920 -> bounce/clips/<name>/out.mp4
@@ -68,8 +68,8 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   enforces it.
 - **No overlaps, no back-of-head shots, nothing blocked or tiny.** `check` reports all of it.
 - If the user gives their own script, use it word for word unless they ask for changes.
-- **Narrator voice:** the channel narrator (the ElevenLabs "Roblox" voice, self-hosted with Qwen3-TTS since
-  2026-12-03) on every video (see below). Automatic.
+- **Narrator voice:** the channel narrator, the user's ElevenLabs clone "Roblox", on every video (see below).
+  Automatic. (The user chose it over the free Qwen3-TTS copy on 2026-12-03.)
 - **Signature soundtrack:** every video has the user's background track **v2**
   `assets/music/DanBloxStory_background_v2.mp3` (see below), every genre. Automatic, never ask about music; its
   commercial rights must be confirmed by the user before publishing (see "Rights" below).
@@ -158,7 +158,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
   horror (moon), 004 superhero comedy-action (potato), 005 sci-fi survival thriller (oxygen), 006 mystery-horror with heart
   (pets), 007 money comedy (punches). Next: pick a genre that is
   not one of the last two.
-- **Identity stays:** the narrator (the "Roblox" narrator voice since 2026-12-01; Qwen3-TTS clone since 2026-12-03) and the yellow one-word
+- **Identity stays:** the narrator (the ElevenLabs "Roblox" clone since 2026-12-01, confirmed 2026-12-03) and the yellow one-word
   caption style on every episode.
 - **Original stories, characters and environments** only (a reference video is a benchmark, never a source).
 - **Real character animation:** people walk, run, fly, react and use things in every scene; never static figures
@@ -324,12 +324,14 @@ Every script and every storyboard is checked against it before staging.
   `FIX_GUARD=<cap> remote_gpu/fix_segments.py ...` only when the user approved the spend.
 - Episode 007 files: `examples/ep007_punch/`; working folder `bounce/clips/ep007_punch/`; deliverables `Episode_007/`.
 
-## Narrator voice from 2026-12-03: the same channel narrator, self-hosted with Qwen3-TTS (every video, automatic)
+## The free narrator copy: Qwen3-TTS (installed 2026-12-03; STANDBY, only when the user asks)
 
-The user's brief (2026-12-03, "Qwen3-TTS installation & voice migration"): keep the familiar DanBloxStory narrator
-without paying ElevenLabs every month. **settings `"narrator"` = `{"provider": "qwen3tts"}`**: every new episode's
-narrator lines (`NARRATOR:` and `(voiceover)` lines, plain narration scripts too) are made by
-`audio_tools/qwen_narrator.py` automatically (`make_video.py voice` / `produce`). Free, on this computer, no key.
+The user's brief (2026-12-03, "Qwen3-TTS installation & voice migration"): a copy of the DanBloxStory narrator
+without paying ElevenLabs every month. **After listening to the A/B test the user chose the real ElevenLabs voice
+(2026-12-03: "I want AB_ElevenLabs voice as our narrator")**, so settings `"narrator"` is ElevenLabs again and this
+copy is on standby. Use it only when the user asks: settings.json `"narrator": {"provider": "qwen3tts"}` (its settings
+live in `"narrator_qwen"`); then every narrator line (`NARRATOR:`, `(voiceover)`, plain narration scripts) is made by
+`audio_tools/qwen_narrator.py` (`make_video.py voice` / `produce`). Free, on this computer, no key.
 
 - **What it is:** a Qwen3-TTS voice clone (official API, `Qwen/Qwen3-TTS-12Hz-1.7B-Base`, Apache-2.0 code and
   weights; source = the user's uploaded zip in `third_party/Qwen3-TTS`, see its SOURCE.md) of the ElevenLabs "Roblox"
@@ -357,13 +359,19 @@ narrator lines (`NARRATOR:` and `(voiceover)` lines, plain narration scripts too
   identical: the user listens and decides (you cannot hear audio).
 - **Standalone narration:** `python audio_tools/qwen_narrator.py narrate script.txt --out <episode folder> --mp3`
   -> `narration.wav` (48 kHz 24-bit mono) + `narration.mp3` + `narration_timing.json` + `narration_report.json`.
-- **Switch back to ElevenLabs** (only if the user restores a plan with instant voice cloning): settings
-  `"narrator": {"provider": "elevenlabs"}` (its settings live in `"narrator_elevenlabs"`; old line caches still match).
-- The narrator is never replaced silently: if Qwen3-TTS fails, stop and tell the user (no fallback to Fish or a
-  free voice).
+- **Back to ElevenLabs** (done 2026-12-03, the user's choice): settings `"narrator": {"provider": "elevenlabs"}`
+  (old line caches still match: 106 / 106).
+- The narrator is never replaced silently: if Qwen3-TTS fails while it is chosen, stop and tell the user (no
+  fallback to Fish or a free voice).
 
-## The ElevenLabs clone "Roblox" (Episodes 005-006; inactive since 2026-12-03)
+## The narrator: the ElevenLabs clone "Roblox" (every video; the user's choice, confirmed 2026-12-03)
 
+- **Status 2026-12-03: blocked by the plan.** settings `"narrator"` = ElevenLabs (the user's choice after the A/B
+  test). The account is on pay-as-you-go (free check, prints no key: GET /v1/user/subscription -> `tier`,
+  `can_use_instant_voice_cloning`); the voice "Roblox" is still saved in the account, so it works again the moment
+  the user moves to a plan with instant voice cloning (they change the plan themselves; never buy it from here).
+  Until then the voice step stops with ElevenLabs' refusal: tell the user, never fall back to Qwen, Fish or a free
+  voice. Episode 007 (Fish narrator) gets its ElevenLabs narration once the plan allows it (PRODUCTION_STATE.md).
 - **2026-12-03: the clone stopped working**: ElevenLabs answers HTTP 401 `subscription_required` /
   `ivc_not_permitted` ("Instantly cloned voices are not available on your current plan"); the key still reads the
   voice. Nothing was upgraded (the user forbids new subscriptions). The account tier is now "payg" (pay-as-you-go:
@@ -466,12 +474,12 @@ The user changes voices with their own voice changer. They get ONE file and send
 | `setup_check.py` | checks and installs everything |
 | `settings.json` / `keys.env` | the user's choices (voice etc.) / their private keys (never print these) |
 | `audio_tools/make_voice.py` | voices: edge (free, default), kokoro (free, offline), elevenlabs (key) |
-| `audio_tools/qwen_narrator.py` | the narrator (from 2026-12-03): Qwen3-TTS clone of the channel narrator, checked line by line |
+| `audio_tools/qwen_narrator.py` | the free Qwen3-TTS copy of the narrator (standby since the user chose ElevenLabs, 2026-12-03) |
 | `audio_tools/qwen_narrator_worker.py` | runs the model inside `.venv_qwen_tts` (started by qwen_narrator.py) |
 | `third_party/Qwen3-TTS/` | the official Qwen3-TTS source (the user's upload; SOURCE.md: origin, licences) |
 | `assets/voices/` | narrator reference voices (PRIVATE, git-ignored; README.md only) |
 | `Voice_Test/` | the 2026-12-03 voice test: REPORT.md (committed) + audio (git-ignored) |
-| `audio_tools/elevenlabs_tts.py` | the ElevenLabs clone "Roblox" (Episodes 005-006; inactive: plan without voice cloning) |
+| `audio_tools/elevenlabs_tts.py` | the narrator: the ElevenLabs clone "Roblox" (needs a plan with instant voice cloning) |
 | `audio_tools/fish_tts.py` | the earlier narrator (Episodes 001-004): Fish Audio "roblox rant" |
 | `audio_tools/voice_style.py` | the old voice style (1.15x, +2 semitones, OFF): previews, restyle of a rendered episode |
 | `audio_tools/voice_tools.py` | voice export (voices_only.wav + timing) and voice replacement (align, remix, swap audio) |

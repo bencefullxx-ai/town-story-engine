@@ -120,6 +120,10 @@ Read this first after a context compaction or a restart, then continue from "Nex
   stopped. The narrator is now Qwen3-TTS (settings "narrator" = qwen3tts; Voice_Test/REPORT.md). Episode 007 stays
   the Fish version as delivered. A Qwen remake of Episode 007 only if the user asks (same steps as above, with
   the default narrator; keep the Fish files).
+- Later on 2026-12-03, after the A/B test, the user chose the real ElevenLabs voice again ("I want AB_ElevenLabs
+  voice as our narrator for our video"): settings "narrator" = elevenlabs. Free check right after: tier still "payg",
+  can_use_instant_voice_cloning False; the voice "Roblox" is still in the account. Waiting for the user to change the
+  plan; then the ElevenLabs remake of Episode 007 (steps above; GPU final ~$0.36, inside the $0.80 rule).
 
 ## Spend
 
