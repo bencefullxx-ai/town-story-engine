@@ -49,6 +49,11 @@
    "engine": "eevee",
    "quality": "final",
    "frames_seconds": 1035
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-03 01:49:33",
+   "passed": true
   }
  ],
  "gpu_total": {
