@@ -1,5 +1,5 @@
 # DanBloxStory Episode 007: In This Town, Every Punch Makes You $1,000 Richer (the official script)
-# First person: Alex tells it (ALEX = the cloned ElevenLabs narrator voice "Roblox", on and off screen).
+# First person: Alex tells it (ALEX = the narrator voice on and off screen; Episode 007: Fish Audio "roblox rant", because ElevenLabs refused the clone on the current plan).
 # Money: Alex $5 -> +2 punches $2,005 -> +10 punches $12,005 -> pays Brad $5,000 -> $7,005 -> car $7,000 -> $5.
 #        Brad $8,000 -> -2 punches $6,000 -> -10 punches -$4,000 -> +$5,000 = $1,000 -> punches the officer: $0.
 ALEX (voiceover): Hi, my name is Alex, and I actually LOVE getting punched.

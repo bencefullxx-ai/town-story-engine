@@ -294,18 +294,19 @@ beat(LINES[19], set="school_hall", look="hall", life=[0, 0],
 # ================================================================ TEN PUNCHES (51.9 - 72.2 s): school front, a crowd
 CROWD = {"k1": [-8.5, 3.4, -150], "k2": [-4.2, 5.0, 180], "k3": [0.5, 5.6, 170], "k4": [5.2, 5.0, 150],
          "k5": [9.4, 3.4, 120], "k6": [-12.5, 0.6, -120]}
-hits = [punch("brad", "alex", round(0.4 + 0.25 * i, 2), i, left=bool(i % 2), push=0, gain=0.6, coins=5)
+hits = [punch("brad", "alex", round(0.4 + 0.25 * i, 2), i, left=bool(i % 2), push=0, gain=0.6, coins=5, pops=(i == 0))
         for i in range(10)]
 d20 = merge(*hits)
 beat(LINES[20], set="school_front", look="day", life=[0, 0],
-     place=dict({"alex": [-1.3, 0.3, -90], "brad": [1.3, 0.3, 90]}, **CROWD),
+     place=dict({"alex": [-1.3, 0.3, 200], "brad": [1.6, 0.3, 90]}, **CROWD),
      money={"alex": alex_m(2005), "brad": brad_m(6000)},
      do=d20[0] + [{"who": c, "do": "pose", "pose": "cheer" if j % 2 else "hands_on_head",
                    "face": "joy" if j % 2 else "shock", "at": 0.3 + 0.1 * j} for j, c in enumerate(CROWD)],
      money_events=d20[1], coins=d20[3],
+     contacts=[["brad", "alex", 0.3, "end"]],                   # the ten fists land on Alex: intended contact
      sfx=d20[2] + [["gasp_crowd", 0.3, 0.3], ["cheer", 1.4, 0.3]],
      shots=[cam(0.0, [-2.0, -13.0, 7.5], [0.0, 1.5, 3.4], 56, "push", 0.25, shake=[0.4, 2.8, 0.9]),
-            cam(1.65, [9.0, -10.0, 4.6], [-0.2, 0.3, 4.0], 52, "push", 0.25, shake=[1.65, 3.1, 1.2])])
+            cam(1.65, [3.0, -11.5, 4.4], [0.0, 0.3, 4.6], 60, "push", 0.2, shake=[1.65, 3.1, 1.2])])
 beat(LINES[21], set="school_front", look="day", life=[0, 0],
      place=dict({"alex": [-1.3, 0.3, 210], "brad": [1.3, 0.3, 90]}, **CROWD),
      money={"alex": alex_m(12005, scale=1.3), "brad": brad_m(-4000)},

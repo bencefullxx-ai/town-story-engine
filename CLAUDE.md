@@ -309,6 +309,12 @@ Every script and every storyboard is checked against it before staging.
 - Characters `alex` (remy, teal hoodie), `brad` (dex, red letterman jacket, gold B + chain), `dealer` (principal).
 - **On-screen text is clean** (user 2026-12-03): no red circles, arrows, scribbles or red outlines around text or
   timestamps ("2:00 AM"); the comic text style is now white with a black outline.
+- Lessons (2026-12-03): **a rapid punch series**: stage the victim FACING the camera with the attacker at his side
+  (the joke is the grin), never a camera behind the attacker (his head hid Alex's face; `check` did not flag it), and
+  give pops only to the first punch (`punch(..., pops=(i == 0))`): ten "+/-$1,000" pops pile over the counters; the
+  counters ticking are enough. Landing fists are intended contact: beat `"contacts": [["brad", "alex", t0, "end"]]`.
+  A tracking camera on the palm side of `rich_street` passes behind trunks: track from the road side. Hero cars need
+  a free lane: no parked car on their `path`. Brad's (dex) bangs hide his eyes from above: film him level (z ~5.3).
 - Episode 007 files: `examples/ep007_punch/`; working folder `bounce/clips/ep007_punch/`; deliverables `Episode_007/`.
 
 ## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
