@@ -1,0 +1,134 @@
+DanBloxStory - Episode 007: In This Town, Every Punch Makes You $1,000 Richer
+Production report (2026-12-03)
+========================================================================
+
+FINAL VIDEO
+  file:        Episode_007/DanBloxStory_EP007_FINAL.mp4 (87.8 MB: the phone copy, just under 90 MB)
+  master:      Episode_007/DanBloxStory_EP007_MASTER.mp4 (153.4 MB, full quality: the rendered frames with the repaired scenes spliced in)
+  duration:    113.30 s (1:53.30) - your brief: about 1:35-2:10
+  picture:     1080x1920 native (rendered at 1080x1920, no upscale), 30 fps, 3399 frames, H.264 High, yuv420p, 9:16
+  bitrate:     video ~6.0 Mbps (two-pass x264), sound aac 48000 Hz 2 channels
+  ending:      no black screen, no end card: the CTA plays over the final scene (Alex drives the gold car down
+               the avenue, a last shot follows the car into the distance) to the last frame.
+
+STORY (first person: Alex tells it)
+  Hook (first second): Alex is punched on his street, '+$1,000' over him and '-$1,000' over the puncher, the TOWN
+  RULE billboard (GET PUNCHED +$1,000 / THROW A PUNCH -$1,000). 'Hi, my name is Alex, and I actually LOVE getting
+  punched.' -> Alex's room: $5 on his phone -> Brad, the richest bully in school, punches him: $1,005, then $2,005
+  (phone screens) -> Alex notices Brad's balance dropping -> the deal in the hallway ('I'll pay you $5,000 if you
+  punch me ten more times') -> the ten-punch montage in front of a cheering crowd ($2,005 -> $12,005; Brad $6,000
+  -> -$4,000) -> Alex pays $5,000 -> Brad checks his phone ($1,000 left: 'I had eight thousand!') -> the last
+  punch: Alex steps aside, Brad hits a police officer (officer +$1,000, Brad $0) -> LUXURY MOTORS: the $7,000
+  sports car, bought on the spot (Alex back to $5) -> broke Brad asks for money -> 'You should've watched where
+  you were punching.' -> CTA over the drive-off.
+  Money check: Alex 5 + 2,000 = 2,005; + 10,000 = 12,005; - 5,000 = 7,005; - 7,000 = 5.
+               Brad 8,000 - 2,000 = 6,000; - 10,000 = -4,000; + 5,000 = 1,000; - 1,000 (officer) = 0.
+               Officer + 1,000. Every change is on screen: counters over heads (Alex green, Brad gold, red when
+               dropping or negative), +/- pops, coin bursts, phone bank screens, cash / coin sounds.
+
+SCENES AND CAMERA
+  47 scenes (one per narration line), 63 camera shots, 6 places: pine_street, jake_bedroom, school_front, school_hall, rich_street, car_dealer.
+  Framing of the shots with people: wide 68 %, medium 23 %, close 10 % (house rule 60 / 30 / 10), plus 1
+  shot(s) of a phone or sign alone. Tracking shots for walks and drives, a camera shake on the punches.
+
+CHARACTERS (the same look in every scene)
+  Alex (teal hoodie with a white band, messy black hair), Brad (taller, red letterman jacket with a gold B and
+  'BRAD' on the back, gold chain, blue hair), the police officer, the car dealer (black suit), school kids and
+  town extras.
+
+NARRATOR AND VOICES
+  Narrator (Alex, first person): Fish Audio voice "roblox rant" (the earlier channel narrator, existing account).
+  Why not ElevenLabs: your cloned voice "Roblox" is refused by ElevenLabs right now (HTTP 401
+  "ivc_not_permitted": instant clones are not available on the current plan). I re-tested it twice tonight;
+  your brief allows Fish when ElevenLabs genuinely fails, and I did not buy or upgrade anything.
+  To get the clone back: restore an ElevenLabs plan that includes instant voice cloning (your decision).
+  Brad and the car dealer: free Microsoft voices, levelled to the narrator. Fish usage: about 2,000 characters.
+  Word timings: forced alignment on the real narration; captions, mouths, cuts and money pops follow it.
+
+MUSIC AND SOUND
+  Signature soundtrack v2 (assets/music/DanBloxStory_background_v2.mp3) at 9.5 dB under the voice
+  (Episode 006: 10.5 dB) = a little louder, as asked; it still dips 4 dB under every spoken word. Seamless loop,
+  3 s fade on the last frames. Its commercial rights are NOT confirmed yet: please confirm before publishing.
+  Layers kept separate (narration | soundtrack | sound effects | ambience), mixed with FFmpeg, nothing over the
+  narrator, mastered to about -14 LUFS. Synced effects: punches (5 variations), coin bursts / jingles, cash
+  register, phone pings / notification / error tones, footsteps, crowd gasps / cheers / laughs, police siren,
+  car engine + tyre screech, window, whooshes, a sad trombone for Brad.
+
+CAPTIONS
+  Yellow with a thick black outline, lower-middle (~70 % height), readable on a phone, in natural phrases (84
+  on-screen phrases, not one word at a time), timed from the voice. On-screen text is clean: no red circles,
+  arrows or scribbles anywhere. Files: DanBloxStory_EP007_CAPTIONS.srt (one cue per sentence, for upload) and
+  DanBloxStory_EP007_CAPTIONS_ONSCREEN.srt (exactly the phrases burned into the video).
+
+GPU / RENDER / COSTS
+  2026-12-03 00:44  preview                  pod zkc11kucowsh1r    ~$0.053
+  2026-12-03 00:56  preview                  pod zkc11kucowsh1r    ~$0.170
+  2026-12-03 01:05  correction               pod zkc11kucowsh1r    ~$0.007  (pod stayed on across both preview runs: real total = its uptime at stop, 1454 s x $0.57/h)
+  2026-12-03 01:50  final                    pod zkc11kucowsh1r    ~$0.364
+  2026-12-03 02:16  fix (beats 13,14,16,17,20) pod zkc11kucowsh1r  NVIDIA RTX PRO 4000 Blackwell  ~$0.110
+  2026-12-03 02:40  fix (beats 17,20)        pod zkc11kucowsh1r  NVIDIA RTX PRO 4000 Blackwell  ~$0.064
+  2026-12-03 02:47  fix (beats 10)           pod zkc11kucowsh1r  NVIDIA RTX PRO 4000 Blackwell  ~$0.043
+  TOTAL GPU: about $0.81 (RunPod pod uptime x $0.57/h, NVIDIA RTX PRO 4000 Blackwell, Blender EEVEE).
+  Episode cap I set myself: $1.50. Pods stopped after every job; none created, none deleted.
+  Voices: Fish Audio on your existing account (about 2,000 characters); ElevenLabs: 0 (refused, nothing charged).
+  No subscriptions, no purchases, no other paid services.
+
+QUALITY CONTROL (the finished MP4)
+  [OK ] format: h264 1080x1920 30 fps yuv420p, audio aac 48000 Hz
+  [OK ] duration: 113.30 s (minimum 61 s; the timeline says 113.31 s)
+  [OK ] frames: 3399 frames (113.30 s at 30 fps); the timeline needs 3399
+  [OK ] decode: clean
+  [OK ] black: none
+  [OK ] static: none
+  [OK ] flash: none
+  [OK ] story: complete story (47 lines, 310 words)
+  [OK ] no cliffhanger card: no end card
+  [OK ] ending: 2.8 s after the last word
+  [OK ] hook: first word at 0.00 s
+  [OK ] audio: -14.3 LUFS, true peak -3.9 dBTP, no long silences
+  [OK ] captions: 310/310 words timed, in order, inside the audio
+  [OK ] cast: all characters and sets present, one avatar per role
+  [OK ] sheets: 3 contact sheet(s): qc_sheet_01.jpg, qc_sheet_02.jpg, qc_sheet_03.jpg
+  result: PASSED (15 checks)
+  Checked on the delivered phone file itself (DanBloxStory_EP007_FINAL.mp4); the master passed the same 15 checks.
+  I also looked at the whole video at two frames per second (every shot) and the repaired stretches at five.
+
+PROBLEMS AND HOW THEY WERE SOLVED
+  1. ElevenLabs refused your cloned voice (plan) -> Fish narrator, as your brief allows; nothing purchased.
+  2. Preview review: overlaps (Alex / officer, punch contact), a parked car in the gold car's lane, cameras behind palm trunks -> restaged, check 0 problems.
+  3. Final review (every half-second): the ten-punch montage hid Alex's face behind Brad, ten +/-$1,000 pops piled up and coin bursts covered his face -> restaged facing the camera, pops only on the first punch, coins burst from just behind his head (his grin and both counters stay clear).
+  4. Final review: hallway shots showed Alex's back (beat 13), Brad from above (14), Alex hidden behind Brad (16), Brad hidden on 'Deal!' and two counters overlapping (17) -> new cameras, Brad's shocked reaction to the offer, Alex's counter hidden in those two lines.
+  5. Final review: on 'Another $1,000!' a coin spray covered Alex's face for a second -> coins now fountain up behind his head.
+  6. Only those 7 scenes were redrawn on the GPU (3 short jobs, $0.22) and spliced in frame-exact with the same colour grade and captions; QC passed again (15/15) and every repaired stretch was re-checked at 5 frames per second.
+  7. The sound was rebuilt from the final plan and compared with the video's sound: identical (no window differs by more than 3 dB), so the soundtrack is in sync.
+  8. Thumbnail rebuilt from the final montage frame (same colour grade as the video).
+  9. No red circles / arrows / scribbles anywhere: on-screen text is clean (white or yellow with black outline).
+
+REMAINING ISSUES / NOTES
+  - Soundtrack rights: please confirm DanBloxStory_background_v2.mp3 may be used commercially before publishing.
+  - Narrator: Fish "roblox rant" this time; your ElevenLabs clone needs a plan with instant voice cloning.
+  - I cannot hear audio: please listen to the narrator, Brad's and the dealer's voices, the music level and the
+    sound effects before publishing.
+
+FILES (Episode_007/)
+  DanBloxStory_EP007_CAPTIONS.srt                     0.0 MB
+  DanBloxStory_EP007_CAPTIONS_ONSCREEN.srt            0.0 MB
+  DanBloxStory_EP007_FINAL.mp4                       87.8 MB
+  DanBloxStory_EP007_MASTER.mp4                     153.4 MB
+  DanBloxStory_EP007_NARRATION.wav                   10.6 MB
+  DanBloxStory_EP007_REPORT.txt                       0.0 MB
+  DanBloxStory_EP007_SCRIPT.txt                       0.0 MB
+  DanBloxStory_EP007_THUMBNAIL.png                    1.9 MB
+  Instagram_Caption.txt                               0.0 MB
+  TikTok_Caption.txt                                  0.0 MB
+  YouTube_Title_Description.txt                       0.0 MB
+  Project / source: examples/ep007_punch/ (script.txt, voice.json, make_plan.py, PRODUCTION_STATE.md),
+  bounce/render/proplib_ep007.py, bounce/render/setlib/rich_street.*, car_dealer.*, bounce/tools/make_ep007_papers.py,
+  bounce/tools/outfit.py (alex, brad, dealer); working folder with all stems and the plan: bounce/clips/ep007_punch/
+  (audio/vo.wav narration, the music / sound-effect / ambience stems, plan.json, timings.json).
+
+GIT: committed and pushed to branch claude/wizardly-davinci-kmi77o (no pull request)
+  The videos, wavs and the thumbnail are git-ignored on purpose (large files), so they live in Episode_007/.
+  No keys or secrets in any commit.
+
+NOT DONE ON PURPOSE: nothing was published, uploaded or scheduled anywhere.
