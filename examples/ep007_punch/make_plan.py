@@ -241,10 +241,10 @@ beat(LINES[12], set="school_front", look="day", life=[2, 2],
 
 # ================================================================ THE PLAN (32.7 - 51.9 s): the school hallway
 beat(LINES[13], set="school_hall", look="hall", life=[1, 1],
-     place={"alex": [-6.0, -3.0, 0], "brad": [10.0, 3.5, 160]},
+     place={"alex": [-6.0, -3.0, 30], "brad": [10.0, 3.5, 160]},
      money={"alex": alex_m(2005), "brad": brad_m(6000)},
      do=[{"who": "alex", "do": "pose", "pose": "think", "face": "sus", "at": "w2"},
-         {"who": "alex", "do": "turn", "yaw": -60, "at": "w3"}],
+         {"who": "alex", "do": "turn", "yaw": 70, "at": "w3"}],
      sfx=[["idea", "w4", 0.35]],
      shots=[cam(0.0, [-18.0, 2.0, 6.5], [-5.0, -2.0, 3.5], 58, "push", 0.2)])
 beat(LINES[14], set="school_hall", look="hall", life=[1, 1],
@@ -255,7 +255,7 @@ beat(LINES[14], set="school_hall", look="hall", life=[1, 1],
      do=[{"who": "brad", "do": "pose", "pose": "laugh2", "face": "joy", "at": 0.1}],
      sfx=[["laugh_crowd", 0.2, 0.15]],
      shots=[cam(0.0, [-8.0, 3.0, 6.5], [6.0, 0.0, 4.2], 58, "push", 0.2),
-            front("w5", [6.0, 0.0], 20, 11.0, 6.6, ang=-20, fov=52, move="push", amount=0.2)])
+            front("w5", [6.0, 0.0], 20, 11.0, 5.3, tz=5.0, ang=-20, fov=52, move="push", amount=0.2)])
 beat(LINES[15], set="school_hall", look="hall", life=[1, 1],
      place={"alex": [-6.0, -3.0, -40]},
      money={"alex": alex_m(2005)},
@@ -264,11 +264,12 @@ beat(LINES[15], set="school_hall", look="hall", life=[1, 1],
      sfx=[["idea", "w2", 0.5]],
      shots=[front(0.0, [-6.0, -3.0], -40, 12.0, 5.6, ang=10, fov=52, move="push", amount=0.25)])
 beat(LINES[16], set="school_hall", look="hall", life=[1, 1],
-     place={"alex": [-0.5, 0.2, -90], "brad": [3.6, 0.2, 90]},
-     money={"alex": alex_m(2005), "brad": brad_m(6000)},
-     do=[{"who": "alex", "do": "pose", "pose": "point", "face": "happy", "at": "w5"}],
-     shots=[cam(0.0, [14.0, 3.0, 6.5], [1.5, 0.0, 3.8], 58, "push", 0.15),
-            front("w6", [-0.5, 0.2], -90, 11.0, 5.6, ang=55, fov=52)])
+     place={"alex": [-0.5, 0.2, -115], "brad": [3.6, 0.2, 90]},
+     money={"alex": alex_m(2005, hide=True), "brad": brad_m(6000)},
+     do=[{"who": "alex", "do": "pose", "pose": "point", "face": "happy", "at": "w5"},
+         {"who": "brad", "do": "face", "face": "shock", "at": "w6"}],
+     shots=[cam(0.0, [5.5, -5.4, 5.3], [0.5, 0.2, 4.8], 52, "push", 0.15),
+            front("w6", [3.6, 0.2], 90, 8.0, 5.4, tz=5.3, ang=-40, fov=54, move="push", amount=0.15)])
 beat(LINES[17], set="school_hall", look="hall", life=[0, 0],
      place={"alex": [-0.5, 0.2, -90], "brad": [3.6, 0.2, 90]},
      money={"alex": alex_m(2005), "brad": brad_m(6000)},
@@ -277,7 +278,7 @@ beat(LINES[17], set="school_hall", look="hall", life=[0, 0],
          {"who": "alex", "do": "pose", "pose": "reach", "face": "smug", "at": "w3-0.2"}],
      sfx=[["laugh_crowd", 0.1, 0.15], ["hit_soft_light_1", "w3", 0.4]],
      shots=[front(0.0, [3.6, 0.2], 90, 12.0, 5.8, ang=-50, fov=52, move="push", amount=0.15),
-            cam("w3-0.3", [-10.0, 2.5, 6.0], [1.5, 0.2, 3.6], 56)])
+            cam("w3-0.3", [-5.0, 5.5, 5.2], [1.6, 0.2, 3.9], 56)])
 beat(LINES[18], set="school_hall", look="hall", life=[1, 1],
      place={"brad": [3.6, 0.2, 20]},
      money={"brad": brad_m(6000)},
