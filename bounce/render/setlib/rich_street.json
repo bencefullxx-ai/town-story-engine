@@ -1,0 +1,10 @@
+{
+ "use": "Episode 007 the rich street: palm trees, mansions with columns, luxury cars, the LUXURY MOTORS car dealership front, rich neighbourhood",
+ "look": "day",
+ "surface": "concrete",
+ "ambience": ["amb_suburb", 30],
+ "stage": [-30, -22, 30, 22],
+ "lanes": [[-90, -12.0, 90, -12.0], [-90, 12.0, 90, 12.0]],
+ "spots": [[-26, -19, 20], [24, -19, -25], [-24, 19, 160], [26, 20, 200]],
+ "regions": []
+}

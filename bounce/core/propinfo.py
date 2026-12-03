@@ -81,6 +81,8 @@ PROPS = {
     "sneaker": dict(size=(0.7, 1.5, 0.7)),
     "shoe_shelf": dict(size=(8.0, 1.6, 6.8)),
     # Episode 006 story props (render/proplib_ep006.py)
+    "sports_car": dict(size=(5.4, 11.2, 3.0)),                        # Episode 007: nose +y, driver at (-1.15, -0.9)
+    "turntable": dict(size=(13.0, 13.0, 0.2)),                        # flat: never blocks
     "puppy": dict(size=(1.0, 2.6, 1.9)),
     "puppy_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),
     "pet_held": dict(size=(1.0, 2.4, 1.6), hand=True, grip=(0.0, 0.6, -1.6), hold_rot=(-90.0, 0.0, 0.0)),

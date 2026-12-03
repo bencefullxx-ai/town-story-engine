@@ -572,7 +572,8 @@ def add_timers(S, plan, b, i, T0, actors):
 #     (each jump landing), "pops": true ("+$1" / "-$1" pop-ups on those steps), "pop_text": "-$1", "coins": 0
 #     (coins flying out per step), "z": 6.6, "scale": 1.0, "hide": false, "color": "#3dff6e" (the number's own colour;
 #     default caption yellow; a drop still flashes red and a negative balance stays red)}}
-# "money_events": [{"at": ref, "who": role, "dv": -50, "pop": "-$50"}]   a one-off change (a fine, a payout)
+# "money_events": [{"at": ref, "who": role, "dv": -50, "pop": "-$50", "color": "#hex"}]   a one-off change (a fine,
+#     a payout); dv 0 + a "pop" text = a reminder pop-up only
 # "coins": [{"kind": "burst" | "spray" | "rain", "at": ref, "until": ref, "who": role, "pos": [x, y, z], "n": 12,
 #            "area": [x0, y0, x1, y1], "z": 16}]                       gold "$" coins (render/money.py)
 # "dollars": [{"who": role, "at": ref, "until": ref, "rate": 2.5}]   green "$" signs floating up around someone
@@ -633,7 +634,8 @@ def add_money(S, plan, b, i, T0, actors):
             money[ev["who"]]["steps"].append([t, float(ev["dv"])])
         if ev.get("pop", True):
             txt = ev["pop"] if isinstance(ev.get("pop"), str) else (("+$" if ev["dv"] > 0 else "-$") + "{:,}".format(abs(int(ev["dv"]))))
-            pops.append([t, ev["who"], txt, GOLD_POP if ev["dv"] > 0 else RED_POP, ev.get("dx"), ev.get("dz")])
+            pops.append([t, ev["who"], txt, ev.get("color") or (GOLD_POP if ev["dv"] > 0 else RED_POP), ev.get("dx"),
+                         ev.get("dz")])
         snd(t, ev["dv"] > 0, gain=ev.get("gain", 0.4))
     for c in b.get("coins", []):
         cc = {k: c[k] for k in ("kind", "who", "pos", "n", "area", "z", "h", "up", "spread", "life", "size") if k in c}
