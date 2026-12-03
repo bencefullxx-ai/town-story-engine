@@ -219,7 +219,8 @@ beat(LINES[10], set="school_front", look="day", life=[2, 2],
      place={"alex": [-2.7, 0.3, 200], "brad": [0.6, 0.3, 90]},
      money={"alex": alex_m(2005), "brad": brad_m(6000)},
      do=[{"who": "alex", "do": "pose", "pose": "cheer", "face": "joy", "at": 0.05}],
-     coins=[{"kind": "spray", "at": 0.0, "until": "w1+0.8", "who": "alex", "n": 18}],
+     coins=[{"kind": "burst", "at": t, "pos": [-2.7, 3.4, 4.4], "n": 5, "spread": 2.5}      # a fountain from just
+            for t in (0.0, 0.3, 0.6, 0.9, 1.2)],                                         # BEHIND his head: face clear
      sfx=[["coin_jingle", 0.0, 0.5], ["cheer", "w1", 0.25]],
      shots=[front(0.0, [-2.7, 0.3], 200, 14.0, 5.6, ang=-10, fov=52, move="push", amount=0.25)])
 beat(LINES[11], set="school_front", look="day", life=[2, 2],
