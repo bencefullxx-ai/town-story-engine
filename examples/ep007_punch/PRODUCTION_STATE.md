@@ -116,6 +116,10 @@ Read this first after a context compaction or a restart, then continue from "Nex
   themselves; scratchpad ep7/el_wait.py polls (free) until cloning is allowed.
 - When allowed: narration in the "Roblox" clone (no TSE_NARRATOR), new timings, plan rebuilt from them, check,
   CPU stills, GPU final (+QC, full review), delivery as v2 files (keep the Fish version), report, commit.
+- Superseded the same day: the user asked for a free self-hosted clone instead (Qwen3-TTS brief). The poller was
+  stopped. The narrator is now Qwen3-TTS (settings "narrator" = qwen3tts; Voice_Test/REPORT.md). Episode 007 stays
+  the Fish version as delivered. A Qwen remake of Episode 007 only if the user asks (same steps as above, with
+  the default narrator; keep the Fish files).
 
 ## Spend
 

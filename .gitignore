@@ -43,5 +43,7 @@ assets/voices/*
 third_party/*/build/
 third_party/*/*.egg-info/
 # the voice test files (a cloned voice: kept on this computer and sent to the user, never published)
-Voice_Test/*.wav
-Voice_Test/*.mp3
+Voice_Test/**/*.wav
+Voice_Test/**/*.mp3
+Voice_Test/test_takes/
+Voice_Test/narration_demo/lines/

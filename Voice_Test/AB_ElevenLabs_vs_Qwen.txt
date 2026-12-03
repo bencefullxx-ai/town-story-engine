@@ -1,0 +1,19 @@
+Each pair: A = the original ElevenLabs narrator (Episodes 005/006), then B = the same line in the new Qwen3-TTS voice (default style).
+Both levelled to the same loudness. These 8 lines were NOT used as the voice reference.
+
+  0.00 s  A ElevenLabs (original): Across town, a maintenance worker named Daniel got a message from an unknown number.
+  4.57 s  B Qwen3-TTS (new):       Across town, a maintenance worker named Daniel got a message from an unknown number.
+ 10.27 s  A ElevenLabs (original): Hundreds of giant pipes ran along the walls, and every single one led deeper underground.
+ 15.52 s  B Qwen3-TTS (new):       Hundreds of giant pipes ran along the walls, and every single one led deeper underground.
+ 20.95 s  A ElevenLabs (original): And behind the giant engine, something was breathing.
+ 24.35 s  B Qwen3-TTS (new):       And behind the giant engine, something was breathing.
+ 28.16 s  A ElevenLabs (original): Up in the city, people were dropping to their knees.
+ 31.08 s  B Qwen3-TTS (new):       Up in the city, people were dropping to their knees.
+ 34.77 s  A ElevenLabs (original): If the police found an animal in your house, they took it away immediately.
+ 38.69 s  B Qwen3-TTS (new):       If the police found an animal in your house, they took it away immediately.
+ 43.29 s  A ElevenLabs (original): Lucky followed him everywhere, and slept at the end of his bed every night.
+ 47.71 s  B Qwen3-TTS (new):       Lucky followed him everywhere, and slept at the end of his bed every night.
+ 51.89 s  A ElevenLabs (original): But Lucky suddenly ran downstairs and started barking at Max's father.
+ 55.83 s  B Qwen3-TTS (new):       But Lucky suddenly ran downstairs and started barking at Max's father.
+ 60.46 s  A ElevenLabs (original): Max picked up Lucky and ran through the town, as the creatures chased them.
+ 64.51 s  B Qwen3-TTS (new):       Max picked up Lucky and ran through the town, as the creatures chased them.

@@ -1,0 +1,203 @@
+{
+ "ElevenLabs line vs ElevenLabs narrator (same voice: the ceiling)": {
+  "wavlm": 0.986,
+  "ecapa": 0.913,
+  "wavlm_min": 0.977,
+  "ecapa_min": 0.861,
+  "n": 8
+ },
+ "Fish Audio 'roblox rant' (Episode 007 narrator) vs ElevenLabs narrator": {
+  "wavlm": 0.882,
+  "ecapa": 0.558,
+  "wavlm_min": 0.779,
+  "ecapa_min": 0.416,
+  "n": 12
+ },
+ "Microsoft voices (Brad, dealer) vs ElevenLabs narrator": {
+  "wavlm": 0.245,
+  "ecapa": 0.035,
+  "wavlm_min": 0.073,
+  "ecapa_min": 0.021,
+  "n": 5
+ },
+ "Original 62 s sample (with music) vs ElevenLabs narrator": {
+  "wavlm": 0.986,
+  "ecapa": 0.847,
+  "wavlm_min": 0.986,
+  "ecapa_min": 0.847,
+  "n": 1
+ },
+ "Qwen3-TTS (default style) vs ElevenLabs narrator, 8 held-out lines": {
+  "wavlm": 0.979,
+  "ecapa": 0.872,
+  "wavlm_min": 0.965,
+  "ecapa_min": 0.844,
+  "n": 8
+ },
+ "Qwen3-TTS vs the SAME line by ElevenLabs (8 pairs)": {
+  "wavlm": 0.976,
+  "ecapa": 0.84,
+  "wavlm_min": 0.958,
+  "ecapa_min": 0.822,
+  "n": 8
+ },
+ "Qwen3-TTS test text (Alex), 3 takes, vs ElevenLabs narrator": {
+  "wavlm": 0.978,
+  "ecapa": 0.862,
+  "wavlm_min": 0.967,
+  "ecapa_min": 0.799,
+  "n": 3
+ },
+ "Qwen3-TTS test takes vs each other (consistency)": {
+  "wavlm": 0.965,
+  "ecapa": 0.863,
+  "wavlm_min": 0.946,
+  "ecapa_min": 0.835,
+  "n": 3
+ },
+ "pairs": [
+  {
+   "line": "ep005_09",
+   "text": "Across town, a maintenance worker named Daniel got a message from an unknown number.",
+   "el_seconds": 3.91,
+   "qwen_seconds": 4.32,
+   "el_sps": 5.88,
+   "qwen_sps": 5.32,
+   "el_f0": 167,
+   "qwen_f0": 211,
+   "el_var": 5.86,
+   "qwen_var": 3.91,
+   "wavlm": 0.978,
+   "ecapa": 0.822
+  },
+  {
+   "line": "ep005_19",
+   "text": "Hundreds of giant pipes ran along the walls, and every single one led deeper underground.",
+   "el_seconds": 4.6,
+   "qwen_seconds": 4.0,
+   "el_sps": 5.21,
+   "qwen_sps": 6.0,
+   "el_f0": 203,
+   "qwen_f0": 168,
+   "el_var": 5.96,
+   "qwen_var": 4.21,
+   "wavlm": 0.984,
+   "ecapa": 0.844
+  },
+  {
+   "line": "ep005_24",
+   "text": "And behind the giant engine, something was breathing.",
+   "el_seconds": 2.78,
+   "qwen_seconds": 2.39,
+   "el_sps": 4.68,
+   "qwen_sps": 5.43,
+   "el_f0": 332,
+   "qwen_f0": 163,
+   "el_var": 1.68,
+   "qwen_var": 5.7,
+   "wavlm": 0.958,
+   "ecapa": 0.83
+  },
+  {
+   "line": "ep005_35",
+   "text": "Up in the city, people were dropping to their knees.",
+   "el_seconds": 2.28,
+   "qwen_seconds": 2.33,
+   "el_sps": 5.26,
+   "qwen_sps": 5.15,
+   "el_f0": 286,
+   "qwen_f0": 215,
+   "el_var": 3.22,
+   "qwen_var": 4.13,
+   "wavlm": 0.988,
+   "ecapa": 0.823
+  },
+  {
+   "line": "ep006_02",
+   "text": "If the police found an animal in your house, they took it away immediately.",
+   "el_seconds": 3.27,
+   "qwen_seconds": 3.2,
+   "el_sps": 6.72,
+   "qwen_sps": 6.89,
+   "el_f0": 243,
+   "qwen_f0": 228,
+   "el_var": 5.74,
+   "qwen_var": 4.12,
+   "wavlm": 0.979,
+   "ecapa": 0.853
+  },
+  {
+   "line": "ep006_11",
+   "text": "Lucky followed him everywhere, and slept at the end of his bed every night.",
+   "el_seconds": 3.78,
+   "qwen_seconds": 2.85,
+   "el_sps": 5.83,
+   "qwen_sps": 7.71,
+   "el_f0": 207,
+   "qwen_f0": 184,
+   "el_var": 4.39,
+   "qwen_var": 3.77,
+   "wavlm": 0.976,
+   "ecapa": 0.852
+  },
+  {
+   "line": "ep006_31",
+   "text": "But Lucky suddenly ran downstairs and started barking at Max's father.",
+   "el_seconds": 3.24,
+   "qwen_seconds": 3.21,
+   "el_sps": 5.56,
+   "qwen_sps": 5.6,
+   "el_f0": 217,
+   "qwen_f0": 176,
+   "el_var": 2.66,
+   "qwen_var": 3.56,
+   "wavlm": 0.983,
+   "ecapa": 0.846
+  },
+  {
+   "line": "ep006_54",
+   "text": "Max picked up Lucky and ran through the town, as the creatures chased them.",
+   "el_seconds": 3.4,
+   "qwen_seconds": 2.99,
+   "el_sps": 5.58,
+   "qwen_sps": 6.35,
+   "el_f0": 324,
+   "qwen_f0": 141,
+   "el_var": 0.3,
+   "qwen_var": 4.37,
+   "wavlm": 0.966,
+   "ecapa": 0.848
+  }
+ ],
+ "takes": [
+  {
+   "take": "Qwen_test_take1.wav",
+   "seconds": 7.91,
+   "sps": 6.32,
+   "f0": 224,
+   "var": 2.46,
+   "wavlm": 0.967,
+   "ecapa": 0.799
+  },
+  {
+   "take": "Qwen_test_take2.wav",
+   "seconds": 8.7,
+   "sps": 5.75,
+   "f0": 174,
+   "var": 5.22,
+   "wavlm": 0.985,
+   "ecapa": 0.894
+  },
+  {
+   "take": "Qwen_test_take3.wav",
+   "seconds": 9.56,
+   "sps": 5.23,
+   "f0": 208,
+   "var": 3.2,
+   "wavlm": 0.981,
+   "ecapa": 0.895
+  }
+ ],
+ "elevenlabs_held_pitch_median_hz": 230,
+ "qwen_held_pitch_median_hz": 180
+}
