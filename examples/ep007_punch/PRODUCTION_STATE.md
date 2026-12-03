@@ -29,10 +29,15 @@ Read this first after a context compaction or a restart, then continue from "Nex
       interpolated)
 - [x] Characters: outfit.py alex (remy, teal hoodie), brad (dex, red letterman jacket, gold B + chain, 1.1x),
       dealer (principal, black suit); officer = existing "officer"
-- [ ] Sets rich_street (mansions + LUXURY MOTORS front), car_dealer (showroom); props sports_car, phone screens,
-      price sign, town-rule billboard (bounce/tools/make_ep007_papers.py, render/proplib_ep007.py)
-- [ ] Plan (make_plan.py), check 0, framing, CPU stills
-- [ ] GPU preview (low-res), GPU final, QC, review every half-second, fixes, delivery, report
+- [x] Sets rich_street (palms, mansions, see-through LUXURY MOTORS showroom + driveway), car_dealer (showroom,
+      turntable); props sports_car (gold roadster: window rolls down, wheels spin), turntable; pictures
+      make_ep007_papers.py (bank screens a5..a5end / b1000 / b0, TOWN RULE billboard, LUXURY MOTORS, $7,000 price)
+- [x] Plan (make_plan.py, 47 beats): check 0 (waiver "on the spot"); framing 68 / 22 / 10 %; money counters
+      verified punch by punch; music 9.5 dB under the voice (brief: a little louder than Episode 006's 10.5)
+- [x] CPU stills rounds 1-3 (money times pinned to beats: plain numbers in money_events / coins / dollars are
+      ABSOLUTE seconds; counters hidden in close-ups; facings toward the road cameras; showroom / car framing)
+- [ ] GPU preview (low-res, scratchpad gpu_ep007.py <log> preview --keep-running; episode cap $1.50), review
+- [ ] GPU final, QC, review every half-second, fixes, delivery, thumbnail, report
 
 ## Line timings
 
@@ -92,5 +97,5 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-Assets: make_ep007_papers.py (bank screens, LUXURY MOTORS, $7,000 price sign, town-rule billboard), proplib_ep007.py
-(sports_car), setlib rich_street + car_dealer. Then make_plan.py.
+GPU preview -> review -> final (pods: zkc11kucowsh1r first, host allowed; others as fallback). Spend ledger:
+scratchpad ep007_spend.json.
