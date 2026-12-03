@@ -153,7 +153,7 @@ def make(clip):
     import fish_tts as FT
     import elevenlabs_tts as ET
     import settings as _ST
-    prov = (_ST.load().get("narrator") or {}).get("provider")
+    prov = os.environ.get("TSE_NARRATOR") or (_ST.load().get("narrator") or {}).get("provider")   # env: one run only
     nar = ET.config() if prov == "elevenlabs" else FT.config()
     fish_on = prov in ("fish", "elevenlabs")         # a narrator voice is set (Fish or ElevenLabs)
     narr_roles = set(cfg.get("narrator_roles") or

@@ -1,0 +1,96 @@
+# Episode 007 "In This Town, Every Punch Makes You $1,000 Richer": production state
+
+Read this first after a context compaction or a restart, then continue from "Next". Do not redo finished steps.
+
+## Brief (user, 2026-12-03) - the points that differ from the house rules
+
+- Comedy / money. Target **1:35-2:10**. FIRST PERSON: Alex tells his own story ("Hi, my name is Alex, and...").
+- Money math (never unexplained money): Alex $5 -> 2 punches $2,005 -> 10 punches $12,005 -> pays Brad $5,000 ->
+  $7,005 -> sports car $7,000 -> $5. Brad $8,000 -> $6,000 -> -$4,000 -> +$5,000 = $1,000 -> punches the officer: $0.
+  Officer +$1,000.
+- Every transaction visible: money counters over heads (Alex green, Brad gold; red when dropping / negative), "+$1,000"
+  / "-$1,000" pops, coins, phone bank screens, cash sounds. NO red circles / arrows / scribbles on text: the "comic"
+  text style is now white with a BLACK outline (post.py, permanent).
+- Captions: phrases (Episode 006 style). CTA last: "Would you let someone punch you for $1,000? Follow for more
+  crazy town rules." No black screen at the end.
+- Spending: the user approves GPU / cloud rendering and one-time production costs for this episode (no
+  subscriptions, no unrelated purchases, track every cost). Do not publish.
+
+## Stage
+
+- [x] Inspected: git clean (branch claude/wizardly-davinci-kmi77o), pods all EXITED, soundtrack v2 present
+- [x] Script (examples/ep007_punch/script.txt): 47 lines, 310 words; ALEX (voiceover) = narrator voice on and off
+      screen; BRAD (en-US-EricNeural +10Hz), DEALER (en-US-RogerNeural)
+- [x] **ElevenLabs FAILED for real** (2026-12-03): HTTP 401 "subscription_required / ivc_not_permitted: Instantly
+      cloned voices are not available on your current plan" (the key still reads the voice). Not upgraded (no
+      subscriptions). Brief allows Fish when ElevenLabs genuinely fails -> narrator = Fish Audio "roblox rant" (the
+      Every Step Costs $1 voice), run with env TSE_NARRATOR=fish (settings.json unchanged)
+- [x] Narration: 110.9 s, 47 lines (Fish 42 lines, 268/281 words timed; the untimed word in 13 lines is a $ amount,
+      interpolated)
+- [x] Characters: outfit.py alex (remy, teal hoodie), brad (dex, red letterman jacket, gold B + chain, 1.1x),
+      dealer (principal, black suit); officer = existing "officer"
+- [ ] Sets rich_street (mansions + LUXURY MOTORS front), car_dealer (showroom); props sports_car, phone screens,
+      price sign, town-rule billboard (bounce/tools/make_ep007_papers.py, render/proplib_ep007.py)
+- [ ] Plan (make_plan.py), check 0, framing, CPU stills
+- [ ] GPU preview (low-res), GPU final, QC, review every half-second, fixes, delivery, report
+
+## Line timings
+
+```
+ 0  0.00-  2.96 Hi, my name is Alex, and I actually LOVE getting punched.
+ 1  3.16-  7.19 Because in my town, every time someone punches me, I get $1,000.
+ 2  7.39-  8.59 But here's the crazy part.
+ 3  8.79- 11.46 The person punching me LOSES $1,000.
+ 4 11.96- 13.63 At first, I thought this was a joke.
+ 5 13.83- 15.73 I only had $5 to my name.
+ 6 15.93- 19.51 Until Brad, the richest bully in school, walked up to me and punched me.
+ 7 19.71- 22.69 My phone immediately showed plus $1,000.
+ 8 22.95- 24.38 BRAD: Out of my way, loser!
+ 9 24.64- 25.76 He punched me again.
+10 25.96- 27.70 Another $1,000!
+11 27.90- 29.06 I checked my balance.
+12 29.26- 32.25 I had gone from just $5 to $2,005.
+13 32.75- 34.71 Then I noticed something even crazier.
+14 34.91- 38.58 Every time he punched me, his balance went down by $1,000.
+15 38.78- 40.20 So I came up with a plan.
+16 40.40- 44.05 ALEX: Hey Brad! I'll pay you $5,000 if you punch me ten more times.
+17 44.31- 46.78 BRAD: Easiest money ever. Deal!
+18 47.04- 48.81 He thought he was making easy money.
+19 49.01- 51.41 But he had absolutely no idea what I was planning.
+20 51.91- 53.27 He punched me ten times.   (+1.6 s punch montage)
+21 55.07- 57.09 My balance went up by $10,000.
+22 57.29- 59.81 I paid him the $5,000 I promised.
+23 60.01- 62.34 But he had lost $10,000 from punching me.
+24 62.54- 64.68 I had just made $5,000 profit.
+25 64.88- 66.65 And he had lost $5,000.
+26 66.85- 68.55 Then he finally checked his phone.
+27 68.81- 71.95 BRAD: One thousand dollars?! I had eight thousand!
+28 72.21- 72.90 He was furious.
+29 73.10- 74.98 He tried to punch me one last time.
+30 75.48- 76.58 But I stepped aside.
+31 76.78- 78.91 He accidentally punched a police officer.
+32 79.11- 81.09 The officer got $1,000.
+33 81.30- 83.41 And Brad lost his last $1,000.
+34 83.91- 86.00 Now I had $7,005.
+35 86.19- 88.78 So I walked into the richest car dealership in town.
+36 89.04- 92.67 DEALER: Our most expensive sports car. Seven thousand dollars!
+37 92.93- 94.10 I bought it on the spot.
+38 94.30- 96.31 Back to $5, but totally worth it.
+39 96.51- 98.00 And guess who was standing outside?
+40 98.20- 98.70 Brad.
+41 98.90-100.09 He was completely broke.
+42 100.36-101.55 BRAD: Can you spare some money?
+43 101.81-103.41 I rolled down my window and said:
+44 103.61-105.21 ALEX: You should've watched where you were punching.
+45 105.71-108.41 Would you let someone punch you for $1,000?
+46 108.61-110.56 Follow for more crazy town rules.
+```
+
+## Spend
+
+- ElevenLabs: 0 (refused before any audio). Fish Audio: ~2,000 characters (existing account). GPU: $0 so far.
+
+## Next
+
+Assets: make_ep007_papers.py (bank screens, LUXURY MOTORS, $7,000 price sign, town-rule billboard), proplib_ep007.py
+(sports_car), setlib rich_street + car_dealer. Then make_plan.py.

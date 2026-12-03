@@ -75,10 +75,11 @@ STYLES["ref3_word_hl"] = dict(STYLES["ref3_word"], cap=62.0 / 540)
 STYLES["phrase"] = dict(fonts=WORD_FONTS, cap=42.0 / 540, base=0.695, pitch=50 / 960, stroke=7.0 / 540, track=0.0,
                         wrap=0.84, color=(255, 236, 67), pop="bounce")
 STYLES["phrase_hl"] = dict(STYLES["phrase"], cap=46.0 / 540)
-# "comic": the Episode 003 reference's sound-effect words ("CLAP!", "toc toc"): big white Fredoka with a thick red
-# stroke, in the upper third, a bouncy pop (plan beat "texts": [["w3", "KNOCK KNOCK", 1.2], ...])
+# "comic": on-screen words ("KNOCK KNOCK", "2:00 AM"): big white Fredoka with a thick BLACK outline, in the upper
+# third, a bouncy pop (plan beat "texts": [["w3", "KNOCK KNOCK", 1.2], ...]). Clean and professional: no red outline,
+# circles, arrows or scribbles (user, 2026-12-03).
 STYLES["comic"] = dict(fonts=WORD_FONTS, cap=50.0 / 540, base=0.26, pitch=60 / 960, stroke=8.0 / 540, track=0.02,
-                       wrap=0.86, color=(255, 255, 255), stroke_color=(214, 30, 60), pop="bounce", fit=True)
+                       wrap=0.86, color=(255, 255, 255), stroke_color=(0, 0, 0), pop="bounce", fit=True)
 
 
 def _setvar(f, var):

@@ -570,7 +570,8 @@ def add_timers(S, plan, b, i, T0, actors):
 #
 # beat "money": {role: {"v": 302 | "keys": [[ref, dollars], ...], "per_step": -1 (each footstep), "per_land": -2
 #     (each jump landing), "pops": true ("+$1" / "-$1" pop-ups on those steps), "pop_text": "-$1", "coins": 0
-#     (coins flying out per step), "z": 6.6, "scale": 1.0, "hide": false}}
+#     (coins flying out per step), "z": 6.6, "scale": 1.0, "hide": false, "color": "#3dff6e" (the number's own colour;
+#     default caption yellow; a drop still flashes red and a negative balance stays red)}}
 # "money_events": [{"at": ref, "who": role, "dv": -50, "pop": "-$50"}]   a one-off change (a fine, a payout)
 # "coins": [{"kind": "burst" | "spray" | "rain", "at": ref, "until": ref, "who": role, "pos": [x, y, z], "n": 12,
 #            "area": [x0, y0, x1, y1], "z": 16}]                       gold "$" coins (render/money.py)
@@ -599,7 +600,7 @@ def add_money(S, plan, b, i, T0, actors):
         if role not in actors:
             continue
         a = actors[role]
-        out = {k: sp[k] for k in ("z", "scale", "hide") if k in sp}
+        out = {k: sp[k] for k in ("z", "scale", "hide", "color") if k in sp}
         out["keys"] = sorted([[R(t), float(v)] for t, v in sp["keys"]]) if sp.get("keys") else [[0.0, float(sp.get("v", 0))]]
         steps = []
         ps, pl = sp.get("per_step", 0), sp.get("per_land", 0)

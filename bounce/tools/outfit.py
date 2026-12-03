@@ -588,6 +588,35 @@ def hoodie_max(P, skin, body="#ff7a1a", band="#ffd23f", pants="#1fa39a", shoe="#
     P.fill(P.where(T, "T"), body)
 
 
+def hoodie_alex(P, skin):
+    """Episode 007's Alex: teal hoodie with white bands, dark jeans, pink-red sneakers (never confused with Max)."""
+    hoodie_max(P, skin, body="#13b5a6", band="#f4f4f4", pants="#2b2d42", shoe="#ff3864")
+
+
+def letterman(P, skin, body="#c1121f", sleeve="#f4f1ea", trim="#ffd23f", pants="#16161a", letter="B"):
+    """Episode 007's Brad, the richest bully in school: red letterman jacket, cream sleeves, gold trim, a big gold
+    letter, a gold chain, black jeans, white sneakers."""
+    T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
+    P.fill(P.where(T), body)
+    P.fill(P.where(arms), sleeve)
+    P.fill(P.where(arms, "FBRL", y=(-0.7, -0.56)), trim, edge=0.0)                # striped cuffs
+    P.fill(P.where(arms, "FBRL", y=(-0.56, -0.5)), body, edge=0.0)
+    _hands(P, skin, -0.7)
+    P.fill(P.where(T, "FBRL", y=(-1.01, -0.86)), trim, edge=0.0)                    # striped hem
+    P.fill(P.where(T, "FBRL", y=(-0.86, -0.8)), body, edge=0.0)
+    P.fill(P.where(T, "F", s=(-0.04, 0.04), y=(-0.86, 0.9)), (rgb(body) * 0.7).tolist(), edge=0.0)   # zip line
+    P.decal(T, "F", collar(trim, "#7a1414"), (0, 0.88), (1.5, 0.6))
+    for k in range(9):                                                              # gold chain over the chest
+        x = -0.42 + 0.105 * k
+        y = 0.62 - 0.5 * (1 - ((x / 0.42) ** 2))
+        P.fill(P.where(T, "F", s=(x - 0.045, x + 0.045), y=(y - 0.04, y + 0.04)), "#ffd23f", edge=0.0)
+    P.decal(T, "F", emblem(letter, trim, "#a16207", "#c1121f", "circle"), (-0.45, -0.2), (0.62, 0.62))
+    P.text(T, "B", "BRAD", (0, 0.35), 0.32, trim, outline="#7a1414", max_w=1.6)
+    P.fill(P.where(legs), pants)
+    _shoes(P, "#f4f4f4", "#c9c9c9")
+    P.fill(P.where(T, "T"), body)
+
+
 def fry_uniform(P, skin, shirt="#d62828", trim="#ffd23f", pants="#22252b"):
     T, arms, legs = "Torso", ["Left Arm", "Right Arm"], ["Left Leg", "Right Leg"]
     P.fill(P.where(T), shirt)
@@ -759,6 +788,11 @@ OUTFITS = {
     # Episode 005: Everyone Had 10 Minutes of Oxygen Left
     "daniel": dict(base="dad", paint=coverall, add=[("dad_rain", "Rain Protection Hat", "#f2b705")],
                    role="Daniel, the maintenance worker: navy coveralls, orange hi-vis bands, a yellow work hat"),
+    # Episode 007: Every Punch Makes You $1,000 Richer
+    "alex": dict(base="remy", paint=hoodie_alex, role="Alex, who loves getting punched: messy dark hair, teal hoodie"),
+    "brad": dict(base="dex", paint=letterman, height=1.12, scale=1.1,
+                 role="Brad, the richest bully in school: blue hair, red letterman jacket, gold B, gold chain"),
+    "dealer": dict(base="principal", role="the luxury car dealer: black suit, tie"),
 }
 
 

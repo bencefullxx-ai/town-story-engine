@@ -1,7 +1,7 @@
 """Money over heads (plan.json "money"; DanBloxStory Episode 002 "Every Step Costs $1").
 
 bake.json carries (all times in segment seconds):
-  "money": {actor: {"keys": [[t, dollars], ...], "steps": [[t, delta], ...], "z": 6.6, "scale": 1.0}}
+  "money": {actor: {"keys": [[t, dollars], ...], "steps": [[t, delta], ...], "z": 6.6, "scale": 1.0, "color": "#hex"}}
       value(t) = the keys (linear between them, constant outside) + every step delta at or before t. Shown as
       "$1,234" in the caption yellow with a thick black outline, floating over the head and facing the camera, a
       gold "$" coin spinning on its left. A drop flashes it red (negative values stay red), a rise pops it bigger.
@@ -320,7 +320,8 @@ def update(frame, data, fr):
             C["out"].data.body = body
             C["last"] = body
         rd, pp = _flash(spec, t)
-        col = red if v < -0.5 else _lerp(yel, red, rd)
+        base = bsets.hexcol(spec["color"]) if spec.get("color") else yel   # per-person colour (Episode 007)
+        col = red if v < -0.5 else _lerp(base, red, rd)
         C["txt"]["mcol"] = list(col)
         sc = spec.get("scale", 1.0) * (1.0 + 0.22 * pp * pp)
         C["root"].scale = (sc, sc, sc)
