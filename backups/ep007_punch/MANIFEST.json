@@ -1,0 +1,49 @@
+{
+  "video": "ep007_punch",
+  "made": "2026-12-03 00:56:36",
+  "pod": "zkc11kucowsh1r",
+  "files": {
+    "plan.json": {
+      "bytes": 77922,
+      "sha256": "45dceb1a4e7d4295f74c310538f2f3ea8e52eb3ae5ebe4cad4ddd2cc141a7073"
+    },
+    "production.json": {
+      "bytes": 659,
+      "sha256": "232a3e3b52610c28e6a30be519537c5c781f835b7fe5e1d96aa3900f1b39e8ab"
+    },
+    "qc.json": {
+      "bytes": 1817,
+      "sha256": "ea49487734c7dbb7e93a9122823a6a3702f3bf2e816946436a459d0a62cf674d"
+    },
+    "script.txt": {
+      "bytes": 2950,
+      "sha256": "9f2faea6db63bd52b63096584ea54af1661692dfc3909ef881979e4cfa5e2175"
+    },
+    "story.py": {
+      "bytes": 245,
+      "sha256": "b1109d5ef4e9d967b9dafc47ab6d455a172358c082c7a5e264739bf6095f0acc"
+    },
+    "timings.json": {
+      "bytes": 22512,
+      "sha256": "e282de5946eb1f436ee5abcf6e6258e8d1ddb3796c8cb64575ca794c4223be3d"
+    },
+    "voice.json": {
+      "bytes": 246,
+      "sha256": "f0d8ec331a4c890b6068b75b497037873fb71fea907d2eb2c615599002c86783"
+    },
+    "audio/vo.wav": {
+      "bytes": 10646942,
+      "sha256": "87e8e7833722e167bedd2a78f1a144ed0edb1a8a46f160b1f646a1b6d6c8712f"
+    },
+    "pod_sheet.jpg": {
+      "bytes": 248791,
+      "sha256": "6ed32d48a9d8d9a1ea0187615e9cc4e68cdefdd22d70640563e5aa9747137374"
+    }
+  },
+  "finished_video": {
+    "file": "bounce/clips/ep007_punch/out.mp4",
+    "bytes": 51199992,
+    "sha256": "66582fda2455a9cea013c65e930e6fbf04eda123977a466465f797acdc47e1f8",
+    "check": "h264 540x960 + aac audio, 113.3 s, decodes cleanly"
+  }
+}

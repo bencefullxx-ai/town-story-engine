@@ -1,0 +1,9 @@
+{
+  "voices": {
+    "brad": {"voice": "en-US-EricNeural", "pitch": "+10Hz", "rate": "+6%", "gain_db": 1},
+    "dealer": {"voice": "en-US-RogerNeural", "pitch": "+2Hz", "rate": "+10%"}
+  },
+  "gap": 0.2,
+  "gap_change": 0.26,
+  "gap_scene": 0.5
+}

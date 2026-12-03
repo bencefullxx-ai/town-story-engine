@@ -1,0 +1,5938 @@
+{
+ "fps": 30,
+ "captions": "phrases",
+ "tail": 2.4,
+ "music_db": 9.5,
+ "highlight": [
+  "$1,000",
+  "$5",
+  "$2,005",
+  "$10,000",
+  "$5,000",
+  "$7,005",
+  "Brad",
+  "punched"
+ ],
+ "ending_waiver": "the story ends on Alex's payoff line; the last two lines are the call to action the user asked for (comment question + follow), over the final drive-away scene",
+ "structure": {
+  "hook": [
+   0,
+   3
+  ],
+  "conflict": [
+   4,
+   19
+  ],
+  "revelation": [
+   20,
+   33
+  ],
+  "twist": [
+   34,
+   44
+  ],
+  "resolution": [
+   45,
+   46
+  ]
+ },
+ "cast": {
+  "alex": "alex",
+  "alex2": "alex",
+  "brad": "brad",
+  "officer": "officer",
+  "dealer": "dealer",
+  "kid": "theo",
+  "girl": "mia",
+  "k1": "nora",
+  "k2": "milo",
+  "k3": "lily",
+  "k4": "red",
+  "k5": "zoe",
+  "k6": "ivy"
+ },
+ "beats": [
+  {
+   "set": "pine_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     0.0,
+     -12.0,
+     20
+    ],
+    "kid": [
+     -3.4,
+     -10.8,
+     -110
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 0.2
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 0.5
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 0.3
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 0.6
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.5,
+     "dur": 0.16,
+     "at": 0.3
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": "w10-0.10"
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w10+0.20"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w10"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": "w10+0.30"
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.4,
+     "dur": 0.16,
+     "at": "w10"
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "joy",
+     "at": "w4"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "b0:0.300",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b0:0.300",
+     "who": "kid",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "w10",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "w10",
+     "who": "kid",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "b0:0.300",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "w10",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      7.0,
+      -17.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rule billboard",
+     "opts": {
+      "image": "p7_rule",
+      "w": 7.2,
+      "h": 4.05,
+      "top": 8.2
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "punch_0",
+     0.3,
+     0.75
+    ],
+    [
+     "punch_1",
+     "w10",
+     0.75
+    ],
+    [
+     "laugh_crowd",
+     "w8",
+     0.2
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.0,
+      1.5,
+      5.5
+     ],
+     "target": [
+      -1.2,
+      -11.8,
+      3.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      0.3,
+      0.6,
+      1.6
+     ]
+    },
+    {
+     "at": "w5",
+     "cam": [
+      -9.0,
+      -0.5,
+      5.2
+     ],
+     "target": [
+      -0.6,
+      -12.0,
+      3.8
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.2,
+     "shake": [
+      "w10",
+      "w10+0.35",
+      1.4
+     ]
+    }
+   ],
+   "text": "Hi, my name is Alex, and I actually LOVE getting punched."
+  },
+  {
+   "set": "pine_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     0.0,
+     -12.0,
+     20
+    ],
+    "girl": [
+     3.9,
+     -12.7,
+     110
+    ]
+   },
+   "do": [
+    {
+     "who": "girl",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w7-0.10"
+    },
+    {
+     "who": "girl",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w7+0.20"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w7"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": "w7+0.30"
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.5,
+     "dur": 0.16,
+     "at": "w7"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": "w9"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w7",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "w7",
+     "who": "girl",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w7",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "props": [
+    {
+     "prop": "sign_board",
+     "pos": [
+      7.0,
+      -17.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "rule billboard",
+     "opts": {
+      "image": "p7_rule",
+      "w": 7.2,
+      "h": 4.05,
+      "top": 8.2
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "punch_2",
+     "w7",
+     0.75
+    ],
+    [
+     "coin_jingle",
+     "w11",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      -5.5,
+      7.4
+     ],
+     "target": [
+      7.0,
+      -17.0,
+      6.2
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w6",
+     "cam": [
+      7.5,
+      2.0,
+      5.4
+     ],
+     "target": [
+      1.2,
+      -12.2,
+      3.6
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w7",
+      "w7+0.35",
+      1.4
+     ]
+    }
+   ],
+   "text": "Because in my town, every time someone punches me, I get $1,000."
+  },
+  {
+   "set": "pine_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     0.0,
+     -12.0,
+     0
+    ],
+    "girl": [
+     3.2,
+     -12.8,
+     110
+    ]
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.twist": 20,
+      "head.tilt": 8
+     },
+     "face": "smug",
+     "at": 0.05
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh_1",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.7028519806308715,
+      0.715918809539474,
+      5.4
+     ],
+     "target": [
+      0.0,
+      -12.0,
+      5.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "But here's the crazy part."
+  },
+  {
+   "set": "pine_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     0.0,
+     -12.0,
+     70
+    ],
+    "kid": [
+     -3.4,
+     -11.3,
+     -110
+    ]
+   },
+   "do": [
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w3-0.10"
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w3+0.20"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w3"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": "w3+0.30"
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.45,
+     "dur": 0.16,
+     "at": "w3"
+    },
+    {
+     "who": "kid",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "cry",
+     "at": "w4+0.1"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w3",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "w3",
+     "who": "kid",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w3",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "sfx": [
+    [
+     "punch_3",
+     "w3",
+     0.75
+    ],
+    [
+     "sad_trombone",
+     "w5",
+     0.45
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -11.0,
+      0.5,
+      5.2
+     ],
+     "target": [
+      -1.6,
+      -11.8,
+      3.4
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w3",
+      "w3+0.3",
+      1.4
+     ]
+    },
+    {
+     "at": "w4",
+     "cam": [
+      1.5240387650610399,
+      -10.431759111665349,
+      5.0
+     ],
+     "target": [
+      -3.4,
+      -11.3,
+      4.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "The person punching me LOSES $1,000."
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room",
+   "place": {
+    "alex": [
+     -2.0,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "laugh_family",
+     "w4",
+     0.25
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.0,
+      10.5,
+      7.5
+     ],
+     "target": [
+      -2.0,
+      1.5,
+      2.8
+     ],
+     "fov": 62,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "At first, I thought this was a joke.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "jake_bedroom",
+   "look": "room",
+   "place": {
+    "alex": [
+     4.6,
+     -2.0,
+     20
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "sad",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "coin_down_1",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.0,
+      7.5,
+      6.5
+     ],
+     "target": [
+      6.0,
+      -3.0,
+      3.4
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "I only had $5 to my name.",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -1.5,
+     0.3,
+     -90
+    ],
+    "brad": [
+     18.0,
+     0.8,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       8000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "dollars": [
+    {
+     "who": "brad",
+     "at": "b6:0.000",
+     "until": "w7",
+     "rate": 2.5
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "walk",
+     "to": [
+      1.1,
+      0.3
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "smug",
+     "at": 0.1
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w12-0.10"
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w12+0.20"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w12"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "shock",
+     "at": "w12+0.30"
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.6,
+     "dur": 0.16,
+     "at": "w12"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w12",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "w12",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w12",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "sfx": [
+    [
+     "punch_0",
+     "w12",
+     0.75
+    ],
+    [
+     "step_concrete_1",
+     0.2,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "brad",
+     "size": 0.38,
+     "height": "chest",
+     "az": -50,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "cam": [
+      -4.0,
+      -15.0,
+      5.2
+     ],
+     "target": [
+      0.0,
+      0.3,
+      3.8
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w12",
+      "w12+0.35",
+      1.6
+     ]
+    }
+   ],
+   "text": "Until Brad, the richest bully in school, walked up to me and punched me."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.1,
+     0.3,
+     200
+    ],
+    "brad": [
+     1.1,
+     0.3,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       1005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       7000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "shock",
+     "at": 0.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      -2.1,
+      -4.0,
+      0.6
+     ],
+     "yaw": 180,
+     "name": "phone",
+     "opts": {
+      "image": "p7_bank_a1005"
+     },
+     "show": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "message_ping",
+     "w1",
+     0.6
+    ],
+    [
+     "ui_confirm_1",
+     "w4",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      -12.0,
+      6.0
+     ],
+     "target": [
+      -1.5,
+      0.3,
+      3.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w2",
+     "cam": [
+      -2.1,
+      -10.6,
+      3.5
+     ],
+     "target": [
+      -2.1,
+      -4.0,
+      3.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "My phone immediately showed plus $1,000."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.1,
+     0.3,
+     -90
+    ],
+    "brad": [
+     1.1,
+     0.3,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "point",
+     "face": "angry",
+     "at": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.054670399930753,
+      4.805336243589455,
+      6.2
+     ],
+     "target": [
+      1.1,
+      0.3,
+      5.8
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Out of my way, loser!"
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.1,
+     0.3,
+     -90
+    ],
+    "brad": [
+     0.6,
+     0.3,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       1005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       7000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": "w1-0.10"
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w1+0.20"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w1"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": "w1+0.30"
+    },
+    {
+     "who": "alex",
+     "do": "backwards",
+     "dist": 0.6,
+     "dur": 0.16,
+     "at": "w1"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w1",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "w1",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w1",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "sfx": [
+    [
+     "punch_1",
+     "w1",
+     0.75
+    ],
+    [
+     "gasp_crowd",
+     "w2",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -1.0,
+      -13.0,
+      3.2
+     ],
+     "target": [
+      -0.8,
+      0.3,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3,
+     "shake": [
+      "w1",
+      "w1+0.35",
+      1.8
+     ]
+    }
+   ],
+   "text": "He punched me again."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.7,
+     0.3,
+     200
+    ],
+    "brad": [
+     0.6,
+     0.3,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.05
+    }
+   ],
+   "coins": [
+    {
+     "kind": "spray",
+     "at": "b10:0.000",
+     "until": "w1+0.8",
+     "who": "alex",
+     "n": 18
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     0.0,
+     0.5
+    ],
+    [
+     "cheer",
+     "w1",
+     0.25
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -0.2689255126629737,
+      -13.487308542170911,
+      5.6
+     ],
+     "target": [
+      -2.7,
+      0.3,
+      5.199999999999999
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "Another $1,000!"
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.7,
+     0.3,
+     200
+    ],
+    "brad": [
+     3.0,
+     1.5,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    },
+    {
+     "who": "brad",
+     "do": "walk",
+     "to": [
+      22.0,
+      1.5
+     ],
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle_1",
+     "w1",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -9.0,
+      -10.0,
+      5.4
+     ],
+     "target": [
+      -1.0,
+      0.6,
+      3.6
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "I checked my balance."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -2.7,
+     0.3,
+     200
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "hold",
+     "item": "phone",
+     "at": 0.0
+    }
+   ],
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      -2.7,
+      -4.2,
+      0.6
+     ],
+     "yaw": 180,
+     "name": "phone",
+     "opts": {
+      "image": "p7_bank_a5"
+     },
+     "show": "w4",
+     "hide": "w7-0.15"
+    },
+    {
+     "prop": "phone_big",
+     "pos": [
+      -2.7,
+      -4.2,
+      0.6
+     ],
+     "yaw": 180,
+     "name": "balance",
+     "opts": {
+      "image": "p7_bank_a2005"
+     },
+     "show": "w7-0.15"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop_2",
+     "w7-0.15",
+     0.5
+    ],
+    [
+     "cash_register",
+     "w7",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -9.5,
+      -9.0,
+      5.2
+     ],
+     "target": [
+      -2.0,
+      0.4,
+      3.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w4",
+     "cam": [
+      -2.7,
+      -10.8,
+      3.5
+     ],
+     "target": [
+      -2.7,
+      -4.2,
+      3.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "I had gone from just $5 to $2,005."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "alex": [
+     -6.0,
+     -3.0,
+     0
+    ],
+    "brad": [
+     10.0,
+     3.5,
+     160
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "think",
+     "face": "sus",
+     "at": "w2"
+    },
+    {
+     "who": "alex",
+     "do": "turn",
+     "yaw": -60,
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "idea",
+     "w4",
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -18.0,
+      2.0,
+      6.5
+     ],
+     "target": [
+      -5.0,
+      -2.0,
+      3.5
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Then I noticed something even crazier."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "brad": [
+     6.0,
+     0.0,
+     20
+    ],
+    "k1": [
+     9.5,
+     1.5,
+     120
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "money_events": [
+    {
+     "at": "w3",
+     "who": "brad",
+     "dv": 0,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.3
+    },
+    {
+     "at": "w10",
+     "who": "brad",
+     "dv": 0,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.3
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "laugh2",
+     "face": "joy",
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "laugh_crowd",
+     0.2,
+     0.15
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -8.0,
+      3.0,
+      6.5
+     ],
+     "target": [
+      6.0,
+      0.0,
+      4.2
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      6.0,
+      11.0,
+      6.6
+     ],
+     "target": [
+      6.0,
+      0.0,
+      6.199999999999999
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Every time he punched me, his balance went down by $1,000."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "alex": [
+     -6.0,
+     -3.0,
+     -40
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "point",
+     "face": "smug",
+     "at": "w2"
+    }
+   ],
+   "fx": [
+    [
+     "w4",
+     "sparkle",
+     {
+      "pos": [
+       -6.0,
+       -3.0,
+       7.4
+      ],
+      "n": 6,
+      "area": 1.0,
+      "color": "#ffd23f",
+      "size": 0.5
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "idea",
+     "w2",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -8.881784197001252e-16,
+      7.392304845413264,
+      5.6
+     ],
+     "target": [
+      -6.0,
+      -3.0,
+      5.199999999999999
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "So I came up with a plan."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "alex": [
+     -0.5,
+     0.2,
+     -90
+    ],
+    "brad": [
+     3.6,
+     0.2,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "point",
+     "face": "happy",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      14.0,
+      3.0,
+      6.5
+     ],
+     "target": [
+      1.5,
+      0.0,
+      3.8
+     ],
+     "fov": 58,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w6",
+     "cam": [
+      5.8093407998615065,
+      9.21067248717891,
+      5.6
+     ],
+     "target": [
+      -0.5,
+      0.2,
+      5.199999999999999
+     ],
+     "fov": 52,
+     "move": "hold"
+    }
+   ],
+   "text": "Hey Brad! I'll pay you $5,000 if you punch me ten more times."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -0.5,
+     0.2,
+     -90
+    ],
+    "brad": [
+     3.6,
+     0.2,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "laugh",
+     "face": "joy",
+     "at": 0.05
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "reach",
+     "face": "happy",
+     "at": "w3-0.2"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "reach",
+     "face": "smug",
+     "at": "w3-0.2"
+    }
+   ],
+   "sfx": [
+    [
+     "laugh_crowd",
+     0.1,
+     0.15
+    ],
+    [
+     "hit_soft_light_1",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.113451316238471,
+      9.392533317427736,
+      5.8
+     ],
+     "target": [
+      3.6,
+      0.2,
+      5.3999999999999995
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": "w3-0.3",
+     "cam": [
+      -10.0,
+      2.5,
+      6.0
+     ],
+     "target": [
+      1.5,
+      0.2,
+      3.6
+     ],
+     "fov": 56,
+     "move": "hold"
+    }
+   ],
+   "text": "Easiest money ever. Deal!"
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "brad": [
+     3.6,
+     0.2,
+     20
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "dollars": [
+    {
+     "who": "brad",
+     "at": "b18:0.000",
+     "until": "end",
+     "rate": 4.0
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "face": "smug",
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "money_flutter",
+     0.2,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.466975344280444,
+      13.150531075192692,
+      5.8
+     ],
+     "target": [
+      3.6,
+      0.2,
+      5.3999999999999995
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "He thought he was making easy money."
+  },
+  {
+   "set": "school_hall",
+   "look": "hall",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -0.5,
+     0.2,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "stinger",
+     "w5",
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.073292659298076,
+      4.522586055615179,
+      5.4
+     ],
+     "target": [
+      -0.5,
+      0.2,
+      5.0
+     ],
+     "fov": 44,
+     "move": "push",
+     "amount": 0.35
+    }
+   ],
+   "text": "But he had absolutely no idea what I was planning."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     -90
+    ],
+    "brad": [
+     1.3,
+     0.3,
+     90
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       2005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       6000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 0.3
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 0.6
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 0.4
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 0.7
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": 0.55
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 0.85
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 0.65
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 0.95
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 0.8
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 1.1
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 0.9
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 1.2
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": 1.05
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 1.35
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 1.15
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 1.45
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 1.3
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 1.6
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 1.4
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 1.7
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": 1.55
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 1.85
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 1.65
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 1.95
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 1.8
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 2.1
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 1.9
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 2.2
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": 2.05
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 2.35
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 2.15
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 2.45
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": 2.3
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 2.6
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 2.4
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 2.7
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "larm.swing": 92,
+      "larm.twist": 10,
+      "rarm.swing": 30,
+      "rarm.twist": 50,
+      "torso.twist": 22,
+      "torso.pitch": 6,
+      "head.turn": -10
+     },
+     "face": "angry",
+     "at": 2.55
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": 2.85
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": 2.65
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "rest",
+     "face": "joy",
+     "at": 2.95
+    },
+    {
+     "who": "k1",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": 0.3
+    },
+    {
+     "who": "k2",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.4
+    },
+    {
+     "who": "k3",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": 0.5
+    },
+    {
+     "who": "k4",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.6000000000000001
+    },
+    {
+     "who": "k5",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "shock",
+     "at": 0.7
+    },
+    {
+     "who": "k6",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.8
+    }
+   ],
+   "money_events": [
+    {
+     "at": "b20:0.400",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:0.400",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:0.650",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:0.650",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:0.900",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:0.900",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:1.150",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:1.150",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:1.400",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:1.400",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:1.650",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:1.650",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:1.900",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:1.900",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:2.150",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:2.150",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:2.400",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:2.400",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    },
+    {
+     "at": "b20:2.650",
+     "who": "alex",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#4dff7a",
+     "gain": 0.3
+    },
+    {
+     "at": "b20:2.650",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "b20:0.400",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:0.650",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:0.900",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:1.150",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:1.400",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:1.650",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:1.900",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:2.150",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:2.400",
+     "who": "alex",
+     "n": 5
+    },
+    {
+     "kind": "burst",
+     "at": "b20:2.650",
+     "who": "alex",
+     "n": 5
+    }
+   ],
+   "sfx": [
+    [
+     "punch_0",
+     0.4,
+     0.6
+    ],
+    [
+     "punch_1",
+     0.65,
+     0.6
+    ],
+    [
+     "punch_2",
+     0.9,
+     0.6
+    ],
+    [
+     "punch_3",
+     1.15,
+     0.6
+    ],
+    [
+     "punch_4",
+     1.4,
+     0.6
+    ],
+    [
+     "punch_0",
+     1.65,
+     0.6
+    ],
+    [
+     "punch_1",
+     1.9,
+     0.6
+    ],
+    [
+     "punch_2",
+     2.15,
+     0.6
+    ],
+    [
+     "punch_3",
+     2.4,
+     0.6
+    ],
+    [
+     "punch_4",
+     2.65,
+     0.6
+    ],
+    [
+     "gasp_crowd",
+     0.3,
+     0.3
+    ],
+    [
+     "cheer",
+     1.4,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -2.0,
+      -13.0,
+      7.5
+     ],
+     "target": [
+      0.0,
+      1.5,
+      3.4
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      0.4,
+      2.8,
+      0.9
+     ]
+    },
+    {
+     "at": 1.65,
+     "cam": [
+      9.0,
+      -10.0,
+      4.6
+     ],
+     "target": [
+      -0.2,
+      0.3,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      1.65,
+      3.1,
+      1.2
+     ]
+    }
+   ],
+   "text": "He punched me ten times."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     210
+    ],
+    "brad": [
+     1.3,
+     0.3,
+     90
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       12005
+      ]
+     ],
+     "color": "#3dff6e",
+     "scale": 1.3
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       -4000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": 0.05
+    }
+   ],
+   "coins": [
+    {
+     "kind": "rain",
+     "at": "b21:0.000",
+     "until": "end",
+     "area": [
+      -5,
+      -3,
+      3,
+      3
+     ],
+     "n": 40,
+     "z": 14
+    }
+   ],
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      -1.3,
+      -4.0,
+      0.6
+     ],
+     "yaw": 180,
+     "name": "phone",
+     "opts": {
+      "image": "p7_bank_a12005"
+     },
+     "show": "w4-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "coin_jingle",
+     0.0,
+     0.5
+    ],
+    [
+     "message_ping",
+     "w4-0.1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -4.0,
+      -14.0,
+      6.0
+     ],
+     "target": [
+      -0.5,
+      0.6,
+      3.8
+     ],
+     "fov": 54,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w4-0.1",
+     "cam": [
+      -1.3,
+      -10.6,
+      3.5
+     ],
+     "target": [
+      -1.3,
+      -4.0,
+      3.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "My balance went up by $10,000."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     -90
+    ],
+    "brad": [
+     1.3,
+     0.3,
+     90
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       12005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       -4000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "give",
+     "to": "brad",
+     "item": "money_bag",
+     "at": "w4"
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "joy",
+     "at": "w4+0.2"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w4",
+     "who": "alex",
+     "dv": -5000,
+     "pop": "-$5,000",
+     "color": "#ff4040"
+    },
+    {
+     "at": "w4",
+     "who": "brad",
+     "dv": 5000,
+     "pop": "+$5,000",
+     "color": "#ffd21a"
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w4",
+     0.5
+    ],
+    [
+     "money_flutter",
+     "w4",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.0,
+      -16.0,
+      6.0
+     ],
+     "target": [
+      0.0,
+      0.5,
+      3.6
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "I paid him the $5,000 I promised."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "brad": [
+     1.3,
+     0.3,
+     200
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "money_events": [
+    {
+     "at": "w4",
+     "who": "brad",
+     "dv": 0,
+     "pop": "-$10,000",
+     "color": "#ff4040",
+     "gain": 0.4
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "hold",
+     "item": "money_bag",
+     "at": 0.0
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "joy",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "coin_down_2",
+     "w4",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.330070108914647,
+      -11.168128620045884,
+      5.8
+     ],
+     "target": [
+      1.3,
+      0.3,
+      5.3999999999999995
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "But he had lost $10,000 from punching me."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     160
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "money_events": [
+    {
+     "at": "w4",
+     "who": "alex",
+     "dv": 0,
+     "pop": "+$5,000 PROFIT",
+     "color": "#4dff7a",
+     "gain": 0.45
+    }
+   ],
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w4",
+     "who": "alex",
+     "n": 14
+    }
+   ],
+   "sfx": [
+    [
+     "cheer",
+     "w4",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -9.330070108914644,
+      -11.168128620045886,
+      5.6
+     ],
+     "target": [
+      -1.3,
+      0.3,
+      5.199999999999999
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "I had just made $5,000 profit."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "brad": [
+     1.3,
+     0.3,
+     200
+    ],
+    "k1": [
+     -8.5,
+     3.4,
+     -150
+    ],
+    "k2": [
+     -4.2,
+     5.0,
+     180
+    ],
+    "k3": [
+     0.5,
+     5.6,
+     170
+    ],
+    "k4": [
+     5.2,
+     5.0,
+     150
+    ],
+    "k5": [
+     9.4,
+     3.4,
+     120
+    ],
+    "k6": [
+     -12.5,
+     0.6,
+     -120
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "money_events": [
+    {
+     "at": "w4",
+     "who": "brad",
+     "dv": 0,
+     "pop": "-$5,000",
+     "color": "#ff4040",
+     "gain": 0.4
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "hold",
+     "item": "money_bag",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "sad_trombone",
+     "w4",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      8.0,
+      -13.0,
+      5.6
+     ],
+     "target": [
+      1.3,
+      0.3,
+      3.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "And he had lost $5,000."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "brad": [
+     1.3,
+     0.3,
+     200
+    ],
+    "alex": [
+     -2.0,
+     -0.6,
+     150
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    },
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "hold",
+     "item": "phone",
+     "at": "w2"
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "neutral",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_toggle_2",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -11.0,
+      5.6
+     ],
+     "target": [
+      0.0,
+      0.0,
+      3.6
+     ],
+     "fov": 54,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Then he finally checked his phone."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "brad": [
+     1.3,
+     0.3,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "furious",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "phone_big",
+     "pos": [
+      1.3,
+      -4.0,
+      0.6
+     ],
+     "yaw": 180,
+     "name": "phone",
+     "opts": {
+      "image": "p7_bank_b1000"
+     },
+     "hide": "w3-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error_2",
+     0.1,
+     0.5
+    ],
+    [
+     "gasp_crowd",
+     "w3",
+     0.25
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.3,
+      -10.6,
+      3.5
+     ],
+     "target": [
+      1.3,
+      -4.0,
+      3.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25
+    },
+    {
+     "at": "w3-0.1",
+     "cam": [
+      4.050000000000001,
+      -4.463139720814413,
+      6.2
+     ],
+     "target": [
+      1.3,
+      0.3,
+      5.8
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "One thousand dollars?! I had eight thousand!"
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    1,
+    2
+   ],
+   "place": {
+    "brad": [
+     1.3,
+     0.3,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "face": "furious",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.0,
+     0.25
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.2962666587138685,
+      -3.5567256581192366,
+      6.0
+     ],
+     "target": [
+      1.3,
+      0.3,
+      5.6
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "He was furious."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     -90
+    ],
+    "brad": [
+     1.9,
+     0.3,
+     90
+    ],
+    "officer": [
+     -16.0,
+     1.6,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 40,
+      "rarm.raise": 30,
+      "rarm.twist": 60,
+      "larm.swing": 60,
+      "torso.twist": 25,
+      "torso.pitch": -4
+     },
+     "face": "furious",
+     "at": "w3"
+    },
+    {
+     "who": "officer",
+     "do": "walk",
+     "to": [
+      -5.0,
+      1.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "sus",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_2",
+     0.2,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      -14.0,
+      6.2
+     ],
+     "target": [
+      -3.0,
+      0.8,
+      3.6
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "He tried to punch me one last time."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -1.3,
+     0.3,
+     -90
+    ],
+    "brad": [
+     1.9,
+     0.3,
+     90
+    ],
+    "officer": [
+     -5.0,
+     1.0,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "rarm.swing": 40,
+      "rarm.raise": 30,
+      "rarm.twist": 60,
+      "larm.swing": 60,
+      "torso.twist": 25,
+      "torso.pitch": -4
+     },
+     "face": "furious",
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "walk",
+     "to": [
+      -1.8,
+      -3.9
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "officer",
+     "do": "walk",
+     "to": [
+      -1.2,
+      0.4
+     ],
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh_0",
+     "w2",
+     0.5
+    ],
+    [
+     "slide_whistle",
+     "w2",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      7.0,
+      -13.0,
+      5.0
+     ],
+     "target": [
+      -1.0,
+      -0.6,
+      3.6
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "But I stepped aside."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     -1.8,
+     -3.9,
+     200
+    ],
+    "brad": [
+     1.9,
+     0.3,
+     90
+    ],
+    "officer": [
+     -1.2,
+     0.4,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       1000
+      ]
+     ],
+     "z": 7.3
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "punch",
+     "face": "angry",
+     "at": "w2-0.10"
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.twist": [
+       55,
+       55
+      ],
+      "torso.pitch": 4
+     },
+     "at": "w2+0.20"
+    },
+    {
+     "who": "officer",
+     "do": "pose",
+     "pose": {
+      "head.nod": -18,
+      "torso.pitch": -10,
+      "arms.swing": [
+       25,
+       25
+      ],
+      "arms.raise": [
+       20,
+       20
+      ]
+     },
+     "face": "pain",
+     "at": "w2"
+    },
+    {
+     "who": "officer",
+     "do": "pose",
+     "pose": "rest",
+     "face": "shock",
+     "at": "w2+0.30"
+    },
+    {
+     "who": "officer",
+     "do": "backwards",
+     "dist": 0.7,
+     "dur": 0.16,
+     "at": "w2"
+    },
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "shock",
+     "at": "w2+0.1"
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w2",
+     "who": "officer",
+     "dv": 1000,
+     "pop": "+$1,000",
+     "color": "#ffd21a",
+     "gain": 0.3
+    },
+    {
+     "at": "w2",
+     "who": "brad",
+     "dv": -1000,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.25
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w2",
+     "who": "officer",
+     "n": 10
+    }
+   ],
+   "sfx": [
+    [
+     "punch_4",
+     "w2",
+     0.75
+    ],
+    [
+     "gasp_crowd",
+     "w3",
+     0.4
+    ],
+    [
+     "siren",
+     "w4",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      1.0,
+      -16.0,
+      5.5
+     ],
+     "target": [
+      0.0,
+      -0.6,
+      3.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25,
+     "shake": [
+      "w2",
+      "w2+0.4",
+      1.8
+     ]
+    }
+   ],
+   "text": "He accidentally punched a police officer."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "officer": [
+     -2.0,
+     0.6,
+     210
+    ]
+   },
+   "money_events": [
+    {
+     "at": "w3",
+     "who": "officer",
+     "dv": 0,
+     "pop": "+$1,000",
+     "color": "#ffd21a",
+     "gain": 0.4
+    }
+   ],
+   "do": [
+    {
+     "who": "officer",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "coins": [
+    {
+     "kind": "burst",
+     "at": "w3",
+     "who": "officer",
+     "n": 12
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w3",
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.713451316238471,
+      -8.592533317427737,
+      5.8
+     ],
+     "target": [
+      -2.0,
+      0.6,
+      5.3999999999999995
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "The officer got $1,000."
+  },
+  {
+   "set": "school_front",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "brad": [
+     1.5,
+     0.3,
+     190
+    ],
+    "officer": [
+     -1.6,
+     0.6,
+     -80
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       0
+      ]
+     ],
+     "z": 7.3,
+     "color": "#ff3b3b"
+    }
+   },
+   "money_events": [
+    {
+     "at": "w2",
+     "who": "brad",
+     "dv": 0,
+     "pop": "-$1,000",
+     "color": "#ff4040",
+     "gain": 0.35
+    }
+   ],
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "face": "cry",
+     "at": "w2"
+    },
+    {
+     "who": "officer",
+     "do": "point",
+     "xy": [
+      1.5,
+      0.3
+     ],
+     "face": "angry",
+     "at": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "sad_trombone",
+     "w2",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.0,
+      -15.5,
+      6.0
+     ],
+     "target": [
+      0.2,
+      0.4,
+      3.8
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "And Brad lost his last $1,000."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "alex": [
+     -38.0,
+     -12.0,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e",
+     "scale": 1.15
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "walk",
+     "to": [
+      -10.0,
+      -12.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "joy",
+     "at": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_3",
+     0.1,
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "alex",
+     "size": 0.36,
+     "height": "chest",
+     "az": -40,
+     "follow": true
+    }
+   ],
+   "text": "Now I had $7,005."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    0,
+    2
+   ],
+   "place": {
+    "alex": [
+     -9.0,
+     -12.0,
+     -90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "walk",
+     "to": [
+      0.0,
+      -15.0
+     ],
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "walk",
+     "to": [
+      0.0,
+      -30.0
+     ],
+     "at": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete_1",
+     0.1,
+     0.35
+    ],
+    [
+     "door_open_1",
+     "w7",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      14.0,
+      7.0,
+      6.5
+     ],
+     "target": [
+      -1.0,
+      -22.0,
+      7.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "So I walked into the richest car dealership in town."
+  },
+  {
+   "set": "car_dealer",
+   "look": "room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -3.5,
+     2.0,
+     -150
+    ],
+    "dealer": [
+     4.5,
+     1.5,
+     40
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "dealer",
+     "do": "pose",
+     "pose": "ta-da",
+     "face": "happy",
+     "at": 0.1
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "dealer",
+     "do": "point",
+     "xy": [
+      5.0,
+      -1.5
+     ],
+     "at": "w5"
+    }
+   ],
+   "props": [
+    {
+     "prop": "turntable",
+     "pos": [
+      0.0,
+      -6.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "showroom"
+    },
+    {
+     "prop": "sports_car",
+     "pos": [
+      0.0,
+      -6.0,
+      0.35
+     ],
+     "yaw": 30,
+     "name": "sports car",
+     "opts": {
+      "color": "#f2b705"
+     }
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      5.0,
+      -1.5,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "price",
+     "opts": {
+      "image": "p7_price",
+      "w": 2.4,
+      "h": 2.93,
+      "top": 5.6
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "swell",
+     0.1,
+     0.35
+    ],
+    [
+     "ui_maximize_2",
+     "w5",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      0.5,
+      13.5,
+      9.5
+     ],
+     "target": [
+      0.0,
+      -2.5,
+      2.8
+     ],
+     "fov": 64,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w5",
+     "cam": [
+      0.6964356443337052,
+      9.65677008332985,
+      5.6
+     ],
+     "target": [
+      4.5,
+      1.5,
+      5.199999999999999
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Our most expensive sports car. Seven thousand dollars!"
+  },
+  {
+   "set": "car_dealer",
+   "look": "room",
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "spot": "an idiom (\"on the spot\"): Alex pays at once"
+   },
+   "place": {
+    "alex": [
+     2.6,
+     3.0,
+     -90
+    ],
+    "dealer": [
+     6.0,
+     3.0,
+     90
+    ]
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       7005
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "give",
+     "to": "dealer",
+     "item": "money_bag",
+     "at": "w2"
+    },
+    {
+     "who": "dealer",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": "w5"
+    }
+   ],
+   "money_events": [
+    {
+     "at": "w2",
+     "who": "alex",
+     "dv": -7000,
+     "pop": "-$7,000",
+     "color": "#ff4040",
+     "gain": 0.4
+    }
+   ],
+   "props": [
+    {
+     "prop": "turntable",
+     "pos": [
+      0.0,
+      -6.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "showroom"
+    },
+    {
+     "prop": "sports_car",
+     "pos": [
+      0.0,
+      -6.0,
+      0.35
+     ],
+     "yaw": 30,
+     "name": "sports car",
+     "opts": {
+      "color": "#f2b705"
+     }
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      5.0,
+      -1.5,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "price",
+     "opts": {
+      "image": "p7_price",
+      "w": 2.4,
+      "h": 2.93,
+      "top": 5.6
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "cash_register",
+     "w2",
+     0.55
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      4.0,
+      13.5,
+      7.5
+     ],
+     "target": [
+      4.0,
+      1.5,
+      3.4
+     ],
+     "fov": 60,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "I bought it on the spot."
+  },
+  {
+   "set": "car_dealer",
+   "look": "room",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "alex": [
+     -0.55,
+     -7.35,
+     30
+    ],
+    "dealer": [
+     6.0,
+     3.0,
+     140
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.7
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e",
+     "scale": 1.2
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "pose",
+     "pose": "cheer",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "props": [
+    {
+     "prop": "turntable",
+     "pos": [
+      0.0,
+      -6.0,
+      0.0
+     ],
+     "yaw": 0,
+     "name": "showroom"
+    },
+    {
+     "prop": "sports_car",
+     "pos": [
+      0.0,
+      -6.0,
+      0.35
+     ],
+     "yaw": 30,
+     "name": "sports car",
+     "opts": {
+      "color": "#f2b705"
+     }
+    },
+    {
+     "prop": "sign_board",
+     "pos": [
+      5.0,
+      -1.5,
+      0.0
+     ],
+     "yaw": -20,
+     "name": "price",
+     "opts": {
+      "image": "p7_price",
+      "w": 2.4,
+      "h": 2.93,
+      "top": 5.6
+     }
+    },
+    {
+     "prop": "phone_big",
+     "pos": [
+      -9.0,
+      9.0,
+      0.6
+     ],
+     "yaw": 200,
+     "name": "phone",
+     "opts": {
+      "image": "p7_bank_a5end"
+     },
+     "hide": "w3-0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error_1",
+     0.1,
+     0.3
+    ],
+    [
+     "engine_idle",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -7.8,
+      2.5,
+      3.5
+     ],
+     "target": [
+      -9.0,
+      9.0,
+      3.5
+     ],
+     "fov": 48,
+     "move": "push",
+     "amount": 0.2
+    },
+    {
+     "at": "w3-0.1",
+     "cam": [
+      -8.0,
+      6.0,
+      6.5
+     ],
+     "target": [
+      -0.8,
+      -6.8,
+      2.8
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Back to $5, but totally worth it."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "alex": [
+     -1.15,
+     -36.9,
+     0
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.75
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "glide",
+     "to": [
+      -1.15,
+      -14.3
+     ],
+     "dur": 1.5,
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "smug",
+     "at": 0.1
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      0.0,
+      -36.0,
+      0.6
+     ],
+     "yaw": 0,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     },
+     "path": [
+      [
+       0.0,
+       0.0,
+       -36.0,
+       0,
+       0.6
+      ],
+      [
+       1.5,
+       0.0,
+       -13.4,
+       0,
+       0.25
+      ]
+     ],
+     "anim": {
+      "wheels": [
+       [
+        0.0,
+        1.5,
+        1.6
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.6
+    ],
+    [
+     "tyre_screech",
+     1.4,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -2.0,
+      4.2
+     ],
+     "target": [
+      0.0,
+      -24.0,
+      3.4
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "And guess who was standing outside?"
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "brad": [
+     2.0,
+     12.0,
+     180
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       0
+      ]
+     ],
+     "z": 7.3,
+     "color": "#ff3b3b"
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "sad",
+     "at": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      2.5,
+      -1.0,
+      5.0
+     ],
+     "target": [
+      2.0,
+      12.0,
+      4.0
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.3
+    }
+   ],
+   "text": "Brad."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "brad": [
+     2.0,
+     12.0,
+     180
+    ]
+   },
+   "money": {
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       0
+      ]
+     ],
+     "z": 7.3,
+     "color": "#ff3b3b"
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "shrug",
+     "face": "cry",
+     "at": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "sad_trombone",
+     "w3",
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      9.0,
+      -3.0,
+      6.0
+     ],
+     "target": [
+      2.0,
+      12.0,
+      4.0
+     ],
+     "fov": 56,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "He was completely broke."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "alex": [
+     3.1,
+     6.15,
+     -90
+    ],
+    "brad": [
+     3.0,
+     10.6,
+     180
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.35
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       0
+      ]
+     ],
+     "z": 7.3,
+     "color": "#ff3b3b"
+    }
+   },
+   "do": [
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "reach",
+     "face": "sad",
+     "at": "w1"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      4.0,
+      5.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_idle",
+     0.0,
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      12.0,
+      -3.0,
+      8.0
+     ],
+     "target": [
+      3.0,
+      8.8,
+      3.8
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Can you spare some money?"
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "alex": [
+     3.1,
+     6.15,
+     -90
+    ],
+    "brad": [
+     3.0,
+     10.6,
+     180
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.35
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "look",
+     "turn": 60,
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      4.0,
+      5.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     },
+     "anim": {
+      "window": [
+       [
+        "w1",
+        1.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_idle",
+     0.0,
+     0.3
+    ],
+    [
+     "window_shut",
+     "w1",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -3.0,
+      16.0,
+      6.5
+     ],
+     "target": [
+      3.1,
+      6.2,
+      3.0
+     ],
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "I rolled down my window and said:"
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "alex": [
+     3.1,
+     6.15,
+     -90
+    ],
+    "brad": [
+     3.0,
+     10.6,
+     180
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.35
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "look",
+     "turn": 60,
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "face",
+     "face": "smug",
+     "at": 0.0
+    },
+    {
+     "who": "brad",
+     "do": "face",
+     "face": "cry",
+     "at": "w4"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      4.0,
+      5.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     },
+     "anim": {
+      "window": [
+       [
+        0.0,
+        1.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_idle",
+     0.0,
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      5.2,
+      10.0,
+      4.8
+     ],
+     "target": [
+      3.1,
+      6.2,
+      3.9
+     ],
+     "fov": 46,
+     "move": "push",
+     "amount": 0.25
+    }
+   ],
+   "text": "You should've watched where you were punching."
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "alex": [
+     3.1,
+     6.15,
+     -90
+    ],
+    "brad": [
+     3.0,
+     10.6,
+     180
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.35
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    },
+    "brad": {
+     "keys": [
+      [
+       0.0,
+       0
+      ]
+     ],
+     "z": 7.3,
+     "color": "#ff3b3b"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "glide",
+     "to": [
+      33.1,
+      6.15
+     ],
+     "dur": 2.62,
+     "at": 0.0
+    },
+    {
+     "who": "brad",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "face": "cry",
+     "at": "w2"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      4.0,
+      5.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     },
+     "path": [
+      [
+       0.0,
+       4.0,
+       5.0,
+       -90
+      ],
+      [
+       2.62,
+       34.0,
+       5.0,
+       -90
+      ]
+     ],
+     "anim": {
+      "wheels": [
+       [
+        0.0,
+        2.62,
+        2.0
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.6
+    ],
+    [
+     "laugh_crowd",
+     "w4",
+     0.15
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "cam": [
+      -12.0,
+      -6.0,
+      5.0
+     ],
+     "target": [
+      12.0,
+      6.0,
+      3.0
+     ],
+     "fov": 54,
+     "move": "push",
+     "amount": 0.15
+    },
+    {
+     "at": 1.35,
+     "cam": [
+      4.0,
+      14.5,
+      5.2
+     ],
+     "target": [
+      26.0,
+      5.0,
+      3.2
+     ],
+     "fov": 52,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "text": "Would you let someone punch you for $1,000?"
+  },
+  {
+   "set": "rich_street",
+   "look": "day",
+   "life": [
+    2,
+    2
+   ],
+   "place": {
+    "alex": [
+     33.1,
+     6.15,
+     -90
+    ]
+   },
+   "seated": {
+    "alex": "floor"
+   },
+   "raised": {
+    "alex": 1.35
+   },
+   "money": {
+    "alex": {
+     "keys": [
+      [
+       0.0,
+       5
+      ]
+     ],
+     "color": "#3dff6e"
+    }
+   },
+   "do": [
+    {
+     "who": "alex",
+     "do": "glide",
+     "to": [
+      120.0,
+      6.15
+     ],
+     "dur": 4.6,
+     "at": 0.0
+    },
+    {
+     "who": "alex",
+     "do": "wave",
+     "at": 0.3
+    }
+   ],
+   "props": [
+    {
+     "prop": "sports_car",
+     "pos": [
+      34.0,
+      5.0,
+      0.0
+     ],
+     "yaw": -90,
+     "name": "car",
+     "opts": {
+      "color": "#f2b705"
+     },
+     "path": [
+      [
+       0.0,
+       34.0,
+       5.0,
+       -90
+      ],
+      [
+       4.6,
+       120.9,
+       5.0,
+       -90
+      ]
+     ],
+     "anim": {
+      "wheels": [
+       [
+        0.0,
+        4.6,
+        2.2
+       ]
+      ]
+     }
+    }
+   ],
+   "sfx": [
+    [
+     "engine_drive",
+     0.0,
+     0.5
+    ],
+    [
+     "swell",
+     0.5,
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0.0,
+     "on": "alex",
+     "size": 0.42,
+     "height": "high",
+     "az": -35,
+     "follow": true
+    },
+    {
+     "at": 2.2,
+     "cam": [
+      20.0,
+      -40.0,
+      34.0
+     ],
+     "target": [
+      70.0,
+      0.0,
+      0.0
+     ],
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2
+    }
+   ],
+   "text": "Follow for more crazy town rules."
+  }
+ ]
+}

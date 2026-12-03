@@ -1,0 +1,36 @@
+{
+ "video": "ep007_punch",
+ "events": [
+  {
+   "kind": "gpu_session",
+   "at": "2026-12-03 00:43:45",
+   "start": "2026-12-03 00:38:26",
+   "stop": "2026-12-03 00:43:44",
+   "seconds": 310,
+   "usd": 0.049,
+   "hourly": 0.57,
+   "started_by_us": true,
+   "stopped": false,
+   "pod_uptime_seconds": 310,
+   "pod_uptime_usd": 0.049,
+   "pod_status_after": "RUNNING"
+  },
+  {
+   "kind": "render",
+   "at": "2026-12-03 00:55:33",
+   "job_seconds": 600,
+   "engine": "eevee",
+   "quality": "preview",
+   "frames_seconds": 279
+  },
+  {
+   "kind": "qc",
+   "at": "2026-12-03 00:56:36",
+   "passed": false
+  }
+ ],
+ "gpu_total": {
+  "seconds": 310,
+  "usd": 0.049
+ }
+}
