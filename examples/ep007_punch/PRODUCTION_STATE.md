@@ -36,8 +36,15 @@ Read this first after a context compaction or a restart, then continue from "Nex
       verified punch by punch; music 9.5 dB under the voice (brief: a little louder than Episode 006's 10.5)
 - [x] CPU stills rounds 1-3 (money times pinned to beats: plain numbers in money_events / coins / dollars are
       ABSOLUTE seconds; counters hidden in close-ups; facings toward the road cameras; showroom / car framing)
-- [ ] GPU preview (low-res, scratchpad gpu_ep007.py <log> preview --keep-running; episode cap $1.50), review
-- [ ] GPU final, QC, review every half-second, fixes, delivery, thumbnail, report
+- [x] GPU preview (540x960, 8 samples, pod zkc11kucowsh1r, 3399 frames in ~8 min; QC 14/15, only "format" = preview
+      size). Reviewed every half-second. Fixed: b19 Alex close-up too high; b27/b28 Brad close-ups lower and wider (his
+      eyes show under the bangs), no walker crossing the phone; b29 Brad's wind-up in frame; b30/b31 Alex steps to
+      (-4.2, -3.6) so he no longer hides the officer being punched; b34 tracking camera on the road side (palm trunks
+      blocked Alex), slower walk from x -28; b36 the dealer no longer turns his back; b43 two-shot (Alex's face, the
+      window going down, Brad); b46 last shot down the avenue after the car; rich_street red sedan moved out of the
+      hero car's lane (the car drove through it). Check 0, CPU stills of every changed shot OK.
+- [x] ElevenLabs re-tested 01:04 (one line): still 401 ivc_not_permitted -> Fish narration stays
+- [ ] GPU final (1080x1920, 24 samples), QC, review every half-second, fixes, delivery, thumbnail, report
 
 ## Line timings
 
@@ -93,7 +100,9 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Spend
 
-- ElevenLabs: 0 (refused before any audio). Fish Audio: ~2,000 characters (existing account). GPU: $0 so far.
+- ElevenLabs: 0 (refused before any audio; re-test refused too). Fish Audio: ~2,000 characters (existing account).
+- GPU: preview $0.23 (pod zkc11kucowsh1r uptime 1454 s x $0.57/h; it stayed on across a failed first try and the
+  preview). Ledger: scratchpad ep007_spend.json (corrected; episode cap $1.50).
 
 ## Next
 

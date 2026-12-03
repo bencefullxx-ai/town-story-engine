@@ -143,5 +143,5 @@ def build(rng, lk):
         T.street_lamp(x, -10.6, 1, 700 + i, night)
         T.street_lamp(x + 18.0, 10.6, -1, 720 + i, night)
     for (x, y, c) in ((-62.0, 6.4, "#111114"), (-95.0, -6.4, "#f4f4f2"), (64.0, -6.4, "#1d3557"),
-                      (98.0, 6.4, "#c1121f")):
+                      (100.0, -6.4, "#c1121f")):
         T.car(x, y, 0, c, kind="sedan", name="rs_car_%d" % int(x), night=night)
