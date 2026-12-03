@@ -154,7 +154,7 @@ Full rules: **bounce/STORY_PIPELINE.md**. Read it before staging a video. The ma
 - **HPC on every episode** (see below): checked on the script and again on the storyboard.
 - **Rotate genres** so the channel never repeats itself: 001 creepy mystery (ice cream), 002 money comedy, 003 night
   horror (moon), 004 superhero comedy-action (potato), 005 sci-fi survival thriller (oxygen), 006 mystery-horror with heart
-  (pets). Next: pick a genre that is
+  (pets), 007 money comedy (punches). Next: pick a genre that is
   not one of the last two.
 - **Identity stays:** the narrator (the cloned ElevenLabs voice "Roblox" since 2026-12-01) and the yellow one-word
   caption style on every episode.
@@ -293,7 +293,31 @@ Every script and every storyboard is checked against it before staging.
 - Episode 006 files: `examples/ep006_pets/` (script, voice.json, make_plan.py, PRODUCTION_STATE.md); working folder
   `bounce/clips/ep006_pets/`; deliverables `Episode_006/`.
 
+## Episode 007 toolkit (money comedy, first person; reusable)
+
+- **First person:** the hero narrates his own story (`ALEX (voiceover):` = the narrator voice on and off screen).
+- **Punches = money** (`examples/ep007_punch/make_plan.py` helper `punch()`): the attacker's fist (`punch` pose or a
+  left-hand dict), the victim knocked back, `money_events` "+$1,000" (green) / "-$1,000" (red), a coin burst, a punch
+  sound. Money counters take `"color"` (Alex green, Brad gold; red while dropping / negative); pops take `"color"`;
+  `dv: 0` + a pop text = a reminder pop only. **Plain numbers in `money_events` / `coins` / `dollars` times are
+  ABSOLUTE seconds** (use "wN" or "bN:x"; make_plan's `beat()` pins them). Hide counters in close-ups.
+- Sets `rich_street` (palms, mansions, the see-through LUXURY MOTORS showroom + driveway, look day) and `car_dealer`
+  (showroom, turntable at (0, -6)); props `sports_car` (gold roadster, nose +y, driver at local (-1.15, -0.9), seat top
+  1.35: actor `seated` "floor" + `raised` 1.35; anim `window` [[t, 0..1]], `wheels` [[t0, t1, turns/s]]; drive it
+  with a prop `path` and the driver with `glide` over the same times), `turntable`; phone close-ups = prop
+  `phone_big` with a picture (bank screens `p7_bank_*`, bounce/tools/make_ep007_papers.py).
+- Characters `alex` (remy, teal hoodie), `brad` (dex, red letterman jacket, gold B + chain), `dealer` (principal).
+- **On-screen text is clean** (user 2026-12-03): no red circles, arrows, scribbles or red outlines around text or
+  timestamps ("2:00 AM"); the comic text style is now white with a black outline.
+- Episode 007 files: `examples/ep007_punch/`; working folder `bounce/clips/ep007_punch/`; deliverables `Episode_007/`.
+
 ## Narrator voice: the user's cloned ElevenLabs voice "Roblox" (every video, a permanent requirement)
+
+- **2026-12-03: the clone stopped working**: ElevenLabs answers HTTP 401 `subscription_required` /
+  `ivc_not_permitted` ("Instantly cloned voices are not available on your current plan"); the key still reads the
+  voice. Nothing was upgraded (the user forbids new subscriptions). The user's Episode 007 brief allows Fish Audio when
+  ElevenLabs genuinely fails, so Episode 007 used Fish "roblox rant" via `TSE_NARRATOR=fish` (env override in
+  dialogue_voice; settings.json unchanged). Tell the user; the clone needs their ElevenLabs plan back.
 
 The user's narrator for every DanBloxStory video from Episode 005 on (user, 2026-12-01): **their own cloned
 ElevenLabs voice "Roblox"**, voice_id **`YI8fMPPBcN5KuatqXMzv`** (category cloned, English). Code
