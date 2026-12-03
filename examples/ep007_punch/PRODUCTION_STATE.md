@@ -44,7 +44,15 @@ Read this first after a context compaction or a restart, then continue from "Nex
       window going down, Brad); b46 last shot down the avenue after the car; rich_street red sedan moved out of the
       hero car's lane (the car drove through it). Check 0, CPU stills of every changed shot OK.
 - [x] ElevenLabs re-tested 01:04 (one line): still 401 ivc_not_permitted -> Fish narration stays
-- [ ] GPU final (1080x1920, 24 samples), QC, review every half-second, fixes, delivery, thumbnail, report
+- [x] GPU final v1 (1080x1920, 24 samples, pod zkc11kucowsh1r, ~19 min, $0.36): QC 15/15 (113.30 s, 3399 frames,
+      30 fps, -14.3 LUFS, no black / static / flash; ends on the car driving away). Kept as scratchpad ep7/final_v1.mp4.
+- [x] Review of every half-second of the final. Fixed in make_plan.py (CPU stills checked): b20 the ten-punch montage
+      (Alex faces the camera, Brad at his side, pops only on the first punch, contacts to "end"); b13 Alex turns to
+      yaw 70 (no back); b14 Brad filmed level; b16 Alex opened to yaw -115 + camera (5.5, -5.4) for the offer, then
+      Brad's shocked reaction from HIS RIGHT side (front ang -40: his bangs hide his face from the left), Alex's counter
+      hidden in b16 (his coin covered Brad's "$6,000"); b17 "Deal!" camera from (-5, 5.5). Framing 68 / 23 / 10 %.
+- [ ] Repair: fixjob.py SEGS=13,14,16,17,20 (fix_segments on pod zkc11kucowsh1r) -> splice_segments into final_v1
+      -> QC -> review 32-56 s -> deliver.sh (MASTER + FINAL just under 90 MB) -> report -> commit, send
 
 ## Line timings
 
@@ -106,5 +114,6 @@ Read this first after a context compaction or a restart, then continue from "Nex
 
 ## Next
 
-GPU preview -> review -> final (pods: zkc11kucowsh1r first, host allowed; others as fallback). Spend ledger:
-scratchpad ep007_spend.json.
+The repair line above. After fix_segments: settings.json runpod.pod_id back to ukdjbax8mkfe71, the pod EXITED
+(status field only), the temporary JupyterLab key out of keys.env. Spend ledger: scratchpad ep007_spend.json
+(preview 0.23 + final 0.36 = 0.59 before the repair).
