@@ -9,7 +9,8 @@ sys.path.insert(0, ROOT)
 from remote_gpu import runpod_pod as R  # noqa: E402
 NAME, POD, HERE, SEGS = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]), [int(x) for x in sys.argv[4:]]
 os.makedirs(HERE, exist_ok=True)
-GUARD = 0.78                       # stop when the episode reaches it (SPENT + this job; CLAUDE.md: <= $0.80 w/o asking)
+GUARD = float(os.environ.get("FIX_GUARD", "0.78"))   # stop at this episode total (SPENT + this job); CLAUDE.md:
+#                                    <= $0.80 without asking; FIX_GUARD only when the user approved more
 st = json.load(open(os.path.join(ROOT, "settings.json")))
 st.setdefault("runpod", {})["pod_id"] = POD
 json.dump(st, open(os.path.join(ROOT, "settings.json"), "w"), indent=2)

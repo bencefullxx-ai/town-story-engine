@@ -272,13 +272,13 @@ beat(LINES[16], set="school_hall", look="hall", life=[1, 1],
             front("w6", [3.6, 0.2], 90, 8.0, 5.4, tz=5.3, ang=-40, fov=54, move="push", amount=0.15)])
 beat(LINES[17], set="school_hall", look="hall", life=[0, 0],
      place={"alex": [-0.5, 0.2, -90], "brad": [3.6, 0.2, 90]},
-     money={"alex": alex_m(2005), "brad": brad_m(6000)},
+     money={"alex": alex_m(2005, hide=True), "brad": brad_m(6000)},      # Alex's counter overlapped Brad's here
      do=[{"who": "brad", "do": "pose", "pose": "laugh", "face": "joy", "at": 0.05},
          {"who": "brad", "do": "pose", "pose": "reach", "face": "happy", "at": "w3-0.2"},
          {"who": "alex", "do": "pose", "pose": "reach", "face": "smug", "at": "w3-0.2"}],
      sfx=[["laugh_crowd", 0.1, 0.15], ["hit_soft_light_1", "w3", 0.4]],
      shots=[front(0.0, [3.6, 0.2], 90, 12.0, 5.8, ang=-50, fov=52, move="push", amount=0.15),
-            cam("w3-0.3", [-5.0, 5.5, 5.2], [1.6, 0.2, 3.9], 56)])
+            cam("w3-0.3", [-5.0, 5.5, 5.2], [1.6, 0.2, 4.3], 60)])
 beat(LINES[18], set="school_hall", look="hall", life=[1, 1],
      place={"brad": [3.6, 0.2, 20]},
      money={"brad": brad_m(6000)},
@@ -295,8 +295,12 @@ beat(LINES[19], set="school_hall", look="hall", life=[0, 0],
 # ================================================================ TEN PUNCHES (51.9 - 72.2 s): school front, a crowd
 CROWD = {"k1": [-8.5, 3.4, -150], "k2": [-4.2, 5.0, 180], "k3": [0.5, 5.6, 170], "k4": [5.2, 5.0, 150],
          "k5": [9.4, 3.4, 120], "k6": [-12.5, 0.6, -120]}
-hits = [punch("brad", "alex", round(0.4 + 0.25 * i, 2), i, left=bool(i % 2), push=0, gain=0.6, coins=5, pops=(i == 0))
+hits = [punch("brad", "alex", round(0.4 + 0.25 * i, 2), i, left=bool(i % 2), push=0, gain=0.6, coins=3, pops=(i == 0))
         for i in range(10)]
+for _h in hits:                     # the coins burst from just BEHIND his head (away from both cameras): his face and
+    for _c in _h[3]:                # his counter stay in front of them
+        _c.pop("who")
+        _c.update(pos=[-1.3, 3.4, 4.4], spread=2.5)
 d20 = merge(*hits)
 beat(LINES[20], set="school_front", look="day", life=[0, 0],
      place=dict({"alex": [-1.3, 0.3, 200], "brad": [1.6, 0.3, 90]}, **CROWD),
