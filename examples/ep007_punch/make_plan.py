@@ -63,6 +63,12 @@ B = []
 def beat(text, **kw):
     kw["text"] = text
     kw.setdefault("life", [0, 0])
+    i = len(B)                                   # money / coin / dollar times: plain numbers there are absolute
+    for key in ("money_events", "coins", "dollars"):                  # seconds, so pin them to this beat
+        for it in kw.get(key, []):
+            for fld in ("at", "until"):
+                if isinstance(it.get(fld), (int, float)):
+                    it[fld] = "b%d:%.3f" % (i, it[fld])
     B.append(kw)
 
 
@@ -84,7 +90,7 @@ FISTS = {"arms.swing": (70, 70), "arms.twist": (55, 55), "torso.pitch": 4}
 HIT = {"head.nod": -18, "torso.pitch": -10, "arms.swing": (25, 25), "arms.raise": (20, 20)}
 
 
-def punch(att, vic, ref, n=0, left=False, push=0.45, vic_face="joy", vic_col=GREEN, gain=0.75, coins=8, pops=True,
+def punch(att, vic, ref, n=0, left=False, push=0.45, vic_face="joy", vic_col=GREEN, gain=0.75, coins=5, pops=True,
           att_pop=True, money=True):
     """one punch landing at ref: (do, money_events, sfx, coins)."""
     do = [{"who": att, "do": "pose", "pose": LPUNCH if left else "punch", "face": "angry", "at": R(ref, -0.1)},
@@ -147,7 +153,7 @@ beat(LINES[1], set="pine_street", look="day", life=[2, 2],
      do=d1[0] + [{"who": "alex", "do": "pose", "pose": "cheer", "face": "joy", "at": "w9"}],
      money_events=d1[1], coins=d1[3], props=[RULE],
      sfx=d1[2] + [["coin_jingle", "w11", 0.5]],
-     shots=[cam(0.0, [7.0, -9.6, 7.2], [7.0, -17.0, 6.3], 50, "push", 0.25),
+     shots=[cam(0.0, [7.0, -5.5, 7.4], [7.0, -17.0, 6.2], 62, "push", 0.2),
             cam("w6", [7.5, 2.0, 5.4], [1.2, -12.2, 3.6], 50, "push", 0.25, shake=["w7", "w7+0.35", 1.4])])
 beat(LINES[2], set="pine_street", look="day", life=[2, 2],
      place={"alex": [0.0, -12.0, 0], "girl": [3.2, -12.8, 110]},
@@ -162,7 +168,7 @@ beat(LINES[3], set="pine_street", look="day", life=[2, 2],
      money_events=[d3[1][0], dict(d3[1][1], pop="-$1,000")], coins=d3[3],
      sfx=d3[2] + [["sad_trombone", "w5", 0.45]],
      shots=[cam(0.0, [-11.0, 0.5, 5.2], [-1.6, -11.8, 3.4], 50, "push", 0.25, shake=["w3", "w3+0.3", 1.4]),
-            front("w4", [-3.4, -11.3], -110, 10.5, 5.2, ang=30, fov=48, move="push", amount=0.2)])
+            front("w4", [-3.4, -11.3], -110, 5.0, 5.0, ang=30, fov=46, move="push", amount=0.2)])
 
 # ================================================================ $5 (12 - 15.9 s): Alex's room
 beat(LINES[4], set="jake_bedroom", look="room",
@@ -172,7 +178,7 @@ beat(LINES[4], set="jake_bedroom", look="room",
      sfx=[["laugh_family", "w4", 0.25]],
      shots=[cam(0.0, [5.0, 10.5, 7.5], [-2.0, 1.5, 2.8], 62, "push", 0.2)])
 beat(LINES[5], set="jake_bedroom", look="room",
-     place={"alex": [5.0, -1.8, 160]},
+     place={"alex": [4.6, -2.0, 20]},
      money={"alex": alex_m(5)},
      do=[{"who": "alex", "do": "pose", "pose": "shrug", "face": "sad", "at": "w3"}],
      sfx=[["coin_down_1", "w3", 0.4]],
@@ -188,7 +194,7 @@ beat(LINES[6], set="school_front", look="day", life=[2, 2],
          {"who": "brad", "do": "face", "face": "smug", "at": 0.1}] + d6[0],
      money_events=d6[1], coins=d6[3],
      sfx=d6[2] + [["step_concrete_1", 0.2, 0.3]],
-     shots=[cam(0.0, [8.0, -16.0, 6.5], [6.0, 0.8, 3.6], 55, "push", 0.15),
+     shots=[on(0.0, "brad", size=0.38, height="chest", az=-50, follow=True),
             cam("w7", [-4.0, -15.0, 5.2], [0.0, 0.3, 3.8], 50, "push", 0.25, shake=["w12", "w12+0.35", 1.6])])
 beat(LINES[7], set="school_front", look="day", life=[0, 2],
      place={"alex": [-2.1, 0.3, 200], "brad": [1.1, 0.3, 90]},
@@ -203,7 +209,7 @@ beat(LINES[8], set="school_front", look="day", life=[2, 2],
      place={"alex": [-2.1, 0.3, -90], "brad": [1.1, 0.3, 90]},
      money={"alex": alex_m(1005), "brad": brad_m(7000)},
      do=[{"who": "brad", "do": "pose", "pose": "point", "face": "angry", "at": 0.1}],
-     shots=[front(0.0, [1.1, 0.3], 90, 12.0, 5.8, ang=-55, fov=52, move="push", amount=0.2)])
+     shots=[front(0.0, [1.1, 0.3], 90, 5.5, 6.2, ang=-55, fov=46, move="push", amount=0.2)])
 d9 = punch("brad", "alex", "w1", 1, left=True, push=0.6, vic_face="joy")
 beat(LINES[9], set="school_front", look="day", life=[2, 2],
      place={"alex": [-2.1, 0.3, -90], "brad": [0.6, 0.3, 90]},
@@ -282,7 +288,6 @@ beat(LINES[18], set="school_hall", look="hall", life=[1, 1],
      shots=[front(0.0, [3.6, 0.2], 20, 13.0, 5.8, ang=-15, fov=52, move="push", amount=0.25)])
 beat(LINES[19], set="school_hall", look="hall", life=[0, 0],
      place={"alex": [-0.5, 0.2, -20]},
-     money={"alex": alex_m(2005)},
      do=[{"who": "alex", "do": "face", "face": "smug", "at": 0.0}],
      sfx=[["stinger", "w5", 0.35]],
      shots=[front(0.0, [-0.5, 0.2], -20, 4.6, 5.4, fov=44, move="push", amount=0.35)])
@@ -357,12 +362,11 @@ beat(LINES[27], set="school_front", look="day", life=[2, 2],
      props=[phone("p7_bank_b1000", [1.3, -4.0, 0.6], hide="w3-0.1")],
      sfx=[["ui_error_2", 0.1, 0.5], ["gasp_crowd", "w3", 0.25]],
      shots=[cam(0.0, [1.3, -10.6, 3.5], [1.3, -4.0, 3.5], 48, "push", 0.25),
-            front("w3-0.1", [1.3, 0.3], 200, 12.0, 5.8, ang=10, fov=52, move="push", amount=0.25)])
+            front("w3-0.1", [1.3, 0.3], 200, 5.5, 6.2, ang=10, fov=46, move="push", amount=0.25)])
 
 # ================================================================ THE OFFICER (72.2 - 83.9 s)
 beat(LINES[28], set="school_front", look="day", life=[1, 2],
      place={"brad": [1.3, 0.3, 150]},
-     money={"brad": brad_m(1000)},
      do=[{"who": "brad", "do": "pose", "pose": FISTS, "face": "furious", "at": 0.0}],
      fx=[[0.1, "dust", {"pos": [1.3, 0.3, 7.0], "n": 6, "size": 0.8, "spread": 1.2, "dur": 0.6}]],
      sfx=[["growl", 0.0, 0.25]],
@@ -424,7 +428,7 @@ beat(LINES[35], set="rich_street", look="day", life=[0, 2],
      sfx=[["step_concrete_1", 0.1, 0.35], ["door_open_1", "w7", 0.3]],
      shots=[cam(0.0, [14.0, 7.0, 6.5], [-1.0, -22.0, 7.0], 56, "push", 0.2)])
 beat(LINES[36], set="car_dealer", look="room", life=[0, 0],
-     place={"alex": [-6.0, 4.0, -150], "dealer": [5.5, 0.5, 40]},
+     place={"alex": [-5.0, 1.0, -150], "dealer": [5.5, 0.5, 40]},
      money={"alex": alex_m(7005)},
      do=[{"who": "dealer", "do": "pose", "pose": "ta-da", "face": "happy", "at": 0.1},
          {"who": "alex", "do": "face", "face": "shock", "at": "w2"},
@@ -434,8 +438,8 @@ beat(LINES[36], set="car_dealer", look="room", life=[0, 0],
             prop("sign_board", [5.0, -1.5, 0.0], -20, name="price", opts={"image": "p7_price", "w": 2.4, "h": 2.93,
                                                                        "top": 5.6})],
      sfx=[["swell", 0.1, 0.35], ["ui_maximize_2", "w5", 0.4]],
-     shots=[cam(0.0, [2.0, 13.0, 8.5], [0.0, -4.0, 3.0], 60, "push", 0.2),
-            cam("w5", [9.5, 7.5, 5.2], [4.0, -2.5, 3.8], 52, "push", 0.25)])
+     shots=[cam(0.0, [3.0, 13.5, 9.0], [-0.5, -3.0, 2.8], 60, "push", 0.2),
+            front("w5", [5.5, 0.5], 40, 9.0, 5.6, ang=-15, fov=52, move="push", amount=0.2)])
 CAR_DEALER = [prop("turntable", [0.0, -6.0, 0.0], 0, name="showroom"),
               prop("sports_car", [0.0, -6.0, 0.35], 30, name="sports car", opts={"color": "#f2b705"}),
               prop("sign_board", [5.0, -1.5, 0.0], -20, name="price", opts={"image": "p7_price", "w": 2.4,
@@ -491,11 +495,10 @@ beat(LINES[42], set="rich_street", look="day", life=[2, 1],
      do=[{"who": "brad", "do": "pose", "pose": "reach", "face": "sad", "at": "w1"}],
      props=[CAR_ON_ROAD],
      sfx=[["engine_idle", 0.0, 0.35]],
-     shots=[cam(0.0, [6.0, -9.0, 6.5], [3.0, 8.0, 3.4], 54, "push", 0.2)])
+     shots=[cam(0.0, [15.0, 1.0, 5.4], [3.0, 7.5, 3.4], 54, "push", 0.2)])
 beat(LINES[43], set="rich_street", look="day", life=[2, 1],
      place={"alex": [CAR_X - 0.9, 6.15, -90], "brad": [3.0, 10.6, 180]},
      seated={"alex": "floor"}, raised={"alex": 1.35},
-     money={"alex": alex_m(5), "brad": brad_m(0, color="#ff3b3b")},
      do=[{"who": "alex", "do": "look", "turn": -60, "at": "w2"}],
      props=[dict(CAR_ON_ROAD, anim={"window": [["w1", 1.0]]})],
      sfx=[["engine_idle", 0.0, 0.3], ["window_shut", "w1", 0.4]],
@@ -503,13 +506,12 @@ beat(LINES[43], set="rich_street", look="day", life=[2, 1],
 beat(LINES[44], set="rich_street", look="day", life=[2, 1],
      place={"alex": [CAR_X - 0.9, 6.15, -90], "brad": [3.0, 10.6, 180]},
      seated={"alex": "floor"}, raised={"alex": 1.35},
-     money={"alex": alex_m(5), "brad": brad_m(0, color="#ff3b3b")},
      do=[{"who": "alex", "do": "look", "turn": -60, "at": 0.0},
          {"who": "alex", "do": "face", "face": "smug", "at": 0.0},
          {"who": "brad", "do": "face", "face": "cry", "at": "w4"}],
      props=[dict(CAR_ON_ROAD, anim={"window": [[0.0, 1.0]]})],
      sfx=[["engine_idle", 0.0, 0.3]],
-     shots=[cam(0.0, [9.5, 10.0, 5.2], [3.1, 6.6, 3.6], 48, "push", 0.25)])
+     shots=[cam(0.0, [5.2, 10.0, 4.8], [3.1, 6.2, 3.9], 46, "push", 0.25)])
 
 # ================================================================ CTA (105.7 s - end): the car drives off, no black
 DRIVE = [(CAR_X, 0.0), (34.0, "end")]
