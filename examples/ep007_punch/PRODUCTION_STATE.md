@@ -109,6 +109,14 @@ Read this first after a context compaction or a restart, then continue from "Nex
 46 108.61-110.56 Follow for more crazy town rules.
 ```
 
+## Narrator remake (user, after delivery: "Do the elevenlabs voice not this voice")
+
+- 2026-12-03: clone still refused (401 ivc_not_permitted). Account tier = "payg" (pay-as-you-go),
+  can_use_instant_voice_cloning False (GET /v1/user/subscription, free). User chose: they change their plan
+  themselves; scratchpad ep7/el_wait.py polls (free) until cloning is allowed.
+- When allowed: narration in the "Roblox" clone (no TSE_NARRATOR), new timings, plan rebuilt from them, check,
+  CPU stills, GPU final (+QC, full review), delivery as v2 files (keep the Fish version), report, commit.
+
 ## Spend
 
 - ElevenLabs: 0 (refused before any audio; re-test refused too). Fish Audio: ~2,000 characters (existing account).

@@ -326,7 +326,9 @@ Every script and every storyboard is checked against it before staging.
 
 - **2026-12-03: the clone stopped working**: ElevenLabs answers HTTP 401 `subscription_required` /
   `ivc_not_permitted` ("Instantly cloned voices are not available on your current plan"); the key still reads the
-  voice. Nothing was upgraded (the user forbids new subscriptions). The user's Episode 007 brief allows Fish Audio when
+  voice. Nothing was upgraded (the user forbids new subscriptions). The account tier is now "payg" (pay-as-you-go:
+  `can_use_instant_voice_cloning` false; free check: GET /v1/user/subscription). The user asked for the clone back
+  and changes the plan themselves. The user's Episode 007 brief allows Fish Audio when
   ElevenLabs genuinely fails, so Episode 007 used Fish "roblox rant" via `TSE_NARRATOR=fish` (env override in
   dialogue_voice; settings.json unchanged). Tell the user; the clone needs their ElevenLabs plan back.
 
